@@ -2,7 +2,7 @@
 // 利用者「現代文についても、読解のルールと図形を駆使した読解方法を、英語長文のコンテンツのような構成で作りなさい」、
 // 確認への答え「4段にまとめる」（①準備 ②本文（語句と記号を重ねる）③構造（図解と要旨）④問題）。
 // 2026-12-26 に、②本文は何も書きこんでいない問題文、記号を書きこんだ本文は③構造に移した（requests/2026-12-26-gendai-plain-text-structure.json）。
-// 全23本×4段をサーバー描画で描き、段ごとの中身がそろうかを確かめる（画面の崩れは gendai-screens・gendai-marks-dock がブラウザで見る）。
+// 全28本×4段をサーバー描画で描き、段ごとの中身がそろうかを確かめる（画面の崩れは gendai-screens・gendai-marks-dock がブラウザで見る）。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -15,8 +15,8 @@ after(stopGendaiSsr)
 
 const STEPS = [['prep', '準備'], ['words', '本文'], ['svoc', '構造'], ['check', '問題']]
 
-test('全23本×4段：段の切り替えは ①準備 ②本文 ③構造 ④問題 の4つで、段ごとの中身だけを出す', () => {
-  assert.equal(GENDAI_PASSAGES.length, 23)
+test('全28本×4段：段の切り替えは ①準備 ②本文 ③構造 ④問題 の4つで、段ごとの中身だけを出す', () => {
+  assert.equal(GENDAI_PASSAGES.length, 28)
   let rendered = 0
   for (const passage of GENDAI_PASSAGES) {
     for (const [step] of STEPS) {
@@ -40,10 +40,10 @@ test('全23本×4段：段の切り替えは ①準備 ②本文 ③構造 ④�
       rendered += 1
     }
   }
-  assert.equal(rendered, 92)
+  assert.equal(rendered, 112)
 })
 
-test('②本文に全文・全段落、③構造に全まとまりと最後の要旨、④問題に全問を出す（全23本）', () => {
+test('②本文に全文・全段落、③構造に全まとまりと最後の要旨、④問題に全問を出す（全28本）', () => {
   let sentences = 0
   let questions = 0
   let blocks = 0
@@ -66,9 +66,9 @@ test('②本文に全文・全段落、③構造に全まとまりと最後の�
     }
     questions += passage.lessons.length
   }
-  assert.equal(sentences, 990)
-  assert.equal(questions, 103)
-  assert.ok(blocks >= 23 * 3, `まとまり ${blocks}`)
+  assert.equal(sentences, 1419)
+  assert.equal(questions, 131)
+  assert.ok(blocks >= 28 * 3, `まとまり ${blocks}`)
 })
 
 test('本文の画面は英語の長文と同じ段の部品で、払う操作と画面下部の枠の「段」で切り替える', () => {

@@ -33,7 +33,7 @@ test('全35ルールに、使う印・図での読み方・手順の図がある
 test('ルールのカードは、答え合わせの中の短い形でも、ルールの一覧の形でも、図を出す', () => {
   const card = readFileSync(new URL('../src/components/GendaiRuleCard.jsx', import.meta.url), 'utf8')
   assert.match(card, /<GendaiRuleFigure ruleId=\{rule\.id\} compact=\{compact\} \/>/u)
-  // 要点のページ（全23本）で、使うルールの図が全部出る。
+  // 要点のページ（全28本）で、使うルールの図が全部出る。
   const shown = new Set()
   for (const passage of GENDAI_PASSAGES) {
     const html = renderKeyPoints(passage.id)

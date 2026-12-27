@@ -1,6 +1,6 @@
 // 現代文の③構造の読み取り方の台帳（requests/2026-12-26-gendai-plain-text-structure.json）。
 // 利用者「構造は読解として、どういうことが読み取れるか現代文のルールに沿った筆者の主張の読み取り方等をさらに改善」。
-// 全23本の全まとまりと、主張（小説は変化）へのたどり方を1件ずつ確かめ、③構造の画面に全部出ることを描いて確かめる。
+// 全28本の全まとまりと、主張（小説は変化）へのたどり方を1件ずつ確かめ、③構造の画面に全部出ることを描いて確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { GENDAI_PASSAGES, GENDAI_RULES_BY_ID } from '../src/data/gendai/index.js'
@@ -25,7 +25,7 @@ const itemsOf = (passage) => {
   ]
 }
 
-test('全23本・131まとまり：読み方と読み取れることが全部にあり、ルールは文章の種類とコースに合う', () => {
+test('全28本・169まとまり：読み方と読み取れることが全部にあり、ルールは文章の種類とコースに合う', () => {
   assert.deepEqual(Object.keys(GENDAI_STRUCTURE_READINGS).sort(), GENDAI_PASSAGES.map((passage) => passage.id).sort())
   let blocks = 0
   const problems = []
@@ -45,7 +45,7 @@ test('全23本・131まとまり：読み方と読み取れることが全部に
     }
   }
   assert.deepEqual(problems, [])
-  assert.equal(blocks, 131)
+  assert.equal(blocks, 169)
 })
 
 test('かぎかっこの引用は本文のまま、空欄の答えは出さず、小説・随筆に推し量りの言葉を使わない', () => {
@@ -83,7 +83,7 @@ test('読み方の言葉は、現代文の言葉の決まり（マーク・捉�
   assert.deepEqual(problems, [])
 })
 
-test('③構造の画面に、全まとまりの読み取り方と、要旨の前の主張のつかみ方を出す（全23本）', () => {
+test('③構造の画面に、全まとまりの読み取り方と、要旨の前の主張のつかみ方を出す（全28本）', () => {
   for (const passage of GENDAI_PASSAGES) {
     const readings = GENDAI_STRUCTURE_READINGS[passage.id]
     const html = renderLesson(passage.id, 'svoc')

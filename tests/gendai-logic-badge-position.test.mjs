@@ -1,6 +1,6 @@
 // 現代文の②本文の論理の印の札を、英語の④文型の記号のように語句の頭の字の下（下線のさらに下）に置き、本文の字と重ねない
 // （requests/2026-12-18-gendai-logic-badge-below.json。利用者「英語の文型記号のような位置に本文と被らないように表示できないか。」）。
-// 全23本の全部の札を、375px と 448px の幅で測る：札は語句の頭の字の真下から始まり、どの字（文の番号もふくむ）・ほかの札とも重ならない。
+// 全28本の全部の札を、375px と 448px の幅で測る：札は語句の頭の字の真下から始まり、どの字（文の番号もふくむ）・ほかの札とも重ならない。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
@@ -111,7 +111,7 @@ const measure = () => {
 }
 
 for (const width of WIDTHS) {
-  test(`${width}px：全23本の札は、語句の頭の字の下にあり、本文の字・ほかの札と重ならない`, { timeout: 600_000 }, async () => {
+  test(`${width}px：全28本の札は、語句の頭の字の下にあり、本文の字・ほかの札と重ならない`, { timeout: 600_000 }, async () => {
     const page = await newPage(width)
     const problems = []
     let count = 0

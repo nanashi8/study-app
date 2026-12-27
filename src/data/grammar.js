@@ -448,7 +448,7 @@ export const grammarByTopic = (level, topic) => GRAMMAR.filter((g) => g.level ==
 export const topicsForLevel = (level) => [...new Set(grammarByLevel(level).map((g) => g.topic))]
 
 // 既存3,450問は教材・説明監査の母数として維持し、形式拡充105問と
-// 単元別の並び替え・語法、入試をもとにした1,270問（1単元10問）を実際の文法テスト在庫へ加える。
+// 単元別の並び替え・語法、入試をもとにした1,690問（高校入試は1単元10問、大学入試は15問）を実際の文法テスト在庫へ加える。
 // 既存IDのSRS履歴と各種固定件数を壊さない。
 export const GRAMMAR_PRACTICE = Object.freeze([
   ...GRAMMAR,

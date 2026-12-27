@@ -509,9 +509,12 @@ export const GENDAI_KEY_SENTENCES = Object.freeze({
   gd_toi: Object.freeze([1, 2, 6]),
   gd_ct_mitate: Object.freeze([4, 12, 20, 23, 33, 39, 43, 48, 55, 65]),
   gd_ct_kaku: Object.freeze([0, 8, 14, 20, 28, 36, 38, 42, 49, 55, 60, 65]),
+  gd_ct_aji: Object.freeze([17, 27, 34, 61, 67, 76]),
   gd_pv_jikan: Object.freeze([5, 10, 22, 27, 31, 33, 47, 50, 60, 72, 77, 83, 87]),
   gd_pv_monogatari: Object.freeze([9, 13, 19, 29, 38, 47, 56, 57, 70, 75, 79, 88]),
   gd_pv_wakaru: Object.freeze([4, 12, 13, 22, 25, 35, 42, 57, 61, 73, 76, 80]),
+  gd_pv_dougu: Object.freeze([6, 14, 17, 24, 40, 51, 55, 67, 74, 77, 90, 96]),
+  gd_pv_kuji: Object.freeze([17, 20, 33, 39, 51, 58, 59, 71, 84, 92, 95]),
 })
 // ENGLISH_KEY_PARAGRAPHS … 英語の長文 id → 段落ごとのキーセンテンスの文の番号（0から）か、付けない理由の記号（KEY_SKIP_REASONS）。
 //   長文ごと評論でないものは、理由の記号1つ（KEY_SKIP_WHOLE）

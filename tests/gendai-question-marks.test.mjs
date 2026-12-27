@@ -1,6 +1,6 @@
 // 現代文の本文の問いの「か」に付ける◇（requests/2026-12-26-question-diamond-mark.json の gendai-question-marks）。
 // 2026-12-26 利用者「現代文で問題提起の〜だろうか。〜ないか。等も、「か」を◇図形で囲うようにしなさい。」
-// 全23本・990文の、助詞の「か」のすべてに、◇か付けない理由のどちらかがあり、◇は「か」の1字だけを囲むことを確かめる。
+// 全28本・1419文の、助詞の「か」のすべてに、◇か付けない理由のどちらかがあり、◇は「か」の1字だけを囲むことを確かめる。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { GENDAI_PASSAGES } from '../src/data/gendai/index.js'
@@ -10,7 +10,7 @@ import {
   gendaiQuestionAt, gendaiQuestionCandidates,
 } from '../src/data/gendai/question-marks.js'
 
-test('全23本・990文：問いの「か」の候補の全部が、◇か付けない理由のどちらか1つにある', () => {
+test('全28本・1419文：問いの「か」の候補の全部が、◇か付けない理由のどちらか1つにある', () => {
   const problems = []
   let candidates = 0
   let marked = 0
@@ -38,7 +38,7 @@ test('全23本・990文：問いの「か」の候補の全部が、◇か付け
     for (const key of decided.keys()) problems.push(`${passage.id} ${key}：候補に当たらない行`)
   }
   assert.deepEqual(problems, [])
-  assert.equal(marked, 24)
+  assert.equal(marked, 39)
   assert.equal(candidates, marked + skipped)
 })
 
@@ -54,7 +54,7 @@ test('◇は「か」の1字だけを囲み、「〜か。」で終わる地の�
       if (/か。$/u.test(sentence.text) && !marks.length) unmarked.push(`${passage.id} ${index + 1}`)
     })
   }
-  assert.equal(count, 24)
+  assert.equal(count, 39)
   assert.deepEqual(unmarked, ['gd_ct_mitate 7', 'gd_ct_gomi 43', 'gd_ct_gomi 47', 'gd_ct_gomi 50', 'gd_ct_gomi 57'])
 })
 

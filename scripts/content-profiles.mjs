@@ -73,7 +73,7 @@ export const PROFILES = {
   'kanbun-vocab': { data: /^data\/kanbun-(vocab|content|meta)/, screens: /^kanbun(Catalog|Study|Quiz)/, notes: ['訓読文と書き下し文は一字残らず一致（npm run audit:classics-kanbun）'] },
   'kanbun-grammar': { data: /^data\/kanbun-grammar/, screens: /^kanbun(Catalog|Study|Quiz)/, notes: ['返り点の数は固定値'] },
   'kanbun-culture': { data: /^data\/kanbun-culture/, screens: /^kanbun(Catalog|Study|Quiz)/, notes: [] },
-  'kanbun-kundoku': { data: /^data\/kanbun-kundoku/, screens: /^kanbunKundoku/, notes: ['訓読40題の点数は固定値'] },
+  'kanbun-kundoku': { data: /^data\/kanbun-kundoku/, screens: /^kanbunKundoku/, notes: ['訓読60題の点数は固定値'] },
   // 国語の語彙（2026-12-11）。5分野のデータは1つのフォルダで、公開した分野だけが教材になる（KOKUGO_VOCAB_READY_DOMAINS）。
   'kokugo-kanji-write': {
     data: /^data\/kokugo-vocab\//,

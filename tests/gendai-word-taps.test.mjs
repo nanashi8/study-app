@@ -1,5 +1,5 @@
 // 現代文の②本文で、抽象語句・四字熟語・ことわざを押すと意味が出る（requests/2026-12-18-gendai-reading-structure.json）。
-// 全23本の本文に出る、国語アプリの語彙（抽象語句・四字熟語・ことわざと慣用句）の見出し語の全出現を、ここで別に数え直して比べる。
+// 全28本の本文に出る、国語アプリの語彙（抽象語句・四字熟語・ことわざと慣用句）の見出し語の全出現を、ここで別に数え直して比べる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { GENDAI_PASSAGES } from '../src/data/gendai/index.js'
@@ -35,7 +35,7 @@ function countByHand(passage, sentenceIndex) {
   return found.sort()
 }
 
-test('全23本・全990文：押せる語は、数え直した全出現と同じで、どの語も意味を引ける', () => {
+test('全28本・全1419文：押せる語は、数え直した全出現と同じで、どの語も意味を引ける', () => {
   let total = 0
   for (const passage of GENDAI_PASSAGES) {
     for (const [index] of passage.sentences.entries()) {
@@ -52,7 +52,7 @@ test('全23本・全990文：押せる語は、数え直した全出現と同じ
   assert.ok(total >= 250, `押せる語 ${total}`)
 })
 
-test('③構造の本文の画面に、押せる語を全部描く（全23本）', () => {
+test('③構造の本文の画面に、押せる語を全部描く（全28本）', () => {
   for (const passage of GENDAI_PASSAGES) {
     const expected = passage.sentences.reduce((sum, _, index) => sum + gendaiWordRanges(passage, index).length, 0)
     const html = renderLesson(passage.id, 'svoc')

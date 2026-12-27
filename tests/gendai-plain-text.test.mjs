@@ -17,7 +17,7 @@ const masked = (passage, index) => (passage.blanks ?? [])
   .filter((blank) => blank.sentence === index)
   .reduce((text, blank) => text.replace(blank.text, `【 ${blank.id} 】`), passage.sentences[index].text)
 
-test('②本文：全23本・990文が問題文のとおりに並び、書きこみは1つもない', () => {
+test('②本文：全28本・1419文が問題文のとおりに並び、書きこみは1つもない', () => {
   let sentences = 0
   let paragraphs = 0
   for (const passage of GENDAI_PASSAGES) {
@@ -37,11 +37,11 @@ test('②本文：全23本・990文が問題文のとおりに並び、書きこ
     assert.equal(count(html, 'data-gendai-material='), passage.materials?.length ?? 0, `${passage.id}: 資料`)
     paragraphs += gendaiParagraphs(passage).length
   }
-  assert.equal(sentences, 990)
-  assert.equal(paragraphs, 254)
+  assert.equal(sentences, 1419)
+  assert.equal(paragraphs, 321)
 })
 
-test('③構造：全23本・131まとまりに、マークを書きこんだ本文の全文を順に出し、マークの出し入れもここに出す', () => {
+test('③構造：全28本・169まとまりに、マークを書きこんだ本文の全文を順に出し、マークの出し入れもここに出す', () => {
   let blocks = 0
   for (const passage of GENDAI_PASSAGES) {
     const html = renderLesson(passage.id, 'svoc')
@@ -56,7 +56,7 @@ test('③構造：全23本・131まとまりに、マークを書きこんだ本
     assert.ok(count(html, 'data-gendai-logic=') > 0, `${passage.id}: 論理のマーク`)
     blocks += logic.blocks.length
   }
-  assert.equal(blocks, 131)
+  assert.equal(blocks, 169)
 })
 
 test('案内の文：マークが②本文に出ると書いた文が、現代文の画面とデータのどこにも残っていない', () => {

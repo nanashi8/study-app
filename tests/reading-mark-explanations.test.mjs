@@ -71,7 +71,7 @@ function checkQuestion({ where, text, paraphrase, sentences, question, answer, m
   }
 }
 
-test('英語の長文の内容の設問167問：解説の図形は本文の④文型に出る図形で、言い換えの語句は本文・設問・正解にある', () => {
+test('英語の長文の内容の設問227問：解説の図形は本文の④文型に出る図形で、言い換えの語句は本文・設問・正解にある', () => {
   const problems = []
   let count = 0
   let trails = 0
@@ -86,11 +86,12 @@ test('英語の長文の内容の設問167問：解説の図形は本文の④�
     })
   }
   assert.deepEqual(problems, [])
-  assert.equal(count, 167)
-  assert.equal(trails, 167, '英語の内容の設問は全部、言い換えを追う図解を持つ')
+  // 2026-12-27、大学入試の段に設問60問を足した（requests/2026-12-27-university-exam-expand.json）。
+  assert.equal(count, 227)
+  assert.equal(trails, 227, '英語の内容の設問は全部、言い換えを追う図解を持つ')
 })
 
-test('現代文の103問：解説の図形は記号の台帳にある図形で、言い換えの語句は本文・設問・正解にある', () => {
+test('現代文の131問：解説の図形は記号の台帳にある図形で、言い換えの語句は本文・設問・正解にある', () => {
   const problems = []
   let count = 0
   let trails = 0
@@ -104,9 +105,9 @@ test('現代文の103問：解説の図形は記号の台帳にある図形で�
     })
   }
   assert.deepEqual(problems, [])
-  assert.equal(count, 103)
-  // 言い換えの図解を付けない16問は、抜き出し・空欄・図表の数値・段落の番号・接続語の働きを答える問題（言い換えが決め手にならない）
-  assert.equal(trails, 87)
+  assert.equal(count, 131)
+  // 言い換えの図解を付けない18問は、抜き出し・空欄・図表の数値・段落の番号・接続語の働きを答える問題（言い換えが決め手にならない）
+  assert.equal(trails, 113)
 })
 
 test('英語の長文読解ルール30件すべてに「図で確認」があり、例文の図形はもとの例文と同じ字', () => {

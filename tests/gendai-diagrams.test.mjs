@@ -1,6 +1,6 @@
 // 現代文の問題ごとの図解の台帳（src/data/gendai/diagrams.js）を確かめる。
 // 依頼台帳 requests/2026-12-08-gendai-instant-answers-diagrams.json の diagram-decided-all。
-//   全103問に、図解か、図解を付けない理由があること。ほかの問題の鍵がないこと。
+//   全131問に、図解か、図解を付けない理由があること。ほかの問題の鍵がないこと。
 //   図解の語句は本文・資料・題名にそのままある表現だけであること。
 //   どの図解にも、筆者の主張（気持ち・結論）にあたる目立たせる所があること。
 //   見出しにかぎかっこの引用を書かないこと。
@@ -59,9 +59,9 @@ const emphasized = (diagram) => Boolean(
   || diagram.rows?.some((row) => row[2] === true),
 )
 
-test('全103問に、図解か、図解を付けない理由がある', () => {
+test('全131問に、図解か、図解を付けない理由がある', () => {
   const ids = GENDAI_PASSAGES.flatMap((passage) => passage.lessons.map((lesson) => gendaiQuestionId(passage, lesson)))
-  assert.equal(ids.length, 103)
+  assert.equal(ids.length, 131)
   assert.deepEqual(Object.keys(GENDAI_DIAGRAMS).sort(), [...ids].sort())
   for (const id of ids) {
     const entry = GENDAI_DIAGRAMS[id]

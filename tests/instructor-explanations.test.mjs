@@ -100,7 +100,7 @@ test('長文の内容理解と学習診断の読解は、根拠の解説と選�
 })
 
 // 英文法は、決まり文句の4段解説をやめ、規則ごとに書いた解説を出す（形の決まり方と、その文への当てはめ）。
-test('英文法5,757問は規則ごとの解説を出し、決まり文句の講師解説を使わない', async () => {
+test('英文法6,177問は規則ごとの解説を出し、決まり文句の講師解説を使わない', async () => {
   const source = await readFile(new URL('../src/screens/GrammarQuiz.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(source, /InstructorExplanation/, 'GrammarQuiz.jsx: 決まり文句の講師解説が戻っています')
   assert.match(source, /\{grammarRuleExplanationFor\(item\)\}/, 'GrammarQuiz.jsx: 規則ごとの解説がありません')
@@ -116,12 +116,13 @@ test('英文法5,757問は規則ごとの解説を出し、決まり文句の講
     )
     explanations.add(value)
   }
-  assert.equal(GRAMMAR_PRACTICE.length, 5757)
+  assert.equal(GRAMMAR_PRACTICE.length, 6177)
   // 規則654件と、形式別の問題105問・単元別の問題875問に1つずつ。別の規則と同じ文を使い回していない。
   // 2026-11-13、前置詞の4級・2級・準1級に選択問題54問を足して 1683（requests/2026-11-13-grammar-small-units.json）。
   // 2026-12-25、own の問題3問を足して 1686（requests/2026-12-25-junior-word-usage-cards.json）。
   // 2026-12-26、入試をもとにした1,270問に1つずつ足して 2956（requests/2026-12-26-grammar-exam-questions.json）。
-  assert.equal(explanations.size, 2956)
+  // 2026-12-27、大学入試の420問に1つずつ足して 3376（requests/2026-12-27-university-exam-expand.json）。
+  assert.equal(explanations.size, 3376)
 
   // 学習診断の文法問題も、同じ規則の解説を出す。
   const grammarById = new Map(GRAMMAR.map((item) => [item.id, item]))
@@ -135,7 +136,7 @@ test('英文法5,757問は規則ごとの解説を出し、決まり文句の講
 
 // リスニングも問題形式のテスト。設問の型から作る決まり文句の4段解説は置かず、
 // 問題固有の解説と、出題した選択肢すべての説明（和訳と、放送・絵のどこと合うか）を示す。
-test('リスニング160問は、教材の全選択肢に放送や絵に照らした説明を示し、決まり文句の講師解説を使わない', async () => {
+test('リスニング210問は、教材の全選択肢に放送や絵に照らした説明を示し、決まり文句の講師解説を使わない', async () => {
   const source = await readFile(new URL('../src/screens/ListeningQuiz.jsx', import.meta.url), 'utf8')
   assert.doesNotMatch(source, /InstructorExplanation/, 'ListeningQuiz.jsx: 決まり文句の講師解説が戻っています')
   assert.match(source, /\{item\.explain\}/, 'ListeningQuiz.jsx: 問題固有の解説がありません')
@@ -166,7 +167,8 @@ test('リスニング160問は、教材の全選択肢に放送や絵に照ら�
       `listening:${id} の説明の選択肢が教材と違います`,
     )
   }
-  assert.equal(notes, 608)
+  // 2026-12-27、大学入試の段（準2級〜1級）に、入試の問われ方をもとにしたリスニング50問（選択肢197件）を足した（requests/2026-12-27-university-exam-expand.json）。
+  assert.equal(notes, 805)
 })
 
 test('ディクテーション140文は、その文の区切りと文法の要点を解説し、決まり文句の講師解説を使わない', async () => {
@@ -443,7 +445,8 @@ test('古典文法・古典常識・短文解釈は、教材の全選択肢に�
       }
     }
   }
-  assert.equal(notes, 1056 + 448 + 144)
+  // 2026-12-27、入試の問われ方をもとに古典文法96・古典常識56・短文解釈60問を足した。
+  assert.equal(notes, (264 + 96) * 4 + (112 + 56) * 4 + (36 + 60) * 4)
 })
 
 test('名作の読解チェックは、教材の全選択肢に本文に照らした説明を示す', async () => {

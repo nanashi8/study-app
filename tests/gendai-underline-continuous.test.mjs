@@ -1,6 +1,6 @@
 // 現代文の本文の傍線部の下線が、切れず・ずれずに1本の線で引かれること（依頼台帳 requests/2026-12-11-gendai-underline-broken.json）。
 // 前は text-decoration の下線で、つなぎの語の記号の語（1字ずつの部品・左右の余白）や波線の部品のところで線が切れ、高さもずれた。
-// いまは傍線部の箱（.gd-sideline）の背景に1本の線を引く。全23本の全傍線部（26か所）を 375px と 448px で開き、次を確かめる。
+// いまは傍線部の箱（.gd-sideline）の背景に1本の線を引く。全28本の全傍線部（36か所）を 375px と 448px で開き、次を確かめる。
 //   線の作り … 傍線部とその中の部品に text-decoration の下線がなく、傍線部の箱に背景の線があり、行ごとに切った箱（clone）で引く。
 //   切れない … 行ごとの傍線部の箱が、その行の傍線部の字（記号の語の字・波線の部品の字を含む）を左右とも覆う。1行の箱は1つ。
 //   高さ    … 同じ傍線部の行ごとの線は、字の箱の下から同じ距離。中の波線は線より下に引き、線と重ならない。
@@ -14,7 +14,7 @@ import { GENDAI_PASSAGES, gendaiSentenceParts } from '../src/data/gendai/index.j
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const WIDTHS = [375, 448]
-const SIDELINE_COUNT = 26
+const SIDELINE_COUNT = 36
 
 let vite
 let browser
@@ -155,6 +155,6 @@ for (const width of WIDTHS) {
     }
     await page.context().close()
     assert.deepEqual(problems, [])
-    assert.equal(seen, SIDELINE_COUNT * VIEWS.length, `全23本の傍線部は ②本文と③構造に ${SIDELINE_COUNT} か所ずつ`)
+    assert.equal(seen, SIDELINE_COUNT * VIEWS.length, `全28本の傍線部は ②本文と③構造に ${SIDELINE_COUNT} か所ずつ`)
   })
 }

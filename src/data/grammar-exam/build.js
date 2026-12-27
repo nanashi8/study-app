@@ -171,8 +171,8 @@ function buildItem(unit, order, lines) {
   })
 }
 
-/** 級のデータ（単元は「# 単元の鍵|単元名」、問題は空行で区切る）を問題の並びにする。 */
-export function examQuestions(level, text) {
+/** 級のデータ（単元は「# 単元の鍵|単元名」、問題は空行で区切る）を問題の並びにする。before は、単元の中で前に置いた問題の数。 */
+export function examQuestions(level, text, before = 0) {
   const items = []
   let unit = null
   let order = 0
@@ -181,7 +181,7 @@ export function examQuestions(level, text) {
     if (lines[0].startsWith('# ')) {
       const [key, topic] = lines.shift().slice(2).split('|')
       unit = { level, key, topic, id: `gref_${level}_${key}` }
-      order = 0
+      order = before
     }
     if (!lines.length) continue
     order += 1

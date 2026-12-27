@@ -15,11 +15,12 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const blockBetween = (source, start, end) =>
   source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)))
 
-test('リスニングは160問を保持し、音声選択肢を番号で区別して重複案内を出さない', () => {
+test('リスニングは210問を保持し、音声選択肢を番号で区別して重複案内を出さない', () => {
   const landing = read('../src/screens/Listening.jsx')
   const quiz = read('../src/screens/ListeningQuiz.jsx')
 
-  assert.equal(LISTENING_ITEMS.length, 160)
+  // 2026-12-27、大学入試の段（準2級〜1級）に、入試の問われ方をもとにしたリスニング50問を足した（requests/2026-12-27-university-exam-expand.json）。
+  assert.equal(LISTENING_ITEMS.length, 210)
   assert.doesNotMatch(`${landing}\n${quiz}`, /準備ができたら再生|音声で聞く/)
   assert.match(quiz, /第\{displayIndex \+ 1\}番を選ぶ/)
   assert.match(quiz, /aria-label=\{hideText \? `第\$\{displayIndex \+ 1\}番を選ぶ` : choice\.text\}/)

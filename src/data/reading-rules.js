@@ -945,7 +945,7 @@ export function readingRuleForQuestion(question = '') {
   if (/not true|incorrect|cannot be learned|except/.test(text)) {
     return READING_RULES_BY_ID['distractor-strength']
   }
-  if (/refer|mean|closest/.test(text)) return READING_RULES_BY_ID['reference-chain']
+  if (/refer|\bmeans?\b|closest/.test(text)) return READING_RULES_BY_ID['reference-chain']
   if (/compare|difference|more|less/.test(text)) return READING_RULES_BY_ID['comparison-pairs']
   return READING_RULES_BY_ID['evidence-backtrack']
 }

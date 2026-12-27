@@ -8,6 +8,7 @@ import {
   KOTEN_INTERPRETATION_FOCUS,
 } from '../data/koten-interpretations.js'
 import { Button, Chip, cx } from '../components/ui.jsx'
+import { ExamReference } from '../components/ExamReference.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
 import { KotenText, KotenWord } from '../components/KotenFurigana.jsx'
@@ -251,6 +252,7 @@ export function KotenInterpretationQuizScreen() {
           <p className="mt-4 rounded-2xl bg-white/75 p-3 text-sm font-extrabold leading-relaxed text-ink/65">
             <KotenText>{item.question}</KotenText>
           </p>
+          <ExamReference name={item.reference} />
         </div>
 
         <div className="mt-4 space-y-2.5">

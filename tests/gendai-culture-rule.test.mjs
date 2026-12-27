@@ -116,7 +116,7 @@ test('現3は、設問の中身を先に読んで探しながら読むことを�
   const f = GENDAI_RULE_FIGURES['check-questions-first'];
   assert.doesNotMatch([f.how, ...f.flow].join('\n'), /先に決める|印のある所から読む/);
   const how = GENDAI_PASSAGES.flatMap((p) => p.lessons ?? []).filter((l) => l.rule === 'check-questions-first').map((l) => l.how);
-  assert.equal(how.length, 2, 'このルールを使う問題の数が変わったら、解説を確かめる');
+  assert.equal(how.length, 3, 'このルールを使う問題の数が変わったら、解説を確かめる');
   for (const h of how) assert.doesNotMatch(h, /まず設問に目を通し|先に設問を読み/);
 });
 

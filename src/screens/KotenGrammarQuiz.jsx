@@ -12,6 +12,7 @@ import {
   pickKotenGrammarQuestions,
 } from '../data/koten-grammar-questions.js'
 import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
+import { ExamReference } from '../components/ExamReference.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { CardSaveToggle } from '../components/CardStudyControls.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
@@ -318,6 +319,7 @@ export function KotenGrammarQuizScreen() {
           <p className="mt-4 text-sm font-extrabold leading-relaxed text-ink/75">
             <KotenText>{question.question}</KotenText>
           </p>
+          <ExamReference name={question.reference} />
         </section>
 
         <div className="mt-4 space-y-2.5">

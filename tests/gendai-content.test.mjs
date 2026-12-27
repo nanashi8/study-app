@@ -7,10 +7,10 @@ import { contentProblems } from '../scripts/checks/gendai-reading.mjs'
 // 現代文の読解問題：全ルールを本文を使った問題で学ぶ（requests/2026-12-04-gendai-reading.json の every-rule-practiced）。
 // 2026-12-05、高校入試・大学入試の2コースに分け、入試の型の本文13本・73問を足した（requests/2026-12-05-gendai-exam-courses.json）。
 
-test('本文23本・103問で、全35ルールを1回以上学べる', () => {
-  assert.equal(GENDAI_PASSAGES.length, 23)
-  assert.equal(GENDAI_QUESTION_IDS.length, 103)
-  assert.equal(new Set(GENDAI_QUESTION_IDS).size, 103)
+test('本文28本・131問で、全35ルールを1回以上学べる', () => {
+  assert.equal(GENDAI_PASSAGES.length, 28)
+  assert.equal(GENDAI_QUESTION_IDS.length, 131)
+  assert.equal(new Set(GENDAI_QUESTION_IDS).size, 131)
   for (const rule of GENDAI_RULES) assert.ok(gendaiLessonsForRule(rule.id).length >= 1, rule.id)
 })
 

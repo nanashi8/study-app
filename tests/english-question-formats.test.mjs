@@ -41,7 +41,7 @@ test('文法追加105問は7級の選択・並び替え・語法に35問ずつ�
   // 2026-12-25、own の問題を4級の代名詞に3問（並び替え1・語法2）足した（requests/2026-12-25-junior-word-usage-cards.json）。
   assert.equal(audit.grammarUnitFormatQuestionCount, 932)
   // 2026-12-26、入試をもとにした問題1,270問を足した（requests/2026-12-26-grammar-exam-questions.json）。
-  assert.equal(audit.grammarPracticeQuestionCount, 5757)
+  assert.equal(audit.grammarPracticeQuestionCount, 6177)
   assert.deepEqual(audit.grammarFormatTypeCounts, {
     choice: 35,
     usage: 35,

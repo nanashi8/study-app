@@ -2,6 +2,8 @@
 // 正解にはどの語・文法からそう訳せるかを、ほかの選択肢には本文のどこと合わないかを書く。
 // 教材は4択のまま全選択肢に書き、出題時に3択へ絞っても説明が欠けないようにする。
 
+import { KOTEN_INTERPRETATION_EXAM_NOTES } from './koten-interpretations-exam.js'
+
 export const KOTEN_INTERPRETATION_CHOICE_NOTES = Object.freeze({
   ki001: {
     'たいそうかわいらしい子が、笑って座っている。': '「うつくし」は小さなものへの「かわいい」、「児」は子ども、「ゐたり」は「座っている」。',
@@ -219,6 +221,8 @@ export const KOTEN_INTERPRETATION_CHOICE_NOTES = Object.freeze({
     'どうして思ってはいけないのか。': '「いかに」は「どのように」、「けむ」は過去の推量で、禁止の表現はない。',
     'きっと思い出すにちがいない。': '「けむ」は過去推量で、「きっと…にちがいない」の意味ではない。',
   },
+  // 入試の読解の説明は、問題と同じ所に書いてある。
+  ...KOTEN_INTERPRETATION_EXAM_NOTES,
 })
 
 export const kotenInterpretationChoiceNoteFor = (item, choice) =>

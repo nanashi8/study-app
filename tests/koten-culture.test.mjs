@@ -46,10 +46,10 @@ test('古典常識は56テーマ・7分野で、暗記と本文読解に必要�
   }
 })
 
-test('古典常識112問は全テーマに基礎・文脈各1問があり、4択と参照が整合する', () => {
-  assert.equal(KOTEN_CULTURE_CONTEXT_QUESTIONS.length, KOTEN_CULTURE.length)
+test('古典常識168問は全テーマに基礎1問・文脈2問があり、4択と参照が整合する', () => {
+  assert.equal(KOTEN_CULTURE_CONTEXT_QUESTIONS.length, KOTEN_CULTURE.length * 2)
   assert.equal(KOTEN_CULTURE_FOUNDATION_QUESTIONS.length, KOTEN_CULTURE.length)
-  assert.equal(KOTEN_CULTURE_QUESTIONS.length, 112)
+  assert.equal(KOTEN_CULTURE_QUESTIONS.length, 168)
   assert.equal(
     new Set(KOTEN_CULTURE_QUESTIONS.map((item) => item.id)).size,
     KOTEN_CULTURE_QUESTIONS.length,
@@ -70,6 +70,11 @@ test('古典常識112問は全テーマに基礎・文脈各1問があり、4択
     assert.equal(getKotenCulture(item.cultureIds[0]).category, item.category, item.id)
   }
 
+  for (const item of KOTEN_CULTURE) {
+    const own = KOTEN_CULTURE_CONTEXT_QUESTIONS.filter((entry) => entry.cultureIds.includes(item.id))
+    assert.ok(own.length >= 2, `${item.id}: 文脈問題が2問ない`)
+    assert.equal(new Set(own.map((entry) => entry.passage)).size, own.length, `${item.id}: 同じ本文`)
+  }
   assert.deepEqual(
     new Set(KOTEN_CULTURE_FOUNDATION_QUESTIONS.flatMap((item) => item.cultureIds)),
     new Set(KOTEN_CULTURE.map((item) => item.id)),

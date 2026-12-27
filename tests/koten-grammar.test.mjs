@@ -57,10 +57,10 @@ test('古典文法は既存29idを保ったまま130項目・7分野へ拡充さ
   }
 })
 
-test('古典文法264問は4択・参照・解説が全件整合する', () => {
-  assert.equal(KOTEN_GRAMMAR_CONTEXT_QUESTIONS.length, 134)
+test('古典文法360問は4択・参照・解説が全件整合する', () => {
+  assert.equal(KOTEN_GRAMMAR_CONTEXT_QUESTIONS.length, 230)
   assert.equal(KOTEN_GRAMMAR_FOUNDATION_QUESTIONS.length, KOTEN_GRAMMAR.length)
-  assert.equal(KOTEN_GRAMMAR_QUESTIONS.length, 264)
+  assert.equal(KOTEN_GRAMMAR_QUESTIONS.length, 360)
   assert.equal(
     new Set(KOTEN_GRAMMAR_QUESTIONS.map((item) => item.id)).size,
     KOTEN_GRAMMAR_QUESTIONS.length,

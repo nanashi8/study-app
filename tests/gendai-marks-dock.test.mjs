@@ -1,5 +1,5 @@
 // 現代文の本文の記号・括弧・波線の出し入れを、画面下部の枠の「記号」の欄から押す（依頼台帳 requests/2026-12-11-gendai-marks-dock.json）。
-// 記号を付けた国語の本文は現代文の全23本（古文・漢文には付けていない）。全23本を 375px で開き、次を確かめる。
+// 記号を付けた国語の本文は現代文の全28本（古文・漢文には付けていない）。全28本を 375px で開き、次を確かめる。
 //   置き場所 … 出し入れの 記号・括弧・波線・全て は下部の枠の「記号」の欄にあり、本文の画面の中には置かない。凡例は本文の上に残す。
 //   出し入れ … 1つずつ押すと、その印だけが見えなくなり（記号の図形・例示の括弧・波線の絵）、もう一度押すと戻る。「全て」でまとめて切り替わる。
 //   動かない … どの切り替えでも本文の字の位置は動かない。
@@ -109,8 +109,8 @@ const click = async (key) => {
   await settle()
 }
 
-test('現代文の全23本で、記号・括弧・波線・赤を画面下部の枠の「記号」から出し入れでき、本文の字は動かない', { timeout: 600_000 }, async () => {
-  assert.equal(GENDAI_PASSAGES.length, 23)
+test('現代文の全28本で、記号・括弧・波線・赤を画面下部の枠の「記号」から出し入れでき、本文の字は動かない', { timeout: 600_000 }, async () => {
+  assert.equal(GENDAI_PASSAGES.length, 28)
   const problems = []
   const totals = { shapes: 0, parens: 0, waves: 0, keys: 0 }
   for (const passage of GENDAI_PASSAGES) {
@@ -144,12 +144,12 @@ test('現代文の全23本で、記号・括弧・波線・赤を画面下部の
     expectHidden(await page.evaluate(measure), '全てを戻す', {})
   }
   assert.deepEqual(problems, [])
-  // 23本の印の合計（tests/gendai-discourse-marks.test.mjs の台帳の数と同じ本文。図形は行をまたぐと行ごとに描く）。
+  // 28本の印の合計（tests/gendai-discourse-marks.test.mjs の台帳の数と同じ本文。図形は行をまたぐと行ごとに描く）。
   assert.ok(totals.shapes >= 153, `記号の図形 ${totals.shapes}`)
-  assert.equal(totals.parens, 20, '例示の10文の文頭と文末の括弧')
+  assert.equal(totals.parens, 26, '例示の13文の文頭と文末の括弧')
   assert.ok(totals.waves > 0)
-  // 評論15本のキーセンテンス106文（tests/key-sentences.test.mjs）
-  assert.equal(totals.keys, 106)
+  // 評論18本のキーセンテンス135文（tests/key-sentences.test.mjs）
+  assert.equal(totals.keys, 135)
 })
 
 test('見え方はほかの本文を開いても同じで、本文の画面を離れると「記号」の欄は消える', { timeout: 120_000 }, async () => {

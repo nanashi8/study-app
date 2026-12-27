@@ -16,9 +16,9 @@ const LITERARY_STRICT_CUE = /感じた(とき|答え)|気になる|(ように|�
 const outsideQuotes = (text) => `${text ?? ''}`.replace(/「[^」]*」/gu, '「」')
 const passageText = (passage) => passage.sentences.map((sentence) => sentence.text).join('')
 
-test('文学的な文章は6本（小説4・随筆2）で、全部に客観的な要旨と、読む前に決めることがある', () => {
-  assert.equal(LITERARY.length, 6)
-  assert.equal(LITERARY.filter((passage) => passage.kind === 'novel').length, 4)
+test('文学的な文章は7本（小説5・随筆2）で、全部に客観的な要旨と、読む前に決めることがある', () => {
+  assert.equal(LITERARY.length, 7)
+  assert.equal(LITERARY.filter((passage) => passage.kind === 'novel').length, 5)
   assert.deepEqual(Object.keys(GENDAI_LITERARY_GISTS).sort(), LITERARY.map((passage) => passage.id).sort())
 })
 
@@ -57,7 +57,7 @@ test('③構造：小説の場面は全部、本文の表現（動・言・景�
   assert.ok(scenes >= 16, `小説の場面 ${scenes}`)
 })
 
-test('読む前に決めること・読み方の型・場面の読み方・問題の正解と解説に、推し量りの言葉を使わない（全6本）', () => {
+test('読む前に決めること・読み方の型・場面の読み方・問題の正解と解説に、推し量りの言葉を使わない（全7本）', () => {
   const texts = []
   for (const passage of LITERARY) {
     texts.push([`${passage.id} 読む前に決めること`, GENDAI_BEFORE_READING[passage.id]])

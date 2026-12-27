@@ -1,5 +1,5 @@
 // 文法の「なぜ、この語順・この形？」の説明が画面に出るかを、375px の Chromium の開発版のアプリで確かめる
-// （requests/2026-12-27-grammar-why-explanations.json）。全5,757問・152ページ・228件の中身は tests/grammar-whys.test.mjs が
+// （requests/2026-12-27-grammar-why-explanations.json）。全6,177問・152ページ・228件の中身は tests/grammar-whys.test.mjs が
 // データで確かめる。ここでは、崩れやすい代表だけを開く。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'

@@ -214,10 +214,10 @@ test('1項目に複数問ある教材は、テストだけ出題数を母数に�
 
   assert.equal(byId['koten-grammar'].progress.total, 130)
   assert.equal(byId['koten-grammar'].progress.quizTotal, KOTEN_GRAMMAR_QUESTIONS.length)
-  assert.equal(byId['koten-grammar'].progress.quizTotal, 264)
+  assert.equal(byId['koten-grammar'].progress.quizTotal, 360)
   assert.equal(byId['koten-culture'].progress.total, 56)
   assert.equal(byId['koten-culture'].progress.quizTotal, KOTEN_CULTURE_QUESTIONS.length)
-  assert.equal(byId['koten-culture'].progress.quizTotal, 112)
+  assert.equal(byId['koten-culture'].progress.quizTotal, 168)
   assert.equal(byId['koten-vocab'].progress.quizTotal, 612)
 
   // 数え方が違う分、単位まで揃えて表示できるようにしておく。
@@ -240,7 +240,7 @@ test('1項目に複数問ある教材は、テストだけ出題数を母数に�
   })
   const grammar = answered.find((row) => row.id === 'koten-grammar')
   assert.equal(grammar.progress.quiz.correct, 1)
-  assert.equal(grammar.progress.quiz.unanswered, 263)
+  assert.equal(grammar.progress.quiz.unanswered, 359)
   assert.equal(grammar.progress.learning.unlearned, 130)
 })
 

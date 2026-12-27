@@ -23,11 +23,13 @@ const sentences = new Map(GRAMMAR_PRACTICE.map((item) => [item.id, item.sentence
 test('結び付けに抜け・まちがいがなく、解説も説明も読んだときの文のまま', async () => {
   const { errors, texts } = await checkGrammarWhys()
   assert.deepEqual(errors.slice(0, 20), [], `${errors.length}件`)
-  assert.equal(texts, 2956)
+  // 2026-12-27、大学入試の問題を足した分の解説 +420（requests/2026-12-27-university-exam-expand.json）
+  assert.equal(texts, 2956 + 420)
 })
 
-test('文法の全5,757問の解説に、「なぜ」の説明が1〜3つ付く', () => {
-  assert.equal(GRAMMAR_PRACTICE.length, 5757)
+test('文法の全6,177問の解説に、「なぜ」の説明が1〜3つ付く', () => {
+  // 2026-12-27、大学入試の文法を84単元×5問足した +420
+  assert.equal(GRAMMAR_PRACTICE.length, 5757 + 420)
   for (const item of GRAMMAR_PRACTICE) {
     const { length } = grammarWhysForQuestion(item)
     assert.ok(length >= 1 && length <= MAX_WHYS_PER_QUESTION, `${item.id}: ${length}`)

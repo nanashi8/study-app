@@ -46,7 +46,8 @@ test('長文の設問の全問に、問い・2つ以上のちがう選択肢・�
   for (const passage of BASIC_READING_PASSAGES) (passage.lessons ?? []).forEach((q, i) => check(`${passage.id} ${i + 1}`, q, passage.id))
   for (const id of Object.keys(texts).filter((key) => key.startsWith('lit_en'))) getLiteratureReadingQuestions(id).forEach((q, i) => check(`${id}#${i + 1}`, q, id))
   assert.deepEqual(problems, [])
-  assert.equal(count, 480)
+  // 2026-12-27、大学入試の段（準2級〜1級）に、入試の問われ方をもとにした長文の設問60問を足した（requests/2026-12-27-university-exam-expand.json）。
+  assert.equal(count, 540)
 })
 
 // 本文そのままではない英語の書き方を、わざと使っている所（型の書き方・主語と動詞だけを抜いた書き方・日本語での呼び名）。

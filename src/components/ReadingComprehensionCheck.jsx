@@ -12,6 +12,9 @@ import { ReadingPracticeExplanation } from './ReadingPracticeExplanation.jsx'
 import { ReadingRuleCard } from './ReadingRuleCard.jsx'
 import { MarkText } from './MarkFigure.jsx'
 import { ParaphraseTrail } from './ParaphraseTrail.jsx'
+import { ExamReference } from './ExamReference.jsx'
+import { COMPREHENSION_REFERENCE_RANGES } from '../data/exam-references/comprehension.js'
+import { expandReferenceRanges } from '../lib/examReferences.js'
 import { UnknownChoiceButton } from './UnknownChoiceButton.jsx'
 import { WordOrderExercise } from './WordOrderExercise.jsx'
 import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alternatives.js'
@@ -19,6 +22,9 @@ import { Button, Card, cx } from './ui.jsx'
 import { Refresh } from './Icons.jsx'
 import { playAnswerSound, playCompleteSoon } from '../lib/soundEffects.js'
 import { ExamAfterAnswer } from './SvocReadingGuide.jsx'
+
+// 長文の設問（長文 ID#番号）→ 参考にした入試の名前
+const REFERENCES = expandReferenceRanges(COMPREHENSION_REFERENCE_RANGES, '#')
 
 const draftKey = (passageId) => `study-app:reading-check:v2:${passageId}`
 
@@ -236,6 +242,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
                     <div className="mt-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-sky-100" data-reading-explanation>
                       <p className="text-[10px] font-extrabold text-sky-700">解説</p>
                       <p className="mt-0.5 text-sm font-bold leading-loose text-ink/75"><MarkText>{question.explain}</MarkText></p>
+                      <ExamReference name={REFERENCES.get(`${passageId}#${String(questionIndex + 1).padStart(2, '0')}`)} className="mt-1" />
                     </div>
                     <ParaphraseTrail chains={question.paraphrase} lang="en" className="mt-2" />
                     <ReadingChoiceExplanations

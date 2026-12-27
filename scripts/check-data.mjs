@@ -2356,8 +2356,10 @@ for (const level of ['5', '4', '3', 'pre2', 'pre2plus', '2', 'pre1', '1']) {
     errors.push(`リスニング: 英検${level}級の設計基準が無い`)
     continue
   }
-  if (items.length !== 20) {
-    errors.push(`リスニング: 英検${level}級が20問ではない (${items.length})`)
+  // 大学入試の段（準2級〜1級）は、2026-12-27 に入試の問われ方をもとに10問ずつ足して30問。
+  const listeningCount = ['5', '4', '3'].includes(level) ? 20 : 30
+  if (items.length !== listeningCount) {
+    errors.push(`リスニング: 英検${level}級が${listeningCount}問ではない (${items.length})`)
   }
   if (new Set(items.map((item) => item.topic)).size < 6) {
     errors.push(`リスニング: 英検${level}級の話題が6種類未満`)

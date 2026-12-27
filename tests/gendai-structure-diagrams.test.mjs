@@ -13,7 +13,7 @@ after(stopGendaiSsr)
 
 const NOVEL_ROLES = new Set(['setup', 'turn', 'change', 'ending'])
 
-test('全23本・全254段落：まとまりごとに段落の範囲・役割・読み方を出し、中心文は全部・図の語句は台帳の全語句', () => {
+test('全28本・全321段落：まとまりごとに段落の範囲・役割・読み方を出し、中心文は全部・図の語句は台帳の全語句', () => {
   let paragraphs = 0
   let phrases = 0
   for (const passage of GENDAI_PASSAGES) {
@@ -47,7 +47,7 @@ test('全23本・全254段落：まとまりごとに段落の範囲・役割・
     }
     assert.equal(gendaiParagraphs(passage).length, logic.blocks.reduce((sum, block) => sum + block.range[1] - block.range[0] + 1, 0))
   }
-  assert.equal(paragraphs, 254)
+  assert.equal(paragraphs, 321)
   assert.ok(phrases >= 850, `図の語句 ${phrases}`)
 })
 

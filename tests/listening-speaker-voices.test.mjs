@@ -44,13 +44,14 @@ test('話者Bには演出用の低音質音声を選ばない', () => {
   assert.equal(voices.B, daniel.voiceURI)
 })
 
-test('全66件の複数話者リスニングで話者A・Bを別音声にする', () => {
+test('全89件の複数話者リスニングで話者A・Bを別音声にする', () => {
   const multiSpeakerItems = LISTENING_ITEMS.filter((item) => {
     const speakers = new Set(item.audio.map((segment) => segment.speaker))
     return speakers.has('A') && speakers.has('B')
   })
 
-  assert.equal(multiSpeakerItems.length, 66)
+  // 2026-12-27、大学入試の段（準2級〜1級）に、入試の問われ方をもとにした複数の話者の23問を足した（requests/2026-12-27-university-exam-expand.json）。
+  assert.equal(multiSpeakerItems.length, 89)
   for (const item of multiSpeakerItems) {
     const speechItems = createListeningSpeechItems(item, {
       voiceURI: alex.voiceURI,

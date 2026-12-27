@@ -22,13 +22,13 @@ import { MOVED_GRAMMAR_IDS, MOVED_WORD_IDS } from './koten-level-merge-ids.mjs'
 const LEVEL_IDS = ['middle', 'basic', 'standard', 'advanced']
 const countBy = (items, key) => items.reduce((counts, item) => ({ ...counts, [item[key]]: (counts[item[key]] ?? 0) + 1 }), {})
 
-test('重複の調べ：古典・漢文の8教材1,393件で、2つの段に入る項目・二重登録・中身が同じコースは0件、教材をまたぐ組はすべて分け方を決めてある', () => {
+test('重複の調べ：古典・漢文の8教材1,473件で、2つの段に入る項目・二重登録・中身が同じコースは0件、教材をまたぐ組はすべて分け方を決めてある', () => {
   const result = surveyClassicsLevels()
   assert.deepEqual(result.problems, [])
-  assert.equal(result.contents.reduce((sum, content) => sum + content.total, 0), 1_393)
+  assert.equal(result.contents.reduce((sum, content) => sum + content.total, 0), 1_473)
   assert.deepEqual(
     Object.fromEntries(result.contents.map((content) => [content.label, content.total])),
-    { 古典単語: 612, 古典文法: 130, 古典常識: 56, 短文解釈: 36, 漢語: 293, 漢文法: 131, 漢文常識: 95, '返り点・訓読': 40 },
+    { 古典単語: 612, 古典文法: 130, 古典常識: 56, 短文解釈: 96, 漢語: 293, 漢文法: 131, 漢文常識: 95, '返り点・訓読': 60 },
   )
   // 教材をまたぐ組（古典文法×古典単語75組、漢文法×漢語33組）は1組ずつ読んで分けた。
   assert.deepEqual(result.cross.map((set) => [set.label, set.candidates, set.same, set.identification, set.different.length]), [

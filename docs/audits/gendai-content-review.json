@@ -11,7 +11,8 @@
   "observations": [
     "「書くことと話すこと」の【文章Ⅱ】の「「今どこ？」「駅」「了解」。」は、内部では「「今どこ？」」と「「駅」「了解」。」の二文に分かれるが、画面には原文どおり一続きに出て、この本文は文の番号で問わないので直していない。",
     "「資源ごみの出し方が変わります」のモバイルバッテリーは、電池そのものなので「電池を取り外す」ことはできないが、【表】で回収箱に入れると示されているので直していない。",
-    "正解が本文で裏づけられない問題・正解が二つになる問題は見つからなかった（103問）。直したのは選択肢の説明の誤り5か所と、本文の誤り・つながりの崩れ9か所（ほかに、本文を直したのに合わせて問題2問の解説・根拠を直した）。"
+    "正解が本文で裏づけられない問題・正解が二つになる問題は見つからなかった（103問）。直したのは選択肢の説明の誤り5か所と、本文の誤り・つながりの崩れ9か所（ほかに、本文を直したのに合わせて問題2問の解説・根拠を直した）。",
+    "2026-12-27、大学入試コースに足した5本・28問（requests/2026-12-27-university-exam-expand.json）は、番号の入った形で全文を読み直した。抜き出しの字数の数え違い2か所、指示語の指す所が離れた文2か所、解説の段落の番号1か所などは、読み直したときに直してから結果を付けた。"
   ],
   "phases": [
     {
@@ -350,6 +351,21 @@
       ]
     },
     {
+      "verdict": "ok",
+      "id": "gd_ct_aji",
+      "hash": "6df55277b302b741"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_hoso",
+      "hash": "1cd82b9ede8b68a8"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_jitensha",
+      "hash": "70e94763f74473ff"
+    },
+    {
       "id": "gd_pv_jikan",
       "hash": "6b9c94d99ceefd4f",
       "verdict": "ok"
@@ -363,6 +379,16 @@
       "id": "gd_pv_wakaru",
       "hash": "d951cca9f5bb3a46",
       "verdict": "ok"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_dougu",
+      "hash": "d3a1c89970938fc1"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji",
+      "hash": "4efe188cc6c147a8"
     }
   ],
   "questions": [
@@ -813,6 +839,81 @@
       "verdict": "ok"
     },
     {
+      "verdict": "ok",
+      "id": "gd_ct_aji#q1",
+      "hash": "62696ee40731e3b5"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_aji#q2",
+      "hash": "d2794b76bc1e02c6"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_aji#q3",
+      "hash": "effc79b5eb1b1c17"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_aji#q4",
+      "hash": "865629a7bf3c4999"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_aji#q5",
+      "hash": "34a209990eae8bfe"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_hoso#q1",
+      "hash": "84c9a8b9f0f5e06f"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_hoso#q2",
+      "hash": "1610acbd3a748740"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_hoso#q3",
+      "hash": "fd15e6a74ecd1e49"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_hoso#q4",
+      "hash": "64912e21dcb9daf0"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_hoso#q5",
+      "hash": "8e7a5ea3d19d68b3"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_jitensha#q1",
+      "hash": "1edbcd88ebe35cab"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_jitensha#q2",
+      "hash": "375b2f6aef451b41"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_jitensha#q3",
+      "hash": "937834677be6a846"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_jitensha#q4",
+      "hash": "e469724a6bfc33e0"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_ct_jitensha#q5",
+      "hash": "23e4ca28073c5bb5"
+    },
+    {
       "id": "gd_pv_jikan#q1",
       "hash": "08d6cf31e67ba8f9",
       "verdict": "ok"
@@ -904,6 +1005,71 @@
       "id": "gd_pv_wakaru#q6",
       "hash": "bb9371f36f148dce",
       "verdict": "ok"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_dougu#q1",
+      "hash": "480509b6a955417e"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_dougu#q2",
+      "hash": "7e510e515c584959"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_dougu#q3",
+      "hash": "292c3cf29210853d"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_dougu#q4",
+      "hash": "7050a0f32c876a82"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_dougu#q5",
+      "hash": "6cf02660b3187944"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_dougu#q6",
+      "hash": "5c80e52929e258fd"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji#q1",
+      "hash": "137253cdfce4f41f"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji#q2",
+      "hash": "37e86b4a2ef94c45"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji#q3",
+      "hash": "8164a6fd9783ecd8"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji#q4",
+      "hash": "6ece2029fad1e17e"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji#q5",
+      "hash": "fbf4c5738b53a93b"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji#q6",
+      "hash": "1ae56aa56208f74b"
+    },
+    {
+      "verdict": "ok",
+      "id": "gd_pv_kuji#q7",
+      "hash": "bacfde1753e0a267"
     }
   ]
 }

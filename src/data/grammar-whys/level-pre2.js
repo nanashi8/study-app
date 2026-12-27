@@ -768,6 +768,11 @@ export const GRAMMAR_WHYS_PRE2 = [
     q: 'than がないのに、なぜ worst だと分かる？',
     a: '「これまでにあった中で」と、比べる範囲が that has ever hit this area で示されているからです。範囲の中の一番を言うのが最上級です。',
   },
+  {
+    id: 'pre2_comparison.oneof',
+    q: 'one of the oldest の後ろは、なぜ複数形？',
+    a: '「いちばん古いほうに入る湖」がいくつかあって、その仲間の中の1つだ、と言っているからです。1つを選び出す前の仲間は2つ以上あるので、lakes と複数形にします。',
+  },
   // pre2_conj
   {
     id: 'pre2_conj.unless',
@@ -959,6 +964,11 @@ export const GRAMMAR_WHYS_PRE2 = [
     q: 'one thing と another で、なぜ「別のこと」になる？',
     a: '「知ることは1つのこと、することは、もう1つ別のこと」と並べているからです。同じではない、とはっきり言わなくても、別々に数えることで伝わります。',
   },
+  {
+    id: 'pre2_pronoun.those',
+    q: 'those who の those は、なぜ「人々」？',
+    a: 'those は「あれらの」と、2つ以上のものを指す語です。すぐ後ろに who 〜 で「どんな人か」を続けると、指しているのが人だと分かるので、people と言わなくても「〜する人々」になります。',
+  },
   // pre2_reflexive
   {
     id: 'pre2_reflexive.self',
@@ -1052,5 +1062,10 @@ export const GRAMMAR_WHYS_PRE2 = [
     id: 'pre2_prep.with',
     q: 'consistent の後ろは、なぜ with？',
     a: 'with は「〜といっしょに」です。2つの結果が、食い違わずに並び立つことを表します。agree with（〜と意見が合う）と同じ with です。',
+  },
+  {
+    id: 'pre2_prep.except',
+    q: 'except の前に、なぜ every や everyone のような語が来る？',
+    a: 'except は「〜を取りのぞいて」だからです。先に「毎日」「全員」と全体を言っておくと、そこから1つを取りのぞけます。全体を表す語がないと、何から除くのかが分かりません。',
   },
 ]

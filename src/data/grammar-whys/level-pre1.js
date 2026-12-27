@@ -39,6 +39,21 @@ export const GRAMMAR_WHYS_PRE1 = [
     q: '「すべき」ではない should が、なぜ使われる？',
     a: '「まさか〜するなんて」と、考えにくいことを頭の中で取り上げているからです。strange や surprising のように、気持ちを表す語の後ろで使います。過去のことなら should have＋過去分詞です。',
   },
+  {
+    id: 'pre1_modal.dare',
+    q: 'How dare you の後ろは、なぜ to のない原形？',
+    a: 'ここの dare は「思い切って〜する」という助動詞だからです。助動詞なので、you の前に出て、後ろは原形になります。「どうして、そんなことが思い切ってできるのか」と聞くことで、怒りを伝えます。',
+  },
+  {
+    id: 'pre1_modal.wont',
+    q: '物が主語なのに、won’t がなぜ「どうしても〜しない」？',
+    a: 'will には「〜しようとする」という、意志の意味があるからです。打ち消すと「〜しようとしない」になります。押しても動かないドアを、言うことを聞かない人のように見て「どうしても開かない」と言います。',
+  },
+  {
+    id: 'pre1_modal.might',
+    q: 'might は過去形なのに、なぜ今のことに使える？',
+    a: '過去の話をしているのではなく、過去形にして現実から少しはなし、「もしかすると」と自信を弱めているからです。今のことを言うので、後ろは have＋過去分詞ではなく、原形にします。',
+  },
   // pre1_subjunctive
   {
     id: 'pre1_subjunctive.rathersubj',
@@ -310,6 +325,11 @@ export const GRAMMAR_WHYS_PRE1 = [
     q: 'whatever の中の動詞は、なぜ主語に合わせる？',
     a: 'she does の部分は、ふつうの「主語＋動詞」だからです。whatever は do の目的語で、主語ではありません。',
   },
+  {
+    id: 'pre1_compound.single',
+    q: 'whoever の後ろは、なぜ want ではなく wants？',
+    a: 'whoever は「どの1人でも」と、1人ずつ取り出して言う語だからです。ほしい人が何人いても、動詞は he や she が主語のときと同じ、単数の形にします。',
+  },
   // pre1_whatever
   {
     id: 'pre1_whatever.whathow',
@@ -459,6 +479,11 @@ export const GRAMMAR_WHYS_PRE1 = [
     q: 'Be it ever so humble は、なぜ動詞の原形で始まる？',
     a: '「それがどんなに粗末であろうと」と、仮に置いた話だと示す、昔の英語の形だからです。事実なら is ですが、仮の話なので原形の be を使い、主語の前に出しています。',
   },
+  {
+    id: 'pre1_concession.mayso',
+    q: '反対の意見を言う前に、なぜ That may be so と言う？',
+    a: 'may（〜かもしれない）を使って、相手の言うことをいったん認めるためです。先に認めておくと、but の後ろの自分の考えを、やわらかく出せます。may 〜, but … は「〜かもしれないが、…」という形です。',
+  },
   // pre1_inversion
   {
     id: 'pre1_inversion.hardly',
@@ -578,6 +603,16 @@ export const GRAMMAR_WHYS_PRE1 = [
     id: 'pre1_agreement.elderly',
     q: 'The elderly は s がないのに、なぜ are？',
     a: 'the＋形容詞で「〜な人々」を表すからです。elderly は形容詞なので s は付きませんが、大勢の人のことなので複数で受けます。the rich、the young も同じです。',
+  },
+  {
+    id: 'pre1_agreement.glasses',
+    q: 'めがねは1つなのに、なぜ they や are で受ける？',
+    a: '左右2まいのレンズが組になった物だからです。はさみ（scissors）やズボン（pants）も、同じ形の部分が2つで1つの物なので、いつも複数の形で使います。数えるときは a pair of glasses とします。',
+  },
+  {
+    id: 'pre1_agreement.sname',
+    q: 'physics や news は s で終わるのに、なぜ単数で受ける？',
+    a: 'この s は「2つ以上」のしるしではないからです。physics や politics は、それで1つの学問や話題の名前です。news も「知らせ」という、数えられない1つのまとまりを表すので、is や was、it で受けます。',
   },
   // pre1_comparison
   {

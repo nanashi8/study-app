@@ -1,0 +1,32 @@
+{
+ "request": "requests/2026-12-27-university-exam-expand.json",
+ "method": "学校・大学入試センターが公開している入試問題を開いて、古文・漢文の大問の問い方だけを調べた。問題の文・選択肢は写さず、設問・選択肢・解説は全部自分で書いた。古文の本文は古典の作品（著作権のない古い作品）から選び直した。確かめた入試に同じ問い方がない問題（和歌の修辞・古典常識・訓読の並べ替えなど）には、参考の入試名を付けていない。",
+ "exams": {
+  "ct": {
+   "name": "共通テスト",
+   "year": "令和8年度 本試験 国語",
+   "parts": "第4問 古文・第5問 漢文",
+   "format": "傍線部の解釈／語句の意味と文法・敬意の方向／登場人物の心情や行動の説明／漢文の語の意味・返り点と書き下し文・解釈",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017565.pdf&n=2026_ol_01_kokugo.pdf"
+  },
+  "otsuma": {
+   "name": "大妻女子大",
+   "year": "2026年度 一般選抜A方式Ⅰ期（2月1日）国語",
+   "parts": "古文・漢文",
+   "format": "傍線部の意味／副詞の意味／現代語訳／呼応の空欄／助動詞・助詞の文法的説明／内容合致／漢文の返り点と訓読・語の指すもの",
+   "url": "https://www.otsuma.ac.jp/wp-content/uploads/2026/03/m-kokugo-0201-2026.pdf"
+  }
+ },
+ "added": {
+  "kotenInterpretation": 60,
+  "kotenGrammar": 96,
+  "kotenCulture": 56,
+  "kanbunKundoku": 20
+ },
+ "referenced": {
+  "kotenInterpretation": 60,
+  "kotenGrammar": 63,
+  "kotenCulture": 0,
+  "kanbunKundoku": 0
+ }
+}

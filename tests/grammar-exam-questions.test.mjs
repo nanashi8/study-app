@@ -27,13 +27,13 @@ test('全1,270問が、実際に見た入試の大問と形式に結び付く', 
 
 // 2026-12-27、3級の16問が大学入試の誤りの指摘にならっていて、「高校入試」の中に〔参考：中央大〕の問題が出ていた
 // （requests/2026-12-27-grammar-exam-track-mix.json）。
-test('高校入試の430問は高校入試だけ、大学入試の840問は大学入試だけにならい、形式も参考にした大問と合う', () => {
+test('高校入試の430問は高校入試だけ、大学入試の1,260問は大学入試だけにならい、形式も参考にした大問と合う', () => {
   const formatOf = {
-    choice: /空所に入る語句を選ぶ/u,
+    choice: /空所に入る語句を選ぶ|文章の流れに合う語句・文を選ぶ/u,
     usage: /空所に入る語句を選ぶ/u,
     'word-order': /語句を並べかえる/u,
     form: /語を適切な形にする/u,
-    dialogue: /対話の空所を選ぶ/u,
+    dialogue: /対話の空所を選ぶ|会話の空所に入る文を選ぶ/u,
     rewrite: /同じ意味に書き換える|同じ内容の文を選ぶ/u,
     error: /下線部から誤りを選ぶ/u,
     'same-usage': /同じ使い方の語を選ぶ/u,
@@ -47,17 +47,19 @@ test('高校入試の430問は高校入試だけ、大学入試の840問は大�
     assert.match(exam.format, formatOf[item.questionType], `${item.id}: ${item.examRef}`)
     counts[item.examTrack] += 1
   }
-  assert.deepEqual(counts, { high: 430, university: 840 })
+  assert.deepEqual(counts, { high: 430, university: 840 + 420 })
 })
 
-test('全127単元に10問ずつあり、1単元に6つ以上の形式がある', () => {
+test('高校入試の43単元に10問ずつ、大学入試の84単元に15問ずつあり、1単元に6つ以上の形式がある', () => {
   assert.equal(GRAMMAR_REFERENCE_UNITS.length, 127)
   for (const unit of GRAMMAR_REFERENCE_UNITS) {
     const items = GRAMMAR_EXAM.filter((item) => item.unitId === unit.id)
-    assert.equal(items.length, 10, unit.id)
+    // 2026-12-27、大学入試の単元に5問ずつ足した（requests/2026-12-27-university-exam-expand.json）。
+    assert.equal(items.length, items[0].examTrack === 'university' ? 15 : 10, unit.id)
     assert.ok(new Set(items.map((item) => item.questionType)).size >= 6, unit.id)
   }
-  assert.equal(GRAMMAR_EXAM.length, 1270)
+  assert.equal(GRAMMAR_EXAM.length, 1690)
+  assert.equal(GRAMMAR_EXAM.filter((item) => item.examTrack === 'university').length, 1260)
 })
 
 test('足りなかった形式が、高校入試・大学入試の両方にそろう', () => {

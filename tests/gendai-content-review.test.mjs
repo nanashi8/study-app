@@ -13,7 +13,7 @@ test('段階・ルール・本文・問題の全項目を読んだ記録があ�
   assert.equal(review.rules.length, GENDAI_RULES.length)
   assert.equal(review.passages.length, GENDAI_PASSAGES.length)
   assert.equal(review.questions.length, GENDAI_PASSAGES.reduce((sum, passage) => sum + passage.lessons.length, 0))
-  assert.deepEqual([review.phases.length, review.rules.length, review.passages.length, review.questions.length], [7, 35, 23, 103])
+  assert.deepEqual([review.phases.length, review.rules.length, review.passages.length, review.questions.length], [7, 35, 28, 131])
   assert.deepEqual(reviewProblems(review), [])
 })
 

@@ -2,7 +2,10 @@
 // 選択肢の和訳に続けて、放送のどこと合うか（合わないか）を書く。絵の問題は絵のどこと合うかを書く。
 // 教材の選択肢すべてに書き、出題時に3択へ絞っても説明が欠けないようにする。
 
+import { UNIVERSITY_LISTENING_CHOICE_NOTES } from './listening-choice-notes-university.js'
+
 export const LISTENING_CHOICE_NOTES = Object.freeze({
+  ...UNIVERSITY_LISTENING_CHOICE_NOTES,
   listen_1_01: {
     a: '「価格が安いので監査結果を無視する」。監査で見つかった長時間労働を放置せず、是正計画を求めると話している。',
     b: '「仕入れ先と話す前に契約を打ち切る」。B はすぐに打ち切ると労働者の職を奪いかねないと言い、A も違反が続いたときに打ち切るとしている。',

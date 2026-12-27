@@ -47,7 +47,7 @@ import {
 } from '../src/lib/learningContentPlan.js'
 import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
-test('マイ学習ノートは英語・古典・漢文・国語の語彙・社会・理科の19教材・全43,442項目と自作カードを安定IDで解決する', () => {
+test('マイ学習ノートは英語・古典・漢文・国語の語彙・社会・理科の19教材・全43,992項目と自作カードを安定IDで解決する', () => {
   assert.deepEqual(NOTEBOOK_DOMAIN_IDS, [
     'vocab',
     'phrases',
@@ -74,18 +74,18 @@ test('マイ学習ノートは英語・古典・漢文・国語の語彙・社�
     // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語、requests/2026-12-18-dictionary-basic-word-gaps.json）。
     vocab: 8929 + ADDED_HEADWORDS,
     phrases: 2348,
-    grammar: 4487 + 1270,
-    listening: 160,
+    grammar: 4487 + 1270 + 420,
+    listening: 160 + 50,
     dictation: 140,
     etymology: 340,
     kotenVocab: 612,
     kotenGrammar: 130,
     kotenCulture: 56,
-    kotenInterpretation: 36,
+    kotenInterpretation: 96,
     kanbunVocab: 293,
     kanbunGrammar: 131,
     kanbunCulture: 95,
-    kanbunKundoku: 40,
+    kanbunKundoku: 60,
     // 2026-12-11、国語の語彙（公開した分野、いまは漢字の書き1,006語）を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。
     kokugoVocab: 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354,
     // 社会は 2026-11-04 に地理総合・歴史総合を充実させ、地理探究・日本史探究を加えた（語句 1,216→2,633・演習 1,044→2,190）。
@@ -112,7 +112,7 @@ test('マイ学習ノートは英語・古典・漢文・国語の語彙・社�
   // 2026-12-06、大学入試の定番の英熟語89件を足した（requests/2026-12-06-phrase-exam-levels.json）。
   // 2026-12-18、英和辞書の抜けを見出し語にした（ADDED_HEADWORDS 語）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-26、入試をもとにした文法・語法の問題1,270問を足した（requests/2026-12-26-grammar-exam-questions.json）。
-  assert.equal(NOTEBOOK_TOTAL_ITEMS, 1270 + 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 240 + 263 + 250 + 261 + 143 + 147 + 35 + 57 + 65 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + ADDED_HEADWORDS + 3)
+  assert.equal(NOTEBOOK_TOTAL_ITEMS, 50 + 80 + 420 + 1270 + 23426 + 1998 + 580 + 2255 + 986 + 580 + 2 + 567 + 409 + 76 + 39 + 17 + 468 + 512 + 480 + 512 + 1112 + 240 + 263 + 250 + 261 + 143 + 147 + 35 + 57 + 65 + 89 + 1006 + 997 + 962 + 985 + 987 + 346 + 386 + 219 + 358 + 354 + ADDED_HEADWORDS + 3)
 
   for (const [domain, count] of Object.entries(NOTEBOOK_CATALOG_COUNTS)) {
     if (domain === 'customCards') continue

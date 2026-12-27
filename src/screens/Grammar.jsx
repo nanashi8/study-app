@@ -55,7 +55,7 @@ const ACTIVE_LEVELS = LEVELS.filter((l) => grammarPracticeByLevel(l.id).length >
 const DIVISIONS = Object.freeze([
   { id: 'level', label: '級別', note: '級ごとに、学ぶ順で単元を並べる' },
   { id: 'strand', label: '単元別', note: '同じ単元を、級をまたいで下から順に並べる' },
-  { id: 'exam', label: '入試', note: '高校入試・大学入試に出る形の問題を、1単元10問ずつ解く' },
+  { id: 'exam', label: '入試', note: '高校入試・大学入試に出る形の問題を、単元ごとに解く' },
 ])
 const readDivision = (value) => (DIVISIONS.some((d) => d.id === value) ? value : 'level')
 // 「語形変化」のタブ（forms）は、級別では5級の前、単元別では「文の基本と文型」の前に置く。
@@ -383,7 +383,7 @@ function StrandDivision({ overview, questionType, srs, log, onRead, onLearnStran
   )
 }
 
-/** 入試：高校入試・大学入試のまとめカードと、級ごとに分けた単元の目次。どの単元も10問ずつ。 */
+/** 入試：高校入試・大学入試のまとめカードと、級ごとに分けた単元の目次。高校入試は1単元10問、大学入試は1単元15問。 */
 function ExamDivision({ track, questionType, srs, log, onRead, onTestTrack, onTestUnit }) {
   const typeMeta = GRAMMAR_QUESTION_TYPE_META[questionType]
   const groups = track.levels.map((level) => ({ meta: getLevel(level), units: grammarReferenceByLevel(level) }))

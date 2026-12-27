@@ -6,6 +6,7 @@
 import { limitQuizChoices } from '../lib/quizChoices.js'
 import { pickInStudyOrder, rankItemsForStudy } from '../lib/studyOrder.js'
 import { mixRankedForStudy, recordMixStockOf } from '../lib/studyMix.js'
+import { UNIVERSITY_LISTENING_ITEMS } from './listening-university.js'
 
 export const LISTENING_TYPE_META = Object.freeze({
   response: Object.freeze({ label: '応答選択', icon: '💬', spokenChoices: true }),
@@ -51,7 +52,7 @@ export const LISTENING_PROFILES = Object.freeze({
     rate: 0.98,
     slowRate: 0.75,
     plays: Object.freeze({ response: 1, conversation: 1, passage: 1 }),
-    typeTargets: Object.freeze({ response: 6, conversation: 7, passage: 7 }),
+    typeTargets: Object.freeze({ response: 9, conversation: 11, passage: 10 }),
   }),
   pre2plus: Object.freeze({
     label: '準2級プラス',
@@ -60,7 +61,7 @@ export const LISTENING_PROFILES = Object.freeze({
     rate: 1,
     slowRate: 0.77,
     plays: Object.freeze({ conversation: 1, passage: 1 }),
-    typeTargets: Object.freeze({ conversation: 10, passage: 10 }),
+    typeTargets: Object.freeze({ conversation: 15, passage: 15 }),
   }),
   '2': Object.freeze({
     label: '2級',
@@ -69,7 +70,7 @@ export const LISTENING_PROFILES = Object.freeze({
     rate: 1.01,
     slowRate: 0.78,
     plays: Object.freeze({ conversation: 1, passage: 1 }),
-    typeTargets: Object.freeze({ conversation: 10, passage: 10 }),
+    typeTargets: Object.freeze({ conversation: 15, passage: 15 }),
   }),
   pre1: Object.freeze({
     label: '準1級',
@@ -78,7 +79,7 @@ export const LISTENING_PROFILES = Object.freeze({
     rate: 1.05,
     slowRate: 0.81,
     plays: Object.freeze({ conversation: 1, passage: 1, realLife: 1 }),
-    typeTargets: Object.freeze({ conversation: 8, passage: 7, realLife: 5 }),
+    typeTargets: Object.freeze({ conversation: 12, passage: 10, realLife: 8 }),
   }),
   '1': Object.freeze({
     label: '1級',
@@ -87,7 +88,7 @@ export const LISTENING_PROFILES = Object.freeze({
     rate: 1.08,
     slowRate: 0.84,
     plays: Object.freeze({ conversation: 1, passage: 1, realLife: 1, interview: 1 }),
-    typeTargets: Object.freeze({ conversation: 7, passage: 6, realLife: 4, interview: 3 }),
+    typeTargets: Object.freeze({ conversation: 10, passage: 9, realLife: 6, interview: 5 }),
   }),
 })
 
@@ -308,7 +309,8 @@ function normalizeRawItem(level, raw, index) {
 
 export const LISTENING_ITEMS = Object.freeze(
   Object.entries(RAW_ITEMS).flatMap(([level, items]) =>
-    items.map((raw, index) => normalizeRawItem(level, raw, index)),
+    // 大学入試の段（準2級〜1級）は、入試の問われ方をもとに足した10問が後ろに続く（2026-12-27）。
+    [...items, ...(UNIVERSITY_LISTENING_ITEMS[level] ?? [])].map((raw, index) => normalizeRawItem(level, raw, index)),
   ),
 )
 

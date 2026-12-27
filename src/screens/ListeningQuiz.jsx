@@ -29,6 +29,9 @@ import {
   SpeakerWave,
 } from '../components/Icons.jsx'
 import { listeningChoiceNoteFor } from '../data/listening-choice-notes.js'
+import { ExamReference } from '../components/ExamReference.jsx'
+import { COMPREHENSION_REFERENCE_RANGES } from '../data/exam-references/comprehension.js'
+import { expandReferenceRanges } from '../lib/examReferences.js'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '../components/StudyMix.jsx'
 import {
@@ -40,6 +43,9 @@ import {
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
+
+// 問題の ID → 参考にした入試の名前
+const REFERENCES = expandReferenceRanges(COMPREHENSION_REFERENCE_RANGES, '_')
 
 const PROMPTS = Object.freeze({
   response: '最後の発話に対する、最も自然な応答を選んでください。',
@@ -521,6 +527,7 @@ export function ListeningQuizScreen() {
             <div className="mt-3 rounded-xl bg-white px-3 py-2.5 ring-1 ring-sky-100" data-listening-explanation>
               <p className="text-[10px] font-extrabold text-sky-700">解説</p>
               <p className="mt-0.5 text-sm font-bold leading-relaxed text-ink/75">{item.explain}</p>
+              <ExamReference name={REFERENCES.get(item.id)} className="mt-1" />
             </div>
             <ChoiceExplanations
               title="選択肢解説（3択すべて）"

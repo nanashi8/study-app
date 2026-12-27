@@ -133,7 +133,8 @@ export function auditReadingTranslations() {
             source: choice,
           })
         }
-        if (!/[。！？]$/u.test(translatedChoice)) {
+        // 選択肢が発言の引用のときは、和訳も「…。」で終わる。
+        if (!/[。！？]」?$/u.test(translatedChoice)) {
           issues.push({
             type: 'invalid-choice-translation-ending',
             passageId: passage.id,

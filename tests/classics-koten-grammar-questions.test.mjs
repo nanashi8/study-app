@@ -11,16 +11,22 @@ import {
   KOTEN_GRAMMAR_QUESTIONS,
 } from '../src/data/koten-grammar-questions.js'
 import { KOTEN_GRAMMAR_CONTEXT_MORE } from '../src/data/koten-grammar-questions-more.js'
+import { KOTEN_GRAMMAR_CONTEXT_EXAM } from '../src/data/koten-grammar-questions-exam.js'
 import { kotenGrammarChoiceNoteFor } from '../src/lib/kotenGrammarChoiceNotes.js'
 
 const normalize = (text) => String(text ?? '').replace(/\s+/gu, '')
 
-test('古典文法の文脈問題：全130項目に、本文の中で見抜く問題が1問以上ある', () => {
-  assert.equal(KOTEN_GRAMMAR_CONTEXT_QUESTIONS.length, 62 + 72)
+test('古典文法の文脈問題：全130項目に、本文の中で見抜く問題が2問以上ある', () => {
+  assert.equal(KOTEN_GRAMMAR_CONTEXT_QUESTIONS.length, 62 + 72 + 96)
   assert.equal(KOTEN_GRAMMAR_CONTEXT_MORE.length, 72)
   const covered = new Set(KOTEN_GRAMMAR_CONTEXT_QUESTIONS.flatMap((question) => question.grammarIds))
   const missing = KOTEN_GRAMMAR.filter((item) => !covered.has(item.id)).map((item) => item.id)
   assert.deepEqual(missing, [], '文脈問題のない項目がある')
+  // 2026-12-27：1問だけだった96項目に、入試の問われ方をもとにした2問目を足した。
+  assert.equal(KOTEN_GRAMMAR_CONTEXT_EXAM.length, 96)
+  const perItem = new Map()
+  for (const id of KOTEN_GRAMMAR_CONTEXT_QUESTIONS.flatMap((question) => question.grammarIds)) perItem.set(id, (perItem.get(id) ?? 0) + 1)
+  assert.deepEqual(KOTEN_GRAMMAR.filter((item) => (perItem.get(item.id) ?? 0) < 2).map((item) => item.id), [], '文脈問題が1問だけの項目がある')
   // 追加の問題は、1問ずつ別の項目を主に問う（最初の id が重ならない）。
   const leads = KOTEN_GRAMMAR_CONTEXT_MORE.map((question) => question.grammarIds[0])
   assert.equal(new Set(leads).size, leads.length, '追加の文脈問題が同じ項目を重ねて問うている')
@@ -46,7 +52,7 @@ test('古典文法の文脈問題：4択・正解1つ・全選択肢に問題ご
   }
   assert.equal(notes, KOTEN_GRAMMAR_QUESTIONS.length * 4)
   // 追加の問題は、選択肢と説明を同じ所に書き、説明の書かれていない選択肢を作らない。
-  for (const entry of KOTEN_GRAMMAR_CONTEXT_MORE) {
+  for (const entry of [...KOTEN_GRAMMAR_CONTEXT_MORE, ...KOTEN_GRAMMAR_CONTEXT_EXAM]) {
     assert.ok(Object.hasOwn(entry.choices, entry.answer), `${entry.id}: 正解の説明がない`)
     for (const [choice, note] of Object.entries(entry.choices)) {
       assert.ok(normalize(note).length >= 10, `${entry.id}「${choice}」の説明が短い`)

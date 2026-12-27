@@ -3,7 +3,7 @@
 //   入口   … ポータルの「国語アプリ」から「現代文」を押すとホームが開く（2026-12-08 に国語アプリの中へ）。高校入試・大学入試のコースを切り替えると、
 //            そのコースの入試の型ごとの本文・進み具合・ルールへの入口が並ぶ。
 //   ルール … 7つの段階のルールが（使う合図の欄なしで）コースごとに並び、段階で絞り込め、ルールから、そのコースの問題の本文へ移れる。
-//   問題   … 全23本で、本文は全文・傍線部・空欄・段落番号・本文の前の説明・文章の見出し・資料が並び、
+//   問題   … 全28本で、本文は全文・傍線部・空欄・段落番号・本文の前の説明・文章の見出し・資料が並び、
 //            選ぶ問題（高校入試はア〜エ、大学入試はア〜オ）＋わからないと、抜き出しの入力欄で答え、
 //            選んだとき（抜き出しは「答える」を押したとき）に、その問題だけ答え合わせし、当てはめ方・図解（図解のある問題）・
 //            根拠になる文・選択肢すべての説明（抜き出しは本文の答え）・ルールのカードが出る（requests/2026-12-08-gendai-instant-answers-diagrams.json）。
@@ -285,7 +285,7 @@ async function checkCollapse(passage, lesson, index) {
 const collapsed = new Set()
 const diagramsShown = new Set()
 
-test('全23本で、本文・本文の前の説明・文章の見出し・資料がそろい、選ぶ問題と抜き出しに答えるとその問題がすぐ答え合わせされ、結果が記録される', async () => {
+test('全28本で、本文・本文の前の説明・文章の見出し・資料がそろい、選ぶ問題と抜き出しに答えるとその問題がすぐ答え合わせされ、結果が記録される', async () => {
   await page.evaluate(() => sessionStorage.clear())
   for (const passage of GENDAI_PASSAGES) {
     await open('gendaiLesson', { passageId: passage.id })
@@ -387,13 +387,13 @@ test('全23本で、本文・本文の前の説明・文章の見出し・資料
     return { total: content.progress.total, quizTotal: content.progress.quizTotal, quiz: content.progress.quiz }
   })
   const questions = GENDAI_PASSAGES.reduce((sum, passage) => sum + passage.lessons.length, 0)
-  assert.equal(progress.total, 23)
-  assert.equal(progress.quizTotal, 103)
-  assert.equal(questions, 103)
-  assert.equal(progress.quiz.correct, 23)
-  assert.equal(progress.quiz.incorrect, 80)
-  // 全103問で、解説を閉じて開けた。
-  assert.equal(collapsed.size, 103)
+  assert.equal(progress.total, 28)
+  assert.equal(progress.quizTotal, 131)
+  assert.equal(questions, 131)
+  assert.equal(progress.quiz.correct, 28)
+  assert.equal(progress.quiz.incorrect, 103)
+  // 全131問で、解説を閉じて開けた。
+  assert.equal(collapsed.size, 131)
   // 図解のある問題はすべて、答えたあとに図解が出た。
   assert.deepEqual([...diagramsShown].sort(), Object.keys(GENDAI_DIAGRAMS).filter((id) => !GENDAI_DIAGRAMS[id].skip).sort())
 })

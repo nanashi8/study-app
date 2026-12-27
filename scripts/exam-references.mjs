@@ -160,6 +160,7 @@ export async function buildExamReferences() {
     writing: writingReferences(),
     writingOrder: writingOrderReferences(),
     grammar: grammarReferences(),
+    comprehension: basisReferences('comprehension-exam-basis'),
   }
   const files = {
     'subjects.js': `${HEAD}// 参考にした入試の名前 → 「単元:問題の番号」の並び。\nexport const SUBJECT_REFERENCE_RANGES = ${table(foldIds(subjects, /^(.+)-q(\d+)$/u))}\n`,
@@ -167,6 +168,7 @@ export async function buildExamReferences() {
     'kokugo.js': `${HEAD}// 参考にした入試の名前 → 国語の語彙の ID の並び。\nexport const KOKUGO_REFERENCE_IDS = ${table(groupIds(maps.kokugo))}\n`,
     'english.js': `${HEAD}// 会話表現の場面・英作文のテーマ・英作文の並べかえの形・文法の問題がならった大問 → 参考にした入試の名前。\nexport const CONVERSATION_REFERENCES = ${table(Object.fromEntries(maps.conversation))}\nexport const WRITING_THEME_REFERENCES = ${table(Object.fromEntries(maps.writing))}\nexport const WRITING_ORDER_REFERENCES = ${table(Object.fromEntries(maps.writingOrder))}\nexport const GRAMMAR_EXAM_REFERENCES = ${table(Object.fromEntries(maps.grammar))}\n`,
   }
+  files['comprehension.js'] = `${HEAD}// 参考にした入試の名前 → 長文の設問（長文 ID:設問の番号）・リスニング（段:番号）の並び。\nexport const COMPREHENSION_REFERENCE_RANGES = ${table(foldIds(maps.comprehension, /^(.+)[#_](\d+)$/u))}\n`
   return { maps, files, uncredited }
 }
 

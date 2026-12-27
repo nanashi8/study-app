@@ -6,7 +6,8 @@ const HIGH = ['kn6-2', 'kn6-3', 'kn6-4', 'sg4-3', 'ao7-2', 'ao8-2', 'na8-1', 'na
   'hk8-1', 'hk8-2', 'hk8-3', 'ke8-1', 'ke8-2', 'mi7-1']
 const UNIVERSITY = ['c5-1', 'c5-2', 'c5-3', 'ch-3', 'ch-4', 'ch-5', 'ch-6', 'ck-2', 'ck-3', 'ck-5', 'cs-4',
   'cb-1', 'cb-2', 'cb-3', 'cr-2', 'cr-4', 'se-2', 'se-3', 'se-4', 'sb-2', 'ai-2', 'ai-4', 'ai-5', 'ri-3', 'ri-4',
-  'ka-1', 'ka-2', 'ka-3', 'tk-2', 'tk-4', 'cg-1', 'cg-2', 'cg-3', 'gk-5']
+  'ka-1', 'ka-2', 'ka-3', 'tk-2', 'tk-4', 'cg-1', 'cg-2', 'cg-3', 'gk-5',
+  'kd-1', 'kd-2', 'sk-3', 'sk-4', 'ct-4']
 
 export const GRAMMAR_EXAM_REFS = Object.freeze(Object.fromEntries([
   ...HIGH.map((id) => [id, 'high']),

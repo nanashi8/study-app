@@ -30,6 +30,16 @@ export const LISTENING_SPEAKER_ROLES = Object.freeze({
   listen_pre2plus_07: Object.freeze({ A: 'woman' }), // 修理の見積もりを頼むと決めるのは A
   listen_pre1_01: Object.freeze({ A: 'woman' }), // リーダーシップの経験に関心を示すのは A
   listen_pre1_06: Object.freeze({ A: 'man' }), // 不利な条件で検証しようと勧めるのは A
+  // 2026-12-27 に足した大学入試の段の50問（requests/2026-12-27-university-exam-expand.json）
+  listen_1_21: Object.freeze({ B: 'man' }), // ほかの証拠と並べて公表しようと言うのは B
+  listen_1_22: Object.freeze({ B: 'woman' }), // provided that … と条件をつけるのは B
+  listen_2_21: Object.freeze({ B: 'man' }), // 家で働くのは1日でよいと言うのは B
+  listen_2_24: Object.freeze({ B: 'woman' }), // 登山の話をするのは B
+  listen_pre2_25: Object.freeze({ B: 'woman' }), // チームをやめたと言うのは B
+  listen_pre2plus_22: Object.freeze({ B: 'man' }), // 紙の小説を買い続けると言うのは B
+  listen_pre2plus_24: Object.freeze({ B: 'man' }), // 引っ越したのは B
+  listen_pre1_21: Object.freeze({ B: 'woman' }), // 無料化より本数を増やす案を出すのは B
+  listen_pre1_22: Object.freeze({ B: 'man' }), // もっと幅広い人のデータを求めるのは B
 })
 
 export const LISTENING_ROLE_LABELS = Object.freeze({

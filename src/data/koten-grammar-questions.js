@@ -4,6 +4,7 @@ import {
   KOTEN_GRAMMAR_BY_ID,
 } from './koten-grammar.js'
 import { KOTEN_GRAMMAR_CONTEXT_MORE } from './koten-grammar-questions-more.js'
+import { KOTEN_GRAMMAR_CONTEXT_EXAM } from './koten-grammar-questions-exam.js'
 import { pickInStudyOrder, rankQuestionsForStudy } from '../lib/studyOrder.js'
 import { mixRankedForStudy, questionMixStockOf } from '../lib/studyMix.js'
 
@@ -874,22 +875,26 @@ const BASE_CONTEXT_QUESTIONS = [
   ),
 ]
 
-// 追加の文脈問題（koten-grammar-questions-more.js）。選択肢の説明は同じ所に書き、説明の台帳が読む。
+// 追加の文脈問題（koten-grammar-questions-more.js・koten-grammar-questions-exam.js）。選択肢の説明は同じ所に書き、説明の台帳が読む。
 export const KOTEN_GRAMMAR_CONTEXT_QUESTIONS = [
   ...BASE_CONTEXT_QUESTIONS,
-  ...KOTEN_GRAMMAR_CONTEXT_MORE.map((entry) => exam(
-    entry.id,
-    entry.grammarIds,
-    entry.level,
-    entry.format,
-    entry.passage,
-    entry.target,
-    entry.question,
-    Object.keys(entry.choices),
-    entry.answer,
-    entry.explanation,
-    entry.translation,
-  )),
+  ...[...KOTEN_GRAMMAR_CONTEXT_MORE, ...KOTEN_GRAMMAR_CONTEXT_EXAM].map((entry) => ({
+    ...exam(
+      entry.id,
+      entry.grammarIds,
+      entry.level,
+      entry.format,
+      entry.passage,
+      entry.target,
+      entry.question,
+      Object.keys(entry.choices),
+      entry.answer,
+      entry.explanation,
+      entry.translation,
+    ),
+    // 参考にした入試（〔参考：◯◯〕の表示）。確かめた入試に同じ問い方があるものだけに付く。
+    ...(entry.reference ? { reference: entry.reference } : {}),
+  })),
 ]
 
 // 誤答が正解の一部を丸ごと含んでいると、どちらを選んでも正しい問題になる。

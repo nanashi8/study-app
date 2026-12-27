@@ -29,8 +29,8 @@ function sourceWithout(units, index, replacement) {
   }).join('')
 }
 
-test('返り点40題を親字単位へ分解しても原文を一字も変えない', () => {
-  assert.equal(KANBUN_KUNDOKU_EXERCISES.length, 40)
+test('返り点60題を親字単位へ分解しても原文を一字も変えない', () => {
+  assert.equal(KANBUN_KUNDOKU_EXERCISES.length, 60)
   let markedExerciseCount = 0
   let returnMarkCount = 0
   let okuriganaCount = 0
@@ -47,9 +47,9 @@ test('返り点40題を親字単位へ分解しても原文を一字も変えな
     returnMarkCount += parsed.returnMarkCount
     okuriganaCount += parsed.okuriganaCount
   }
-  assert.equal(markedExerciseCount, 39)
-  assert.equal(returnMarkCount, 119)
-  assert.equal(okuriganaCount, 180)
+  assert.equal(markedExerciseCount, 59)
+  assert.equal(returnMarkCount, 180)
+  assert.equal(okuriganaCount, 273)
 })
 
 test('返り点は本文の漢字と別の記号なので、「天下」「其一」を点に読み違えない', () => {
@@ -156,11 +156,12 @@ test('訓読文を返り点どおりに読んで送り仮名をつなぐと、�
     secondReadingCount += parsed.secondReadingCount
     checked += 1
   }
-  assert.equal(checked, 481)
+  assert.equal(checked, 501)
   // 2026-12-27：漢語「異」「古」「社稷」と漢文法の抑揚・詠嘆の例文を直し、送り仮名の付く字が1つ減った（1827→1826）。
   // 同日：漢語「江」の例文を「江流ハ天地ノ外」（江流は天地の外）に直し、もう1つ減った（1826→1825）。
-  assert.equal(okuriganaCount, 1825)
-  assert.equal(secondReadingCount, 26)
+  // 2026-12-27、入試の問われ方をもとに足した分：送り仮名 +93・再読文字 +4（requests/2026-12-27-university-exam-expand.json）
+  assert.equal(okuriganaCount, 1825 + 93)
+  assert.equal(secondReadingCount, 26 + 4)
 })
 
 test('送り仮名・返り点・二度目の読み・句読点を一つでも抜くと、書き下し文と合わなくなる', () => {
@@ -184,7 +185,8 @@ test('送り仮名・返り点・二度目の読み・句読点を一つでも�
     })
   }
   assert.deepEqual(survivors, [])
-  assert.equal(mutations, 3461) // 上と同じ「江」の例文で1つ減った（3462→3461）
+  // 上と同じ「江」の例文で1つ減り（3462→3461）、入試の問われ方をもとに足した分で +187
+  assert.equal(mutations, 3461 + 187)
 })
 
 test('返り点ドリルの正解のタップ順は、訓読文の読む順と同じ', () => {

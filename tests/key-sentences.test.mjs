@@ -19,9 +19,10 @@ test('ledger: 英語の全長文・現代文の評論の全段落に判断があ
   assert.equal(read('docs/audits/key-sentences-ledger.json'), ledgerJson(built.ledger), 'node scripts/key-sentences.mjs で書き直す')
   assert.equal(read('src/data/key-sentences.js'), keyModule(built.englishKeys, built.gendaiKeys, built.englishParagraphKeys), 'node scripts/key-sentences.mjs で書き直す')
   // 2026-12-13 の時点：英語の評論の段落からキーセンテンス 492文、現代文の評論15本・109段落から 106文
+  // 2026-12-27、大学入試の評論3本を足して 18本・135文（requests/2026-12-27-university-exam-expand.json）
   assert.equal(ENGLISH_KEY_SENTENCES.size, 492)
-  assert.equal(Object.keys(GENDAI_KEY_SENTENCES).length, 15)
-  assert.equal(Object.values(GENDAI_KEY_SENTENCES).flat().length, 106)
+  assert.equal(Object.keys(GENDAI_KEY_SENTENCES).length, 18)
+  assert.equal(Object.values(GENDAI_KEY_SENTENCES).flat().length, 135)
   // 付けない段落・長文には、どれも理由がある
   for (const value of [...Object.values(built.ledger.english), ...Object.values(built.ledger.gendai)]) {
     for (const row of [value].flat()) assert.match(row, /^(?:¶\d+:\d+:.+|(?:¶\d+:)?外:.{8,})$/, row)

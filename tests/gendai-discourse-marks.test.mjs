@@ -1,5 +1,5 @@
 // 現代文の本文のつなぎの語の記号と強調・筆者の主張の波線（依頼台帳 requests/2026-12-11-gendai-discourse-marks.json の marks-all-sentences）。
-// 全23本・990文で、候補の辞書に当たった語のすべてに、人が読んで決めた台帳の行（記号・波線・付けない理由）があることを確かめる。
+// 全28本・1419文で、候補の辞書に当たった語のすべてに、人が読んで決めた台帳の行（記号・波線・付けない理由）があることを確かめる。
 //   記号 … ▷◁ 逆接・▷ 順接・◁ 理由（〜からだ）・⬜︎ 説明・要約・◯ 並列・追加。（） … 例示の文を大きい括弧で括る。
 //   波 … 強調・筆者の主張の波線。外 … 付けない（理由つき）。
 //   英語の長文と同じく、例示（たとえば）は図形を付けず括弧だけ、逆接の図形は話の流れが変わる語だけ（むしろ・かえって・ただし は外す）。
@@ -19,9 +19,9 @@ import { buildLedger } from '../scripts/gendai-discourse-ledger.mjs'
 
 const rowKey = (row) => `${row.sentence}:${row.word}#${row.nth}`
 
-test('gendai-dm: 母集団は現代文の全本文23本・990文', () => {
-  assert.equal(GENDAI_PASSAGES.length, 23)
-  assert.equal(GENDAI_PASSAGES.reduce((sum, passage) => sum + passage.sentences.length, 0), 990)
+test('gendai-dm: 母集団は現代文の全本文28本・1419文', () => {
+  assert.equal(GENDAI_PASSAGES.length, 28)
+  assert.equal(GENDAI_PASSAGES.reduce((sum, passage) => sum + passage.sentences.length, 0), 1419)
   assert.deepEqual(Object.keys(GENDAI_DISCOURSE_LEDGER).sort(), GENDAI_PASSAGES.map((passage) => passage.id).sort())
 })
 
@@ -56,7 +56,7 @@ test('gendai-dm: 辞書に当たった候補のすべてに台帳の行がちょ
     }
   }
   assert.deepEqual(problems, [])
-  assert.equal(candidates, 466)
+  assert.equal(candidates, 654)
 })
 
 test('gendai-dm: 台帳は道具（判断の表）から書き出したものと同じ', () => {
@@ -72,7 +72,7 @@ test('gendai-dm: 記号・波線の数（読んだ判断が変わったら、こ
       counts[symbol] = (counts[symbol] ?? 0) + 1
     }
   }
-  assert.deepEqual(counts, { '▷◁': 58, '▷': 18, '◁': 21, '⬜︎': 13, '◯': 43, '（）': 10, '波': 125, '外': 178 })
+  assert.deepEqual(counts, { '▷◁': 77, '▷': 25, '◁': 26, '⬜︎': 15, '◯': 58, '（）': 13, '波': 169, '外': 274 })
 })
 
 test('gendai-dm: 例示（たとえば・例えば）は図形を付けず文を括弧で括り、逆接の図形は むしろ・かえって・ただし に付けない', () => {
@@ -91,7 +91,7 @@ test('gendai-dm: 例示（たとえば・例えば）は図形を付けず文を
     }
   }
   assert.deepEqual(problems, [])
-  assert.equal(examples, 10)
+  assert.equal(examples, 13)
 })
 
 test('gendai-dm: もちろん・たしかに・確かに は文の中もすべて読み、強調なら波線・譲歩の前置きなら付けない（2026-12-11「強調されていれば波線」）', () => {
@@ -113,8 +113,8 @@ test('gendai-dm: もちろん・たしかに・確かに は文の中もすべ�
     })
   }
   assert.deepEqual(found.filter((item) => item.endsWith(':なし')), [])
-  assert.equal(found.length, 9)
-  assert.deepEqual(found.filter((item) => item.endsWith(':波')), ['gd_ct_mitate 52:たしかに:波'])
+  assert.equal(found.length, 13)
+  assert.deepEqual(found.filter((item) => item.endsWith(':波')), ['gd_ct_mitate 52:たしかに:波', 'gd_pv_dougu 17:確かに:波'])
 })
 
 test('gendai-dm: 小説には波線を引かない（強調の言い方があっても筆者の主張ではない）', () => {
@@ -124,7 +124,7 @@ test('gendai-dm: 小説には波線を引かない（強調の言い方があっ
   }
 })
 
-test('gendai-dm: 全990文で、記号・波線で切った部品をつなぐと文に戻り、記号は空欄（答える前に隠す語）にかからない', () => {
+test('gendai-dm: 全1419文で、記号・波線で切った部品をつなぐと文に戻り、記号は空欄（答える前に隠す語）にかからない', () => {
   const problems = []
   let marks = 0
   let wavy = 0
@@ -157,9 +157,9 @@ test('gendai-dm: 全990文で、記号・波線で切った部品をつなぐと
   }
   assert.deepEqual(problems, [])
   // 2026-12-26、問いの「か」の◇ 24か所を足した（requests/2026-12-26-question-diamond-mark.json）
-  assert.equal(marks, 153 + 24)
+  assert.equal(marks, 201 + 39)
   // 2026-12-13、評論のキーセンテンス106文にも波線を引くことにして、波線の文が 113 から 159 になった（requests/2026-12-13-key-sentence-red.json）
-  assert.equal(wavy, 159)
+  assert.equal(wavy, 209)
 })
 
 test('gendai-dm: 画面は台帳から描き、図形の形・大きさは英語の長文の④文型と同じ', () => {

@@ -62,7 +62,7 @@ export function grammarCandidates(source = {}, srs = {}) {
     if (!strand) return []
     return grammarStrandQuestions(strand, source.level ?? null, source.questionType ?? 'mixed')
   }
-  // 入試（高校入試・大学入試）をもとにした問題だけ。単元を選ぶとその10問。
+  // 入試（高校入試・大学入試）をもとにした問題だけ。単元を選ぶとその単元の10問か15問。
   if (source.type === 'grammarExam') return grammarExamQuestions(source.track, source)
   if (source.questionType) {
     if (source.topic) {

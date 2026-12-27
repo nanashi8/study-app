@@ -1,0 +1,549 @@
+{
+ "request": "requests/2026-12-27-university-exam-expand.json",
+ "method": "共通テストと、公開している個別試験の英語を開いて、長文と聞き取りの問われ方だけを調べた。問題の文・設問・選択肢・台本は写さず、この教材の本文に合わせて全部自分で書いた。",
+ "exams": {
+  "ct-r2": {
+   "name": "大学入学共通テスト 本試験 英語（リーディング）",
+   "year": "2026年度",
+   "part": "第2問",
+   "format": "調査の報告や意見に合うものを選ぶ・そこから言えることを選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf"
+  },
+  "ct-r3": {
+   "name": "大学入学共通テスト 本試験 英語（リーディング）",
+   "year": "2026年度",
+   "part": "第3問",
+   "format": "理由を選ぶ・できごとを起きた順に並べる",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf"
+  },
+  "ct-r5": {
+   "name": "大学入学共通テスト 本試験 英語（リーディング）",
+   "year": "2026年度",
+   "part": "第5問",
+   "format": "文書の主な目的と、内容に合うものを選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf"
+  },
+  "ct-r7": {
+   "name": "大学入学共通テスト 本試験 英語（リーディング）",
+   "year": "2026年度",
+   "part": "第7問",
+   "format": "発表のメモの空所に入るまとめを選ぶ・本文の内容を、本文にない人物の例に当てはめる",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf"
+  },
+  "ct-r8": {
+   "name": "大学入学共通テスト 本試験 英語（リーディング）",
+   "year": "2026年度",
+   "part": "第8問",
+   "format": "筆者の意見・共通する点・意見を支える根拠を選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017558.pdf&n=2026_ol_10_reading.pdf"
+  },
+  "sk-r": {
+   "name": "摂南大学 一般選抜（後期日程）英語",
+   "year": "2026年度",
+   "part": "Ⅰ",
+   "format": "段落を指定して、正しいもの・正しくないものを選ぶ",
+   "url": "https://www.setsunan.ac.jp/admission/faculty/past/2026/files/2026ippan_62.pdf"
+  },
+  "kd-r": {
+   "name": "神田外語大学 一般入試（2月選考）英語（2月5日）",
+   "year": "2026年度",
+   "part": "READING COMPREHENSION",
+   "format": "本文の内容について、正しいものを選ぶ",
+   "url": "https://www.kandagaigo.ac.jp/kuis/admissions/guide/past/data/03_2026_past_E_2051.pdf"
+  },
+  "ct-l3": {
+   "name": "大学入学共通テスト 本試験 英語（リスニング）",
+   "year": "2026年度",
+   "part": "第3問",
+   "format": "短い対話を聞き、理由・次の行動・時刻などを選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017559.pdf&n=2026_ol_15_listening.pdf"
+  },
+  "ct-l4a": {
+   "name": "大学入学共通テスト 本試験 英語（リスニング）",
+   "year": "2026年度",
+   "part": "第4問A",
+   "format": "道順や行事の案内を聞き、順番と内容を整理する",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017559.pdf&n=2026_ol_15_listening.pdf"
+  },
+  "ct-l4b": {
+   "name": "大学入学共通テスト 本試験 英語（リスニング）",
+   "year": "2026年度",
+   "part": "第4問B",
+   "format": "いくつかの説明を聞き、示された条件に最も合うものを選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017559.pdf&n=2026_ol_15_listening.pdf"
+  },
+  "ct-l5": {
+   "name": "大学入学共通テスト 本試験 英語（リスニング）",
+   "year": "2026年度",
+   "part": "第5問",
+   "format": "講義を聞き、内容のまとめと、講義に合うものを選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017559.pdf&n=2026_ol_15_listening.pdf"
+  },
+  "ct-l6": {
+   "name": "大学入学共通テスト 本試験 英語（リスニング）",
+   "year": "2026年度",
+   "part": "第6問",
+   "format": "対話を聞き、話し手の意見と、最後に決めたことを選ぶ",
+   "url": "https://www.dnc.ac.jp/albums/abm.php?d=2144&f=abm00017559.pdf&n=2026_ol_15_listening.pdf"
+  },
+  "kd-ls": {
+   "name": "神田外語大学 一般入試（2月選考）英語（2月5日）",
+   "year": "2026年度",
+   "part": "LISTENING Part 1 CONVERSATIONS",
+   "format": "会話の人物について、正しいものを選ぶ",
+   "url": "https://www.kandagaigo.ac.jp/kuis/admissions/guide/past/data/03_2026_past_E_2051.pdf"
+  },
+  "kd-ll": {
+   "name": "神田外語大学 一般入試（2月選考）英語（2月5日）",
+   "year": "2026年度",
+   "part": "LISTENING Part 1 Long Conversation",
+   "format": "長い会話を聞き、話し手の言っていることを選ぶ",
+   "url": "https://www.kandagaigo.ac.jp/kuis/admissions/guide/past/data/03_2026_past_E_2051.pdf"
+  },
+  "kd-lm": {
+   "name": "神田外語大学 一般入試（2月選考）英語（2月5日）",
+   "year": "2026年度",
+   "part": "LISTENING Part 2 MONOLOGUES",
+   "format": "話の主な内容を選ぶ",
+   "url": "https://www.kandagaigo.ac.jp/kuis/admissions/guide/past/data/03_2026_past_E_2051.pdf"
+  }
+ },
+ "problems": {
+  "p_pre2_museum_volunteers#5": {
+   "exam": "ct-r7",
+   "format": "要約の仕上げ"
+  },
+  "p_pre2_museum_volunteers#6": {
+   "exam": "sk-r",
+   "format": "段落の内容（NOT）"
+  },
+  "p_pre2_later_school_start#5": {
+   "exam": "ct-r2",
+   "format": "あてはまるものを選ぶ"
+  },
+  "p_pre2_later_school_start#6": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_pre2_phone_free_focus#5": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre2_phone_free_focus#6": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_pre2_crowded_town_tourism#5": {
+   "exam": "ct-r3",
+   "format": "できごとの順"
+  },
+  "p_pre2_crowded_town_tourism#6": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_pre2_pond_comeback#5": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre2_pond_comeback#6": {
+   "exam": "ct-r7",
+   "format": "まとめのメモ"
+  },
+  "p_pre2_morning_market#5": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_pre2_morning_market#6": {
+   "exam": "ct-r3",
+   "format": "理由"
+  },
+  "p_pre2_school_radio#5": {
+   "exam": "ct-r3",
+   "format": "できごとの順"
+  },
+  "p_pre2_school_radio#6": {
+   "exam": "sk-r",
+   "format": "段落の内容（NOT）"
+  },
+  "p_pre2plus_repair_cafes#6": {
+   "exam": "ct-r7",
+   "format": "要点の整理"
+  },
+  "p_pre2plus_repair_cafes#7": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre2plus_city_bird_count#6": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_pre2plus_city_bird_count#7": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_pre2plus_clothing_second_life#6": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre2plus_clothing_second_life#7": {
+   "exam": "ct-r5",
+   "format": "目的"
+  },
+  "p_pre2plus_rural_bus_future#6": {
+   "exam": "ct-r2",
+   "format": "2つの案を比べる"
+  },
+  "p_pre2plus_rural_bus_future#7": {
+   "exam": "ct-r3",
+   "format": "できごとの順"
+  },
+  "p_2_quiet_technology#6": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_2_quiet_technology#7": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_2_online_health_claims#6": {
+   "exam": "ct-r7",
+   "format": "確かめる項目を選ぶ"
+  },
+  "p_2_online_health_claims#7": {
+   "exam": "sk-r",
+   "format": "段落の内容（NOT）"
+  },
+  "p_2_vertical_farming#6": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_2_vertical_farming#7": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_2_space_debris#6": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_2_space_debris#7": {
+   "exam": "ct-r3",
+   "format": "理由"
+  },
+  "p_2_injury_free_practice#6": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_2_injury_free_practice#7": {
+   "exam": "ct-r2",
+   "format": "結果から言えること"
+  },
+  "p_2_factory_museum#6": {
+   "exam": "ct-r3",
+   "format": "できごとの順"
+  },
+  "p_2_factory_museum#7": {
+   "exam": "ct-r8",
+   "format": "筆者の意見"
+  },
+  "p_2_disaster_translators#6": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_2_disaster_translators#7": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre1_resilient_cities#5": {
+   "exam": "ct-r8",
+   "format": "2つの例の共通点"
+  },
+  "p_pre1_resilient_cities#6": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre1_resilient_cities#7": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_pre1_cashless_inclusion#5": {
+   "exam": "sk-r",
+   "format": "段落の内容（NOT）"
+  },
+  "p_pre1_cashless_inclusion#6": {
+   "exam": "ct-r8",
+   "format": "意見の扱い方"
+  },
+  "p_pre1_cashless_inclusion#7": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_pre1_dark_sky_policy#5": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre1_dark_sky_policy#6": {
+   "exam": "ct-r8",
+   "format": "例の役割"
+  },
+  "p_pre1_dark_sky_policy#7": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_pre1_ai_and_work#5": {
+   "exam": "ct-r8",
+   "format": "例の役割"
+  },
+  "p_pre1_ai_and_work#6": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_pre1_ai_and_work#7": {
+   "exam": "ct-r8",
+   "format": "筆者の考えの推測"
+  },
+  "p_1_collective_memory#5": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_1_collective_memory#6": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_1_collective_memory#7": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_1_metric_fixation#5": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_1_metric_fixation#6": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_1_metric_fixation#7": {
+   "exam": "ct-r8",
+   "format": "指摘の中身"
+  },
+  "p_1_choice_architecture#5": {
+   "exam": "ct-r8",
+   "format": "意見の扱い方"
+  },
+  "p_1_choice_architecture#6": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "p_1_choice_architecture#7": {
+   "exam": "ct-r3",
+   "format": "理由"
+  },
+  "p_1_synthetic_media_trust#5": {
+   "exam": "kd-r",
+   "format": "内容一致"
+  },
+  "p_1_synthetic_media_trust#6": {
+   "exam": "sk-r",
+   "format": "段落の内容"
+  },
+  "p_1_synthetic_media_trust#7": {
+   "exam": "ct-r7",
+   "format": "考えを当てはめる"
+  },
+  "listen_1_21": {
+   "exam": "ct-l6",
+   "format": "意見の聞き取り"
+  },
+  "listen_1_22": {
+   "exam": "ct-l6",
+   "format": "条件の聞き取り"
+  },
+  "listen_1_23": {
+   "exam": "ct-l6",
+   "format": "評価の聞き取り"
+  },
+  "listen_1_24": {
+   "exam": "ct-l5",
+   "format": "講義の内容"
+  },
+  "listen_1_25": {
+   "exam": "ct-l5",
+   "format": "論点の聞き取り"
+  },
+  "listen_1_26": {
+   "exam": "ct-l5",
+   "format": "理由"
+  },
+  "listen_1_27": {
+   "exam": "ct-l4b",
+   "format": "条件に合う行動"
+  },
+  "listen_1_28": {
+   "exam": "ct-l4a",
+   "format": "手順の聞き取り"
+  },
+  "listen_1_29": {
+   "exam": "kd-ll",
+   "format": "考えの聞き取り"
+  },
+  "listen_1_30": {
+   "exam": "kd-ll",
+   "format": "考えの聞き取り"
+  },
+  "listen_2_21": {
+   "exam": "ct-l6",
+   "format": "意見の聞き取り"
+  },
+  "listen_2_22": {
+   "exam": "ct-l6",
+   "format": "発表の内容"
+  },
+  "listen_2_23": {
+   "exam": "ct-l3",
+   "format": "理由"
+  },
+  "listen_2_24": {
+   "exam": "kd-ls",
+   "format": "内容一致（人物）"
+  },
+  "listen_2_25": {
+   "exam": "ct-l3",
+   "format": "問題の解決"
+  },
+  "listen_2_26": {
+   "exam": "ct-l5",
+   "format": "講義の内容"
+  },
+  "listen_2_27": {
+   "exam": "ct-l4b",
+   "format": "条件に合うもの"
+  },
+  "listen_2_28": {
+   "exam": "ct-l5",
+   "format": "講義の内容"
+  },
+  "listen_2_29": {
+   "exam": "ct-l5",
+   "format": "講義と一致"
+  },
+  "listen_2_30": {
+   "exam": "kd-lm",
+   "format": "話の主題"
+  },
+  "listen_pre2_24": {
+   "exam": "ct-l3",
+   "format": "時刻の計算"
+  },
+  "listen_pre2_25": {
+   "exam": "kd-ls",
+   "format": "内容一致（人物）"
+  },
+  "listen_pre2_26": {
+   "exam": "ct-l3",
+   "format": "次にすること"
+  },
+  "listen_pre2_27": {
+   "exam": "kd-ls",
+   "format": "理由"
+  },
+  "listen_pre2_28": {
+   "exam": "ct-l4a",
+   "format": "案内の聞き取り"
+  },
+  "listen_pre2_29": {
+   "exam": "ct-l4a",
+   "format": "できごとの順"
+  },
+  "listen_pre2_30": {
+   "exam": "kd-lm",
+   "format": "話の主題"
+  },
+  "listen_pre2plus_21": {
+   "exam": "ct-l3",
+   "format": "次にすること"
+  },
+  "listen_pre2plus_22": {
+   "exam": "ct-l6",
+   "format": "意見の聞き取り"
+  },
+  "listen_pre2plus_23": {
+   "exam": "ct-l3",
+   "format": "金額の計算"
+  },
+  "listen_pre2plus_24": {
+   "exam": "kd-ls",
+   "format": "内容一致（人物）"
+  },
+  "listen_pre2plus_25": {
+   "exam": "ct-l3",
+   "format": "問題の解決"
+  },
+  "listen_pre2plus_26": {
+   "exam": "ct-l4b",
+   "format": "条件に合うもの"
+  },
+  "listen_pre2plus_27": {
+   "exam": "ct-l4b",
+   "format": "条件に合うもの"
+  },
+  "listen_pre2plus_28": {
+   "exam": "ct-l5",
+   "format": "講義の内容"
+  },
+  "listen_pre2plus_29": {
+   "exam": "kd-lm",
+   "format": "話の主題"
+  },
+  "listen_pre2plus_30": {
+   "exam": "ct-l4a",
+   "format": "案内の聞き取り"
+  },
+  "listen_pre1_21": {
+   "exam": "ct-l6",
+   "format": "意見の聞き取り"
+  },
+  "listen_pre1_22": {
+   "exam": "ct-l3",
+   "format": "理由"
+  },
+  "listen_pre1_23": {
+   "exam": "ct-l3",
+   "format": "決めたこと"
+  },
+  "listen_pre1_24": {
+   "exam": "ct-l3",
+   "format": "原因"
+  },
+  "listen_pre1_25": {
+   "exam": "ct-l5",
+   "format": "講義の内容"
+  },
+  "listen_pre1_26": {
+   "exam": "ct-l5",
+   "format": "研究から分かること"
+  },
+  "listen_pre1_27": {
+   "exam": "ct-l5",
+   "format": "変化の結果"
+  },
+  "listen_pre1_28": {
+   "exam": "ct-l4b",
+   "format": "条件に合うもの"
+  },
+  "listen_pre1_29": {
+   "exam": "ct-l4a",
+   "format": "手順の聞き取り"
+  },
+  "listen_pre1_30": {
+   "exam": "ct-l4a",
+   "format": "手順の聞き取り"
+  }
+ },
+ "notCredited": {
+  "ids": [
+   "listen_pre2_21",
+   "listen_pre2_22",
+   "listen_pre2_23"
+  ],
+  "why": "応答を選ぶ形は、調べた入試になかった。段の作り（応答選択）に合わせて書いたので、参考の名前を付けない"
+ }
+}

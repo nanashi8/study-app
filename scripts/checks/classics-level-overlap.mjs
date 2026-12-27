@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 古典・漢文の全教材で、コース・難易度（重要度）の重複を数える（requests/2026-10-02-koten-level-merge.json の overlap-survey）。
 //   ① 段：各項目がちょうど1つの決まった段を持つか（id の重なり・決まっていない段の名前）
-//   ② 二重登録：同じ見出しの項目が2つないか（古典単語は見出し語＋品詞、ほかは題名・本文）
+//   ② 二重登録：同じ見出しの項目が2つないか（古典単語は見出し語＋品詞、ほかは題名、短文解釈は本文と設問）
 //   ③ コース：古典の学年・目標別コースごとの件数と、1つ下のコースと重なる数（コースは1つ下を含む積み上げ）。
 //      1つ下のコースから増える項目がないコース（中身が同じコース）を重複とする
 //   ④ 教材をまたぐ組：古典文法の題名の「」の中の語と古典単語の見出し語・漢字表記、漢文法の題名の字と漢語の見出しが
@@ -47,7 +47,8 @@ export const CLASSICS_CONTENTS = [
   {
     id: 'kotenInterpretation', label: '短文解釈', unit: '問', items: KOTEN_INTERPRETATIONS,
     levels: KOTEN_INTERPRETATION_LEVELS.map((level) => ({ id: level.id, label: level.label })),
-    keys: { 本文: (item) => item.text },
+    // 入試の読解（2026-12-27）は1つの本文に設問が4つあるので、本文と設問の両方が同じものを二重登録とする。
+    keys: { 本文と設問: (item) => `${item.text}\n${item.question}` },
   },
   { id: 'kanbunVocab', label: '漢語', unit: '語', items: KANBUN_VOCAB, levels: kanbunLevels, keys: { 見出し: (item) => item.title } },
   { id: 'kanbunGrammar', label: '漢文法', unit: '項目', items: KANBUN_GRAMMAR, levels: kanbunLevels, keys: { 題名: (item) => item.title } },

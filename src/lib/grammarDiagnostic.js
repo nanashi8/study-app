@@ -93,7 +93,7 @@ function scatter(value) {
 const isExamItem = (item) => item.formatSource === 'grammar-exam'
 
 // 単元の問題から1問を選ぶ。前の回までに出していない問題（出した回数の少ない問題）を先に、
-// その中で入試をもとにした問題（どの単元にも10問。5〜3級は高校入試、準2級から上は大学入試）を先に選ぶ。
+// その中で入試をもとにした問題（5〜3級は高校入試が単元に10問、準2級から上は大学入試が15問）を先に選ぶ。
 // 入試の問題は並べかえも含めてどの形も同じように出す。出し切った単元は、前の回に出していない型、早く解ける選択問題、
 // まだ答えたことのない問題の順に選ぶ。
 export function pickGrammarDiagnosticQuestion(unit, { attempt = 0, seed = null, slot = 0, srs = {}, exclude = [], usage = null } = {}) {

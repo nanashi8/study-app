@@ -822,7 +822,7 @@ test('ディクテーションの級別デッキと間違い復習は専用問�
   assert.deepEqual(new Set(reviewDeck.map((item) => item.id)), new Set(ids))
 })
 
-test('リスニングは全級20問で、形式・放送回数・情報量が級別設計に一致する', () => {
+test('リスニングは5〜3級が20問・準2級〜1級が30問で、形式・放送回数・情報量が級別設計に一致する', () => {
   const levelOrder = ['5', '4', '3', 'pre2', 'pre2plus', '2', 'pre1', '1']
   const ids = new Set()
   const stimuli = new Set()
@@ -832,7 +832,8 @@ test('リスニングは全級20問で、形式・放送回数・情報量が級
     const profile = LISTENING_PROFILES[level]
     const items = listeningByLevel(level)
     assert.ok(profile, level)
-    assert.equal(items.length, 20, `${level}: ${items.length}問`)
+    // 大学入試の段（準2級〜1級）は、2026-12-27 に入試の問われ方をもとに10問ずつ足した。
+    assert.equal(items.length, ['5', '4', '3'].includes(level) ? 20 : 30, `${level}: ${items.length}問`)
     assert.ok(new Set(items.map((item) => item.topic)).size >= 6, `${level}: 話題の幅`)
     assert.ok(new Set(items.map((item) => item.answer)).size >= 3, `${level}: 正解位置`)
 

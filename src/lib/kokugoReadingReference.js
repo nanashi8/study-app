@@ -147,7 +147,15 @@ export const USAGE_EXCLUSIONS = Object.freeze({
   'abstract:ab-課題': ['課題曲'], // 合唱の曲の名前
   'kanjiWrite:kw-課題': ['課題曲'],
   'kotowaza:kt-腕を振るう': ['腕を振ると'], // 「腕前を見せる」ではなく、指揮で腕を振る
-  'abstract:ab-自然': ['自然に'], // 「ありのままの物」ではなく「ひとりでに」
+  'abstract:ab-自然': ['自然に', '同じくらい自然'], // 「ありのままの物」ではなく「ひとりでに」「無理がない」
+  'kanjiWrite:kw-自然': ['同じくらい自然'], // 「山や川など」ではなく「無理がない」
+  'kotowaza:kt-音を上げる': ['マイクの音を上げ', '曲の音を上げ'], // 「弱音をはく」ではなく、音を大きくする
+  'kanjiWrite:kw-意地': ['意地悪'], // 「おし通そうとする心」ではなく「意地悪」
+  'abstract:ab-目的': ['目的地'], // 「目指す事柄」ではなく、行き先の場所
+  'abstract:ab-自由': ['不自由'], // 「束縛されない」ではなく、体の働きのこと
+  'abstract:ab-文化': ['文化祭'], // 学校の行事の名前
+  'kanjiRead:kr-一人': ['三十一人'], // 「ひとり」ではなく「さんじゅういちにん」
+  'kanjiWrite:kw-上る': ['一人に上る'], // 「下から上へ進む」ではなく、数がそこまで達する
 })
 
 const withoutExclusions = (entry, text) => (USAGE_EXCLUSIONS[entry.id] ?? [])

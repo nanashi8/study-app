@@ -27,8 +27,9 @@ const namedRoles = (item) => {
 const TARGETS = LISTENING_ITEMS.filter((item) => !isPicture(item) && namedRoles(item).size > 0)
 
 test('設問が性別で話者を指す問題は全件、台帳が話者A・Bのどちらかを決めている', () => {
-  assert.equal(LISTENING_ITEMS.length, 160)
-  assert.equal(TARGETS.length, 22, '性別で話者を指す設問の数')
+  // 2026-12-27、大学入試の段（準2級〜1級）に、入試の問われ方をもとにしたリスニング50問を足した（requests/2026-12-27-university-exam-expand.json）。
+  assert.equal(LISTENING_ITEMS.length, 210)
+  assert.equal(TARGETS.length, 22 + 9, '性別で話者を指す設問の数')
   assert.deepEqual(
     TARGETS.map((item) => item.id).sort(),
     Object.keys(LISTENING_SPEAKER_ROLES).sort(),

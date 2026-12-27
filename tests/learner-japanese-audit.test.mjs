@@ -522,6 +522,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-27、文法の「なぜ」の説明（src/data/grammar-whys/ の10ファイル・部品 src/components/GrammarWhys.jsx・src/lib/grammarWhyKey.js）で（requests/2026-12-27-grammar-why-explanations.json）。
     + 1
+    // 2026-12-27、古文・漢文に、入試の問われ方をもとにした問題232問（短文解釈60・古典文法96・古典常識56・返り点20）とふりがなの読みを足した。
+    + 296
+    // 2026-12-27、現代文の大学入試コースに5本・28問を足した分
+    + 18
   )
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
@@ -681,6 +685,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-27、文法の「なぜ」の説明（src/data/grammar-whys/ の10ファイル・部品 src/components/GrammarWhys.jsx・src/lib/grammarWhyKey.js）で（requests/2026-12-27-grammar-why-explanations.json）。
     + 1
+    // 2026-12-27、古文・漢文に、入試の問われ方をもとにした問題232問（短文解釈60・古典文法96・古典常識56・返り点20）とふりがなの読みを足した。
+    + 251
+    // 2026-12-27、現代文の大学入試コースに5本・28問を足した分
+    + 17
   )
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
@@ -908,6 +916,12 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 11
     // 2026-12-27、文法の「なぜ」の説明（src/data/grammar-whys/ の10ファイル・部品 src/components/GrammarWhys.jsx・src/lib/grammarWhyKey.js）で（requests/2026-12-27-grammar-why-explanations.json）。
     + 12
+    // 2026-12-27、大学入試をもとにした文法・語法の追加420問（more-pre2.js・more-2.js・more-pre1.js・more-1.js。requests/2026-12-27-university-exam-expand.json）。
+    + 4
+    // 2026-12-27、古文・漢文に、入試の問われ方をもとにした問題232問（短文解釈60・古典文法96・古典常識56・返り点20）とふりがなの読みを足した。
+    + 3
+    // 2026-12-27、大学入試の段の長文の設問60問・リスニング50問（和訳・選択肢の説明・参考の表。requests/2026-12-27-university-exam-expand.json）を足した分
+    + 6
   )
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
@@ -1278,6 +1292,16 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-27、文法の「なぜ」の説明（src/data/grammar-whys/ の10ファイル・部品 src/components/GrammarWhys.jsx・src/lib/grammarWhyKey.js）で（requests/2026-12-27-grammar-why-explanations.json）。
     + 2504
+    // 2026-12-27、大学入試をもとにした文法・語法の追加420問（more-pre2.js・more-2.js・more-pre1.js・more-1.js。requests/2026-12-27-university-exam-expand.json）。
+    + 9
+    // 2026-12-27、古文・漢文に、入試の問われ方をもとにした問題232問（短文解釈60・古典文法96・古典常識56・返り点20）とふりがなの読みを足した。
+    + 3142
+    // 2026-12-27、現代文の大学入試コースに5本・28問を足した分
+    + 1676
+    // 2026-12-27、大学入試の段の長文の設問60問・リスニング50問（和訳・選択肢の説明・参考の表。requests/2026-12-27-university-exam-expand.json）を足した分
+    + 1060
+    // 2026-12-27、大学入試の問題を約1.5倍にした分と、足した文法の「なぜ」の説明26件
+    + 52
   )
   assert.equal(result.issues.length, 0)
 })

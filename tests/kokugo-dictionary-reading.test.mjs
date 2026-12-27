@@ -43,8 +43,8 @@ test('読解本文：現代文・名作の日本古典と漢文・短文解釈�
   assert.equal(count('kundoku'), KANBUN_KUNDOKU_EXERCISES.length)
 })
 
-test('用例：全8,051項目を本文と照らし、出した文はどれもその語を含むか本文に結んだ id で当たり、行き先がある', () => {
-  assert.equal(usageById.size, 8051)
+test('用例：全8,136項目を本文と照らし、出した文はどれもその語を含むか本文に結んだ id で当たり、行き先がある', () => {
+  assert.equal(usageById.size, 8136)
   for (const entry of KOKUGO_DICTIONARY_ENTRIES) {
     const usage = usageById.get(entry.id)
     assert.ok(usage.items.length <= USAGE_LIMIT, entry.id)
@@ -89,21 +89,22 @@ test('用例：かなだけの短い形・1字の形では本文を探さない�
   }
 })
 
-test('用例：当たる項目の数（2026-12-12 に現代文の当たり全671か所を読み、意味のちがう6項目を除いた）', () => {
+test('用例：当たる項目の数（2026-12-12 に現代文の当たり全671か所を読み、意味のちがう6項目を除いた。2026-12-27 に足した5本の当たりも全部読み、意味のちがう8項目を除いた）', () => {
   const tally = {}
   for (const entry of KOKUGO_DICTIONARY_ENTRIES) {
     if (usageById.get(entry.id).total) tally[entry.type] = (tally[entry.type] ?? 0) + 1
   }
   assert.deepEqual(tally, {
-    abstract: 77,
+    abstract: 87,
     kanbunCulture: 1,
     kanbunGrammar: 22,
-    kanbunVocab: 38,
-    kanjiRead: 40,
-    kanjiWrite: 77,
-    kotenGrammar: 34,
-    kotenWord: 80,
-    kotowaza: 9,
+    kanbunVocab: 40,
+    kanjiRead: 47,
+    kanjiWrite: 99,
+    kotenGrammar: 68,
+    kotenWord: 143,
+    kotowaza: 12,
+    yoji: 1,
   })
   for (const id of Object.keys(USAGE_EXCLUSIONS)) assert.ok(KOKUGO_DICTIONARY_BY_ID[id], id)
   // 代表：抽象語句の「記憶」は評論「記録と記憶」に、古文単語「かばかり」は『徒然草』に、漢語「君子」は『論語』に。
@@ -148,8 +149,8 @@ test('評論のテーマ：抽象語句の全1,341語に、12のテーマのど�
   assert.equal(themeOf('余白'), 'culture')
 })
 
-test('現代文の本文：全23本に、本文を読んで書いた要旨・読むときの軸・テーマと、本文に出てくる語がある', () => {
-  assert.equal(GENDAI_PASSAGES.length, 23)
+test('現代文の本文：全28本に、本文を読んで書いた要旨・読むときの軸・テーマと、本文に出てくる語がある', () => {
+  assert.equal(GENDAI_PASSAGES.length, 28)
   assert.deepEqual(Object.keys(GENDAI_PASSAGE_SUMMARIES).sort(), GENDAI_PASSAGES.map((passage) => passage.id).sort())
   for (const passage of GENDAI_PASSAGES) {
     const entry = KOKUGO_DICTIONARY_BY_ID[`gendaiPassage:${passage.id}`]

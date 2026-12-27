@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { tokenizeKanbunText } from '../src/lib/kanbunFurigana.js'
 import { readFileSync } from 'node:fs'
 
 import {
@@ -111,7 +112,7 @@ test('漢語・漢文法・漢文常識の全項目から一意な4択と項目�
 })
 
 test('返り点ドリルはレ点・一二点・上下点・甲乙点・天地人点を実順序で扱う', () => {
-  assert.equal(KANBUN_KUNDOKU_EXERCISES.length, 40)
+  assert.equal(KANBUN_KUNDOKU_EXERCISES.length, 60)
   assert.deepEqual(
     new Set(KANBUN_KUNDOKU_EXERCISES.map((item) => item.level)),
     new Set(KANBUN_KUNDOKU_LEVELS.map((level) => level.id)),
@@ -194,4 +195,14 @@ test('復習待ちは未着手の全項目を数えず、学習履歴のある�
     }).map((item) => item.id),
     [sample[0].id],
   )
+})
+
+test('返り点ドリルの追加分のふりがなは、文の中での読みで振る', () => {
+  const ruby = (id) => tokenizeKanbunText(getKanbunKundokuExercise(id).kakikudashi)
+    .filter((part) => part.reading).map((part) => `${part.text}${part.reading}`)
+  assert.deepEqual(ruby('kk041').slice(0, 2), ['狐きつね', '虎とら'])
+  assert.ok(ruby('kk050').includes('虎とら'))
+  assert.deepEqual(ruby('kk052').filter((part) => part.startsWith('常')), ['常つね', '常つね'])
+  assert.ok(ruby('kk055').includes('子し') && ruby('kk055').includes('寧なん'))
+  assert.ok(ruby('kk060').includes('得え') && ruby('kk060').includes('教おし'))
 })

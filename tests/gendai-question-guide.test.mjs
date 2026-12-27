@@ -1,5 +1,5 @@
 // 国語（現代文）の①準備と読解の要点のページに出す、◇の付く問いの読み方（requests/2026-12-26-gendai-question-guide.json）。
-// 全23本の2画面をサーバー描画で描き、◇の台帳の3種類の全部に、図形つきの例文・見分け方・読み方がそろうかを確かめる。
+// 全28本の2画面をサーバー描画で描き、◇の台帳の3種類の全部に、図形つきの例文・見分け方・読み方がそろうかを確かめる。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { GENDAI_PASSAGES } from '../src/data/gendai/index.js'
@@ -23,8 +23,8 @@ test('説明の種類は◇の台帳の3つと同じで、例文は「か」1つ
   }
 })
 
-test('全23本の①準備と読解の要点に、◇の読み方が1回ずつ、3種類とも図形つきで出る', () => {
-  assert.equal(GENDAI_PASSAGES.length, 23)
+test('全28本の①準備と読解の要点に、◇の読み方が1回ずつ、3種類とも図形つきで出る', () => {
+  assert.equal(GENDAI_PASSAGES.length, 28)
   for (const passage of GENDAI_PASSAGES) {
     for (const [name, html] of [['準備', renderLesson(passage.id, 'prep')], ['要点', renderKeyPoints(passage.id)]]) {
       const where = `${passage.id} ${name}`

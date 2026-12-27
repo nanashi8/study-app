@@ -1,6 +1,7 @@
 // 古文を読むための古典常識。断片的な雑学ではなく、本文中の人物関係・行動・
 // 時刻・価値観を判断する手掛かりとして「暗記→文脈で使う」を一体化する。
 
+import { KOTEN_CULTURE_CONTEXT_EXAM } from './koten-culture-questions-exam.js'
 import { pickInStudyOrder, rankQuestionsForStudy } from '../lib/studyOrder.js'
 import { mixRankedForStudy, questionMixStockOf } from '../lib/studyMix.js'
 
@@ -1536,7 +1537,7 @@ function distinctCoreDistractors(item, index) {
   return values
 }
 
-// 全テーマに一問ずつある、用語と意味を結ぶ基礎問題。
+// 全テーマにある、用語と意味を結ぶ基礎問題。
 export const KOTEN_CULTURE_FOUNDATION_QUESTIONS = KOTEN_CULTURE.map((item, index) => ({
   id: `kcq_foundation_${item.id}`,
   cultureIds: [item.id],
@@ -1556,8 +1557,8 @@ export const KOTEN_CULTURE_FOUNDATION_QUESTIONS = KOTEN_CULTURE.map((item, index
   explanation: `${item.detail} ${item.examTip}`,
 }))
 
-// 全テーマに一問ずつある、短い本文・資料の状況から知識を使う文脈問題。
-export const KOTEN_CULTURE_CONTEXT_QUESTIONS = KOTEN_CULTURE.map((item, index) => ({
+// 全テーマにある、短い本文・資料の状況から知識を使う文脈問題。
+const BASE_CULTURE_CONTEXT_QUESTIONS = KOTEN_CULTURE.map((item, index) => ({
   id: `kcq_exam_${String(index + 1).padStart(3, '0')}`,
   cultureIds: [item.id],
   category: item.category,
@@ -1572,6 +1573,29 @@ export const KOTEN_CULTURE_CONTEXT_QUESTIONS = KOTEN_CULTURE.map((item, index) =
   answer: item.exam.answer,
   explanation: item.exam.explanation,
 }))
+
+// 2問目の文脈問題（koten-culture-questions-exam.js）。1問目と別の場面で、全項目に1問ずつ。
+export const KOTEN_CULTURE_CONTEXT_QUESTIONS = [
+  ...BASE_CULTURE_CONTEXT_QUESTIONS,
+  ...KOTEN_CULTURE_CONTEXT_EXAM.map((entry) => {
+    const item = KOTEN_CULTURE_BY_ID[entry.cultureId]
+    return {
+      id: entry.id,
+      cultureIds: [item.id],
+      category: item.category,
+      level: item.level,
+      format: entry.format,
+      style: 'context',
+      source: '大学入試型',
+      passage: entry.passage,
+      target: item.keyword,
+      question: entry.question,
+      choices: Object.keys(entry.choices),
+      answer: entry.answer,
+      explanation: entry.explanation,
+    }
+  }),
+]
 
 export const KOTEN_CULTURE_QUESTIONS = [
   ...KOTEN_CULTURE_CONTEXT_QUESTIONS,

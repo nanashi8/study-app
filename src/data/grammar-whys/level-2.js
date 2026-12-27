@@ -56,6 +56,21 @@ export const GRAMMAR_WHYS_2 = [
     q: 'aware の後ろは、なぜ of？',
     a: 'aware は「気づいている」という形容詞で、後ろに名詞をすぐ置けません。of（〜について）で、何に気づいているのかを示します。',
   },
+  {
+    id: '2_perfect.dead',
+    q: '「亡くなって3年」を、なぜ has died for three years と言えない？',
+    a: 'die は「死ぬ」という、すぐに終わる動作で、3年間続けることはできないからです。続いているのは「亡くなっている」という状態なので、状態を表す形容詞の dead を使って has been dead とします。',
+  },
+  {
+    id: '2_perfect.gone',
+    q: 'has gone to と has been to は、なぜ意味がちがう？',
+    a: 'go は「ここをはなれて行く」なので、has gone to は「行ってしまって、今ここにいない」です。be は「いる」なので、has been to は「そこにいたことがある」、つまり「行ったことがある」となります。',
+  },
+  {
+    id: '2_perfect.keepto',
+    q: '受け身にしても、なぜ spoken の後ろに to が残る？',
+    a: '「〜に話しかける」は、speak to の2語で1つの動詞のように働くからです。受け身にしても、このまとまりはくずせません。be laughed at（笑われる）や be looked after（世話をされる）も同じです。',
+  },
   // 2_pastperfprog
   {
     id: '2_pastperfprog.been',
@@ -549,6 +564,11 @@ export const GRAMMAR_WHYS_2 = [
     q: 'that のまとまりが主語のとき、なぜ is？',
     a: '中にいくつ語があっても、「〜ということ」という1つの事がらだからです。it と同じように、単数で受けます。',
   },
+  {
+    id: '2_nounclause.dontthink',
+    q: '「〜しないと思う」を、なぜ I don’t think 〜 と言う？',
+    a: '英語は、打ち消しをなるべく早く知らせるからです。think のような動詞では、中の文の not を前に出すのがふつうです。「思わない」という形でも、伝えたいのは「〜しないだろう」ということです。',
+  },
   // 2_formalobj
   {
     id: '2_formalobj.it',
@@ -657,6 +677,11 @@ export const GRAMMAR_WHYS_2 = [
     a: '命令は、「これから〜しなさい」と相手を向かわせることだからです。その向かう先を to で示します。「〜するな」なら、to の前に not を置きます。',
     ex: [{ en: '“Don’t give up.” → He told us not to give up.', ja: '「あきらめるな」→ 彼は私たちに、あきらめるなと言った。' }],
   },
+  {
+    id: '2_speech.truth',
+    q: 'said が過去なのに、なぜ goes は現在形のまま？',
+    a: '地球が太陽を回ることは、話した時も今も変わらず本当だからです。現在形は「今だけ」ではなく、いつでも成り立つ事実を表します。そのため、時をずらさずに伝えられます。',
+  },
   // 2_emphasis
   {
     id: '2_emphasis.do',
@@ -688,6 +713,11 @@ export const GRAMMAR_WHYS_2 = [
     id: '2_emphasis.byfar',
     q: 'by far は、なぜ「ずばぬけて」？',
     a: 'by は「〜の差で」、far は「遠く」です。「遠い差をつけて一番」となります。very は最上級の前にそのまま置けないので、by far を使います。',
+  },
+  {
+    id: '2_emphasis.even',
+    q: 'even が、なぜ比較級を強める？',
+    a: 'even は「〜でさえ」と、予想をこえることを示す語だからです。「これもおいしいのに、昨日のはそれをさらにこえていた」という気持ちで、比較級の前に置いて「さらに、いっそう」となります。',
   },
   // 2_cleft
   {
@@ -914,6 +944,11 @@ export const GRAMMAR_WHYS_2 = [
     q: 'beside と besides は、なぜ意味がちがう？',
     a: 'beside は「〜の横に」という場所の語です。besides は、「横にもう1つ足して」から「そのうえ、〜のほかに」となった語で、s が付きます。',
   },
+  {
+    id: '2_connadv.instead',
+    q: 'instead の前に、なぜ「しない」「やめた」という内容が来る？',
+    a: 'instead は「その代わりに」だからです。何かをやめたり、しなかったりして空いた所に、別のものを入れます。先に「やめた」と言うから、代わりに何をしたのかを続けられます。',
+  },
   // 2_comparison
   {
     id: '2_comparison.noother',
@@ -945,6 +980,11 @@ export const GRAMMAR_WHYS_2 = [
     id: '2_comparison.ever',
     q: '最上級の後ろに、なぜ I have ever seen が来る？',
     a: '比べる範囲を示すためです。ever は「今までのどの時でも」なので、「今までに見た、全部の中で」一番となります。movie のあとの that は省かれています。',
+  },
+  {
+    id: '2_comparison.second',
+    q: '「2番目」なのに、なぜ最上級を使う？',
+    a: '大きい順に並べて、上から2つ目を言うからです。順番を付けるもとになるのは「いちばん大きい」の largest なので、その前に second を置きます。どれのことか1つに決まるので、the も付けます。',
   },
   // 2_prep
   {
@@ -1032,5 +1072,15 @@ export const GRAMMAR_WHYS_2 = [
     id: '2_prep.about',
     q: 'be about to が、なぜ「まさに〜するところ」？',
     a: 'about は「〜のまわりに、近くに」です。「〜する、すぐそばにいる」ので、「今にも〜しようとしている」になります。',
+  },
+  {
+    id: '2_prep.mistakefor',
+    q: 'mistake A for B の for は、何？',
+    a: '「〜の代わりに、〜として」と、入れかわるものを示す for です。本当は A なのに、頭の中で B として受け取ってしまうので、「A を B とまちがえる」となります。take A for B の for も同じです。',
+  },
+  {
+    id: '2_prep.takeover',
+    q: 'take over が、なぜ「引きつぐ」？',
+    a: 'take は「取る」、over は「こちら側へ移って」という感じを足します。ほかの人が持っていた仕事や責任を、こちらへ移して受け取るので「引きつぐ」です。だれから受け取ったかは from で示します。',
   },
 ]

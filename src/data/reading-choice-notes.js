@@ -1,11 +1,14 @@
 // 長文の内容理解の答え合わせで、選択肢を1つずつ説明する文（「長文ID#設問番号」→ 選択肢 → 説明）。
 // 正解は本文のどの文とどう一致するか、誤答は本文のどこと食い違うか（書かれていないか）を、文の番号とともに書く。
 // 語彙強化長文は「節の日本語名」の第N文で数える。
+import { UNIVERSITY_READING_CHOICE_NOTES } from './reading-choice-notes-university.js'
+
 const freezeNotes = (notes) => Object.freeze(Object.fromEntries(
   Object.entries(notes).map(([id, byChoice]) => [id, Object.freeze(byChoice)]),
 ))
 
 export const READING_CHOICE_NOTES = freezeNotes({
+  ...UNIVERSITY_READING_CHOICE_NOTES,
   "p_5_lost_notebook#1": {
     "By bus.": "第2文 She goes to school by bus every morning.（毎朝バスで学校へ行く）とあるので、バスで。",
     "By train.": "電車は本文に出てこない。第2文で、リナは毎朝バスで通学すると書かれている。",

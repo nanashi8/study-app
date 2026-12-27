@@ -39,8 +39,8 @@ const EXPECTED_COUNTS = Object.freeze({
   vocab: 8929 + ADDED_HEADWORDS,
   usage: 2348,
   // 2026-12-26、入試をもとにした文法・語法の問題1,270問を足した（requests/2026-12-26-grammar-exam-questions.json）。
-  grammar: 4487 + 1270,
-  listening: 160,
+  grammar: 4487 + 1270 + 420,
+  listening: 160 + 50,
   dictation: 140,
   etymology: 340,
   reading: 42,
@@ -51,18 +51,18 @@ const EXPECTED_COUNTS = Object.freeze({
   'koten-vocab': 612,
   'koten-grammar': 130,
   'koten-culture': 56,
-  'koten-reading': 36,
+  'koten-reading': 96,
   'kanbun-vocab': 293,
   'kanbun-grammar': 131,
   'kanbun-culture': 95,
-  'kanbun-kundoku': 40,
+  'kanbun-kundoku': 60,
   // 2026-12-11、国語の語彙の漢字の書き（requests/2026-12-11-kokugo-vocab-quiz.json）。同じ日、高校の段を広げた（requests/2026-12-11-kokugo-vocab-high-expand.json）。
   'kokugo-kanji-write': 1352,
   'kokugo-kanji-read': 1383,
   'kokugo-yoji': 1181,
   'kokugo-kotowaza': 1343,
   'kokugo-abstract': 1341,
-  gendai: 23,
+  gendai: 28,
   literature: 13, // 2026-12-15、ライクロフトの私記を足した（requests/2026-12-15-ryecroft-literature.json）
   math: 274,
   'math-history': 71,
@@ -137,7 +137,7 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全33教材・45,939項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全33教材・46,494項目を一覧行へ重複も欠落もなく変換する', () => {
   // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-23、会話表現の教材（349表現）を足して33教材（requests/2026-12-23-conversation-story.json）。
   assert.equal(LEARNING_CONTENTS.length, 33)
@@ -161,7 +161,15 @@ test('全33教材・45,939項目を一覧行へ重複も欠落もなく変換す
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問を足した（requests/2026-12-25-math-exam-expand.json）。
     + 206
     // 2026-12-26、入試をもとにした文法・語法の問題1,270問を足した（requests/2026-12-26-grammar-exam-questions.json）。
-    + 1270)
+    + 1270
+    // 2026-12-27、大学入試の84単元に5問ずつ420問を足した（requests/2026-12-27-university-exam-expand.json）。
+    + 420
+    // 同じ依頼で、短文解釈60問・返り点ドリル20題を足した。
+    + 80
+    // 同じ依頼で、現代文の大学入試コースに本文5本（28問）を足した。
+    + 5
+    // 同じ依頼で、大学入試の段のリスニング50問を足した。
+    + 50)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),

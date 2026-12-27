@@ -31,7 +31,9 @@ export const KOTEN_INTERPRETATION_FOCUS = {
   culture: { label: '常識中心', emoji: '🏯', color: '#9333ea' },
 }
 
-export const KOTEN_INTERPRETATIONS = [
+import { KOTEN_INTERPRETATION_EXAM } from './koten-interpretations-exam.js'
+
+const BASE_INTERPRETATIONS = [
   {
     id: 'ki001',
     level: 'basic',
@@ -897,6 +899,9 @@ export const KOTEN_INTERPRETATIONS = [
     },
   },
 ]
+
+// 作品の一節に4問ずつの、入試の読解（koten-interpretations-exam.js）を後ろに足す。
+export const KOTEN_INTERPRETATIONS = [...BASE_INTERPRETATIONS, ...KOTEN_INTERPRETATION_EXAM]
 
 export const KOTEN_INTERPRETATION_BY_ID = Object.fromEntries(
   KOTEN_INTERPRETATIONS.map((item) => [item.id, item]),

@@ -54,13 +54,13 @@ test('茨城県立入試型：小説2・論説文2の4本。1本1,500字以上�
   }
 })
 
-test('共通テスト型：論理的な文章2（複数の文章）・文学的な文章2・実用的な文章2（図表）の6本。2,500字以上、5問以上、すべて選択肢5つ', () => {
+test('共通テスト型：論理的な文章3（複数の文章）・文学的な文章3・実用的な文章3（図表）の9本。2,500字以上、5問以上、すべて選択肢5つ', () => {
   const passages = gendaiPassagesForTrack('common')
-  assert.equal(passages.length, 6)
+  assert.equal(passages.length, 9)
   const kinds = passages.map((passage) => passage.kind)
-  assert.equal(kinds.filter((kind) => kind === 'criticism').length, 2)
-  assert.equal(kinds.filter((kind) => kind === 'novel' || kind === 'essay').length, 2)
-  assert.equal(kinds.filter((kind) => kind === 'practical').length, 2)
+  assert.equal(kinds.filter((kind) => kind === 'criticism').length, 3)
+  assert.equal(kinds.filter((kind) => kind === 'novel' || kind === 'essay').length, 3)
+  assert.equal(kinds.filter((kind) => kind === 'practical').length, 3)
   for (const passage of passages) {
     const chars = passage.kind === 'practical' ? gendaiTotalCharCount(passage) : gendaiCharCount(passage)
     assert.ok(chars >= 2500, `${passage.id}：${chars}字`)
@@ -77,9 +77,9 @@ test('共通テスト型：論理的な文章2（複数の文章）・文学的�
   }
 })
 
-test('難関私大型：評論3本。3,500字以上、6問以上、選択肢5つ、抜き出しと内容合致をふくむ', () => {
+test('難関私大型：評論5本。3,500字以上、6問以上、選択肢5つ、抜き出しと内容合致をふくむ', () => {
   const passages = gendaiPassagesForTrack('private')
-  assert.equal(passages.length, 3)
+  assert.equal(passages.length, 5)
   for (const passage of passages) {
     assert.equal(passage.kind, 'criticism', passage.id)
     assert.ok(gendaiCharCount(passage) >= 3500, `${passage.id}：${gendaiCharCount(passage)}字`)

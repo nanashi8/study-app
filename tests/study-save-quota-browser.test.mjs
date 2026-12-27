@@ -126,7 +126,7 @@ const FILL_LOCAL_STORAGE = () => {
   return used
 }
 
-test('全教材45,939項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
+test('全教材46,494項目を暗記とテストで学んだ最大の記録（localStorage の上限を超える）を保存し、読み直しても同じ記録が戻る', async () => {
   const { state, itemCount, counts } = buildFullLearningState()
   assert.equal(LEARNING_CONTENTS.length, 33)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
@@ -161,7 +161,11 @@ test('全教材45,939項目を暗記とテストで学んだ最大の記録（lo
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問を足した（requests/2026-12-25-math-exam-expand.json）。
     + 206
     // 2026-12-26、入試をもとにした文法・語法の問題で +1,270（requests/2026-12-26-grammar-exam-questions.json）。
-    + 1270)
+    + 1270
+    // 2026-12-27、大学入試の84単元に5問ずつ420問を足した（requests/2026-12-27-university-exam-expand.json）。
+    + 420
+    // 同じ依頼で、短文解釈60問・返り点20題・現代文の本文5本・リスニング50問を足した。
+    + 80 + 5 + 50)
   const text = JSON.stringify({ state, version: 11 })
 
   const { context, page, errors } = await openPhone()

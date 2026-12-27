@@ -1,5 +1,5 @@
 // 現代文の画面をサーバー描画で全件描くための道具（requests/2026-12-18-gendai-reading-structure.json）。
-// ブラウザを開かずに、全23本×4段・読解の要点・一覧を描いて中身を確かめる（画面の崩れは代表だけをブラウザで見る。スキル screen-test）。
+// ブラウザを開かずに、全28本×4段・読解の要点・一覧を描いて中身を確かめる（画面の崩れは代表だけをブラウザで見る。スキル screen-test）。
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'

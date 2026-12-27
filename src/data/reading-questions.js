@@ -5,6 +5,7 @@ import { EXPANDED_READING_QUESTIONS } from './reading-expansion-questions.js'
 import { CURRENT_AFFAIRS_READING_QUESTIONS } from './reading-current-affairs-questions.js'
 import { FIELD_READING_QUESTIONS } from './reading-fields-questions.js'
 import { EXTENDED_READING_QUESTIONS } from './reading-extended-questions.js'
+import { UNIVERSITY_READING_QUESTIONS } from './reading-questions-university.js'
 import { enrichReadingQuestionWithJapanese } from './reading-question-translations.js'
 
 const RAW_READING_QUESTIONS = {
@@ -445,7 +446,8 @@ const RAW_READING_QUESTIONS = {
 export const READING_QUESTIONS = Object.freeze(Object.fromEntries(
   Object.entries(RAW_READING_QUESTIONS).map(([passageId, questions]) => [
     passageId,
-    Object.freeze(questions.map((question, questionIndex) =>
+    // 大学入試の段（準2級〜1級）は、入試の問われ方をもとに足した設問が後ろに続く（2026-12-27）。
+    Object.freeze([...questions, ...(UNIVERSITY_READING_QUESTIONS[passageId] ?? [])].map((question, questionIndex) =>
       enrichReadingQuestionWithJapanese(passageId, question, questionIndex))),
   ]),
 ))
@@ -454,11 +456,11 @@ export const READING_QUESTION_COUNTS = Object.freeze({
   5: 3,
   4: 5,
   3: 5,
-  pre2: 4,
-  pre2plus: 5,
-  2: 5,
-  pre1: 4,
-  1: 4,
+  pre2: 6,
+  pre2plus: 7,
+  2: 7,
+  pre1: 7,
+  1: 7,
 })
 
 const choiceSeed = (text) => {

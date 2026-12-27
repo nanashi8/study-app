@@ -84,7 +84,8 @@ test('根拠の台帳に名前がある問題・場面・語は全部、〔参�
   assert.deepEqual(Object.keys(WRITING_ORDER_REFERENCES), ['guide', 'free'])
   assert.deepEqual([maps.subjects, maps.mathCalc, maps.mathExam, maps.kokugo, maps.conversation, maps.writing].map((map) => map.size), [4409, 420, 206, 1120, 22, 21])
   const named = GENDAI_PASSAGES.filter((passage) => GENDAI_TRACKS[passage.track].reference)
-  assert.deepEqual(Object.entries(Object.groupBy(named, (passage) => GENDAI_TRACKS[passage.track].reference)).map(([name, list]) => [name, list.length]), [['茨城県', 4], ['共通テスト', 6]])
+  // 共通テスト型は 2026-12-27 に3本足して9本（requests/2026-12-27-university-exam-expand.json）
+  assert.deepEqual(Object.entries(Object.groupBy(named, (passage) => GENDAI_TRACKS[passage.track].reference)).map(([name, list]) => [name, list.length]), [['茨城県', 4], ['共通テスト', 9]])
 
   // 名前は都道府県・◯◯大・◯◯高・試験の名前だけ。年度や大問は出さない。
   const names = new Set([...Object.values(maps)].flatMap((map) => [...map.values()]).flatMap((name) => name.split('・')))
@@ -105,6 +106,10 @@ test('参考にした入試のある教材の画面は、どれも〔参考：�
     'src/components/WritingExamLayered.jsx': '<ExamReference name={WRITING_THEME_REFERENCES[exerciseId]}',
     'src/screens/WritingExam.jsx': '<ExamReference name={WRITING_ORDER_REFERENCES[mode]}',
     'src/screens/GrammarQuiz.jsx': '<ExamReference name={GRAMMAR_EXAM_REFERENCES[item.examRef]}',
+    'src/components/ReadingComprehensionCheck.jsx': '<ExamReference name={REFERENCES.get(',
+    'src/screens/ListeningQuiz.jsx': '<ExamReference name={REFERENCES.get(item.id)}',
+    'src/screens/KotenGrammarQuiz.jsx': '<ExamReference name=',
+    'src/screens/KotenInterpretationQuiz.jsx': '<ExamReference name=',
     'src/screens/GendaiLesson.jsx': '<ExamReference name={GENDAI_TRACKS[passage.track].reference}',
   }
   for (const [file, use] of Object.entries(uses)) assert.ok(read(file).includes(use), file)

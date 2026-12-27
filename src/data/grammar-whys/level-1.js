@@ -44,6 +44,11 @@ export const GRAMMAR_WHYS_1 = [
     q: 'It will be two years since の文は、なぜ since の後ろが過去形？',
     a: 'since の後ろは、数え始めの1点だからです。「来た」のは過去のある時なので過去形、そこから数えて2年になるのは来月なので will be です。',
   },
+  {
+    id: '1_tense.goingto',
+    q: 'was going to だけで、なぜ「しなかった」と伝わる？',
+    a: '「その時は、これからするつもりだった」と、過去の予定だけを言っているからです。本当にしたのなら I called you. と言えばすみます。予定の形で止め、but で事情を続けるので、しなかったと分かります。',
+  },
   // 1_hedging
   {
     id: '1_hedging.maywell',
@@ -185,6 +190,16 @@ export const GRAMMAR_WHYS_1 = [
     q: 'none other than が、なぜ「ほかでもない」？',
     a: '「ケンより別の人は、だれもいない」と言っているからです。ほかの人を全部打ち消して、「まさにケンその人だ」と強めます。',
   },
+  {
+    id: '1_emphasis.nothingshort',
+    q: 'nothing short of が、なぜ「まさに〜だ」？',
+    a: 'short of は「〜に足りない」です。「奇跡に足りないところは、何もない」と言っているので、奇跡と呼べる所まで十分に届いている、つまり「まさに奇跡だ」と強めることになります。',
+  },
+  {
+    id: '1_emphasis.alldid',
+    q: 'All he did was の後ろに、なぜ動詞の原形が来る？',
+    a: 'All he did は「彼がしたことの全部」で、その中身を was の後ろに置くからです。「した」は did がもう表しているので、後ろは動作の名前だけを原形で言えます。to を付けて to complain としてもかまいません。',
+  },
   // 1_relapp
   {
     id: '1_relapp.extent',
@@ -227,6 +242,11 @@ export const GRAMMAR_WHYS_1 = [
     q: 'the only one of the students who の動詞は、なぜ単数？',
     a: '「話すのは1人だけ」と言っているので、who が受けるのは students ではなく one だからです。the only がなければ、「〜する学生たちのうちの1人」となり、複数で受けます。',
   },
+  {
+    id: '1_relapp.whichcase',
+    q: 'in which case は、なぜ which のすぐ後ろに名詞が来る？',
+    a: 'この which が「その」と、case を説明しているからです。in that case（その場合には）の that を which に変えると、前の文につなぐ働きが加わって、「そして、その場合には」となります。',
+  },
   // 1_comparison
   {
     id: '1_comparison.because',
@@ -263,6 +283,11 @@ export const GRAMMAR_WHYS_1 = [
     id: '1_comparison.sooner',
     q: 'sooner は「より早く」なのに、なぜ「むしろ」？',
     a: '「タクシーに乗るより、歩くほうを先に選ぶ」と考えるからです。早く手をのばすほうが、好きなほうです。would の後ろなので、比べる2つは原形にします。',
+  },
+  {
+    id: '1_comparison.looks',
+    q: 'harder than it looks は、なぜ looks で終わってよい？',
+    a: 'looks の後ろの「難しく」は、前の harder でもう分かるからです。比べているのは、本当の難しさと、見かけの難しさです。くり返しになる語は、than の後ろでは言いません。',
   },
   // 1_agreement
   {
@@ -476,5 +501,10 @@ export const GRAMMAR_WHYS_1 = [
     id: '1_usage.being',
     q: 'used to being teased は、なぜこんなに重なる？',
     a: '1つずつ役目があるからです。be used to（〜に慣れている）の to は前置詞なので、後ろは ing 形です。からかわれる側なので、受け身の「be＋過去分詞」の be を being にしています。',
+  },
+  {
+    id: '1_usage.manage',
+    q: 'I can manage. は、なぜ「何を」を言わなくてよい？',
+    a: 'manage は「何とかうまくやる」という意味で、何をやるのかは、その場の話から分かるからです。かばんの話をしていれば「自分で何とか運べます」と伝わります。することを言うときは manage to＋原形です。',
   },
 ]

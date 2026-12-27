@@ -1,6 +1,6 @@
 // 現代文の②本文の論理の印（対比・言い換え・具体と抽象・因果・心情の根拠）（requests/2026-12-18-gendai-reading-structure.json）。
-// 確認への答え「本文の図と段落の構造図の両方」。全23本の全文を人が読んで決めた台帳 src/data/gendai/logic-figures.js を、
-// 全254段落・全990文について確かめる：語句は本文にそのままある・重ならない・空欄の答えにかからない・印のない段落には理由がある。
+// 確認への答え「本文の図と段落の構造図の両方」。全28本の全文を人が読んで決めた台帳 src/data/gendai/logic-figures.js を、
+// 全321段落・全1419文について確かめる：語句は本文にそのままある・重ならない・空欄の答えにかからない・印のない段落には理由がある。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { GENDAI_PASSAGES, gendaiParagraphs } from '../src/data/gendai/index.js'
@@ -11,7 +11,7 @@ import { count, renderLesson, startGendaiSsr, stopGendaiSsr } from './gendai-ssr
 before(startGendaiSsr)
 after(stopGendaiSsr)
 
-test('台帳は全23本にあり、全254段落・全990文が、印か理由のどちらかで読まれている', () => {
+test('台帳は全28本にあり、全321段落・全1419文が、印か理由のどちらかで読まれている', () => {
   assert.deepEqual(Object.keys(GENDAI_LOGIC_FIGURES).sort(), GENDAI_PASSAGES.map((passage) => passage.id).sort())
   let paragraphs = 0
   let sentences = 0
@@ -39,9 +39,9 @@ test('台帳は全23本にあり、全254段落・全990文が、印か理由の
     for (const block of logic.blocks) assert.ok(GENDAI_BLOCK_ROLES[block.role], `${passage.id}: 役割 ${block.role}`)
     for (const link of logic.links) assert.ok(GENDAI_LOGIC_KINDS[link.kind], `${passage.id}: 印 ${link.kind}`)
   }
-  assert.equal(paragraphs, 254)
-  assert.equal(sentences, 990)
-  assert.equal(marked + plain, 254)
+  assert.equal(paragraphs, 321)
+  assert.equal(sentences, 1419)
+  assert.equal(marked + plain, 321)
   assert.ok(marked >= 230, `印のある段落 ${marked}`)
   assert.ok(links >= 300, `印の組 ${links}`)
 })
@@ -60,7 +60,7 @@ test('対比は A と B の両方、具体と抽象・因果は両端、言い�
   }
 })
 
-test('③構造の本文に、台帳の全語句の下線と、語句ごとに1つの札を描く（全23本）', () => {
+test('③構造の本文に、台帳の全語句の下線と、語句ごとに1つの札を描く（全28本）', () => {
   let ranges = 0
   for (const passage of GENDAI_PASSAGES) {
     const logic = gendaiLogicFor(passage)
@@ -80,7 +80,7 @@ test('③構造の本文に、台帳の全語句の下線と、語句ごとに1�
 
 // 利用者「記号の幅は最大4文字を目安にしなさい。」（requests/2026-12-18-gendai-badge-max-4.json）。
 // 1つの語句に付く札（印と組の番号）を合わせて4文字以内。同じ語句に印が3つ重なると超えるので、台帳で2つまでにする。
-test('③構造の本文の札は、1つの語句に付く札を合わせて4文字以内（全23本・全部の札）', () => {
+test('③構造の本文の札は、1つの語句に付く札を合わせて4文字以内（全28本・全部の札）', () => {
   let groups = 0
   const over = []
   for (const passage of GENDAI_PASSAGES) {

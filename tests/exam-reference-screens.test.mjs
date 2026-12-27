@@ -9,6 +9,7 @@ import { createServer } from 'vite'
 import { chromium } from 'playwright'
 import { startTalk } from '../src/lib/conversationStory.js'
 import { SUBJECT_REFERENCE_RANGES } from '../src/data/exam-references/subjects.js'
+import { COMPREHENSION_REFERENCE_RANGES } from '../src/data/exam-references/comprehension.js'
 import { expandReferenceRanges } from '../src/lib/examReferences.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -97,6 +98,30 @@ test('英作文のテーマ別・文法別と会話表現に出る', async () =>
   }, story)
   await page.waitForSelector('[data-conversation-title]', { timeout: 12_000 })
   await shown('同志社大', '会話表現')
+})
+
+test('英語の長文の設問とリスニングは、答えたあとの解説の下に出る', async () => {
+  // 参考の名前は記録から引く。大学入試の段に足した設問（6問目）と、足したリスニング（21番から）の最初の問題を開く。
+  const passageId = 'p_pre2_pond_comeback'
+  const readingName = expandReferenceRanges(COMPREHENSION_REFERENCE_RANGES, '#').get(`${passageId}#06`)
+  assert.ok(readingName, '長文の参考')
+  await open('reader', { passageId, readingView: 'check' }, `[data-reading-check-under-passage="${passageId}"]`)
+  assert.equal(await page.locator('[data-exam-reference]').count(), 0, '長文：答える前は出さない')
+  const question = page.locator(`[data-reading-check-under-passage="${passageId}"] [data-reading-question-type]`).nth(5)
+  await question.locator('button').first().click()
+  await question.locator('[data-reading-question-graded]').waitFor({ timeout: 10_000 })
+  await shown(readingName, '長文')
+
+  // リスニングは、もとからの問題（1番）には出ず、足した問題（25番）に出る。
+  const names = expandReferenceRanges(COMPREHENSION_REFERENCE_RANGES, '_')
+  for (const id of ['listen_2_01', 'listen_2_25']) {
+    await open('listeningQuiz', { source: { type: 'listeningList', ids: [id] }, size: 0 }, `[aria-controls="listening-transcript-${id}"]`)
+    assert.equal(await page.locator('[data-exam-reference]').count(), 0, `${id}：答える前は出さない`)
+    await page.getByRole('button', { name: /わからない/u }).click()
+    await page.locator('[data-listening-explanation]').waitFor({ timeout: 10_000 })
+    if (id === 'listen_2_25') await shown(names.get(id), id)
+    else assert.equal(await page.locator('[data-exam-reference]').count(), 0, `${id}：記録がないのに出る`)
+  }
 })
 
 test('国語の語彙は答えの面と答え合わせに、現代文は題の下に出る', async () => {

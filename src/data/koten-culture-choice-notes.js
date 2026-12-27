@@ -2,6 +2,8 @@
 // 正解には本文のどこからそう言えるかを、ほかの選択肢にはその内容がこの本文と合わない理由を書く。
 // 教材は4択のまま全選択肢に書き、出題時に3択へ絞っても説明が欠けないようにする。
 
+import { KOTEN_CULTURE_EXAM_NOTES } from './koten-culture-questions-exam.js'
+
 export const KOTEN_CULTURE_CHOICE_NOTES = Object.freeze({
   kcq_exam_001: {
     '天皇のいる宮中から呼び出しがあったから': '「内裏」は天皇の住まいを中心とする宮中。そこからの「召し」（呼び出し）を聞いて急いで参上した。',
@@ -339,4 +341,6 @@ export const KOTEN_CULTURE_CHOICE_NOTES = Object.freeze({
     '十二支の方角を北から並べている': '方角ではなく、季節と時間帯を組み合わせている。',
     '后妃の身分を高い順に並べている': '並んでいるのは四季と時刻で、后妃の身分にはふれていない。',
   },
+  // 2問目の説明は、問題と同じ所に書いてある。
+  ...KOTEN_CULTURE_EXAM_NOTES,
 })

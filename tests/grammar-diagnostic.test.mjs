@@ -362,7 +362,7 @@ for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
       }
       assert.equal(byUnit.size, EXPECTED_UNITS[scope.id])
       for (const [key, ids] of byUnit) assert.ok(ids.size >= 8, `${key} の${slot}が30回で${ids.size}通りしかない`)
-      // 続けて2回始め直したときに同じ問題になる単元は、平均で1割ほど（入試をもとにした問題が単元に10問あり、そこから選ぶ）。
+      // 続けて2回始め直したときに同じ問題になる単元は、平均で1割ほど（入試をもとにした問題が単元に10問か15問あり、そこから選ぶ）。
       let same = 0
       for (let index = 1; index < runs.length; index += 1) {
         const before = new Set(runs[index - 1][slot])
@@ -376,11 +376,13 @@ for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
 
 // 入試をもとにした問題を先に出す（requests/2026-12-27-grammar-exam-track-mix.json）。前は選択問題の中から同じ重みで選び、約8%しか出なかった。
 for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
-  test(`${scope.label}：全${EXPECTED_UNITS[scope.id]}単元の1問目も2問目も、単元の10問を出し切るまで入試をもとにした問題だけを出す`, () => {
+  test(`${scope.label}：全${EXPECTED_UNITS[scope.id]}単元の1問目も2問目も、単元の入試の問題（高校入試10問・大学入試15問）を出し切るまで入試をもとにした問題だけを出す`, () => {
     let record = null
     const types = new Set()
-    // 全部まちがえる受け方で1回に2問ずつ。5回で各単元の10問を出し切り、6回目からほかの問題を出す。
-    for (let attempt = 0; attempt < 6; attempt += 1) {
+    // 全部まちがえる受け方で1回に2問ずつ。高校入試の単元は5回で10問、大学入試の単元は8回目の1問目で15問を出し切り、そのあとはほかの問題を出す。
+    // 2026-12-27、大学入試の単元に5問ずつ足して15問になった（requests/2026-12-27-university-exam-expand.json）。
+    const askedInUnit = new Map()
+    for (let attempt = 0; attempt < 9; attempt += 1) {
       record = startGrammarDiagnostic(record, scope.id, attempt, (attempt + 1) * 7919)
       let asked = 0
       for (let guard = 0; guard < 40; guard += 1) {
@@ -388,8 +390,12 @@ for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
         if (!ids.length) break
         for (const id of ids) {
           const item = getGrammar(id)
-          assert.equal(item.formatSource === 'grammar-exam', attempt < 5, `第${attempt + 1}回 ${id}`)
-          if (attempt < 5) {
+          const unitKey = `${item.level}|${item.topic}`
+          const nth = askedInUnit.get(unitKey) ?? 0
+          askedInUnit.set(unitKey, nth + 1)
+          const fromExam = nth < (['5', '4', '3'].includes(item.level) ? 10 : 15)
+          assert.equal(item.formatSource === 'grammar-exam', fromExam, `第${attempt + 1}回 ${id}`)
+          if (fromExam) {
             types.add(item.questionType)
             assert.equal(item.examTrack, ['5', '4', '3'].includes(item.level) ? 'high' : 'university', id)
             if (scope.id === 'high') assert.equal(GRAMMAR_EXAM_REFS[item.examRef], 'high', id)
