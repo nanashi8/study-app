@@ -7,6 +7,7 @@ import { startSafeAreaSync } from './lib/safeArea.js'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
 import { StoreReady } from './components/StoreReady.jsx'
 import { isChunkLoadError, reloadFresh } from './lib/appRecovery.js'
+import { startSessionResume } from './lib/sessionResume.js'
 import { startUpdateWatch } from './lib/appUpdate.js'
 import { loadDeferredData } from './lib/deferredData.js'
 import { warmCatalog } from './lib/catalogWarmup.js'
@@ -20,6 +21,13 @@ startSafeAreaSync()
 window.addEventListener('unhandledrejection', (event) => {
   if (isChunkLoadError(event.reason)) reloadFresh()
 })
+
+// 更新などで読み込み直したときは、離れる瞬間に開いていた画面の途中へ戻す（lib/sessionResume.js）。
+try {
+  startSessionResume({ store: useStore })
+} catch {
+  // 一時保存を使えない端末では、トップから始める。
+}
 
 // 新しい版が公開されていないかを自分から確かめ、入口・各アプリのホームにいるときに読み込み直す
 // （ほかの教科を開かなくても最新の状態になる。lib/appUpdate.js）。

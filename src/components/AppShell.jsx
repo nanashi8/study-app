@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { useStore } from '../store/useStore.js'
 import { appHomeForScreen, isAppHomeScreen, upperHomeForScreen } from '../lib/appHome.js'
 import { applyRequestedScreenPlace, noteScreenTap } from '../lib/screenScroll.js'
+import { resumedScreenPlace, settleResumedPlace } from '../lib/sessionResume.js'
 import {
   LIST_VIEW,
   catalogScreenKey,
@@ -10,6 +11,7 @@ import {
   noteCatalogScroll,
   requestCatalogScroll,
   requestedCatalogScroll,
+  requestScrollPlace,
 } from '../lib/catalogMemory.js'
 import { IconButton, cx } from './ui.jsx'
 import { ChevronLeft, Menu, SpeakerMuted, SpeakerWave } from './Icons.jsx'
@@ -56,14 +58,22 @@ export function AppShell({ children, showGlobalMenu = true }) {
   // 利用者が指で動かしたら、そこでやめる。
   useLayoutEffect(() => {
     const scrollArea = scrollAreaRef.current
+    // 更新などで読み込み直した画面は、離れたときの位置へ置く。
+    const resumedPlace = resumedScreenPlace(stack)
+    if (resumedPlace) requestScrollPlace(resumedPlace)
     if (!scrollArea || requestedCatalogScroll() === null) return undefined
     let frame = 0
     let started = Date.now()
     const stop = () => {
       cancelAnimationFrame(frame)
-      clearCatalogScrollRequest()
-      scrollArea.removeEventListener('touchstart', stop)
-      scrollArea.removeEventListener('wheel', stop)
+      // 読み込み直した位置へ置いている途中で一覧を開いたら、その一覧の頼みは消さない。
+      if (!resumedPlace || requestedCatalogScroll() === resumedPlace) clearCatalogScrollRequest()
+      scrollArea.removeEventListener('touchstart', finish)
+      scrollArea.removeEventListener('wheel', finish)
+    }
+    const finish = () => {
+      settleResumedPlace()
+      stop()
     }
     // 届いたあとも、上の欄（画面下部の枠へ移る件数の行など）が遅れて描かれて位置がずれることがあるので、
     // 0.4秒続けて届いたままになるまで置き直す。中で動く欄（data-return-scroll）も同じように置く。
@@ -77,7 +87,7 @@ export function AppShell({ children, showGlobalMenu = true }) {
     ]
     const place = () => {
       const requested = requestedCatalogScroll()
-      if (requested === null) return stop()
+      if (requested === null) return finish()
       let reached = true
       for (const [element, top] of targets(requested)) {
         if (!element) {
@@ -96,11 +106,11 @@ export function AppShell({ children, showGlobalMenu = true }) {
       }
       if (reached) reachedAt ||= now
       else reachedAt = 0
-      if ((reachedAt && now - reachedAt > 400) || now - started > 2500) return stop()
+      if ((reachedAt && now - reachedAt > 400) || now - started > 2500) return finish()
       frame = requestAnimationFrame(place)
     }
-    scrollArea.addEventListener('touchstart', stop, { passive: true })
-    scrollArea.addEventListener('wheel', stop, { passive: true })
+    scrollArea.addEventListener('touchstart', finish, { passive: true })
+    scrollArea.addEventListener('wheel', finish, { passive: true })
     place()
     return stop
   }, [stack, catalogKey, listView])

@@ -7,7 +7,7 @@ import { test } from 'node:test'
 import { APP_HOMES } from '../src/lib/appHome.js'
 import {
   APP_VERSION, CHECK_EVERY_MS, CHECK_MIN_GAP_MS, createUpdateWatch, fetchPublishedVersion, isSafeScreen, RETRY_SAME_VERSION_MS,
-  SAFE_SCREENS, startUpdateWatch, takeResumeScreen, VERSION_FILE,
+  SAFE_SCREENS, startUpdateWatch, VERSION_FILE,
 } from '../src/lib/appUpdate.js'
 
 const memoryStorage = () => {
@@ -49,8 +49,8 @@ test('区切りのよい画面は、入口と全アプリのホームだけ。�
   for (const screen of ['vocabStudy', 'vocabQuiz', 'reader', 'mathSolve', 'socialPractice', 'sessionResult']) assert.ok(others.includes(screen), screen)
 })
 
-test('英語を学習している途中に新しい版が出たら：その場では読み込み直さず、英語のホームへ戻ったときに読み込み直して同じホームへ戻る', async () => {
-  const { watch, state, storage } = makeWatch({ screen: 'vocabStudy' })
+test('英語を学習している途中に新しい版が出たら：その場では読み込み直さず、英語のホームへ戻ったときに読み込み直す', async () => {
+  const { watch, state } = makeWatch({ screen: 'vocabStudy' })
   assert.equal(await watch.check({ force: true }), false)
   assert.equal(watch.pending(), true, 'ほかの教科を開かなくても、新しい版に気づく')
   assert.equal(state.reloads, 0, '学習の途中で読み込み直した')
@@ -59,8 +59,6 @@ test('英語を学習している途中に新しい版が出たら：その場�
   assert.equal(await watch.applyIfSafe(), true)
   assert.equal(state.reloads, 1)
   assert.equal(state.settled, 1, '学習の記録の書き込みを待たずに読み込み直した')
-  assert.equal(takeResumeScreen(storage), 'home')
-  assert.equal(takeResumeScreen(storage), null, '戻る先の控えは1回で消える')
 })
 
 test('ホームにいるときに新しい版が出たら、確かめたその場で読み込み直す。同じ版なら何もしない', async () => {
@@ -145,7 +143,7 @@ test('公開されている版の読み方：読めないとき（通信の失�
 
 function fakeEnv(screen = 'vocabStudy') {
   const listeners = { document: {}, window: {} }
-  const state = { screen, subscribers: [], replaced: [], homes: [], interval: null }
+  const state = { screen, subscribers: [], replaced: [], interval: null }
   const env = {
     document: {
       visibilityState: 'visible',
@@ -160,7 +158,7 @@ function fakeEnv(screen = 'vocabStudy') {
     clearInterval: () => { state.interval = null },
   }
   const store = {
-    getState: () => ({ screen: state.screen, goHomeScreen: (next) => { state.homes.push(next); state.screen = next } }),
+    getState: () => ({ screen: state.screen }),
     subscribe: (fn) => { state.subscribers.push(fn); return () => { state.subscribers = [] } },
     persist: { getOptions: () => ({ storage: { settled: async () => {} } }) },
   }
@@ -211,7 +209,7 @@ test('確かめるきっかけは4つ：起動したとき・アプリに戻っ�
   assert.deepEqual([Object.keys(listeners.document), Object.keys(listeners.window), state.interval], [[], [], null], '止めたあとに合図が残った')
 })
 
-test('アプリにつなぐと：学習の途中で見つけた新しい版は、ホームへ来たときに読み込み直し、読み込み直したあとは同じホームを開く', async () => {
+test('アプリにつなぐと：学習の途中で見つけた新しい版は、ホームへ来たときに読み込み直す', async () => {
   const { env, store, state, go } = fakeEnv('vocabStudy')
   startUpdateWatch({ store, env, current: 'v1', fetchVersion: async () => 'v2' })
   await tick()
@@ -223,12 +221,12 @@ test('アプリにつなぐと：学習の途中で見つけた新しい版は�
   await tick()
   assert.equal(state.replaced.length, 1)
   assert.match(state.replaced[0], /^\/study-app\/\?r=\d+$/)
-  // 読み込み直したあとのページ（同じ sessionStorage）は、英語のホームから始まる。
-  const next = fakeEnv('portal')
+  // 読み込み直したあとのページ（同じ sessionStorage）は、同じ版なら何もしない。戻る先は lib/sessionResume.js が決める
+  // （tests/resume-after-update.test.mjs）。
+  const next = fakeEnv('home')
   next.env.sessionStorage = env.sessionStorage
   startUpdateWatch({ store: next.store, env: next.env, current: 'v2', fetchVersion: async () => 'v2' })
   await tick()
-  assert.deepEqual(next.state.homes, ['home'])
   assert.deepEqual(next.state.replaced, [])
 })
 

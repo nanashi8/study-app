@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSessionRef } from '../lib/useSessionResume.js'
 import { ringIndexAfter, ringPosition, ringRemaining } from '../lib/studyRing.js'
 import { studyAnswerGroups } from '../lib/studyAnswerList.js'
 import { Bookmark, BookmarkFilled, Cards } from './Icons.jsx'
@@ -162,7 +163,7 @@ export function StudyAnswerReselect({
  * 選び直した項目は最後の答えで分け（studyAnswerGroups）、数え直しでは消さず、やり直すときだけ reset する。
  */
 export function useStudyAnswerLog() {
-  const log = useRef([])
+  const log = useSessionRef('answerLog', [])
   return useMemo(() => ({
     record: (item, remembered) => {
       if (item?.id == null) return

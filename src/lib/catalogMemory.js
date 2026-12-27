@@ -82,7 +82,12 @@ export function loadCatalogMemory(nextStorage = createAppStorage()) {
       // 読み戻す前にこの起動で保存した見え方は、読み戻したものより新しいので上書きしない。
       const savedEntries = isRecord(saved?.entries) ? saved.entries : {}
       const savedOrder = Array.isArray(saved?.order) ? saved.order.filter((key) => typeof key === 'string' && isRecord(savedEntries[key])) : []
-      entries = { ...savedEntries, ...entries }
+      // 起動してすぐ前の画面へ戻したとき（lib/sessionResume.js）は、しぼり込みなど（params）だけが先に書かれている。
+      // 同じ一覧の残り（中断した場所・隠した行）は、読み戻したものを使う。
+      const newer = Object.entries(entries).map(([key, value]) => [
+        key, isRecord(value) && isRecord(savedEntries[key]) ? { ...savedEntries[key], ...value } : value,
+      ])
+      entries = { ...savedEntries, ...Object.fromEntries(newer) }
       order = [...savedOrder.filter((key) => !order.includes(key)), ...order].slice(-CATALOG_MEMORY_LIMIT)
       entries = Object.fromEntries(order.map((key) => [key, entries[key]]))
       loaded = true
@@ -233,6 +238,11 @@ export function noteCatalogScroll(screen, params, place) {
 export function requestCatalogScroll(screen, params) {
   requestedTop = recallCatalogScroll(screen, params)
   return requestedTop
+}
+
+/** 決まった位置（読み込み直す前の位置）へ置くよう頼む。置き直している間は、一覧の中断した場所を上書きしない。 */
+export function requestScrollPlace(place) {
+  requestedTop = place
 }
 
 export const requestedCatalogScroll = () => requestedTop

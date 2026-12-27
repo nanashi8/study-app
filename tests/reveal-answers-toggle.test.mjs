@@ -40,8 +40,8 @@ test('カード画面に答えを開いたままにする切り替えがある',
     assert.match(
       source,
       path.endsWith('VocabStudy.jsx')
-        ? /useState\(restore\?\.flipped \?\? revealAll\)/
-        : /useState\(revealAll\)/,
+        ? /useSessionState\('flipped', restore\?\.flipped \?\? revealAll\)/
+        : /useSessionState\('\w+', revealAll\)/,
       `${path} が最初から開いた状態で始まらない`,
     )
   }

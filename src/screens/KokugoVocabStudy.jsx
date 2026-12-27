@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { useRecordsAtStart, useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import {
@@ -72,14 +73,15 @@ export function KokugoVocabStudyScreen() {
   const revealAll = settings.revealAnswers
 
   const [poolSize] = useState(() => buildDeck(params.ids, 0, params.preserveOrder).length)
+  useSessionItems(getKokugoVocab)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildDeck(params.ids, params.size ?? sessionSize, params.preserveOrder))
-  const [index, setIndex] = useState(0)
-  const [flipped, setFlipped] = useState(revealAll)
+  const [deck, setDeck] = useSessionState('deck', () => buildDeck(params.ids, params.size ?? sessionSize, params.preserveOrder))
+  const [index, setIndex] = useSessionState('index', 0)
+  const [flipped, setFlipped] = useSessionState('flipped', revealAll)
   // 直前に「まだ」「覚えた」を押したカードの番号。押したカードは輪から抜けるので、
   // 押し間違えたときだけここへ戻って選び直す。
-  const [lastAnswered, setLastAnswered] = useState(null)
-  const [done, setDone] = useState(false)
+  const [lastAnswered, setLastAnswered] = useSessionState('lastAnswered', null)
+  const [done, setDone] = useSessionState('done', false)
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,
@@ -96,10 +98,10 @@ export function KokugoVocabStudyScreen() {
   const learningAnalytics = useStore((state) => state.learningAnalytics)
   const skillStats = useStore((state) => state.skillStats)
   // 答える前の記録。終わったときに「復習間隔が延びた項目」を数えるのに使う。
-  const srsAtStart = useRef(useStore.getState().kokugoVocabSrs)
+  const srsAtStart = useRecordsAtStart('kokugoVocabSrs')
   // ひと続きの学習で答えた項目。「続けて次の◯へ」で一巡するまで出さない。
-  const cycleIds = useRef(new Set())
-  const completedAt = useRef(null)
+  const cycleIds = useSessionRef('cycleIds', new Set())
+  const completedAt = useSessionRef('completedAt', null)
   // 終えたあと「一覧で確認」で見せる、今回「覚えた」「まだ」と答えた語。
   const answerLog = useStudyAnswerLog()
 

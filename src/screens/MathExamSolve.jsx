@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSessionItems, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import {
   MATH_EXAM_LEVELS,
@@ -77,9 +78,10 @@ export function MathExamSolveScreen() {
   }
   // 在庫を数えて、選べる問題数の上限を実態に合わせる。
   const [poolSize] = useState(() => pickProblems(ALL_QUESTIONS).length)
+  useSessionItems(mathExamProblem)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => pickProblems(params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => pickProblems(params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
   // 答え合わせした問題の記録（位置ごと）。前へ戻っても、その問題の選択と結果を見せる。
   const {
     value: record,
@@ -88,10 +90,10 @@ export function MathExamSolveScreen() {
     values: records,
   } = useIndexedSessionState(index)
   // 解き終わる前の穴埋め（位置ごと）：行ごとの入れたタイル・答え合わせ・ヒント（lib/mathWork.js）と、解き始めた時刻。
-  const [drafts, setDrafts] = useState({})
-  const [tally, setTally] = useState(EMPTY_TALLY)
-  const [missedIds, setMissedIds] = useState([])
-  const [done, setDone] = useState(false)
+  const [drafts, setDrafts] = useSessionState('drafts', {})
+  const [tally, setTally] = useSessionState('tally', EMPTY_TALLY)
+  const [missedIds, setMissedIds] = useSessionState('missedIds', [])
+  const [done, setDone] = useSessionState('done', false)
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
 

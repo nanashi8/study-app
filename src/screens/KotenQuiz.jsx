@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useSessionItems, useSessionMemo, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { getKoten, pickKotenDistractors } from '../data/koten.js'
@@ -58,11 +59,12 @@ export function KotenQuizScreen() {
   const reviewKoten = useStore((s) => s.reviewKoten)
   const reviseReview = useStore((state) => state.reviseReview)
 
-  const [seed, setSeed] = useState(0)
+  useSessionItems(getKoten)
+  const [seed, setSeed] = useSessionState('seed', 0)
   const poolSize = (params.ids ?? []).length
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildQuizDeck(params.ids, 0, params.size ?? sessionSize))
-  const [i, setI] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => buildQuizDeck(params.ids, 0, params.size ?? sessionSize))
+  const [i, setI] = useSessionState('i', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -71,19 +73,19 @@ export function KotenQuizScreen() {
   } = useIndexedSessionState(i)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
-  const [correctCount, setCorrectCount] = useState(0)
-  const [done, setDone] = useState(false)
+  const [correctCount, setCorrectCount] = useSessionState('correctCount', 0)
+  const [done, setDone] = useSessionState('done', false)
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控え。前へ戻って選び直したときに入れ替える。
   const receipts = useAnswerReceipts()
 
   const word = deck[i]
-  const options = useMemo(() => {
+  const options = useSessionMemo('options', () => {
     if (!word) return []
     // 「3択＋わからない」にそろえるため、誤答は2つだけ作る。
     return shuffle([word, ...pickKotenDistractors(word, QUIZ_CHOICE_COUNT - 1)])
-  }, [word?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, word?.id)
 
   // 前に答えてから戻ってきた問題は、答えを選び直せる。
   const reselectable = useRevisitedAnswer(i, selected !== null)

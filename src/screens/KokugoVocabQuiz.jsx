@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { useWordBookSlot, wordBookSlotLabel } from '../components/WordBookSlot.jsx'
 import { notebookRefs } from '../lib/learningNotebook.js'
@@ -61,8 +62,8 @@ export function KokugoVocabQuizScreen() {
   // 在庫を数えて、選べる問題数の上限を実態に合わせる。
   const [poolSize] = useState(() => pickQuestions(params.ids, ALL_QUESTIONS).length)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => pickQuestions(params.ids, params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => pickQuestions(params.ids, params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -71,10 +72,10 @@ export function KokugoVocabQuizScreen() {
   } = useIndexedSessionState(index)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
-  const [correctCount, setCorrectCount] = useState(0)
-  const [unknownCount, setUnknownCount] = useState(0)
-  const [weakIds, setWeakIds] = useState([])
-  const [done, setDone] = useState(false)
+  const [correctCount, setCorrectCount] = useSessionState('correctCount', 0)
+  const [unknownCount, setUnknownCount] = useSessionState('unknownCount', 0)
+  const [weakIds, setWeakIds] = useSessionState('weakIds', [])
+  const [done, setDone] = useSessionState('done', false)
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控え。前へ戻って選び直したときに入れ替える。

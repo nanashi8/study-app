@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useScreenParam, useStore, useContentSettings } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
 import { resolvePassageWord } from '../data/passage-gloss.js'
@@ -64,7 +65,7 @@ export function ExtendedReader({ passage, defaultStep = 'words' }) {
   // 段（①準備〜⑥読解チェック）は params に置き、語の詳細などから戻ったときも同じ段・同じ位置から読み続ける。
   // 節ごとに①〜⑥を読む。節の前後は画面下部のコントロールで移る。
   const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, defaultStep))
-  const [readingChecked, setReadingChecked] = useState(false)
+  const [readingChecked, setReadingChecked] = useSessionState('readingChecked', false)
   const scrollRef = useRef(null)
   const level = getLevel(passage.level)
   const section = passage.sections[sectionIndex]

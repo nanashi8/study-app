@@ -1,6 +1,7 @@
 import { Component } from 'react'
 import { Button } from './ui.jsx'
 import { isChunkLoadError, reloadFresh, forceReloadFresh } from '../lib/appRecovery.js'
+import { discardResumedSession } from '../lib/sessionResume.js'
 
 // 描画中の例外を受け止める境界。これが無いと React はツリー全体を捨ててしまい、
 // 画面が真っ白（ホワイトアウト）になる。ここで受け止めて、必ず何かを表示する。
@@ -20,7 +21,10 @@ export class ErrorBoundary extends Component {
     // 古い HTML が消えた JS を読みに行った場合は、取り直せば直る。
     if (isChunkLoadError(error) && reloadFresh()) {
       this.setState({ reloading: true })
+      return
     }
+    // 読み込み直す前の途中の状態が新しい版の画面に合わなかったときは、それを捨てて同じ画面を最初から開く。
+    if (!isChunkLoadError(error) && discardResumedSession()) this.setState({ error: null })
   }
 
   // 画面を切り替えたら、前の画面のエラーを引きずらない。

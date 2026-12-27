@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { getWritingExamUnit } from '../data/writing-exam.js'
 import { WRITING_EXAM_EXTRAS } from '../data/writing-exam-extras.js'
@@ -167,14 +167,14 @@ export function WritingExamScreen() {
   const unit = getWritingExamUnit(params.unitId)
   const mode = params.mode === 'free' ? 'free' : 'guide'
 
-  const [index, setIndex] = useState(0)
-  const [hintStep, setHintStep] = useState(0)
-  const [arranged, setArranged] = useState(EMPTY_ARRANGEMENT)
+  const [index, setIndex] = useSessionState('index', 0)
+  const [hintStep, setHintStep] = useSessionState('hintStep', 0)
+  const [arranged, setArranged] = useSessionState('arranged', EMPTY_ARRANGEMENT)
   // この問題で、赤いカード（違う位置の語）を一度でも置いたか。
-  const [misplaced, setMisplaced] = useState(false)
-  const [checked, setChecked] = useState(false)
-  const [results, setResults] = useState([])
-  const [finished, setFinished] = useState(false)
+  const [misplaced, setMisplaced] = useSessionState('misplaced', false)
+  const [checked, setChecked] = useSessionState('checked', false)
+  const [results, setResults] = useSessionState('results', [])
+  const [finished, setFinished] = useSessionState('finished', false)
 
   const leave = () => {
     if (params.returnTo?.screen) {

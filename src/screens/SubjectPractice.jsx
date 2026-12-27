@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import {
   PRACTICE_KINDS,
@@ -295,9 +296,10 @@ function SubjectPracticeScreen({ subject }) {
     })
   }
   const [poolSize] = useState(() => pickQuestions(ALL_QUESTIONS).length)
+  useSessionItems(getSubjectQuestion)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => pickQuestions(params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => pickQuestions(params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
   // 答え合わせした問題の記録（位置ごと）。前へ戻っても、その問題の答えと結果を見せる。
   const {
     value: record,
@@ -306,11 +308,11 @@ function SubjectPracticeScreen({ subject }) {
     values: records,
   } = useIndexedSessionState(index)
   // 答え合わせ前の入力（位置ごと）：数を入れる問題の文字列・並べる問題の順。
-  const [drafts, setDrafts] = useState({})
-  const startedAt = useRef({})
-  const [tally, setTally] = useState({ correct: 0, wrong: 0, unknown: 0 })
-  const [missedIds, setMissedIds] = useState([])
-  const [done, setDone] = useState(false)
+  const [drafts, setDrafts] = useSessionState('drafts', {})
+  const startedAt = useSessionRef('startedAt', {})
+  const [tally, setTally] = useSessionState('tally', { correct: 0, wrong: 0, unknown: 0 })
+  const [missedIds, setMissedIds] = useSessionState('missedIds', [])
+  const [done, setDone] = useSessionState('done', false)
   const carried = useCarriedAnswers()
 
   const question = deck[index] ?? null

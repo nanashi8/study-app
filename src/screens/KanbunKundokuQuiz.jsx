@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
+import { getKanbunKundokuExercise } from '../data/kanbun-kundoku.js'
+import { useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import {
@@ -36,21 +38,22 @@ export function KanbunKundokuQuizScreen() {
     freshShare: currentStudyMixShare(),
   })
   const [poolSize] = useState(() => pickExercises(params.ids, ALL_EXERCISES).length)
+  useSessionItems(getKanbunKundokuExercise)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => pickExercises(params.ids, params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
-  const [selectedIds, setSelectedIds] = useState([])
-  const [answered, setAnswered] = useState(false)
-  const [correctCount, setCorrectCount] = useState(0)
-  const [weakIds, setWeakIds] = useState([])
-  const [done, setDone] = useState(false)
+  const [deck, setDeck] = useSessionState('deck', () => pickExercises(params.ids, params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
+  const [selectedIds, setSelectedIds] = useSessionState('selectedIds', [])
+  const [answered, setAnswered] = useSessionState('answered', false)
+  const [correctCount, setCorrectCount] = useSessionState('correctCount', 0)
+  const [weakIds, setWeakIds] = useSessionState('weakIds', [])
+  const [done, setDone] = useSessionState('done', false)
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控え。前へ戻って並べ直したとき、最初の答えを置き換える。
   const receipts = useAnswerReceipts()
   // 前へ戻って「並べ直す」を押した問題と、並べ直す前の状態（途中でほかの問題へ移ったら戻す）。
-  const [redo, setRedo] = useState(null)
-  const questionStates = useRef({})
+  const [redo, setRedo] = useSessionState('redo', null)
+  const questionStates = useSessionRef('questionStates', {})
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
   const exercise = deck[index]

@@ -1,5 +1,6 @@
 import { sentenceSize } from '../lib/englishText.js'
 import { useRef, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
@@ -56,8 +57,8 @@ export function CustomCardQuizScreen() {
   }
   const [poolSize] = useState(() => pickQuestions(params.ids, ALL_QUESTIONS).length)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => pickQuestions(params.ids, params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => pickQuestions(params.ids, params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -66,10 +67,10 @@ export function CustomCardQuizScreen() {
   } = useIndexedSessionState(index)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
-  const [correctCount, setCorrectCount] = useState(0)
-  const [unknownCount, setUnknownCount] = useState(0)
-  const [weakIds, setWeakIds] = useState([])
-  const [done, setDone] = useState(false)
+  const [correctCount, setCorrectCount] = useSessionState('correctCount', 0)
+  const [unknownCount, setUnknownCount] = useSessionState('unknownCount', 0)
+  const [weakIds, setWeakIds] = useSessionState('weakIds', [])
+  const [done, setDone] = useSessionState('done', false)
   const carried = useCarriedAnswers()
   const receipts = useAnswerReceipts()
 

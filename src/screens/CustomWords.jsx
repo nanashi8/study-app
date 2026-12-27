@@ -1,4 +1,5 @@
 import { spellingQuizParams } from '../lib/spellingQuiz.js'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useScreenParam, useStore } from '../store/useStore.js'
@@ -503,12 +504,12 @@ function EntryFormView({ subject, form, draftWord }) {
   const back = useStore((state) => state.back)
   const navigate = useStore((state) => state.navigate)
   const [initial] = useState(() => initialForm({ form, draftWord, subject, library }))
-  const [template, setTemplate] = useState(initial.template)
-  const [templateTouched, setTemplateTouched] = useState(Boolean(initial.previous || form?.template))
-  const [values, setValues] = useState(initial.values)
-  const [category, setCategory] = useState(initial.category)
-  const [newCategoryTitle, setNewCategoryTitle] = useState('')
-  const [addToBookId, setAddToBookId] = useState(null)
+  const [template, setTemplate] = useSessionState('template', initial.template)
+  const [templateTouched, setTemplateTouched] = useSessionState('templateTouched', Boolean(initial.previous || form?.template))
+  const [values, setValues] = useSessionState('values', initial.values)
+  const [category, setCategory] = useSessionState('category', initial.category)
+  const [newCategoryTitle, setNewCategoryTitle] = useSessionState('newCategoryTitle', '')
+  const [addToBookId, setAddToBookId] = useSessionState('addToBookId', null)
   const [error, setError] = useState('')
   // この登録欄で続けて登録したカード（最後の1枚の名前と分類）。登録したら欄を空にして次を入れる。
   const [saved, setSaved] = useState(null)
@@ -690,8 +691,8 @@ function FileView({ subject }) {
   const importCustomLibrary = useStore((state) => state.importCustomLibrary)
   const [fileNotice, setFileNotice] = useState('')
   const [pending, setPending] = useState(null)
-  const [pasted, setPasted] = useState('')
-  const [pasteOpen, setPasteOpen] = useState(false)
+  const [pasted, setPasted] = useSessionState('pasted', '')
+  const [pasteOpen, setPasteOpen] = useSessionState('pasteOpen', false)
   const tableInput = useRef(null)
   const jsonInput = useRef(null)
   const counts = customLibraryCounts(library)

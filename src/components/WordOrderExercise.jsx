@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import {
   buildWritingTokenText,
   isWritingTokenOrderCorrect,
@@ -59,6 +60,9 @@ const initialWordOrderState = (targetText, seed, initialText, extraWords = []) =
   }
 }
 
+// 同じカードの組か。読み込み直しのあとに文が直されていたら、前の並びは使わない。
+const cardKey = ({ wordBank, answerTokens }) => [...wordBank, ...answerTokens].map(({ id, word }) => `${id}=${word}`).sort().join('\n')
+
 // 英作文と長文・文法の並び替えで共用する、単語カード式の語順入力。
 // 置いた語をもう一度押すと戻せるため、ドラッグ操作が難しい端末でも完結する。
 // liveFeedback を立てると、テーマ別英作文と同じく置いた瞬間に正誤が出る。
@@ -83,8 +87,8 @@ export function WordOrderExercise({
 }) {
   const [initialState] = useState(() => initialWordOrderState(targetText, seed, arrangedPart(initialText, frame), extraWords))
   const targetCount = writingWordTokens(targetText).length
-  const [wordBank, setWordBank] = useState(initialState.wordBank)
-  const [answerTokens, setAnswerTokens] = useState(initialState.answerTokens)
+  const [cards, setCards] = useSessionState(`wordOrder:${seed}`, initialState)
+  const { wordBank, answerTokens } = cardKey(cards) === cardKey(initialState) ? cards : initialState
   const showResults = checked || liveFeedback
   const positionResults = showResults
     ? writingTokenPositionResults(answerTokens, targetText, alternatives)
@@ -118,8 +122,7 @@ export function WordOrderExercise({
     if (checked || disabled) return
     const nextBank = wordBank.filter((item) => item.id !== token.id)
     const nextAnswer = [...answerTokens, token]
-    setWordBank(nextBank)
-    setAnswerTokens(nextAnswer)
+    setCards({ wordBank: nextBank, answerTokens: nextAnswer })
     report(nextAnswer, nextBank)
     // 置いた瞬間に正誤を出すときは、置いた1語が赤なら不正解の音、正しく並べ終えたら正解の音を鳴らす。
     if (liveFeedback) {
@@ -132,8 +135,7 @@ export function WordOrderExercise({
     if (checked || disabled) return
     const nextAnswer = answerTokens.filter((item) => item.id !== token.id)
     const nextBank = [...wordBank, token]
-    setAnswerTokens(nextAnswer)
-    setWordBank(nextBank)
+    setCards({ wordBank: nextBank, answerTokens: nextAnswer })
     report(nextAnswer, nextBank)
   }
 

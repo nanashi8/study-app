@@ -1,4 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { getWord } from '../data/vocab.js'
+import { reviveQuizSession } from '../lib/sessionResume.js'
+import { useRecordsAtStart, useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings, currentContentSettings } from '../store/useStore.js'
 import {
   answeredSessionIndexes,
@@ -93,13 +96,14 @@ export function VocabStudyScreen() {
     returnTo('vocabLevels')
   }
 
+  useSessionItems(getWord)
   const [restore] = useState(() => {
     const saved = useStore.getState().quizSession
-    return saved && saved.key === sessionKey(params) ? saved : null
+    return saved && saved.key === sessionKey(params) ? reviveQuizSession(saved, getWord) : null
   })
   useEffect(() => clearQuizSession(), [clearQuizSession])
 
-  const srsAtStart = useRef(useStore.getState().srs)
+  const srsAtStart = useRecordsAtStart('srs')
   // size=0 は「絞り込みなし」。在庫数を数えて、問題数の選択肢を実態に合わせる。
   const buildFor = (size) =>
     buildDeck(source, {
@@ -117,28 +121,28 @@ export function VocabStudyScreen() {
     cycleIds: params.vocabCycleIds,
   }))
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => (
+  const [deck, setDeck] = useSessionState('deck', () => (
     restore?.deck ?? buildFor(params.size ?? sessionSize)
   ))
-  const [i, setI] = useState(restore?.i ?? 0)
-  const [flipped, setFlipped] = useState(restore?.flipped ?? revealAll)
+  const [i, setI] = useSessionState('i', restore?.i ?? 0)
+  const [flipped, setFlipped] = useSessionState('flipped', restore?.flipped ?? revealAll)
   // 何枚かに1回差し込む「5語を含む短い英文」の確認（2026-12-14 利用者の依頼）。
   // 直前に答えた語を多く含む英文を出し、5語それぞれの覚えた／まだを暗記の記録に入れる。
-  const [sentenceQuestion, setSentenceQuestion] = useState(null)
-  const answeredWordOrder = useRef([])
-  const usedSentenceIds = useRef(new Set())
+  const [sentenceQuestion, setSentenceQuestion] = useSessionState('sentenceQuestion', null)
+  const answeredWordOrder = useSessionRef('answeredWordOrder', [])
+  const usedSentenceIds = useSessionRef('usedSentenceIds', new Set())
   // 直前に「まだ」「覚えた」を押したカードの番号。押したカードは輪から抜けるので、
   // 押し間違えたときだけここへ戻って選び直す。
-  const [lastAnswered, setLastAnswered] = useState(null)
+  const [lastAnswered, setLastAnswered] = useSessionState('lastAnswered', null)
   // 「確認」の書き取りを開いているカードの番号（2026-12-19）。終えると「まだ」と記録する。
-  const [confirming, setConfirming] = useState(null)
+  const [confirming, setConfirming] = useSessionState('confirming', null)
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,
     clear: clearRecordedAnswers,
     values: recordedAnswers,
   } = useIndexedSessionState(i, null, restore?.ratings ?? {})
-  const results = useRef(restore
+  const results = useSessionRef('results', restore
     ? {
         ...restore.results,
         forgotIds: [...(restore.results?.forgotIds ?? [])],
@@ -148,7 +152,7 @@ export function VocabStudyScreen() {
   const carried = useCarriedAnswers(restore?.carried)
   // 答えたカードごとの記録の控え。前へ戻って選び直したとき、最初の答えを置き換える。
   const receipts = useAnswerReceipts(restore?.receipts)
-  const beforeBoxesAtStart = useRef(
+  const beforeBoxesAtStart = useSessionRef('beforeBoxesAtStart',
     restore?.beforeBoxes
     ?? Object.fromEntries(deck.map((item) => [
       item.id,
@@ -319,7 +323,7 @@ export function VocabStudyScreen() {
       if (sentence) {
         // 英文の確認を先に出し、「次へ」で次のカードへ移る（次のカードの読み上げを英文の上で始めない）。
         usedSentenceIds.current.add(sentence.id)
-        setSentenceQuestion({ sentence, resume: () => moveToCard(nextIndex, nextAnswers) })
+        setSentenceQuestion({ sentence, nextIndex })
       } else {
         moveToCard(nextIndex, nextAnswers)
       }
@@ -379,7 +383,7 @@ export function VocabStudyScreen() {
           mode="study"
           onComplete={(answers) => answers.forEach(({ wordId, result }) => review(wordId, result, 'vocab'))}
           onContinue={() => {
-            sentenceQuestion.resume()
+            moveToCard(sentenceQuestion.nextIndex)
             setSentenceQuestion(null)
           }}
         />

@@ -1,4 +1,5 @@
-import { memo, useCallback, useLayoutEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useLayoutEffect, useMemo } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { createPortal } from 'react-dom'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
@@ -67,7 +68,7 @@ const PointFigure = memo(function PointFigure({ figure }) {
 
 function SubjectPoints({ unit, book }) {
   const [masked, setMasked] = useScreenParam('mask', readMasked)
-  const [revealed, setRevealed] = useState(() => new Set())
+  const [revealed, setRevealed] = useSessionState('revealed', () => new Set())
   const termNames = useMemo(() => unit.terms.map((term) => term.term), [unit])
   const maskKeys = useMemo(() => pointMaskKeys(unit, termNames), [unit, termNames])
   const headingMarks = useMemo(() => unit.points.map((point) => pointHeadingMarks(point, termNames)), [unit, termNames])

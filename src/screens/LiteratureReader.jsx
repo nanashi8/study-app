@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useScreenParam, useStore, useContentSettings } from '../store/useStore.js'
 import { notebookRefs } from '../lib/learningNotebook.js'
 import {
@@ -124,8 +125,8 @@ export function LiteratureReaderScreen() {
   const [evidenceTarget, setEvidenceTarget] = useState(null)
   const englishSentenceRefs = useRef(new Map())
   const [playbackStatus, setPlaybackStatus] = useState('stopped')
-  const [vocabularyOpen, setVocabularyOpen] = useState(false)
-  const [questionAnswers, setQuestionAnswers] = useState({})
+  const [vocabularyOpen, setVocabularyOpen] = useSessionState('vocabularyOpen', false)
+  const [questionAnswers, setQuestionAnswers] = useSessionState('questionAnswers', {})
   const sheetScrollRef = useRef(null)
   // 単語帳ボタンは、画面下部の「単語帳」で選んだ登録先に入れる（全部入っていれば外す）。
   // 本文の語（英単語・古典単語・漢語）はまとめて、古典文法もまとめて入れる。
@@ -184,10 +185,15 @@ export function LiteratureReaderScreen() {
     return items
   }, [steps])
 
+  // 開いたままほかの作品へ替わったときだけ戻す（読み込み直して続きから開いたときの答えを消さない）。
+  const shownWork = useRef(workId)
   useEffect(() => {
-    setPlaybackStatus('stopped')
-    setVocabularyOpen(false)
-    setQuestionAnswers({})
+    if (shownWork.current !== workId) {
+      shownWork.current = workId
+      setPlaybackStatus('stopped')
+      setVocabularyOpen(false)
+      setQuestionAnswers({})
+    }
     return dismissSpeechPlayer
   }, [workId])
 

@@ -1,5 +1,7 @@
 import { sentenceSize } from '../lib/englishText.js'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { getCustomCard } from '../lib/customCards.js'
+import { useRecordsAtStart, useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { Button, cx } from '../components/ui.jsx'
@@ -67,13 +69,14 @@ export function CustomCardStudyScreen() {
   const subject = CUSTOM_SUBJECT_IDS.includes(params.subject) ? params.subject : null
 
   const [poolSize] = useState(() => buildDeck(params.ids, 0, params.preserveOrder).length)
+  useSessionItems(getCustomCard)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildDeck(params.ids, params.size ?? sessionSize, params.preserveOrder))
-  const [index, setIndex] = useState(0)
-  const [flipped, setFlipped] = useState(revealAll)
+  const [deck, setDeck] = useSessionState('deck', () => buildDeck(params.ids, params.size ?? sessionSize, params.preserveOrder))
+  const [index, setIndex] = useSessionState('index', 0)
+  const [flipped, setFlipped] = useSessionState('flipped', revealAll)
   // 直前に「まだ」「覚えた」を押したカードの番号。押し間違えたときだけここへ戻って選び直す。
-  const [lastAnswered, setLastAnswered] = useState(null)
-  const [done, setDone] = useState(false)
+  const [lastAnswered, setLastAnswered] = useSessionState('lastAnswered', null)
+  const [done, setDone] = useSessionState('done', false)
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,
@@ -87,9 +90,9 @@ export function CustomCardStudyScreen() {
   const streak = useStore((state) => state.stats.streak)
   const learningAnalytics = useStore((state) => state.learningAnalytics)
   const skillStats = useStore((state) => state.skillStats)
-  const srsAtStart = useRef(useStore.getState().customCardSrs)
-  const cycleIds = useRef(new Set())
-  const completedAt = useRef(null)
+  const srsAtStart = useRecordsAtStart('customCardSrs')
+  const cycleIds = useSessionRef('cycleIds', new Set())
+  const completedAt = useSessionRef('completedAt', null)
   const answerLog = useStudyAnswerLog()
 
   const card = deck[index]

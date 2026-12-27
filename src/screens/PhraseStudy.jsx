@@ -1,4 +1,6 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { getPhrase } from '../data/phrases.js'
+import { useRecordsAtStart, useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import {
@@ -69,15 +71,16 @@ export function PhraseStudyScreen() {
       freshShare: currentStudyMixShare(),
     })
   const [poolSize] = useState(() => buildFor(0).length)
+  useSessionItems(getPhrase)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildFor(params.size ?? sessionSize))
-  const [i, setI] = useState(0)
-  const [flipped, setFlipped] = useState(revealAll)
+  const [deck, setDeck] = useSessionState('deck', () => buildFor(params.size ?? sessionSize))
+  const [i, setI] = useSessionState('i', 0)
+  const [flipped, setFlipped] = useSessionState('flipped', revealAll)
   // 直前に「まだ」「覚えた」を押したカードの番号。押したカードは輪から抜けるので、
   // 押し間違えたときだけここへ戻って選び直す。
-  const [lastAnswered, setLastAnswered] = useState(null)
+  const [lastAnswered, setLastAnswered] = useSessionState('lastAnswered', null)
   // 「確認」の書き取りを開いているカードの番号（2026-12-19）。終えると「まだ」と記録する。
-  const [confirming, setConfirming] = useState(null)
+  const [confirming, setConfirming] = useSessionState('confirming', null)
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,
@@ -89,13 +92,13 @@ export function PhraseStudyScreen() {
   // 答えたあと戻ってきたカードは、「覚えた／まだ」を選び直せる。
   const reselectable = useRevisitedAnswer(i, recordedAnswer !== null)
   const reviseReview = useStore((state) => state.reviseReview)
-  const results = useRef({ remembered: 0, forgot: 0, forgotIds: [] })
+  const results = useSessionRef('results', { remembered: 0, forgot: 0, forgotIds: [] })
   // 1回のカード数を減らして数え直す前に答えたカード。結果の全枚数に含める。
   const carried = useCarriedAnswers()
   // 結果画面の「一覧で確認」へ渡す、今回「覚えた」「まだ」と答えた項目。
   const answerLog = useStudyAnswerLog()
   // 答える前の記録。結果画面で「復習間隔が延びた項目」を数えるのに使う。
-  const srsAtStart = useRef(useStore.getState().srs)
+  const srsAtStart = useRecordsAtStart('srs')
   // 画面下部の「出題」を動かしたら、表示中と答えたカードを残して、先のカードを新しい割合で組み直す。
   useStudyMixRebuild({
     index: i,

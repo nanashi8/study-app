@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { getDictation } from '../data/dictation.js'
+import { useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { isSpeechMuted } from '../lib/speechMute.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
@@ -57,25 +59,26 @@ export function DictationPlayScreen() {
   // 出題順は、いまの記録から全教材共通の決まりで並べる（lib/studyOrder.js）。
   const buildFor = (size) => buildDictationDeck(source, { size, srs: useStore.getState().srs, freshShare: currentStudyMixShare() })
   const [poolSize] = useState(() => buildFor(0).length)
+  useSessionItems(getDictation)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => (
+  const [deck, setDeck] = useSessionState('deck', () => (
     source.type === 'dictationList' ? buildFor(0) : buildFor(params.size ?? sessionSize)
   ))
-  const [i, setI] = useState(0)
-  const [wordBank, setWordBank] = useState(() => buildWordBank(deck[0]))
-  const [answerTokens, setAnswerTokens] = useState([])
-  const [wrongSelections, setWrongSelections] = useState(0)
-  const [result, setResult] = useState(null)
+  const [i, setI] = useSessionState('i', 0)
+  const [wordBank, setWordBank] = useSessionState('wordBank', () => buildWordBank(deck[0]))
+  const [answerTokens, setAnswerTokens] = useSessionState('answerTokens', [])
+  const [wrongSelections, setWrongSelections] = useSessionState('wrongSelections', 0)
+  const [result, setResult] = useSessionState('result', null)
   const [normalPlays, setNormalPlays] = useState(0)
   const [slowPlays, setSlowPlays] = useState(0)
-  const results = useRef({ correct: 0, wrong: 0, wrongIds: [] })
-  const questionStates = useRef({})
+  const results = useSessionRef('results', { correct: 0, wrong: 0, wrongIds: [] })
+  const questionStates = useSessionRef('questionStates', {})
   // 1回の問題数を減らして数え直す前に答えた英文。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答え合わせをした英文ごとの記録の控え。前へ戻って並べ直したとき、最初の答えを置き換える。
   const receipts = useAnswerReceipts()
   // 前へ戻って「並べ直す」を押した英文と、並べ直す前の状態（途中でほかの英文へ移ったら戻す）。
-  const [redo, setRedo] = useState(null)
+  const [redo, setRedo] = useSessionState('redo', null)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
 

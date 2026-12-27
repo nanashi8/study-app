@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { useRecordsAtStart, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { kanbunNotebookDomain } from '../lib/wordBookLaunch.js'
@@ -116,13 +117,13 @@ export function KanbunStudyScreen() {
   }
   const [poolSize] = useState(() => kanbunItems(domain, params.ids).length)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildFor(params.ids, params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
-  const [revealed, setRevealed] = useState(revealAll)
+  const [deck, setDeck] = useSessionState('deck', () => buildFor(params.ids, params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
+  const [revealed, setRevealed] = useSessionState('revealed', revealAll)
   // 直前に「まだ」「覚えた」を押したカードの番号。押したカードは輪から抜けるので、
   // 押し間違えたときだけここへ戻って選び直す。
-  const [lastAnswered, setLastAnswered] = useState(null)
-  const [done, setDone] = useState(false)
+  const [lastAnswered, setLastAnswered] = useSessionState('lastAnswered', null)
+  const [done, setDone] = useSessionState('done', false)
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,
@@ -142,10 +143,10 @@ export function KanbunStudyScreen() {
   const learningAnalytics = useStore((state) => state.learningAnalytics)
   const skillStats = useStore((state) => state.skillStats)
   // 答える前の記録。終わったときに「復習間隔が延びた項目」を数えるのに使う。
-  const srsAtStart = useRef(useStore.getState()[meta.srsField])
+  const srsAtStart = useRecordsAtStart(meta.srsField)
   // ひと続きの学習で答えた項目。「続けて次の◯へ」で一巡するまで出さない。
-  const cycleIds = useRef(new Set())
-  const completedAt = useRef(null)
+  const cycleIds = useSessionRef('cycleIds', new Set())
+  const completedAt = useSessionRef('completedAt', null)
   const item = deck[index]
   // 今回答えた項目（前へ戻って選び直した分も、最後の答えで1件だけ数える）。
   const answeredIds = () => {

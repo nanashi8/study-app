@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useSessionItems, useSessionMemo, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { ETYMOLOGY_PACKS, getEtymologyPack, getWord } from '../data/vocab.js'
@@ -54,9 +55,10 @@ export function EtymologyQuizScreen() {
   const reviseReview = useStore((state) => state.reviseReview)
 
   const poolSize = (params.ids ?? []).length
+  useSessionItems(getEtymologyPack)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildQuizDeck(params.ids, params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => buildQuizDeck(params.ids, params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -65,22 +67,16 @@ export function EtymologyQuizScreen() {
   } = useIndexedSessionState(index)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
-  const [correctCount, setCorrectCount] = useState(0)
-  const [done, setDone] = useState(false)
+  const [correctCount, setCorrectCount] = useSessionState('correctCount', 0)
+  const [done, setDone] = useSessionState('done', false)
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控え。前へ戻って選び直したときに入れ替える。
   const receipts = useAnswerReceipts()
 
   const card = deck[index]
-  const question = useMemo(
-    () => (card ? buildEtymologyQuizQuestion(card, ETYMOLOGY_PACKS) : null),
-    [card?.id], // eslint-disable-line react-hooks/exhaustive-deps
-  )
-  const options = useMemo(
-    () => (question ? shuffle(question.options) : []),
-    [question?.cardId], // eslint-disable-line react-hooks/exhaustive-deps
-  )
+  const question = useSessionMemo('question', () => (card ? buildEtymologyQuizQuestion(card, ETYMOLOGY_PACKS) : null), card?.id)
+  const options = useSessionMemo('options', () => (question ? shuffle(question.options) : []), question?.cardId)
 
   const leave = () => (params.returnTo
     ? returnTo(params.returnTo.screen, params.returnTo.params ?? {})

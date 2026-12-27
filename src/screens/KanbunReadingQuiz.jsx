@@ -1,4 +1,6 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { getKanbunReading } from '../data/kanbun-readings.js'
+import { useSessionItems, useSessionMemo, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { getKanbunGrammar } from '../data/kanbun-grammar.js'
@@ -58,11 +60,12 @@ export function KanbunReadingQuizScreen() {
   const review = useStore((state) => state.reviewKanbunReading)
   const reviseReview = useStore((state) => state.reviseReview)
 
-  const [run, setRun] = useState(0)
+  useSessionItems(getKanbunReading)
+  const [run, setRun] = useSessionState('run', 0)
   const [poolSize] = useState(() => buildDeck(params.ids, 0, params.preserveOrder).length)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildDeck(params.ids, params.size ?? sessionSize, params.preserveOrder))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => buildDeck(params.ids, params.size ?? sessionSize, params.preserveOrder))
+  const [index, setIndex] = useSessionState('index', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -71,8 +74,8 @@ export function KanbunReadingQuizScreen() {
   } = useIndexedSessionState(index)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
-  const [correct, setCorrect] = useState(0)
-  const [done, setDone] = useState(false)
+  const [correct, setCorrect] = useSessionState('correct', 0)
+  const [done, setDone] = useSessionState('done', false)
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控え。前へ戻って選び直したときに入れ替える。
@@ -80,9 +83,10 @@ export function KanbunReadingQuizScreen() {
 
   const item = deck[index]
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
-  const choices = useMemo(
+  const choices = useSessionMemo(
+    'choices',
     () => (item ? shuffle(limitQuizChoices(item.choices, item.answer, { seed: item.id })) : []),
-    [item?.id, run], // eslint-disable-line react-hooks/exhaustive-deps
+    `${run}:${item?.id}`,
   )
   const answered = selected !== null
   const answeredIndexes = answeredQuizIndexes(index, selections)

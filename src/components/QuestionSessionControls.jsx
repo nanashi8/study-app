@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { ringIndexAfter } from '../lib/studyRing.js'
 import { ChevronLeft, ChevronRight } from './Icons.jsx'
@@ -16,7 +17,7 @@ export function nextUnansweredSessionIndex(index, total, answeredValues) {
  * 辞書などを開いて戻る画面は、退避した控えを initial で戻す。問題の並びを組み直したら clear する。
  */
 export function useAnswerReceipts(initial = null) {
-  const receipts = useRef({ ...(initial ?? {}) })
+  const receipts = useSessionRef('receipts', { ...(initial ?? {}) })
   return useMemo(() => ({
     get: (index) => receipts.current[index] ?? null,
     set: (index, receipt) => {
@@ -57,9 +58,10 @@ export function ReselectNote({ className = '' }) {
 /**
  * 問題を戻っても、その問題で確定した回答を表示できるようにする。
  * 値は問題番号ごとに保持し、clear() は問題数変更・やり直しで全て破棄する。
+ * 1つの画面で2つ以上使うときは name を分ける（読み込み直したあとに続きから読み戻す名前。lib/useSessionResume.js）。
  */
-export function useIndexedSessionState(index, fallback = null, initialValues = {}) {
-  const [values, setValues] = useState(() => ({ ...initialValues }))
+export function useIndexedSessionState(index, fallback = null, initialValues = {}, name = 'answers') {
+  const [values, setValues] = useSessionState(name, () => ({ ...initialValues }))
   const hasCurrent = Object.hasOwn(values, index)
   const value = hasCurrent ? values[index] : fallback
 

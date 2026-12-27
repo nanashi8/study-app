@@ -1,4 +1,6 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
+import { getSubjectTerm } from '../data/subjects/index.js'
+import { useRecordsAtStart, useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { SUBJECTS, bookMeta, getSubjectUnit, pickSubjectTerms } from '../data/subjects/index.js'
@@ -55,13 +57,14 @@ function SubjectStudyScreen({ subject }) {
   const revealAll = settings.revealAnswers
 
   const [poolSize] = useState(() => buildDeck(subject, params.ids, 0, params.preserveOrder).length)
+  useSessionItems(getSubjectTerm)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildDeck(subject, params.ids, params.size ?? sessionSize, params.preserveOrder))
-  const [index, setIndex] = useState(0)
-  const [flipped, setFlipped] = useState(revealAll)
+  const [deck, setDeck] = useSessionState('deck', () => buildDeck(subject, params.ids, params.size ?? sessionSize, params.preserveOrder))
+  const [index, setIndex] = useSessionState('index', 0)
+  const [flipped, setFlipped] = useSessionState('flipped', revealAll)
   // 直前に「まだ」「覚えた」を押したカードの番号。押し間違えたときだけここへ戻って選び直す。
-  const [lastAnswered, setLastAnswered] = useState(null)
-  const [done, setDone] = useState(false)
+  const [lastAnswered, setLastAnswered] = useSessionState('lastAnswered', null)
+  const [done, setDone] = useSessionState('done', false)
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,
@@ -75,9 +78,9 @@ function SubjectStudyScreen({ subject }) {
   const streak = useStore((state) => state.stats.streak)
   const learningAnalytics = useStore((state) => state.learningAnalytics)
   const skillStats = useStore((state) => state.skillStats)
-  const srsAtStart = useRef(useStore.getState()[meta.termSrsField])
-  const cycleIds = useRef(new Set())
-  const completedAt = useRef(null)
+  const srsAtStart = useRecordsAtStart(meta.termSrsField)
+  const cycleIds = useSessionRef('cycleIds', new Set())
+  const completedAt = useSessionRef('completedAt', null)
   const answerLog = useStudyAnswerLog()
 
   const term = deck[index]

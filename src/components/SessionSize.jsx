@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useSessionRef } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { SESSION_SIZE, sessionCounterDisplay } from '../lib/session.js'
 import { Sheet } from './Sheet.jsx'
@@ -31,7 +32,7 @@ export function useSessionSize(max = Infinity) {
  * 「もう一度」で新しく始めるときは reset する。辞書などを開いて戻る画面は、退避した値を initial で戻す。
  */
 export function useCarriedAnswers(initial = null) {
-  const carried = useRef({
+  const carried = useSessionRef('carried', {
     count: Math.max(0, Math.floor(Number(initial?.count) || 0)),
     ids: Array.isArray(initial?.ids) ? [...initial.ids] : [],
   })

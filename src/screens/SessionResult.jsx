@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo } from 'react'
+import { useSessionRef } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { ProgressRing, ProgressBar, Button, Card } from '../components/ui.jsx'
 import { Flame, Refresh, Home, Bookmark, ArrowRight } from '../components/Icons.jsx'
@@ -93,9 +94,9 @@ export function SessionResultScreen() {
   const restorationKind = isDragonVein ? dragonVeinSourceKind(source) : null
   const nodeStatus = isDragonVein ? dragonVeinNodeStatus(dragonVeinProgress, node.id) : null
   const track = nodeStatus?.[restorationKind]
-  const recorded = useRef(false)
+  const recorded = useSessionRef('recorded', false)
   const completedAt = params.vocabSession?.completedAt ?? params.phraseSession?.completedAt
-  const reportNow = useRef(
+  const reportNow = useSessionRef('reportNow',
     Number.isFinite(completedAt) ? completedAt : Date.now(),
   ).current
 

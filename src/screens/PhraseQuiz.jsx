@@ -1,4 +1,6 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { getPhrase } from '../data/phrases.js'
+import { useSessionItems, useSessionMemo, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { SpellingQuizScreen } from './SpellingQuiz.jsx'
 import { quizForwardIndex } from '../lib/quizSkip.js'
 import { useQuizSwipe } from '../components/useQuizSwipe.js'
@@ -85,7 +87,8 @@ function PhraseQuizMeaningScreen() {
   const source = params.source ?? { type: 'phrase', kind: 'idiom' }
   const isDragonVein = isDragonVeinSource(source)
 
-  const sessionId = useRef(newSessionId())
+  useSessionItems(getPhrase)
+  const sessionId = useSessionRef('sessionId', newSessionId())
   // size=0 は「絞り込みなし」。在庫数から、選べる問題数の上限を決める。
   // 結果画面の「次の◯項目へ」で続けた回は、同じ周回で出し終えた項目を除いて数える。
   const buildFor = (size) => buildPhraseDeck(source, {
@@ -97,8 +100,8 @@ function PhraseQuizMeaningScreen() {
   })
   const [poolSize] = useState(() => buildFor(0).length)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildFor(params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => buildFor(params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -107,12 +110,12 @@ function PhraseQuizMeaningScreen() {
   } = useIndexedSessionState(index)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
-  const results = useRef({ correct: 0, wrong: 0, unknown: 0, wrongIds: [], answerLog: [] })
+  const results = useSessionRef('results', { correct: 0, wrong: 0, unknown: 0, wrongIds: [], answerLog: [] })
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控えと、答えた順の位置。前へ戻って選び直したときに入れ替える。
   const receipts = useAnswerReceipts()
-  const answerLogPositions = useRef({})
+  const answerLogPositions = useSessionRef('answerLogPositions', {})
 
   // 途中でやめても、そこまでに答えた分をこの分野の学習記録へ残す。
   const handOffSession = useUnfinishedSessionRecord({
@@ -132,10 +135,10 @@ function PhraseQuizMeaningScreen() {
     },
   })
   const item = deck[index]
-  const options = useMemo(() => {
+  const options = useSessionMemo('options', () => {
     if (!item) return []
     return shuffle([item, ...pickPhraseDistractors(item, 2)])
-  }, [item?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, item?.id)
 
   // コンテンツ画面の「戻る」は履歴でなく、熟語・構文の内容選択画面へ。
   const backToPhrases = () => params.returnTo

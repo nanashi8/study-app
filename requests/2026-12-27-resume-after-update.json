@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-27-resume-after-update",
+  "title": "更新の読み込み直しで中断されてもトップへ飛ばさず、開いていた画面の途中から再開する",
+  "asked": [
+    "更新で中断されるとトップ画面に飛ばされて、途中から再開できない不具合がある。"
+  ],
+  "sessions": [
+    "c9851841-84bf-47e4-b0a1-64f2f234ee89"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "place-all-reloads",
+      "text": "更新で読み込み直すすべての経路（新しい版の確認・消えた部品の取り直し・起動しないときの取り直し・エラー画面の再読み込み）と端末による読み込み直しで、離れる瞬間に開いていた画面・範囲・戻る履歴へ戻る",
+      "population": "src と index.html の読み込み直しの全経路と、App.jsx の SCREENS の全画面",
+      "check": "node --test tests/resume-after-update.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "session-progress-all",
+      "text": "暗記・テスト・演習・診断の途中（出題の並び・何枚目か・答えた分・結果の集計）が、読み込み直したあとも続きから始まる",
+      "population": "途中の状態を持つ全画面（navigationPolicy の IN_PROGRESS_SCREENS と、ほかに途中の状態を画面の中だけに持つ画面）",
+      "check": "node --test tests/resume-after-update.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "real-update-in-browser",
+      "text": "公開と同じビルドで、学習中に新しい版への読み込み直しが起きても、同じ画面の同じ問題から続けられる",
+      "population": "新しい版の確認による読み込み直し（通信が遅く、届くまでに学習へ進んだ場合を含む）と、消えた部品の取り直し",
+      "check": "node --test tests/resume-after-update-browser.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "公開物の全体",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone の全教材監査と、main への push・公開の処理。1回目（19:53〜20:51）は、20:39 に Mac がログアウトされて（last の記録）テスト用のブラウザが動けず、画面テストが35分の時間切れで止まった。22:08 のログイン後に流し直している"
+    }
+  ]
+}

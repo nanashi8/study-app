@@ -1,4 +1,5 @@
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useMemo, useEffect, useRef } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useScreenParam, useStore, useContentSettings } from '../store/useStore.js'
 import { getPassage } from '../data/passages.js'
 import { getLevel } from '../data/levels.js'
@@ -44,7 +45,7 @@ export function ReaderScreen({ defaultStep = 'words' }) {
 
   const [step, setStep] = useScreenParam('readingView', (value) => readReadingStep(value, defaultStep))
   const [showParagraphGuide, setShowParagraphGuide] = useScreenParam('showParagraphGuide', readShown)
-  const [readingChecked, setReadingChecked] = useState(false)
+  const [readingChecked, setReadingChecked] = useSessionState('readingChecked', false)
   const scrollRef = useRef(null)
 
   const sentenceAnalyses = useMemo(

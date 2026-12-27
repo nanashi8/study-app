@@ -257,6 +257,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-22、暗記の「10語を含む文章」の下線のない語も押すと意味が出るように、語を押す部品を長文と共通のファイルに分け
   // （src/components/TapWords.jsx）、意味を引く src/lib/wordSentenceGlosses.js を足して +2（requests/2026-12-22-passage-word-tap.json）。
   assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2
+    // 2026-12-27、読み込み直しても途中から続ける仕組み（src/lib/sessionResume.js・useSessionResume.js）で +2（requests/2026-12-27-resume-after-update.json）。
+    + 2
     // 2026-12-25、和英辞書の画面（src/screens/WaeiDictionary.jsx）と、見出しの切り出し・索引（src/lib/waeiHeads.js・waeiDictionary.js）で +3（requests/2026-12-25-waei-dictionary.json）。
     + 3
     // 2026-12-23、会話表現の画面3つ（src/screens/Conversation.jsx・ConversationPlay.jsx・ConversationExpressions.jsx）と、進み方・記録の形（src/lib/conversationStory.js・conversationStoryState.js）で 5 増えた（requests/2026-12-23-conversation-story.json）。
@@ -770,6 +772,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +1（requests/2026-12-25-base-word-for-every-word.json）。
   // 2026-12-27、選択肢の短い説明を書き足した表（src/data/subjects/noteExpansions.js）で +1（requests/2026-12-27-all-content-truth-and-explanations.json）。
   assert.equal(result.sourceFiles, 1 + 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
+    // 2026-12-27、読み込み直しても途中から続ける仕組みの2ファイルで +2（requests/2026-12-27-resume-after-update.json）。
+    + 2
     // 2026-12-25、上の3ファイルと、見出し・読みの台帳（src/data/waei-heads.js・waei-readings.js）と、使い分けの台帳（waei-choice-notes.js）で +6（requests/2026-12-25-waei-dictionary.json）。
     + 6
     // 2026-12-09、一覧から開く暗記の部品2ファイルで +2（requests/2026-12-09-catalog-detail-to-study.json）。

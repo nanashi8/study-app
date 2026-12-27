@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { createPortal } from 'react-dom'
 import { useContentSettings, useStore } from '../store/useStore.js'
 import { conversationEpisode, conversationStay, conversationTopic } from '../data/conversation/index.js'
@@ -416,14 +417,14 @@ export function ConversationPlayScreen() {
   const recordAnswer = useStore((state) => state.recordConversationAnswer)
   const settings = useContentSettings()
   // 一覧で選んだ表現の練習は、途中の会話を消さないように、この画面だけで持つ。
-  const [practice, setPractice] = useState(() => (Array.isArray(params.ids) && params.ids.length ? startPractice(params.ids, { seed: newSeed() }) : null))
-  const [finished, setFinished] = useState(null) // { report, practice }
-  const [openRows, setOpenRows] = useState({}) // 押して開いた吹き出し（和訳・解説）と、ほかの言い方の欄
+  const [practice, setPractice] = useSessionState('practice', () => (Array.isArray(params.ids) && params.ids.length ? startPractice(params.ids, { seed: newSeed() }) : null))
+  const [finished, setFinished] = useSessionState('finished', null) // { report, practice }
+  const [openRows, setOpenRows] = useSessionState('openRows', {}) // 押して開いた吹き出し（和訳・解説）と、ほかの言い方の欄
   const [meaning, setMeaning] = useState(null)
   const [thinking, setThinking] = useState(null)
-  const [past, setPast] = useState([]) // 続けて話した前の会話。上へ送ると読み返せる
-  const [talkNumber, setTalkNumber] = useState(0)
-  const [shown, setShown] = useState(() => (untouched(practice ?? story.session) ? 2 : Infinity)) // 出し終えたせりふの数
+  const [past, setPast] = useSessionState('past', []) // 続けて話した前の会話。上へ送ると読み返せる
+  const [talkNumber, setTalkNumber] = useSessionState('talkNumber', 0)
+  const [shown, setShown] = useSessionState('shown', () => (untouched(practice ?? story.session) ? 2 : Infinity)) // 出し終えたせりふの数
   const chat = useRef(null)
   const reading = useRef(false) // 上へ送ったり解説を開いたりして、読んでいる間は、勝手に送らない
   const saved = story.session && sessionPlayable(story.session) ? story.session : null

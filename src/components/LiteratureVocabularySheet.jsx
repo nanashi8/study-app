@@ -1,5 +1,6 @@
 import { learningStatusForSrsEntry } from '../lib/contentProgress.js'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
+import { useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { Sheet } from './Sheet.jsx'
 import { SpeakButton } from './SpeakButton.jsx'
@@ -63,18 +64,23 @@ export function LiteratureVocabularySheet({
   const revealAll = useContentSettings().revealAnswers === true
   const stores = { srs, kotenSrs, kanbunVocabSrs }
 
-  const [mode, setMode] = useState('list')
-  const [filter, setFilter] = useState('all')
-  const [query, setQuery] = useState('')
-  const [deck, setDeck] = useState([])
-  const [cardIndex, setCardIndex] = useState(0)
-  const [revealed, setRevealed] = useState(false)
-  const [remembered, setRemembered] = useState(0)
-  const [forgotten, setForgotten] = useState(0)
+  const [mode, setMode] = useSessionState('sheet.mode', 'list')
+  const [filter, setFilter] = useSessionState('sheet.filter', 'all')
+  const [query, setQuery] = useSessionState('sheet.query', '')
+  const [deck, setDeck] = useSessionState('sheet.deck', [])
+  const [cardIndex, setCardIndex] = useSessionState('sheet.cardIndex', 0)
+  const [revealed, setRevealed] = useSessionState('sheet.revealed', false)
+  const [remembered, setRemembered] = useSessionState('sheet.remembered', 0)
+  const [forgotten, setForgotten] = useSessionState('sheet.forgotten', 0)
   // 終えたあと「一覧で確認」で見せる、今回「覚えた」「まだ」と答えた語句。
   const answerLog = useStudyAnswerLog()
 
+  // 開いた作品。読み込み直して続きから開いたときは、最初の一覧へ戻さない。
+  const openedWork = useSessionRef('sheet.openedWork', null)
   useEffect(() => {
+    const opened = open ? work?.id ?? '' : null
+    if (openedWork.current === opened) return
+    openedWork.current = opened
     if (!open) return
     setMode('list')
     setFilter('all')

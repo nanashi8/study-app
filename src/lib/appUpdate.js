@@ -5,7 +5,8 @@
 // 開くまで古い版のままだった。ここでは、ビルドごとの版の番号（version.json。vite.config.js が公開物に入れる）を
 // 起動したとき・アプリに戻ってきたとき・通信が戻ったとき・開いたままの一定時間ごとに確かめる。
 // 新しい版があっても、学習の途中では読み込み直さない。入口か各アプリのホームにいるとき（来たとき）に、学習の記録の
-// 書き込みを待ってから読み込み直し、同じホームへ戻る。
+// 書き込みを待ってから読み込み直す。読み込み直しを頼んでから新しいページが届くまでに学習へ進んでいても、
+// 離れる瞬間の画面の途中から続ける（lib/sessionResume.js。2026-12-27）。
 import { APP_HOMES } from './appHome.js'
 
 // このアプリ本体の版の番号（ビルドで埋める。開発サーバー・テストでは 'dev' で、確かめない）。
@@ -19,7 +20,6 @@ export const CHECK_MIN_GAP_MS = 60 * 1000
 export const RETRY_SAME_VERSION_MS = 10 * 60 * 1000
 // 読み込み直す前に、学習の記録の書き込みを待つ上限。
 export const SETTLE_TIMEOUT_MS = 3000
-const RESUME_KEY = 'sa-update-resume'
 const TRIED_KEY = 'sa-update-tried'
 
 // 区切りのよい画面：入口と、各アプリのホーム。学習の途中の状態を持たず、画面の名前だけで開き直せる。
@@ -81,7 +81,6 @@ export function createUpdateWatch({ current = APP_VERSION, fetchVersion = fetchP
       if (getScreen() !== screen) return false
       try {
         storage.setItem(TRIED_KEY, JSON.stringify({ version: latest, at: now() }))
-        storage.setItem(RESUME_KEY, screen)
       } catch {
         // 控えを書けない端末（プライベートモードなど）は、くり返しを止められないので読み込み直さない。
         return false
@@ -113,26 +112,12 @@ export function createUpdateWatch({ current = APP_VERSION, fetchVersion = fetchP
   return { check, applyIfSafe, pending, latest: () => latest }
 }
 
-/** 読み込み直す前にいたホーム（なければ null）。読んだら消す。 */
-export function takeResumeScreen(storage) {
-  try {
-    const screen = storage.getItem(RESUME_KEY)
-    storage.removeItem(RESUME_KEY)
-    return isSafeScreen(screen) ? screen : null
-  } catch {
-    return null
-  }
-}
-
 /**
  * アプリにつなぐ：起動したとき・戻ってきたとき・通信が戻ったとき・一定時間ごとに確かめ、画面が変わるたびに
  * 「区切りのよい画面に来たか」を見る。返り値は止める関数。
  */
 export function startUpdateWatch({ store, env = globalThis, ...options }) {
   const { document, location, sessionStorage: storage } = env
-  // 読み込み直す前にいたホームへ戻す。
-  const resume = takeResumeScreen(storage)
-  if (resume && resume !== 'portal') store.getState().goHomeScreen(resume)
   const watch = createUpdateWatch({
     getScreen: () => store.getState().screen,
     settle: () => store.persist?.getOptions?.().storage?.settled?.(),

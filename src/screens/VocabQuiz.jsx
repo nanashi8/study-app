@@ -1,4 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { getWord } from '../data/vocab.js'
+import { reviveQuizSession } from '../lib/sessionResume.js'
+import { useSessionItems, useSessionMemo, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { SpellingQuizScreen } from './SpellingQuiz.jsx'
 import { quizForwardIndex } from '../lib/quizSkip.js'
 import { useQuizSwipe } from '../components/useQuizSwipe.js'
@@ -126,13 +129,14 @@ function VocabQuizMeaningScreen() {
     returnTo('vocabLevels')
   }
 
+  useSessionItems(getWord)
   const [restore] = useState(() => {
     const saved = useStore.getState().quizSession
-    return saved && saved.key === sessionKey(params) ? saved : null
+    return saved && saved.key === sessionKey(params) ? reviveQuizSession(saved, getWord) : null
   })
   useEffect(() => clearQuizSession(), [clearQuizSession])
 
-  const sessionId = useRef(restore?.sessionId ?? newSessionId())
+  const sessionId = useSessionRef('sessionId', restore?.sessionId ?? newSessionId())
   // size=0 は「絞り込みなし」。在庫数から、選べる問題数の上限を決める。
   // テストは学習待ちの自動抽出ではなく、利用者が選んだ級・分野そのものを出題する。
   const buildFor = (size) => buildDeck(source, {
@@ -148,10 +152,10 @@ function VocabQuizMeaningScreen() {
     cycleIds: params.vocabCycleIds,
   }))
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => (
+  const [deck, setDeck] = useSessionState('deck', () => (
     restore?.deck ?? buildFor(params.size ?? sessionSize)
   ))
-  const [index, setIndex] = useState(restore?.i ?? 0)
+  const [index, setIndex] = useSessionState('index', restore?.i ?? 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -173,11 +177,11 @@ function VocabQuizMeaningScreen() {
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
   // 何問かに1問差し込む「5語を含む短い英文」の問題（2026-12-14 利用者の依頼）。龍脈の解読には差し込まない。
   // 答えた数が区切りに来たら、次へ進む前に、直前の語を多く含む英文を出す。5語の結果は意味のテストの記録へ。
-  const [sentenceQuestion, setSentenceQuestion] = useState(null)
-  const answeredWordOrder = useRef([])
-  const usedSentenceIds = useRef(new Set())
-  const sentencePending = useRef(false)
-  const results = useRef(
+  const [sentenceQuestion, setSentenceQuestion] = useSessionState('sentenceQuestion', null)
+  const answeredWordOrder = useSessionRef('answeredWordOrder', [])
+  const usedSentenceIds = useSessionRef('usedSentenceIds', new Set())
+  const sentencePending = useSessionRef('sentencePending', false)
+  const results = useSessionRef('results',
     restore
       ? {
           ...restore.results,
@@ -191,7 +195,7 @@ function VocabQuizMeaningScreen() {
   const carried = useCarriedAnswers(restore?.carried)
   // 答えた問題ごとの記録の控えと、答えた順の位置。前へ戻って選び直したときに入れ替える。
   const receipts = useAnswerReceipts(restore?.receipts)
-  const answerLogPositions = useRef({ ...(restore?.answerLogPositions ?? {}) })
+  const answerLogPositions = useSessionRef('answerLogPositions', { ...(restore?.answerLogPositions ?? {}) })
 
   // 途中でやめても、そこまでに答えた分をこの分野の学習記録へ残す。
   const handOffSession = useUnfinishedSessionRecord({
@@ -214,14 +218,14 @@ function VocabQuizMeaningScreen() {
 
   const word = deck[index]
   const entry = useStore((state) => (word ? state.srs[word.id] : null))
-  const options = useMemo(() => {
+  const options = useSessionMemo('options', () => {
     if (!word) return []
     // 辞書から戻ったときだけ、その問題の選択肢の並びを戻す（数え直したあとの同じ番号には使わない）。
     if (restore?.i === index && restore.deck?.[index]?.id === word.id && restore.options?.length) {
       return restore.options
     }
     return shuffle([word, ...pickDistractors(word, 2)])
-  }, [word?.id, index, restore])
+  }, `${index}:${word?.id}`)
   // 前に答えてから戻ってきた問題は、答えを選び直せる。
   const reselectable = useRevisitedAnswer(index, selected !== null)
   // 左右に払って問題を変える（左へ＝次・答える前ならスキップ、右へ＝前）。中身は下で決める。

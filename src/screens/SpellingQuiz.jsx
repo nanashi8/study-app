@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { getPhrase } from '../data/phrases.js'
+import { getWord } from '../data/vocab.js'
+import { reviveQuizSession } from '../lib/sessionResume.js'
+import { useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings, currentContentSettings } from '../store/useStore.js'
 import {
   answeredSessionIndexes,
@@ -139,13 +143,15 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
   const clearQuizSession = useStore((state) => state.clearQuizSession)
   const source = params.source ?? engine.defaultSource
 
+  const itemOf = isPhrase ? getPhrase : getWord
+  useSessionItems(itemOf)
   const [restore] = useState(() => {
     const saved = useStore.getState().quizSession
-    return saved && saved.key === sessionKey(engineId, params) ? saved : null
+    return saved && saved.key === sessionKey(engineId, params) ? reviveQuizSession(saved, itemOf) : null
   })
   useEffect(() => clearQuizSession(), [clearQuizSession])
 
-  const sessionId = useRef(restore?.sessionId ?? newSessionId())
+  const sessionId = useSessionRef('sessionId', restore?.sessionId ?? newSessionId())
   // 出題の順と在庫は、スペルの記録（spellingSrs）で決める。意味のテストの記録とは別に数える。
   const buildFor = (size) => {
     const spellingSrs = useStore.getState().spellingSrs
@@ -169,8 +175,8 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
   }
   const [poolSize] = useState(() => buildFor(0).length)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => restore?.deck ?? buildFor(params.size ?? sessionSize))
-  const [index, setIndex] = useState(restore?.i ?? 0)
+  const [deck, setDeck] = useSessionState('deck', () => restore?.deck ?? buildFor(params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', restore?.i ?? 0)
   // 答え終えた問題の結果（correct / wrong / unknown）。答え終えるまでは入れない。
   const {
     value: outcome,
@@ -184,22 +190,22 @@ export function SpellingQuizScreen({ engine: engineId = 'word' }) {
     setValue: setProgress,
     clear: clearProgress,
     values: progressValues,
-  } = useIndexedSessionState(index, EMPTY_PROGRESS, restore?.progress ?? {})
+  } = useIndexedSessionState(index, EMPTY_PROGRESS, restore?.progress ?? {}, 'progress')
   const [shake, setShake] = useState(null)
   const autoAdvanceSequence = useRef(0)
   const [autoAdvanceSignal, setAutoAdvanceSignal] = useState(null)
   // 何問かに1問差し込む「5語を含む短い英文」の空所の問題（2026-12-14 利用者の依頼）。英単語のスペルだけ。
   // 答えた数が区切りに来たら、次へ進む前に、直前の語を多く含む英文を出す。5語の結果はスペルの記録へ。
-  const [sentenceQuestion, setSentenceQuestion] = useState(null)
-  const answeredWordOrder = useRef([])
-  const usedSentenceIds = useRef(new Set())
-  const sentencePending = useRef(false)
-  const results = useRef(restore?.results
+  const [sentenceQuestion, setSentenceQuestion] = useSessionState('sentenceQuestion', null)
+  const answeredWordOrder = useSessionRef('answeredWordOrder', [])
+  const usedSentenceIds = useSessionRef('usedSentenceIds', new Set())
+  const sentencePending = useSessionRef('sentencePending', false)
+  const results = useSessionRef('results', restore?.results
     ? { ...restore.results, wrongIds: [...restore.results.wrongIds], answerLog: [...restore.results.answerLog] }
     : { correct: 0, wrong: 0, unknown: 0, wrongIds: [], answerLog: [] })
   const carried = useCarriedAnswers(restore?.carried)
   // 問題ごとのタイルの並び。前の問題へ戻っても同じ並びで見せる。
-  const tileOrders = useRef({ ...(restore?.tileOrders ?? {}) })
+  const tileOrders = useSessionRef('tileOrders', { ...(restore?.tileOrders ?? {}) })
 
   const handOffSession = useUnfinishedSessionRecord({
     skill: engine.skill,

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react'
+import { getGrammar } from '../data/grammar.js'
+import { useSessionItems, useSessionMemo, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { shuffle } from '../data/vocab.js'
@@ -68,9 +70,10 @@ export function GrammarQuizScreen() {
       { srs: useStore.getState().srs, day: todayIndex(), size, freshShare: currentStudyMixShare() },
     )
   const [poolSize] = useState(() => buildFor(0).length)
+  useSessionItems(getGrammar)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildFor(params.size ?? sessionSize))
-  const [i, setI] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => buildFor(params.size ?? sessionSize))
+  const [i, setI] = useSessionState('i', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -83,17 +86,17 @@ export function GrammarQuizScreen() {
     value: orderDraft,
     setValue: setOrderDraft,
     clear: clearOrderDrafts,
-  } = useIndexedSessionState(i, EMPTY_ORDER_DRAFT)
-  const [orderAttempt, setOrderAttempt] = useState(0)
-  const results = useRef({ correct: 0, wrong: 0, unknown: 0, wrongIds: [] })
+  } = useIndexedSessionState(i, EMPTY_ORDER_DRAFT, {}, 'orderDrafts')
+  const [orderAttempt, setOrderAttempt] = useSessionState('orderAttempt', 0)
+  const results = useSessionRef('results', { correct: 0, wrong: 0, unknown: 0, wrongIds: [] })
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控え。前へ戻って選び直したときに入れ替える。
   const receipts = useAnswerReceipts()
   // 答えたあと戻ってきた並べ替え問題で「並べ直す」を押した問題の番号と、並べ直している途中の答え。
   // 答え合わせまでは、前の答え（orderDraft）をそのまま残す。
-  const [rearrangingIndex, setRearrangingIndex] = useState(null)
-  const [rearrangeDraft, setRearrangeDraft] = useState(EMPTY_ORDER_DRAFT)
+  const [rearrangingIndex, setRearrangingIndex] = useSessionState('rearrangingIndex', null)
+  const [rearrangeDraft, setRearrangeDraft] = useSessionState('rearrangeDraft', EMPTY_ORDER_DRAFT)
 
   // 途中でやめても、そこまでに答えた分をこの分野の学習記録へ残す。
   const handOffSession = useUnfinishedSessionRecord({
@@ -114,15 +117,12 @@ export function GrammarQuizScreen() {
   })
   const item = deck[i]
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
-  const options = useMemo(
-    () => {
-      if (!item) return []
-      // 誤りを見つける問題は、4つの下線部を文に出てくる順に全部並べる。
-      if (item.questionType === 'error') return item.choices
-      return shuffle(limitQuizChoices(item.choices ?? [], item.answer, { seed: item.id }))
-    },
-    [item?.id], // eslint-disable-line react-hooks/exhaustive-deps
-  )
+  const options = useSessionMemo('options', () => {
+    if (!item) return []
+    // 誤りを見つける問題は、4つの下線部を文に出てくる順に全部並べる。
+    if (item.questionType === 'error') return item.choices
+    return shuffle(limitQuizChoices(item.choices ?? [], item.answer, { seed: item.id }))
+  }, item?.id)
   const patternExamples = useMemo(
     () => samePatternExamplesFor(item),
     [item?.id], // eslint-disable-line react-hooks/exhaustive-deps

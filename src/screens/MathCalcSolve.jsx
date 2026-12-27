@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSessionItems, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import {
   MATH_CALC_QUIZ_DOMAIN,
@@ -62,9 +63,10 @@ export function MathCalcSolveScreen() {
     return pickInStudyOrder(mixRankedForStudy(ranked, { freshShare: currentStudyMixShare(), stockOf: questionMixStockOf }), size)
   }
   const [poolSize] = useState(() => pickProblems(ALL_QUESTIONS).length)
+  useSessionItems(mathCalcProblem)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => pickProblems(params.size ?? sessionSize))
-  const [index, setIndex] = useState(0)
+  const [deck, setDeck] = useSessionState('deck', () => pickProblems(params.size ?? sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
   const {
     value: record,
     setValue: setRecord,
@@ -72,10 +74,10 @@ export function MathCalcSolveScreen() {
     values: records,
   } = useIndexedSessionState(index)
   // 解き終わる前の進み具合（位置ごと）：段の番号・選んだ誤り（lib/mathCalc.js）と、解き始めた時刻。
-  const [drafts, setDrafts] = useState({})
-  const [tally, setTally] = useState(EMPTY_TALLY)
-  const [missedIds, setMissedIds] = useState([])
-  const [done, setDone] = useState(false)
+  const [drafts, setDrafts] = useSessionState('drafts', {})
+  const [tally, setTally] = useSessionState('tally', EMPTY_TALLY)
+  const [missedIds, setMissedIds] = useSessionState('missedIds', [])
+  const [done, setDone] = useSessionState('done', false)
   const carried = useCarriedAnswers()
 
   const problem = deck[index] ?? null

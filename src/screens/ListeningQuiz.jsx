@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { getListeningItem } from '../data/listening.js'
+import { useSessionItems, useSessionMemo, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, useContentSettings } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import {
@@ -78,11 +80,12 @@ export function ListeningQuizScreen() {
   // 出題順は、いまの記録から全教材共通の決まりで並べる（lib/studyOrder.js）。
   const buildFor = (size) => buildListeningDeck(source, { size, srs: useStore.getState().srs, freshShare: currentStudyMixShare() })
   const [poolSize] = useState(() => buildFor(0).length)
+  useSessionItems(getListeningItem)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => (
+  const [deck, setDeck] = useSessionState('deck', () => (
     source.type === 'listeningList' ? buildFor(0) : buildFor(params.size ?? sessionSize)
   ))
-  const [i, setI] = useState(0)
+  const [i, setI] = useSessionState('i', 0)
   const {
     value: selected,
     setValue: setSelected,
@@ -96,7 +99,7 @@ export function ListeningQuizScreen() {
   const [playing, setPlaying] = useState(false)
   const [activeSegment, setActiveSegment] = useState(null)
   const [showTranscript, setShowTranscript] = useState(false)
-  const results = useRef({ correct: 0, wrong: 0, unknown: 0, wrongIds: [] })
+  const results = useSessionRef('results', { correct: 0, wrong: 0, unknown: 0, wrongIds: [] })
   // 1回の問題数を減らして数え直す前に答えた問題。結果の全問数に含める。
   const carried = useCarriedAnswers()
   // 答えた問題ごとの記録の控え。前へ戻って選び直したときに入れ替える。
@@ -113,12 +116,8 @@ export function ListeningQuizScreen() {
   const profile =
     LISTENING_PROFILES[item?.level ?? source.levelId] ?? LISTENING_PROFILES['5']
   const typeMeta = LISTENING_TYPE_META[item?.type]
-  const options = useMemo(
-    () => shuffledListeningChoices(item),
-    // 選択肢の並びは設問ごとに一度だけ決める。
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [item?.id],
-  )
+  // 選択肢の並びは設問ごとに一度だけ決める。
+  const options = useSessionMemo('options', () => shuffledListeningChoices(item), item?.id)
   const spokenSegments = useMemo(
     () => listeningSpokenSegments(item),
     [item],

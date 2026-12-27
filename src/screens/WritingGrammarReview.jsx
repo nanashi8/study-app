@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSessionItems, useSessionState } from '../lib/useSessionResume.js'
 import { useStore, isDue } from '../store/useStore.js'
 import { getLevel } from '../data/levels.js'
 import { getWritingGrammar } from '../data/writing.js'
@@ -48,11 +49,12 @@ export function WritingGrammarReviewScreen() {
     return size > 0 ? pool.slice(0, size) : pool
   }
   const [poolSize] = useState(() => buildFor(0).length)
+  useSessionItems(getWritingGrammar)
   const sessionSize = useSessionSize(poolSize || Infinity)
-  const [deck, setDeck] = useState(() => buildFor(sessionSize))
-  const [index, setIndex] = useState(0)
-  const [revealed, setRevealed] = useState(false)
-  const [results, setResults] = useState({ remembered: 0, forgot: 0 })
+  const [deck, setDeck] = useSessionState('deck', () => buildFor(sessionSize))
+  const [index, setIndex] = useSessionState('index', 0)
+  const [revealed, setRevealed] = useSessionState('revealed', false)
+  const [results, setResults] = useSessionState('results', { remembered: 0, forgot: 0 })
   const {
     value: recordedAnswer,
     setValue: setRecordedAnswer,

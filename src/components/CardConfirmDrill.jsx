@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { currentContentSettings, useContentSettings } from '../store/useStore.js'
 import {
   CONFIRM_KEYBOARD_ROWS,
@@ -108,18 +109,22 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   // 練習の途中で下部の枠の回数を変えても、始めたときの回数で数える。
   const [rounds] = useState(() => normalizeConfirmRounds(currentContentSettings().confirmRounds))
   const puzzle = useMemo(() => confirmDrillPuzzle(item, engine), [item, engine])
-  const [round, setRound] = useState(0)
-  const [placed, setPlaced] = useState(0)
+  const [round, setRound] = useSessionState('confirm.round', 0)
+  const [placed, setPlaced] = useSessionState('confirm.placed', 0)
   const [shake, setShake] = useState(null)
-  const [meaningShown, setMeaningShown] = useState(false)
-  const [step, setStep] = useState('spell')
+  const [meaningShown, setMeaningShown] = useSessionState('confirm.meaningShown', false)
+  const [step, setStep] = useSessionState('confirm.step', 'spell')
   // 「次へを押す」のとき、その回を終えて「次へ」を待っている。
-  const [waitingNext, setWaitingNext] = useState(false)
+  const [waitingNext, setWaitingNext] = useSessionState('confirm.waitingNext', false)
   // 移り方は練習の途中で下部の枠から変えても、次に回を終えたときから効く。
   const advanceDelay = confirmAdvanceDelay(useContentSettings().confirmAdvance)
   const timer = useRef(null)
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => {
+    // 次の回へ移る間に読み込み直しになっていたら、そこから移り直す。
+    if (step === 'spell' && !waitingNext && puzzle) finishRoundIf({ spelled: placed >= puzzle.answer.length, meaningShown })
+    return () => clearTimeout(timer.current)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const extraKeys = useMemo(() => confirmExtraKeys(puzzle), [puzzle])
 
@@ -142,7 +147,7 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   }
 
   // 並べ終えたかと意味を見たかの両方がそろったら、選んだ移り方で次の回（最後なら「まだ」「覚えた」）へ。
-  const finishRoundIf = (state) => {
+  function finishRoundIf(state) {
     if (!confirmRoundComplete(state)) return
     clearTimeout(timer.current)
     if (advanceDelay === null) {

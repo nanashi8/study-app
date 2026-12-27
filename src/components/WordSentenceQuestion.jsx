@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSessionMemo, useSessionState } from '../lib/useSessionResume.js'
 import { sentenceParts } from '../lib/wordSentences.js'
 import { getWord } from '../data/vocab.js'
 import { Button, cx } from './ui.jsx'
@@ -38,18 +39,18 @@ const RESULT_LABEL = {
 
 export function WordSentenceQuestion({ sentence, mode, onComplete, onContinue }) {
   const parts = useMemo(() => sentenceParts(sentence), [sentence])
-  const order = useMemo(() => shuffled(sentence.targets.map((_, index) => index)), [sentence])
-  const [opened, setOpened] = useState({})
-  const [marks, setMarks] = useState({})
-  const [filled, setFilled] = useState({})
-  const [results, setResults] = useState({})
-  const [selected, setSelected] = useState(null)
+  const order = useSessionMemo('sentence.order', () => shuffled(sentence.targets.map((_, index) => index)), sentence.id)
+  const [opened, setOpened] = useSessionState('sentence.opened', {})
+  const [marks, setMarks] = useSessionState('sentence.marks', {})
+  const [filled, setFilled] = useSessionState('sentence.filled', {})
+  const [results, setResults] = useSessionState('sentence.results', {})
+  const [selected, setSelected] = useSessionState('sentence.selected', null)
   const [shake, setShake] = useState(null)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useSessionState('sentence.done', false)
 
   // 下線のない語の意味の表は大きいので、暗記の画面が開いてから読む。押した語は表が届いたときに意味が出る。
   const [glosses, setGlosses] = useState(null)
-  const [openedWords, setOpenedWords] = useState([])
+  const [openedWords, setOpenedWords] = useSessionState('sentence.openedWords', [])
   useEffect(() => {
     if (mode !== 'study') return undefined
     let alive = true

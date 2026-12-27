@@ -1,5 +1,6 @@
 import { englishSize } from '../lib/englishText.js'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import {
   DIAGNOSTIC_LEVELS,
@@ -892,12 +893,12 @@ export function DiagnosticScreen() {
   const skillStats = useStore((state) => state.skillStats)
   const safeHistory = Array.isArray(history) ? history : []
 
-  const [phase, setPhase] = useState('intro')
-  const [questions, setQuestions] = useState(DIAGNOSTIC_QUESTIONS)
-  const [formNumber, setFormNumber] = useState(null)
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState({})
-  const [result, setResult] = useState(null)
+  const [phase, setPhase] = useSessionState('phase', 'intro')
+  const [questions, setQuestions] = useSessionState('questions', DIAGNOSTIC_QUESTIONS)
+  const [formNumber, setFormNumber] = useSessionState('formNumber', null)
+  const [index, setIndex] = useSessionState('index', 0)
+  const [answers, setAnswers] = useSessionState('answers', {})
+  const [result, setResult] = useSessionState('result', null)
   const rootRef = useRef(null)
   const learningAnalysis = useMemo(
     () => analyzeLearning({

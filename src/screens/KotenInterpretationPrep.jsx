@@ -1,5 +1,6 @@
 import { learningStatusForSrsEntry } from '../lib/contentProgress.js'
-import { useMemo, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
+import { useMemo } from 'react'
 import { useStore } from '../store/useStore.js'
 import { WordBookToggle } from '../components/WordListSheet.jsx'
 import { useWordBookSlot, wordBookSlotButtonText } from '../components/WordBookSlot.jsx'
@@ -27,8 +28,8 @@ export function KotenInterpretationPrepScreen() {
   const params = useStore((state) => state.params)
   const navigate = useStore((state) => state.navigate)
   const kotenSrs = useStore((state) => state.kotenSrs)
-  const [tab, setTab] = useState('words')
-  const [openGrammarId, setOpenGrammarId] = useState(null)
+  const [tab, setTab] = useSessionState('tab', 'words')
+  const [openGrammarId, setOpenGrammarId] = useSessionState('openGrammarId', null)
 
   const items = useMemo(
     () => (params.ids ?? [])

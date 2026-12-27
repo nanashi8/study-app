@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
   WRITING_LEVEL_ORDER,
@@ -353,19 +354,19 @@ function WritingPlayBody() {
 
   const exercise = getWritingExercise(params.exerciseId)
   const mode = params.mode === 'free' ? 'free' : 'guide'
-  const [started, setStarted] = useState(false)
-  const [planId, setPlanId] = useState(null)
+  const [started, setStarted] = useSessionState('started', false)
+  const [planId, setPlanId] = useSessionState('planId', null)
   // 選んだものの並び [{ nodeId, exprKey, optionId }]。
-  const [trail, setTrail] = useState([])
+  const [trail, setTrail] = useSessionState('trail', [])
   // 今の区切りで選んでいるところ：expr（書き出しの語と内容を選ぶ）→ arrange（並べる）。
-  const [phase, setPhase] = useState('expr')
-  const [expr, setExpr] = useState(null)
-  const [option, setOption] = useState(null)
-  const [placed, setPlaced] = useState([])
-  const [bank, setBank] = useState([])
-  const [hintKey, setHintKey] = useState(null)
-  const [answerKey, setAnswerKey] = useState(null)
-  const [finished, setFinished] = useState(false)
+  const [phase, setPhase] = useSessionState('phase', 'expr')
+  const [expr, setExpr] = useSessionState('expr', null)
+  const [option, setOption] = useSessionState('option', null)
+  const [placed, setPlaced] = useSessionState('placed', [])
+  const [bank, setBank] = useSessionState('bank', [])
+  const [hintKey, setHintKey] = useSessionState('hintKey', null)
+  const [answerKey, setAnswerKey] = useSessionState('answerKey', null)
+  const [finished, setFinished] = useSessionState('finished', false)
 
   const leave = () => {
     if (params.returnTo?.screen) {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import { problemsForUnit, unitById } from '../data/math.js'
 import { mathGuidedWork } from '../data/math-guided-work.js'
@@ -34,11 +34,11 @@ export function MathSolveScreen() {
         .filter(Boolean)
     : unitProblems
 
-  const [pIndex, setPIndex] = useState(0)
-  const [solved, setSolved] = useState(false)
-  const [work, setWork] = useState({})
-  const [score, setScore] = useState({ correct: 0, total: 0 })
-  const [finished, setFinished] = useState(false)
+  const [pIndex, setPIndex] = useSessionState('pIndex', 0)
+  const [solved, setSolved] = useSessionState('solved', false)
+  const [work, setWork] = useSessionState('work', {})
+  const [score, setScore] = useSessionState('score', { correct: 0, total: 0 })
+  const [finished, setFinished] = useSessionState('finished', false)
 
   const p = problems[pIndex]
   const lines = p ? mathGuidedWork(p.id) : []
