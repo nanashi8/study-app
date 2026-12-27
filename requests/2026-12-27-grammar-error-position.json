@@ -7,7 +7,7 @@
   "sessions": [
     "7a7c0f71-a0ef-47ee-a628-b5a3b5883a17"
   ],
-  "status": "open",
+  "status": "done",
   "note": "直す前の正解の位置は 1番目38・2番目112・3番目67・4番目13。下線は文に出てくる順に並べる形のまま、下線の引き方か文を変えて散らす。 81問の下線を引き直し（文・誤り・和訳・解説は変えない）、57・61・57・55 にした。全教材監査で見つかった、使い分けカードの文の見出し（Would you like ~? など）の字が英文の大きさに足りない不具合も直した。",
   "criteria": [
     {
@@ -31,7 +31,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "変更した全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "83fe2651 で全教材監査を通して main に push し、公開の処理が通った"
     }
   ]
 }
