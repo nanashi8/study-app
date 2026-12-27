@@ -153,6 +153,13 @@ export function runWithDeadline(command, args, { label = command, timeoutMs, wat
   })
 }
 
+/**
+ * テストの子に渡す環境。Mac のキーチェーンの証明書を読ませる NODE_USE_SYSTEM_CA を外す。
+ * 2026-12-27、Mac からログアウトしている間に流れたテストが、キーチェーンを読めずに「SecItemCopyMatching failed -50」で落ち、
+ * main の壊れと取りちがえた（この設定はアプリがセッションに渡している。テストは手元のサーバーしか使わないので要らない）。
+ */
+export const withoutSystemCa = (env = process.env) => Object.fromEntries(Object.entries(env).filter(([key]) => key !== 'NODE_USE_SYSTEM_CA'))
+
 /** 環境変数の時間（ミリ秒）。なければ既定。テストが短い時間で確かめるために使う。 */
 export const envMs = (name, fallback) => {
   const value = Number(process.env[name])

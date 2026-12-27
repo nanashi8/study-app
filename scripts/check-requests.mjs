@@ -156,7 +156,8 @@ function describe(requests, sessionId = null) {
 // git のフックの中で動くとき、git はリポジトリの場所（GIT_DIR・GIT_INDEX_FILE など）を環境変数で渡す。
 // 確認コマンドがほかのリポジトリ（テストの使い捨てのリポジトリなど）で git を動かしても取り違えないよう、これを外す。
 const REPOSITORY_ENV = /^GIT_(?:DIR|WORK_TREE|INDEX_FILE|PREFIX|OBJECT_DIRECTORY|ALTERNATE_OBJECT_DIRECTORIES|COMMON_DIR|NAMESPACE|QUARANTINE_PATH|REFLOG_ACTION|PUSH_OPTION_\w+)$/
-const cleanEnv = () => Object.fromEntries(Object.entries(process.env).filter(([key]) => !REPOSITORY_ENV.test(key)))
+// NODE_USE_SYSTEM_CA も外す（Mac からログアウトしている間、キーチェーンを読めずにテストが落ちる。scripts/test-cache/deadline.mjs の withoutSystemCa）。
+const cleanEnv = () => Object.fromEntries(Object.entries(process.env).filter(([key]) => !REPOSITORY_ENV.test(key) && key !== 'NODE_USE_SYSTEM_CA'))
 
 // 確認コマンドの node --test にテストの結果の控えを使わせる（読むファイルが前回の合格から変わっていないテストは流さない。scripts/run-tests.mjs と同じ）。
 const TEST_CACHE_PRELOAD = join(ROOT, 'scripts/test-cache/preload.mjs')

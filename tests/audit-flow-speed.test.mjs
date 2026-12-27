@@ -74,12 +74,14 @@ test('2つの検査は通り、どちらも前の半分より短い時間で終�
     ['scripts/check-word-levels.mjs', /^✅ 単語の級OK: \d+語/m],
     ['scripts/audit-learner-japanese.mjs', /^日本語案内監査: エラー0件$/m],
   ]) {
-    const startedAt = Date.now()
-    const result = spawnSync(process.execPath, [script], { encoding: 'utf8', timeout: 120_000 })
-    const seconds = (Date.now() - startedAt) / 1000
+    // 経過した時間ではなく、検査が CPU を使った時間で測る。機械が混んで待たされた時間は、検査の遅さではない
+    // （2026-12-27、負荷の平均40以上のとき、ふだん約3秒の検査が16秒かかって公開が2回止まった）。
+    const report = "process.on('exit', () => { const { user, system } = process.cpuUsage(); process.stderr.write(`\\nCPU ${(user + system) / 1e6}\\n`) })"
+    const result = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(report)}`, script], { encoding: 'utf8', timeout: 120_000 })
+    const seconds = Number(result.stderr.match(/^CPU ([\d.]+)$/m)?.[1] ?? NaN)
     assert.equal(result.status, 0, result.stderr)
     assert.match(result.stdout, pass)
     // ほかのテストと並んで流れても余裕のある上限（直したあとは1秒ほど）。
-    assert.ok(seconds < 15, `${script} が ${seconds.toFixed(1)}秒かかった`)
+    assert.ok(seconds < 15, `${script} が CPU を ${seconds.toFixed(1)}秒使った`)
   }
 })

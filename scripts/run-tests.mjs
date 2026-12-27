@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node
 import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { envMs, runWithDeadline, stallWatcher } from './test-cache/deadline.mjs'
+import { envMs, runWithDeadline, stallWatcher, withoutSystemCa } from './test-cache/deadline.mjs'
 import { acquireTestLock, HEAVY_TEST, LOCK_HELD_ENV } from './test-cache/lock.mjs'
 import { currentRecord, envSignature, evaluateRecord, lastDurationMs, missSummary } from './test-cache/store.mjs'
 import { treeStates } from './test-cache/tree.mjs'
@@ -105,7 +105,7 @@ async function main() {
   const hitLog = join(logDir, 'hits')
   const missLog = join(logDir, 'misses')
   const env = {
-    ...process.env,
+    ...withoutSystemCa(),
     NODE_OPTIONS: [process.env.NODE_OPTIONS, `--import=${pathToFileURL(PRELOAD).href}`].filter(Boolean).join(' '),
     AUDIT_TEST_ROOT: ROOT,
     AUDIT_TEST_CACHE_DIR: CACHE_DIR,

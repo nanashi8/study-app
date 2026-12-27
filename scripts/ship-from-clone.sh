@@ -40,6 +40,7 @@ fail() {
   case "$kind" in
     tool) echo "❌ $1（道具の不具合。自分の変更のせいではない）" ;;
     main-broken) echo "❌ $1（origin の main だけで落ちる。自分の変更のせいではない）" ;;
+    environment) echo "❌ $1（Mac からログアウトしている間に落ちた。自分の変更のせいではない。ログインしてから流し直す）" ;;
     *) echo "❌ $1" ;;
   esac
   exit 1
@@ -201,6 +202,7 @@ audit() {
   extra=$(node -e 'try { const v = JSON.parse(process.argv[1]); console.log(JSON.stringify({ failed: v.failed, origin: process.argv[2] })) } catch { console.log("{}") }' "$verdict" "$(git rev-parse HEAD)")
   case "$kind" in
     main-broken) fail "全教材監査が通らない：origin/main（$(git log --oneline -1 | cut -c1-60)）でも同じものが落ちる（$LOG）" main-broken "$extra" ;;
+    environment) fail "全教材監査が通らない：Mac の画面にログインしていないと動かないものが落ちた（$LOG）" environment "$extra" ;;
     tool) fail "全教材監査が通らない：監査の中で道具が固まった・止まった（$LOG）" tool "$extra" ;;
     *)
       # 台帳の押し直し忘れなら、押し直す道具と指示をここで出す（記録を読みに行かせない）。

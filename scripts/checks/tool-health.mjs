@@ -17,7 +17,7 @@
 //   【main が壊れている】：origin/main だけで落ちるテストや検査があり、そのあと公開が通っていない。
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -56,12 +56,26 @@ export function toolVersion(root = ROOT) {
  *   change       自分の変更で監査・確認が落ちた（変更を直す）
  *   conflict     作業ツリーと origin が同じ所を変えた（作業ツリーをそろえる）
  *   deploy       公開の処理（GitHub のワークフロー）が失敗した・終わらない
+ *   environment  Mac からログアウトしていて落ちた（ブラウザが閉じられ、キーチェーンも読めない。直すものはなく、ログインして流し直す）
  *   usage        使い方の誤り
  */
-export const KINDS = ['success', 'tool', 'main-broken', 'change', 'conflict', 'deploy', 'usage']
+export const KINDS = ['success', 'tool', 'main-broken', 'change', 'conflict', 'deploy', 'environment', 'usage']
 
-export function recordRun(entry, path = SHIP_RUNS()) {
+/** Mac の画面にこの利用者がログインしていないか（ログアウトすると /dev/console の持ち主が変わる）。Mac のほかでは、いつも false。 */
+export function loggedOut() {
+  if (process.platform !== 'darwin') return false
+  try {
+    return statSync('/dev/console').uid !== process.getuid()
+  } catch {
+    return false
+  }
+}
+
+// ログアウト中に落ちたものは、道具の不具合・main の壊れとして全セッションに知らせない（2026-12-27、ログアウト中に4本が落ちて
+// 【main が壊れている】が出た。main は壊れていなかった）。
+export function recordRun(entry, path = SHIP_RUNS(), { away = loggedOut } = {}) {
   if (!KINDS.includes(entry.kind)) throw new Error(`知らない種類：${entry.kind}`)
+  if (['tool', 'main-broken'].includes(entry.kind) && away()) entry = { ...entry, kind: 'environment', was: entry.kind }
   mkdirSync(dirname(path), { recursive: true })
   appendFileSync(path, `${JSON.stringify({ at: Date.now(), ...entry })}\n`)
 }
@@ -131,10 +145,12 @@ export function failedFromLog(text) {
 
 /**
  * 写す前の origin/main（clone の HEAD）で、落ちたものを流し直す。clone の中で呼ぶ。写したファイルは stash に逃がして戻す。
- * 返り値 { verdict: 'main-broken' | 'change' | 'tool' | 'unknown', failed, step }。
+ * 返り値 { verdict: 'main-broken' | 'change' | 'tool' | 'environment' | 'unknown', failed, step }。
  */
-export function originCheck(logText, { cwd = process.cwd(), run = spawnSync } = {}) {
+export function originCheck(logText, { cwd = process.cwd(), run = spawnSync, away = loggedOut } = {}) {
   const { step, files, hung } = failedFromLog(logText)
+  // ログアウト中は、origin で流し直しても同じ理由で落ちて見分けられない。
+  if (away() || /SecItemCopyMatching failed/.test(logText)) return { verdict: 'environment', step, failed: files, reason: 'Mac からログアウトしている間に落ちた' }
   if (hung) return { verdict: 'tool', step, failed: files, reason: '監査の中で固まった（時間切れで止めた）' }
   const tests = step && /run-tests\.mjs/.test(step) && files.length
   if (!tests && !(step && /check:content/.test(step))) return { verdict: 'unknown', step, failed: files }
@@ -155,7 +171,7 @@ export function originCheck(logText, { cwd = process.cwd(), run = spawnSync } = 
   let result
   try {
     // テストの道具の環境（控え・順番を持つ印・node --test の子の印）は渡さない。渡すと結果が親へ流れて終了コードが当てにならない。
-    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(NODE_OPTIONS|NODE_TEST_|AUDIT_TEST_|STUDY_APP_TEST_LOCK_HELD)/.test(key)))
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(NODE_OPTIONS|NODE_USE_SYSTEM_CA|NODE_TEST_|AUDIT_TEST_|STUDY_APP_TEST_LOCK_HELD)/.test(key)))
     result = run(command[0], command[1], { cwd, encoding: 'utf8', timeout: 30 * 60 * 1000, env })
   } finally {
     release()

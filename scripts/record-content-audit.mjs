@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { envMs, runWithDeadline, TIMED_OUT_STATUS } from './test-cache/deadline.mjs'
+import { envMs, runWithDeadline, TIMED_OUT_STATUS, withoutSystemCa } from './test-cache/deadline.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -57,7 +57,7 @@ async function main() {
     const stepStartedAt = Date.now()
     const { status, timedOut } = await runWithDeadline(command, args, {
       cwd: ROOT,
-      env: process.env,
+      env: withoutSystemCa(),
       label: shown,
       timeoutMs: envMs('STUDY_APP_AUDIT_STEP_TIMEOUT_MS', timeoutMs),
       pollMs: envMs('STUDY_APP_STALL_POLL_MS', undefined),

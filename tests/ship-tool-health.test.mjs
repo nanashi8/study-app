@@ -9,7 +9,7 @@ import { after, test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { AUDIT_STEPS, RETEST_AFTER_LEDGER } from '../scripts/record-content-audit.mjs'
 import { failedFromLog, originCheck, readRuns, recordRun, shippedBlobs, toolHealthNotice, toolVersion } from '../scripts/checks/tool-health.mjs'
-import { runWithDeadline, stallWatcher } from '../scripts/test-cache/deadline.mjs'
+import { runWithDeadline, stallWatcher, withoutSystemCa } from '../scripts/test-cache/deadline.mjs'
 
 const made = []
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
@@ -136,6 +136,27 @@ test('落ちたテストが写す前の origin/main でも落ちれば main の�
   assert.equal(readFileSync(join(mine, 'tests', 'a.test.mjs'), 'utf8'), FAIL)
   // 固まったときは道具の不具合。
   assert.equal(originCheck('❌ x が固まった（CPU が 300秒 動かない）ので止めた', { cwd: mine }).verdict, 'tool')
+})
+
+test('Mac からログアウトしている間に落ちたものは、main の壊れ・道具の不具合にしない', () => {
+  // 2026-12-27、ログアウト中にテスト4本がキーチェーンを読めずに落ち、全セッションに【main が壊れている】が出た。
+  const broken = repoWith(FAIL, FAIL)
+  assert.equal(originCheck(LOG, { cwd: broken, away: () => true }).verdict, 'environment')
+  assert.equal(originCheck(`ERROR: SecItemCopyMatching failed -50\n${LOG}`, { cwd: broken, away: () => false }).verdict, 'environment')
+  assert.equal(originCheck(LOG, { cwd: broken, away: () => false }).verdict, 'main-broken')
+  const runs = join(temp(), 'runs.jsonl')
+  for (const kind of ['main-broken', 'tool']) recordRun({ kind, reason: 'ログアウト中', toolVersion: toolVersion() }, runs, { away: () => true })
+  assert.deepEqual(readRuns(runs).map((run) => run.kind), ['environment', 'environment'])
+  assert.equal(toolHealthNotice({ path: runs }), '')
+  recordRun({ kind: 'main-broken', reason: 'ログイン中', origin: 'abc' }, runs, { away: () => false })
+  assert.match(toolHealthNotice({ path: runs }), /【main が壊れている】/)
+})
+
+test('テストの子には、キーチェーンの証明書を読ませる設定を渡さない（全教材監査・テスト・commit と push の前の確認・main の確かめ）', () => {
+  assert.deepEqual(withoutSystemCa({ NODE_USE_SYSTEM_CA: '1', PATH: '/bin' }), { PATH: '/bin' })
+  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /\.\.\.withoutSystemCa\(\)/)
+  assert.match(readFileSync('scripts/record-content-audit.mjs', 'utf8'), /env: withoutSystemCa\(\)/)
+  for (const file of ['scripts/check-requests.mjs', 'scripts/checks/tool-health.mjs']) assert.match(readFileSync(file, 'utf8'), /filter\(\(\[key\]\) => .*NODE_USE_SYSTEM_CA/, file)
 })
 
 test('落ちたテストが写す前の origin にない（新しく足した）なら、main の壊れではなく自分の変更', () => {
