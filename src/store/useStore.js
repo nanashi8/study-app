@@ -333,6 +333,7 @@ export const createInitialLearningState = () => ({
   kanbunGrammarSrs: {}, // 漢文法の itemId -> { box, ... }
   kanbunCultureSrs: {}, // 漢文常識の itemId -> { box, ... }
   kanbunKundokuSrs: {}, // 返り点・訓読ドリルの exerciseId -> { box, ... }
+  kanbunReadingSrs: {}, // 漢文の読解の questionId -> { box, ... }
   socialTermSrs: {}, // 社会の重要語句の termId -> { box, ... }
   scienceTermSrs: {}, // 理科の重要語句の termId -> { box, ... }
   kokugoVocabSrs: {}, // 国語の語彙（漢字の書き・読み・四字熟語・ことわざ・抽象語句）の itemId -> { box, ... }
@@ -682,6 +683,7 @@ export function progressStateFromPayload(payload = {}) {
     kanbunGrammarSrs: payload.kanbunGrammarSrs ?? {},
     kanbunCultureSrs: payload.kanbunCultureSrs ?? {},
     kanbunKundokuSrs: payload.kanbunKundokuSrs ?? {},
+    kanbunReadingSrs: payload.kanbunReadingSrs ?? {},
     socialTermSrs: payload.socialTermSrs ?? {},
     scienceTermSrs: payload.scienceTermSrs ?? {},
     kokugoVocabSrs: payload.kokugoVocabSrs ?? {},
@@ -1046,6 +1048,22 @@ export const useStore = create(
             itemId: exerciseId,
             result,
             skill: 'kanbun_kundoku',
+          })
+          receipt = recorded.receipt
+          return recorded.patch
+        })
+        return receipt
+      },
+
+      reviewKanbunReading: (questionId, result) => {
+        if (!questionId) return null
+        let receipt = null
+        set((st) => {
+          const recorded = recordReviewState(st, {
+            field: 'kanbunReadingSrs',
+            itemId: questionId,
+            result,
+            skill: 'kanbun_reading',
           })
           receipt = recorded.receipt
           return recorded.patch

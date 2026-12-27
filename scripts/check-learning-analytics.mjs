@@ -14,6 +14,7 @@ import { KANBUN_VOCAB } from '../src/data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR } from '../src/data/kanbun-grammar.js'
 import { KANBUN_CULTURE } from '../src/data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../src/data/kanbun-kundoku.js'
+import { KANBUN_READINGS } from '../src/data/kanbun-readings.js'
 import { MATH_UNITS } from '../src/data/math.js'
 import {
   analyzeLearning,
@@ -78,6 +79,7 @@ const state = {
   kanbunGrammarSrs: asStore(KANBUN_GRAMMAR),
   kanbunCultureSrs: asStore(KANBUN_CULTURE),
   kanbunKundokuSrs: asStore(KANBUN_KUNDOKU_EXERCISES),
+  kanbunReadingSrs: asStore(KANBUN_READINGS),
   mathMastery: Object.fromEntries(MATH_UNITS.map((unit) => [unit.id, 75])),
   skillStats: {},
 }
@@ -125,6 +127,7 @@ const analysis = analyzeLearning({
     state.kanbunGrammarSrs,
     state.kanbunCultureSrs,
     state.kanbunKundokuSrs,
+    state.kanbunReadingSrs,
   ],
 })
 const report = buildLearningAnalyticsReport(state, analysis, now)
@@ -144,6 +147,7 @@ const expectedByDomain = {
   kanbunGrammar: KANBUN_GRAMMAR.length,
   kanbunCulture: KANBUN_CULTURE.length,
   kanbunKundoku: KANBUN_KUNDOKU_EXERCISES.length,
+  kanbunReading: KANBUN_READINGS.length,
   math: MATH_UNITS.length,
 }
 const actualByDomain = Object.fromEntries(

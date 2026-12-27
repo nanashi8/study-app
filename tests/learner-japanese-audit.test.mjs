@@ -31,6 +31,7 @@ const DEDICATED_RESULT_SURFACES = [
   ['../src/screens/KanbunStudy.jsx', /if \(done\)/],
   ['../src/screens/KanbunQuiz.jsx', /if \(done\)/],
   ['../src/screens/KanbunKundokuQuiz.jsx', /if \(done\)/],
+  ['../src/screens/KanbunReadingQuiz.jsx', /if \(done\)/],
   // 2026-12-23、会話表現の会話を終えたときの結果（requests/2026-12-23-conversation-story.json）。
   ['../src/screens/ConversationPlay.jsx', /if \(finished\)/],
 ]
@@ -274,6 +275,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-27、社会・理科の実力診断の画面（src/screens/SubjectDiagnostic.jsx）と部品（src/lib/subjectDiagnostic.js・subjectDiagnosticRecord.js・subjectDiagnosticEmpty.js）で +4（requests/2026-12-27-junior-subject-diagnostic.json）。
     + 4
+    // 2026-12-27、漢文の読解12編60問の画面・部品・本文と、竪点の表示（requests/2026-12-27-university-exam-gaps.json）。
+    + 3
   )
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
@@ -530,6 +533,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 18
     // 2026-12-27、社会・理科の実力診断の画面（始める画面・結果・弱点マップ・これまでの回）と入口の文で +90（requests/2026-12-27-junior-subject-diagnostic.json）。
     + 90
+    // 2026-12-27、漢文の読解12編60問の画面・部品・本文と、竪点の表示（requests/2026-12-27-university-exam-gaps.json）。
+    + 52
   )
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
@@ -695,6 +700,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 17
     // 2026-12-27、社会・理科の実力診断の画面・処理・入試の出題数の表で +42（requests/2026-12-27-junior-subject-diagnostic.json）。
     + 42
+    // 2026-12-27、漢文の読解12編60問の画面・部品・本文と、竪点の表示（requests/2026-12-27-university-exam-gaps.json）。
+    + 16
   )
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
@@ -930,6 +937,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 6
     // 2026-12-27、社会・理科の実力診断の画面・処理・入試の出題数の表で +5（requests/2026-12-27-junior-subject-diagnostic.json）。
     + 5
+    // 2026-12-27、漢文の読解12編60問の画面・部品・本文と、竪点の表示（requests/2026-12-27-university-exam-gaps.json）。
+    + 4
   )
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
@@ -1312,6 +1321,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 52
     // 2026-12-27、社会・理科の実力診断の画面・処理・入試の出題数の表で +90（requests/2026-12-27-junior-subject-diagnostic.json）。
     + 90
+    // 2026-12-27、漢文の読解12編60問の画面・部品・本文と、竪点の表示（requests/2026-12-27-university-exam-gaps.json）。
+    + 1212
   )
   assert.equal(result.issues.length, 0)
 })
@@ -1353,10 +1364,10 @@ test('JSXの地の文を改行でつなぐ所は、つなぎ目の前後が日�
   ])
 })
 
-test('結果画面へ至る全22経路は、回答と次の行動を直接示す日本語だけを使う', () => {
+test('結果画面へ至る全23経路は、回答と次の行動を直接示す日本語だけを使う', () => {
   assert.equal(SHARED_RESULT_ENTRIES.length, 7)
-  assert.equal(DEDICATED_RESULT_SURFACES.length, 15)
-  assert.equal(SHARED_RESULT_ENTRIES.length + DEDICATED_RESULT_SURFACES.length, 22)
+  assert.equal(DEDICATED_RESULT_SURFACES.length, 16) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(SHARED_RESULT_ENTRIES.length + DEDICATED_RESULT_SURFACES.length, 23) // 2026-12-27、漢文の読解（requests/2026-12-27-university-exam-gaps.json）で23。
 
   const sharedSources = SHARED_RESULT_ENTRIES.map((relative) => {
     const source = read(relative)

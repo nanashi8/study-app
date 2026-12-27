@@ -20,6 +20,7 @@ export const CATALOG_NOTEBOOK_DOMAINS = Object.freeze({
   'kanbun-grammar': 'kanbunGrammar',
   'kanbun-culture': 'kanbunCulture',
   'kanbun-kundoku': 'kanbunKundoku',
+  'kanbun-reading': 'kanbunReading',
   ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((domain) => [domain.contentId, 'kokugoVocab'])),
   'social-terms': 'socialTerms',
   'social-practice': 'socialPractice',

@@ -25,6 +25,7 @@ export const NOTEBOOK_DOMAINS = Object.freeze([
   { id: 'kanbunGrammar', label: '漢文法', unit: '項目', emoji: '🧭', color: '#be123c', canStudy: true },
   { id: 'kanbunCulture', label: '漢文常識', unit: 'テーマ', emoji: '🏛️', color: '#7c3aed', canStudy: true },
   { id: 'kanbunKundoku', label: '返り点', unit: '題', emoji: '🔁', color: '#9f1239', canStudy: false },
+  { id: 'kanbunReading', label: '漢文の読解', unit: '問', emoji: '📜', color: '#9f1239', canStudy: false },
   // 国語の語彙（漢字の書き・漢字の読み・四字熟語・ことわざ・慣用句・抽象語句）。5分野を1つの単語帳の教材にまとめる。
   { id: 'kokugoVocab', label: '国語の語彙', unit: '語', emoji: '✍️', color: '#0f766e', canStudy: true },
   { id: 'socialTerms', label: '社会の重要語句', unit: '語句', emoji: '🗾', color: '#0f766e', canStudy: true },

@@ -28,6 +28,7 @@ export const PROGRESS_RESET_GROUPS = Object.freeze([
       'kanbunGrammarSrs',
       'kanbunCultureSrs',
       'kanbunKundokuSrs',
+      'kanbunReadingSrs',
       'socialTermSrs',
       'scienceTermSrs',
       'kokugoVocabSrs',

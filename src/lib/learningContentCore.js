@@ -23,6 +23,7 @@ import { KANBUN_VOCAB } from '../data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR } from '../data/kanbun-grammar.js'
 import { KANBUN_CULTURE } from '../data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../data/kanbun-kundoku.js'
+import { KANBUN_READINGS } from '../data/kanbun-readings.js'
 import { PUBLIC_DOMAIN_LITERATURE } from '../data/public-domain-literature.js'
 import { MATH_PROBLEMS } from '../data/math.js'
 import { MATH_HISTORY_CHAPTERS } from '../data/math-history.js'
@@ -115,6 +116,7 @@ export const CORE_LEARNING_CONTENTS = Object.freeze([
   srsContent('kanbun-grammar', 'kanbun', '漢文法', '項目', 'kanbunCatalog', KANBUN_GRAMMAR, 'kanbunGrammarSrs'),
   srsContent('kanbun-culture', 'kanbun', '漢文常識', '項目', 'kanbunCatalog', KANBUN_CULTURE, 'kanbunCultureSrs'),
   srsContent('kanbun-kundoku', 'kanbun', '返り点・訓読', '問', 'kanbunKundoku', KANBUN_KUNDOKU_EXERCISES, 'kanbunKundokuSrs'),
+  srsContent('kanbun-reading', 'kanbun', '漢文の読解', '問', 'kanbunReading', KANBUN_READINGS, 'kanbunReadingSrs'),
   // 国語の語彙：5分野を別々の教材として数える。記録は1つ（kokugoVocabSrs）で、テストは1語1問。
   ...KOKUGO_VOCAB_DOMAINS.map((meta) => Object.freeze({
     ...srsContent(

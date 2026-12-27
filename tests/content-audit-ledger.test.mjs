@@ -9,7 +9,7 @@ import { ADDED_HEADWORDS } from '../scripts/checks/basic-word-coverage.mjs'
 
 const readJson = async (relative) => JSON.parse(await readFile(new URL(relative, import.meta.url), 'utf8'))
 
-test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
+test('全教材監査台帳は34カテゴリの母数・ゲート・ハッシュ・合否を保持する', async () => {
   const ledger = await readJson('../docs/audits/content-audit-ledger.json')
   assert.equal(ledger.schemaVersion, 1)
   assert.equal(ledger.result, 'pass')
@@ -20,8 +20,9 @@ test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ
   // 2026-12-11、国語の語彙の漢字の書き（1,006語・1,006問）で27カテゴリ、漢字の読み（997語・997問）で28カテゴリ、四字熟語（962語・962問）で29カテゴリ、ことわざ・慣用句（985語・985問）と抽象語句（987語・987問）で31カテゴリになった（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 同じ日、数学の入試の計算（420問）で32カテゴリになった（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-23、会話表現（349表現・269問）で33カテゴリになった（requests/2026-12-23-conversation-story.json）。
-  assert.equal(ledger.scope.categoryCount, 33)
-  assert.equal(ledger.categories.length, 33)
+  // 2026-12-27、漢文の読解（requests/2026-12-27-university-exam-gaps.json）の60問で34カテゴリになった。
+  assert.equal(ledger.scope.categoryCount, 34)
+  assert.equal(ledger.categories.length, 34)
   // 2026-11-04、地理総合・歴史総合の語句と問題を足し、地理探究・日本史探究を加えて 21,632 から 24,195 項目になった。
   // 2026-11-13、文法の前置詞の3単元に選択問題54問を足して 24,249 項目・24,468 問になった（requests/2026-11-13-grammar-small-units.json）。
   // 2026-11-28、中学の入試の段に実際の公立高校入試をもとにした問題1998問を足した（requests/2026-11-28-junior-exam-questions.json）。
@@ -57,6 +58,8 @@ test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ
     + 420
     // 同じ依頼で、短文解釈60問・返り点ドリル20題を足した。
     + 80
+    // 2026-12-27、漢文の読解60問を足した（requests/2026-12-27-university-exam-gaps.json）。
+    + 60
     // 同じ依頼で、現代文の大学入試コースに本文5本（28問）を足した。
     + 5
     // 同じ依頼で、大学入試の段のリスニング50問を足した。
@@ -92,6 +95,8 @@ test('全教材監査台帳は33カテゴリの母数・ゲート・ハッシュ
     + 232
     // 同じ依頼で、現代文の大学入試コースに本文5本（28問）を足した。
     + 28
+    // 2026-12-27、漢文の読解60問を足した（requests/2026-12-27-university-exam-gaps.json）。
+    + 60
     // 同じ依頼で、大学入試の段のリスニング50問を足した（長文は本文の数で数えるので、足した設問60問はここに入らない）。
     + 50)
   assert.ok(ledger.scope.overallContentSha256)

@@ -29,6 +29,7 @@ import { KANBUN_GRAMMAR_CATEGORIES, getKanbunGrammar } from '../data/kanbun-gram
 import { KANBUN_CULTURE_CATEGORIES, getKanbunCulture } from '../data/kanbun-culture.js'
 import { KANBUN_LEVEL_BY_ID } from '../data/kanbun-meta.js'
 import { getKanbunKundokuExercise } from '../data/kanbun-kundoku.js'
+import { getKanbunReading } from '../data/kanbun-readings.js'
 import { unitById } from '../data/math.js'
 import { bookMeta, getSubjectQuestion, getSubjectTerm, getSubjectUnit } from '../data/subjects/index.js'
 import { categoryTitle, getCustomCard, registeredCustomCategories, templateFor } from './customCards.js'
@@ -83,6 +84,7 @@ export const LEARNING_REPORT_DOMAINS = Object.freeze({
   kanbunGrammar: { label: '漢文法', subject: 'kanbun', skill: 'kanbun_grammar', memory: true, test: true, color: '#be123c' },
   kanbunCulture: { label: '漢文常識', subject: 'kanbun', skill: 'kanbun_culture', memory: true, test: true, color: '#7c3aed' },
   kanbunKundoku: { label: '返り点・訓読', subject: 'kanbun', skill: 'kanbun_kundoku', memory: false, test: true, color: '#0369a1' },
+  kanbunReading: { label: '漢文の読解', subject: 'kanbun', skill: 'kanbun_reading', memory: false, test: true, color: '#9f1239' },
   // 国語の語彙は、公開した分野だけ（src/data/kokugo-vocab/index.js の KOKUGO_VOCAB_READY_DOMAINS）。
   ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((meta) => [
     meta.reportDomain,
@@ -228,6 +230,14 @@ function descriptor(domain, item, fallbackId) {
     subtitle: item?.meaning ?? '',
     field: KOKUGO_VOCAB_DOMAIN_BY_ID[item?.domain]?.label ?? '国語の語彙',
     level: KOKUGO_VOCAB_LEVEL_BY_ID[item?.level]?.label ?? '',
+  }
+  if (domain === 'kanbunReading') return {
+    catalogResolved: Boolean(item),
+    id,
+    title: item?.title ?? fallbackId,
+    subtitle: item?.question ?? '',
+    field: '漢文の読解',
+    level: KANBUN_LEVEL_BY_ID[item?.level]?.label ?? '',
   }
   if (domain === 'kanbunKundoku') return {
     catalogResolved: Boolean(item),
@@ -447,6 +457,7 @@ function collectSrsRows(state, analysis, now) {
     ['kanbunGrammar', state.kanbunGrammarSrs, (id) => descriptor('kanbunGrammar', getKanbunGrammar(id), id)],
     ['kanbunCulture', state.kanbunCultureSrs, (id) => descriptor('kanbunCulture', getKanbunCulture(id), id)],
     ['kanbunKundoku', state.kanbunKundokuSrs, (id) => descriptor('kanbunKundoku', getKanbunKundokuExercise(id), id)],
+    ['kanbunReading', state.kanbunReadingSrs, (id) => descriptor('kanbunReading', getKanbunReading(id), id)],
     ['socialTerms', state.socialTermSrs, (id) => descriptor('socialTerms', getSubjectTerm(id), id)],
     ['scienceTerms', state.scienceTermSrs, (id) => descriptor('scienceTerms', getSubjectTerm(id), id)],
   ]
@@ -877,6 +888,10 @@ export function learningLaunchFor(domain, ids = [], mode = 'test', title = '') {
       screen: mode === 'memory' ? 'kokugoVocabStudy' : 'kokugoVocabQuiz',
       params: { domain: meta.id, ids: itemIds, title: title || '学習記録から選んだ語', size: itemIds.length },
     }
+  }
+  if (domain === 'kanbunReading') return {
+    screen: 'kanbunReadingQuiz',
+    params: { ids: uniqueIds, title: title || '学習記録から選んだ漢文の読解', size: uniqueIds.length },
   }
   if (domain === 'kanbunKundoku') return {
     screen: 'kanbunKundokuQuiz',

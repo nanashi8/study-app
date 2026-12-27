@@ -347,7 +347,7 @@ test('教材の行はその教材で効く設定を開き、設定のいちば�
     ],
     kanbunHome: [
       'screens/KanbunHome', 'screens/KanbunCatalog', 'screens/KanbunStudy', 'screens/KanbunQuiz',
-      'screens/KanbunKundoku', 'screens/KanbunKundokuQuiz',
+      'screens/KanbunKundoku', 'screens/KanbunKundokuQuiz', 'screens/KanbunReading', 'screens/KanbunReadingQuiz',
     ],
     // 国語の語彙（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
     kokugoVocabHome: ['screens/KokugoVocabHome', 'screens/KokugoVocab', 'screens/KokugoVocabStudy', 'screens/KokugoVocabQuiz'],

@@ -55,7 +55,7 @@ export const SCOPE_SCREENS = Object.freeze({
     'kotenGrammar', 'kotenGrammarStudy', 'kotenGrammarQuiz',
     'kotenCulture', 'kotenCultureStudy', 'kotenCultureQuiz',
   ],
-  kanbunHome: ['kanbunHome', 'kanbunCatalog', 'kanbunQuiz', 'kanbunKundoku', 'kanbunKundokuQuiz'],
+  kanbunHome: ['kanbunHome', 'kanbunCatalog', 'kanbunQuiz', 'kanbunKundoku', 'kanbunKundokuQuiz', 'kanbunReading', 'kanbunReadingQuiz'],
   // 国語の語彙（漢字の書き・読み・四字熟語・ことわざ・抽象語句）。暗記・テストが問題数・答えの表示などにこの値を使う。
   kokugoVocabHome: ['kokugoVocabHome', 'kokugoVocab', 'kokugoVocabStudy', 'kokugoVocabQuiz'],
   literatureLibrary: ['literatureLibrary', 'literatureReader'],

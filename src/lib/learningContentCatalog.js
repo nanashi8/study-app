@@ -16,6 +16,7 @@ import {
 import { KANBUN_VOCAB_CATEGORIES } from '../data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR_CATEGORIES } from '../data/kanbun-grammar.js'
 import { KANBUN_CULTURE_CATEGORIES } from '../data/kanbun-culture.js'
+import { KANBUN_READING_FOCUS } from '../data/kanbun-readings.js'
 import { KOKUGO_VOCAB_DOMAIN_BY_ID, KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_LEVEL_BY_ID } from '../data/kokugo-vocab/index.js'
 import { kokugoRubySegments } from '../data/kokugo-vocab/ruby.js'
 import { KANBUN_LEVEL_BY_ID } from '../data/kanbun-meta.js'
@@ -214,7 +215,7 @@ function presentationFor(contentId, item) {
       level: labelFor(KOTEN_READING_LEVEL_LABELS, item.level, ''),
     }
   }
-  if (contentId.startsWith('kanbun-') && contentId !== 'kanbun-kundoku') {
+  if (contentId.startsWith('kanbun-') && !['kanbun-kundoku', 'kanbun-reading'].includes(contentId)) {
     const labels = contentId === 'kanbun-vocab'
       ? KANBUN_VOCAB_CATEGORY_LABELS
       : contentId === 'kanbun-grammar'
@@ -236,6 +237,14 @@ function presentationFor(contentId, item) {
       subtitle: item.meaning,
       field: KOKUGO_VOCAB_DOMAIN_BY_ID[item.domain]?.label || '国語の語彙',
       level: KOKUGO_VOCAB_LEVEL_BY_ID[item.level]?.label || '',
+    }
+  }
+  if (contentId === 'kanbun-reading') {
+    return {
+      title: item.title,
+      subtitle: item.question,
+      field: KANBUN_READING_FOCUS[item.focus]?.label || '漢文の読解',
+      level: KANBUN_LEVEL_BY_ID[item.level]?.shortLabel || '',
     }
   }
   if (contentId === 'kanbun-kundoku') {
@@ -500,6 +509,7 @@ export const LEARNING_CONTENT_CATALOG_ACTIONS = Object.freeze({
   'kanbun-grammar': { selection: 'many', verb: '暗記' },
   'kanbun-culture': { selection: 'many', verb: '暗記' },
   'kanbun-kundoku': { selection: 'many', verb: '問題へ' },
+  'kanbun-reading': { selection: 'many', verb: '問題へ' },
   // 国語の語彙は、公開した分野だけ。
   ...Object.fromEntries(KOKUGO_VOCAB_DOMAINS.map((domain) => [domain.contentId, { selection: 'many', verb: '暗記' }])),
   gendai: { selection: 'one', verb: '解く' },
@@ -605,7 +615,7 @@ export function learningContentCatalogLaunch(
   if (content.id === 'koten-reading') {
     return { screen: 'kotenInterpretationPrep', params: { ...common, ids, preserveOrder: true } }
   }
-  if (content.id.startsWith('kanbun-') && content.id !== 'kanbun-kundoku') {
+  if (content.id.startsWith('kanbun-') && !['kanbun-kundoku', 'kanbun-reading'].includes(content.id)) {
     return {
       screen: 'kanbunStudy',
       params: {
@@ -615,6 +625,9 @@ export function learningContentCatalogLaunch(
         preserveOrder: true,
       },
     }
+  }
+  if (content.id === 'kanbun-reading') {
+    return { screen: 'kanbunReadingQuiz', params: { ...common, ids, preserveOrder: true } }
   }
   if (content.id === 'kanbun-kundoku') {
     return { screen: 'kanbunKundokuQuiz', params: { ...common, ids, preserveOrder: true } }

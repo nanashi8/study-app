@@ -1,0 +1,66 @@
+{
+  "id": "2026-12-27-university-exam-gaps",
+  "title": "大学入試の問題で「やっていない」と報告したことのうち、充実に必要なものを工夫して作る",
+  "asked": [
+    "やっていないことが問題の充実に必要ならば工夫して実装しなさい。"
+  ],
+  "sessions": [
+    "2a9b3093-e145-4ecb-9e0f-a7ac024d2f71"
+  ],
+  "status": "open",
+  "notes": "やっていないこと5つの判断：①漢文の読解＝必要（共通テストの大問1つ分が練習できない）②長文の新しい本文＝必要（準2級以上の26本は説明文・論説文だけで、共通テストの物語・複数の文書・下書きの直し・意見の読み比べがない）③参考のない117件＝同じ問い方の入試を開いて探し、見つかったものだけに付ける④リスニングの参考が2つだけ＝③といっしょに探す⑤古典の本文の照合＝必要（文字が違えば答えも変わる）",
+  "criteria": [
+    {
+      "id": "kanbun-reading",
+      "text": "漢文の読解（本文を読んで、語の意味・返り点と書き下し文・解釈・理由・内容を答える）の画面と問題を作り、漢文のホームから入れて、記録・単語帳・学習の記録・国語辞書でも使えるようにする",
+      "population": "共通テストと個別試験の漢文の問い方の全種類。本文12編・各5問の60問と、漢文の問題が出る全画面",
+      "check": "node --test tests/university-exam-gaps.test.mjs",
+      "status": "done",
+      "progress": "本文12編・60問（語の意味12・訓読12・解釈12・理由12・内容12）と2画面を作り、漢文のホーム・テスト・単語帳・学習の記録・出題の配分・国語辞書・進捗の持ち運びへ登録した。60問とも375pxで横にはみ出さない。二字の熟語へ返る竪点も表示と読む順に足した。"
+    },
+    {
+      "id": "kanbun-text-truth",
+      "text": "漢文の読解の本文を、公開されている原典の本文と1字ずつ照らし、訓点と書き下し文を一字残らず一致させる",
+      "population": "漢文の読解の本文12編の全文",
+      "check": "node --test tests/university-exam-gaps.test.mjs",
+      "status": "done",
+      "progress": "12編中12編を原典（ウィキソース）と1字ずつ照らし、字体の違いと注に書いた異文2字のほかに違いは0。訓点どおりに読むと、中略をのぞく全文が書き下し文と一字残らず一致する。"
+    },
+    {
+      "id": "koten-text-collation",
+      "text": "前の依頼で足した古文の読解の本文を、公開されている原典の本文と照らし、文字の違いを1つずつ判断して記録する",
+      "population": "src/data/koten-interpretations-exam.js の本文15編の全文",
+      "check": "node --test tests/university-exam-gaps.test.mjs",
+      "status": "done",
+      "progress": "15編中15編を原典と並べ、違いを1つずつ判断して docs/audits/classics-text-collation.json に記録した。断りなく文を飛ばしていた方丈記・土佐日記の2編は、本文と訳を直した。"
+    },
+    {
+      "id": "new-english-passages",
+      "text": "共通テストにあって今の教材にない形の長文（物語・複数の文書・下書きの直し・意見の読み比べ）を、6段（準備・語句・直訳・文型・和訳・問題）をそろえて足す",
+      "population": "今の準2級以上の長文26本にない4つの形の全部。1つの形に1本以上",
+      "check": "node --test tests/university-exam-gaps.test.mjs tests/reading-passage-completeness.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "references",
+      "text": "〔参考〕を付けていない問題ごとに、同じ問い方の入試の大問を開いて探し、問い方が合ったものに参考を付け、合うものがないものは調べた入試と理由を記録する",
+      "population": "古典常識56問・返り点20問・古典文法33問・応答を選ぶリスニング3問・現代文の難関私大型の本文5本の、合わせて117件の全件",
+      "check": "node --test tests/university-exam-gaps.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "review-all-added",
+      "text": "足した全問の問い・選択肢・答え・解説・訳を実装後に1問ずつ読み直し、誤り・答えが2つ成り立つもの・理由の分からない解説を直す",
+      "population": "この依頼で足した全問と全本文",
+      "check": "node --test tests/university-exam-gaps.test.mjs tests/content-full-read.test.mjs",
+      "status": "todo"
+    },
+    {
+      "id": "audit-and-publish",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "変更した全ファイルと全教材監査の全工程",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

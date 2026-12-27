@@ -36,6 +36,7 @@ const expected = [
   ['kanbun-grammar', 'src/screens/KanbunCatalog.jsx'],
   ['kanbun-culture', 'src/screens/KanbunCatalog.jsx'],
   ['kanbun-kundoku', 'src/screens/KanbunKundoku.jsx'],
+  ['kanbun-reading', 'src/screens/KanbunReading.jsx'],
   // 国語の語彙は、公開した分野ごとの教材。分野のトップ（KokugoVocab.jsx）で進み具合を示す（2026-12-11）。
   ['kokugo-kanji-write', 'src/screens/KokugoVocab.jsx'],
   ['kokugo-kanji-read', 'src/screens/KokugoVocab.jsx'],

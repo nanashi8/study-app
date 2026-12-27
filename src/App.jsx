@@ -189,6 +189,8 @@ const SocialPracticeScreen = deferredScreen(() => import('./screens/SubjectPract
 const SciencePracticeScreen = deferredScreen(() => import('./screens/SubjectPractice.jsx'), 'SciencePracticeScreen')
 const SocialDiagnosticScreen = deferredScreen(() => import('./screens/SubjectDiagnostic.jsx'), 'SocialDiagnosticScreen')
 const ScienceDiagnosticScreen = deferredScreen(() => import('./screens/SubjectDiagnostic.jsx'), 'ScienceDiagnosticScreen')
+const KanbunReadingScreen = lazyScreen(() => import('./screens/KanbunReading.jsx'), 'KanbunReadingScreen')
+const KanbunReadingQuizScreen = lazyScreen(() => import('./screens/KanbunReadingQuiz.jsx'), 'KanbunReadingQuizScreen')
 const KanbunKundokuQuizScreen = lazyScreen(
   () => import('./screens/KanbunKundokuQuiz.jsx'),
   'KanbunKundokuQuizScreen',
@@ -294,6 +296,8 @@ const SCREENS = {
   kanbunQuiz: KanbunQuizScreen,
   kanbunKundoku: KanbunKundokuScreen,
   kanbunKundokuQuiz: KanbunKundokuQuizScreen,
+  kanbunReading: KanbunReadingScreen,
+  kanbunReadingQuiz: KanbunReadingQuizScreen,
   socialHome: SocialHomeScreen,
   socialUnit: SocialUnitScreen,
   socialStudy: SocialStudyScreen,

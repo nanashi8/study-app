@@ -152,6 +152,11 @@ const SKILL_ROUTES = {
     label: '返り点・訓読',
     actionLabel: '返り点ドリルへ',
   },
+  kanbun_reading: {
+    screen: 'kanbunReading',
+    label: '漢文の読解',
+    actionLabel: '漢文の読解へ',
+  },
 }
 
 const clamp = (value, min = 0, max = 100) =>

@@ -83,6 +83,7 @@ export function progressStateFromCloud(data = {}, current = useStore.getState())
     kanbunGrammarSrs: data.kanbunGrammarSrs ?? {},
     kanbunCultureSrs: data.kanbunCultureSrs ?? {},
     kanbunKundokuSrs: data.kanbunKundokuSrs ?? {},
+    kanbunReadingSrs: data.kanbunReadingSrs ?? {},
     // 古いクラウド保存にこの項目が無い場合、端末で残した社会・理科の暗記の記録を消さない。
     socialTermSrs: data.socialTermSrs ?? current.socialTermSrs ?? {},
     scienceTermSrs: data.scienceTermSrs ?? current.scienceTermSrs ?? {},

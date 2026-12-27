@@ -57,6 +57,8 @@ const expectedContentIds = [
   'kanbun-grammar',
   'kanbun-culture',
   'kanbun-kundoku',
+  // 2026-12-27、漢文の読解を足した（requests/2026-12-27-university-exam-gaps.json）。
+  'kanbun-reading',
   // 2026-12-11、国語の語彙を足した（requests/2026-12-11-kokugo-vocab-quiz.json）。分野ごとに公開し、いまは漢字の書き。
   'kokugo-kanji-write',
   'kokugo-kanji-read',
@@ -169,7 +171,7 @@ test('SRS外教材は完了状態と直近テスト結果を独立して保存�
   assert.deepEqual(normalizeContentQuizResults({ invalid: { total: 0 } }), {})
 })
 
-test('全33教材の母集団は重複なく、空状態でも両方の3区分が全件を覆う', () => {
+test('全34教材の母集団は重複なく、空状態でも両方の3区分が全件を覆う', () => {
   assert.deepEqual(LEARNING_CONTENTS.map((content) => content.id), expectedContentIds)
   assert.deepEqual(LEARNING_CONTENT_GROUPS.map((group) => group.id), [
     'english',

@@ -68,6 +68,7 @@ const SESSION_LIMITS = Object.freeze({
   kanbunGrammar: 20,
   kanbunCulture: 12,
   kanbunKundoku: 10,
+  kanbunReading: 10,
   socialTerms: 20,
   socialPractice: 10,
   scienceTerms: 20,
@@ -642,6 +643,7 @@ export function MyListScreen() {
     kanbunGrammarSrs: current.kanbunGrammarSrs,
     kanbunCultureSrs: current.kanbunCultureSrs,
     kanbunKundokuSrs: current.kanbunKundokuSrs,
+    kanbunReadingSrs: current.kanbunReadingSrs,
     myGrammarList: current.myGrammarList,
     learningNotebook: current.learningNotebook,
   })))

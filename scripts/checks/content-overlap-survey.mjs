@@ -25,7 +25,7 @@ import { ALL_SUBJECT_UNITS } from '../../src/data/subjects/index.js'
 import { KOKUGO_VOCAB_DOMAINS, KOKUGO_VOCAB_LEVELS } from '../../src/data/kokugo-vocab/index.js'
 import { KNOWN_DUPLICATE_FORMS, PLURAL_ONLY_SENSES, singularCandidates } from '../../src/data/duplicate-forms.js'
 
-const CLASSICS = new Set(['koten-vocab', 'koten-grammar', 'koten-culture', 'koten-reading', 'kanbun-vocab', 'kanbun-grammar', 'kanbun-culture', 'kanbun-kundoku'])
+const CLASSICS = new Set(['koten-vocab', 'koten-grammar', 'koten-culture', 'koten-reading', 'kanbun-vocab', 'kanbun-grammar', 'kanbun-culture', 'kanbun-kundoku', 'kanbun-reading'])
 const CONTENTS = LEARNING_CONTENTS.filter((content) => !CLASSICS.has(content.id))
 const byId = Object.fromEntries(CONTENTS.map((content) => [content.id, content]))
 

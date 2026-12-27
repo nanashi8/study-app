@@ -124,7 +124,8 @@ test('問題数を変える画面はすべて、減らしても答えた分の�
   // 2026-12-11、英単語・熟語のスペルのテスト（SpellingQuiz.jsx）で 27（requests/2026-12-11-vocab-test-meaning-spelling.json）。
   // 同じ日、国語の語彙の暗記・テスト（KokugoVocabStudy.jsx・KokugoVocabQuiz.jsx）で 29（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 同じ日、数学の入試の計算を解く画面（MathCalcSolve.jsx）で 30（requests/2026-12-11-math-calc-from-exams.json）。
-  assert.equal(screens.length, 30)
+  // 2026-12-27、漢文の読解（requests/2026-12-27-university-exam-gaps.json）のテストで31。
+  assert.equal(screens.length, 31)
   for (const path of screens) {
     const source = read(path)
     const handler = /onResize=\{\(size, \{ restart \}\) => \{[\s\S]*?\n {8,12}\}\}/.exec(source)?.[0]
@@ -182,7 +183,8 @@ test('問題数を出す全画面が、実際の番号と総数を表示する',
   // 2026-12-11、英単語・熟語のスペルのテスト（SpellingQuiz.jsx）で 27（requests/2026-12-11-vocab-test-meaning-spelling.json）。
   // 同じ日、国語の語彙の暗記・テスト（KokugoVocabStudy.jsx・KokugoVocabQuiz.jsx）で 29（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 同じ日、数学の入試の計算を解く画面（MathCalcSolve.jsx）で 30（requests/2026-12-11-math-calc-from-exams.json）。
-  assert.equal(screens.length, 30)
+  // 2026-12-27、漢文の読解（requests/2026-12-27-university-exam-gaps.json）のテストで31。
+  assert.equal(screens.length, 31)
   // 表示の作り方は1か所（sessionCounterDisplay）だけ。画面ごとに数字を組み立てない。
   const sizes = read('src/components/SessionSize.jsx')
   assert.match(sizes, /sessionCounterDisplay\(\{ index, total, remaining, position \}\)/)

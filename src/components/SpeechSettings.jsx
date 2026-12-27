@@ -1204,6 +1204,7 @@ function SpeechSettingsSheetBody() {
     kanbunGrammarSrs: state.kanbunGrammarSrs,
     kanbunCultureSrs: state.kanbunCultureSrs,
     kanbunKundokuSrs: state.kanbunKundokuSrs,
+    kanbunReadingSrs: state.kanbunReadingSrs,
     socialTermSrs: state.socialTermSrs,
     scienceTermSrs: state.scienceTermSrs,
     skillStats: state.skillStats,
@@ -1235,6 +1236,7 @@ function SpeechSettingsSheetBody() {
         learningState.kanbunGrammarSrs,
         learningState.kanbunCultureSrs,
         learningState.kanbunKundokuSrs,
+        learningState.kanbunReadingSrs,
         learningState.socialTermSrs,
         learningState.scienceTermSrs,
       ],
@@ -1365,6 +1367,7 @@ function SpeechSettingsSheetBody() {
               kanbunGrammarSrs={learningState.kanbunGrammarSrs}
               kanbunCultureSrs={learningState.kanbunCultureSrs}
               kanbunKundokuSrs={learningState.kanbunKundokuSrs}
+              kanbunReadingSrs={learningState.kanbunReadingSrs}
               socialTermSrs={learningState.socialTermSrs}
               scienceTermSrs={learningState.scienceTermSrs}
               skillStats={learningState.skillStats}

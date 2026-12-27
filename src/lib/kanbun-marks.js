@@ -3,6 +3,8 @@
 //   例: 未ダ〈ズ〉㆑見㆓其ノ人ヲ㆒。 → 未だ其の人を見ず。
 // 返り点は Unicode の漢文用記号で書く。本文の「天下」「其一」と同じ字を使わないので、
 // どれが返り点でどれが本文かを推し量る必要がない。label は画面に出す形。
+// 二字の熟語へ返るときは、一字目に返り点と竪点（㆐）を付ける。返ったら、二字を続けて読む。
+//   例: 封㆓㆐閉シ宮室ヲ㆒。 → 宮室を封閉し。
 // 置き字：書き下し文では読まない字（読む順の表示では「読まない」と添える）。
 export const KANBUN_PLACEHOLDER_CHARACTERS = Object.freeze(new Set(['而', '於', '于', '矣', '焉', '兮']))
 
@@ -28,6 +30,8 @@ const RETURN_MARK_SET = new Set(Object.keys(RETURN_MARK_META))
 const PUNCTUATION_SET = new Set(['、', '。', '，', '．', '！', '？', '：', '；', '「', '」', '『', '』'])
 const SENTENCE_END_SET = new Set(['。', '．', '！', '？'])
 const KATAKANA = /^[ァ-ヺー]$/u
+const RE_MARK = '㆑'
+export const LINKING_MARK = '㆐'
 const SECOND_READING_OPEN = '〈'
 const SECOND_READING_CLOSE = '〉'
 
@@ -107,9 +111,20 @@ export function parseKanbunMarkedText(marked = '') {
       continue
     }
 
-    if (character === SECOND_READING_CLOSE || character === '㆐') {
-      // 竪点（熟語へ返るときの記号）はまだ扱わない。使う教材が出たら読み順の規則から足す。
-      reject(character === '㆐' ? 'unsupported-linking-mark' : 'unattached-second-reading', character, sourceIndex)
+    if (character === LINKING_MARK) {
+      // 竪点は、返り点の付いた一字目のいちばん後ろに一つだけ書く。
+      if (!current || current.linked || !current.marks.some((mark) => mark === RE_MARK || RETURN_MARK_META[mark].rank > 0)) {
+        reject('linking-mark-without-return-mark', character, sourceIndex)
+        continue
+      }
+      current.linked = true
+      current.sourceText += character
+      stage = STAGE.marks
+      continue
+    }
+
+    if (character === SECOND_READING_CLOSE) {
+      reject('unattached-second-reading', character, sourceIndex)
       continue
     }
 
@@ -120,6 +135,7 @@ export function parseKanbunMarkedText(marked = '') {
       okurigana: '',
       secondReading: '',
       marks: [],
+      linked: false,
       sourceText: character,
       sourceIndex,
     }
@@ -162,7 +178,6 @@ export function kanbunPlainText(markedOrParsed) {
 
 // 同じ字に付く返り点は「レ点 → 一二点 → 上下点 → 甲乙点 → 天地人点」の順で内側から働く。
 // 読む位置を決めるのは一番内側の一つだけで、外側の点はその字を読み終えてから発火する。
-const RE_MARK = '㆑'
 
 function holdingMark(unit) {
   if (unit.marks.includes(RE_MARK)) return RE_MARK
@@ -173,6 +188,7 @@ function holdingMark(unit) {
  * 返り点の規則どおりに読む順番を組み立てる。
  * ・レ点が付いた字は、すぐ下の一字（そのまとまり）を読んでから読む
  * ・二・下・乙・地などが付いた字は、同じ系列の内側の点（一・上・甲・天…）を読んでから読む
+ * ・竪点でつないだ熟語は、一字目へ返ったあと、二字目を続けて読む
  * ・再読文字は、その位置で一度目を読み、返り点で戻ったときに二度目を読む
  * order は字を読み終える順（再読文字は二度目の位置）、steps は句読点と再読文字の一度目も含めた読みの流れ。
  * 規則から外れた組み合わせは errors に残すので、教材の検査で落とせる。
@@ -211,7 +227,7 @@ export function kanbunReadingOrder(markedOrParsed) {
     const unit = units[index]
     const hold = holdingMark(unit)
     if (hold === RE_MARK) {
-      const below = nextCharacterIndex(index)
+      const below = nextCharacterIndex(unit.linked ? nextCharacterIndex(index) : index)
       return below !== -1 && readIndexes.has(below)
     }
     const meta = RETURN_MARK_META[hold]
@@ -234,6 +250,7 @@ export function kanbunReadingOrder(markedOrParsed) {
         }
       }
       readUnit(index)
+      if (units[index].linked) readUnit(nextCharacterIndex(index))
     }
   }
 
@@ -248,6 +265,11 @@ export function kanbunReadingOrder(markedOrParsed) {
         }))
       }
       steps.push(Object.freeze({ index, kind: 'punctuation' }))
+      continue
+    }
+    if (units[index - 1]?.linked) {
+      // 熟語の二字目。一字目へ返るまで読まずに待つ。返り点は一字目にだけ付ける。
+      if (unit.marks.length || unit.secondReading) errors.push(Object.freeze({ type: 'marks-on-linked-character', character: unit.character }))
       continue
     }
     const anchors = unit.marks.filter((mark) => RETURN_MARK_META[mark].rank > 0)
@@ -267,6 +289,9 @@ export function kanbunReadingOrder(markedOrParsed) {
     }
     if (holdingMark(unit)) {
       if (unit.secondReading) steps.push(Object.freeze({ index, kind: 'first' }))
+      // 前に読み終えた組の点（「…ヲ㆓…㆒、…ル㆔…㆓…㆒」の前の組の二点）は、新しい組の返りに使わない。
+      const hold = holdingMark(unit)
+      if (hold !== RE_MARK) armed.delete(RETURN_MARK_META[hold].family)
       pending.push(index)
     } else {
       if (unit.secondReading) {
@@ -277,6 +302,9 @@ export function kanbunReadingOrder(markedOrParsed) {
     releasePending()
   }
 
+  for (const [index, unit] of units.entries()) {
+    if (unit.linked && units[index + 1]?.type !== 'character') errors.push(Object.freeze({ type: 'unattached-linking-mark', character: unit.character }))
+  }
   for (const index of pending.reverse()) {
     errors.push(Object.freeze({
       type: 'unresolved-return-mark',
@@ -314,8 +342,9 @@ export function kanbunNotationIssues(markedOrParsed) {
     const unit = units[index]
     const hold = holdingMark(unit)
     if (!hold || hold === RE_MARK || position === 0) continue
-    const next = units[index + 1]
-    if (next?.type === 'character' && order[position - 1] === index + 1) {
+    const below = index + (unit.linked ? 2 : 1)
+    const next = units[below]
+    if (next?.type === 'character' && order[position - 1] === below) {
       issues.push(Object.freeze({
         type: 'adjacent-return-needs-re-mark',
         character: unit.character,

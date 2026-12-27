@@ -461,7 +461,7 @@ test('古典文法・古典常識のテストは、問題ごとの結果で、�
   }
 })
 
-test('暗記・テストの全30画面が、いまの記録から共通の出題順で組む', () => {
+test('暗記・テストの全31画面が、いまの記録から共通の出題順で組む', () => {
   const read = (file) => readFileSync(new URL(`../src/screens/${file}`, import.meta.url), 'utf8')
   const expectations = [
     ['VocabStudy.jsx', /buildDeck\(source, \{[\s\S]*?purpose: 'study'/],
@@ -483,6 +483,7 @@ test('暗記・テストの全30画面が、いまの記録から共通の出題
     ['KanbunStudy.jsx', /orderForStudy\(selected, useStore\.getState\(\)\[meta\.srsField\], \{ purpose: 'study' \}\)/],
     ['KanbunQuiz.jsx', /pickKanbunQuestions\(domain, ids, \{\s*size,\s*srs: useStore\.getState\(\)\[meta\.srsField\],/],
     ['KanbunKundokuQuiz.jsx', /pickKanbunKundokuExercises\(ids, \{\s*size,\s*preserveOrder: params\.preserveOrder,\s*srs: useStore\.getState\(\)\.kanbunKundokuSrs,/],
+    ['KanbunReadingQuiz.jsx', /pickKanbunReadings\(ids, \{\s*size: size > 0 \? size : ALL_QUESTIONS,\s*preserveOrder,\s*srs: useStore\.getState\(\)\.kanbunReadingSrs,/],
     ['WritingGrammarReview.jsx', /orderForStudy\(due\.length \? due : items, state\.srs, \{ purpose: 'study', rng: null \}\)/],
     ['MathExamSolve.jsx', /rankQuestionsForStudy\(pool, \{\s*quizResults: state\.contentQuizResults,\s*quizDomain: MATH_EXAM_QUIZ_DOMAIN,/],
     // 数学の入試の計算（2026-12-11、requests/2026-12-11-math-calc-from-exams.json）。入試演習と同じ組み方。
@@ -500,7 +501,7 @@ test('暗記・テストの全30画面が、いまの記録から共通の出題
     ['KokugoVocabStudy.jsx', /orderForStudy\(selected, useStore\.getState\(\)\.kokugoVocabSrs, \{ purpose: 'study' \}\)/],
     ['KokugoVocabQuiz.jsx', /pickKokugoVocabQuestions\(ids, \{\s*domain: params\.domain,\s*size,\s*srs: state\.kokugoVocabSrs,\s*quizResults: state\.contentQuizResults,/],
   ]
-  assert.equal(expectations.length, 30)
+  assert.equal(expectations.length, 31) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
   // 1回の数を数える部品（SessionCounter）を持つ画面が、暗記・テストの画面のすべて。
   const sessionScreens = readdirSync(new URL('../src/screens/', import.meta.url))
     .filter((file) => file.endsWith('.jsx') && /<SessionCounter\b/.test(read(file)))

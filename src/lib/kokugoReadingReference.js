@@ -15,6 +15,7 @@ import { PUBLIC_DOMAIN_LITERATURE } from '../data/public-domain-literature.js'
 import { literatureSentences } from '../data/literature-sentences.js'
 import { KOTEN_INTERPRETATIONS } from '../data/koten-interpretations.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../data/kanbun-kundoku.js'
+import { KANBUN_READING_PASSAGES } from '../data/kanbun-readings.js'
 import { KOTEN_WORDS } from '../data/koten.js'
 
 export { ABSTRACT_THEMES, ABSTRACT_THEME_BY_KEY }
@@ -26,7 +27,7 @@ export const USAGE_LIMIT = 3
 const CORPUS_BY_GROUP = Object.freeze({
   vocab: ['gendai'],
   koten: ['classical', 'interpretation'],
-  kanbun: ['kanbun', 'kundoku'],
+  kanbun: ['kanbun', 'kundoku', 'kanbunReading'],
   gendai: [],
 })
 
@@ -36,6 +37,7 @@ export const READING_SOURCE_LABELS = Object.freeze({
   interpretation: '短文解釈',
   kanbun: '名作（漢文）',
   kundoku: '返り点',
+  kanbunReading: '漢文の読解',
 })
 
 let corpusCache = null
@@ -97,6 +99,23 @@ export function kokugoReadingCorpus() {
       target: { entryId: `kanbunKundoku:${item.id}` },
     })
   }
+  for (const passage of KANBUN_READING_PASSAGES) {
+    for (const [index, line] of passage.lines.entries()) {
+      if (line.omitted) continue
+      sentences.push({
+        id: `kanbunReading:${passage.id}:${index + 1}`,
+        source: 'kanbunReading',
+        title: passage.title,
+        text: `${line.kakikudashi}（${line.translation}）`,
+        searchText: line.kakikudashi,
+        ids: [],
+        target: {
+          screen: 'kanbunReadingQuiz',
+          params: { ids: [...passage.questionIds], title: passage.title, size: passage.questionIds.length, preserveOrder: true },
+        },
+      })
+    }
+  }
   corpusCache = Object.freeze(sentences.map((sentence) => Object.freeze(sentence)))
   return corpusCache
 }
@@ -130,7 +149,7 @@ export function kokugoUsageTerms(entry) {
     }
     return [...terms]
   }
-  if (['kotenGrammar', 'kanbunGrammar', 'kotenInterpretation', 'kanbunKundoku', 'gendaiRule', 'gendaiPassage'].includes(entry.type)) {
+  if (['kotenGrammar', 'kanbunGrammar', 'kotenInterpretation', 'kanbunKundoku', 'kanbunReading', 'gendaiRule', 'gendaiPassage'].includes(entry.type)) {
     // 文法・ルール・問題の見出しは説明の名前なので、本文の字では探さない（文法は本文に結んだ id で当てる）。
     return []
   }

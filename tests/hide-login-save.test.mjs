@@ -236,7 +236,8 @@ test('アカウントの表示とログイン画面は、どこからも開け�
   assert.ok(!existsSync(join(ROOT, 'src/screens/Login.jsx')))
   const screenMap = app.slice(app.indexOf('const SCREENS = {'), app.indexOf('// 全公開画面'))
   const routes = [...screenMap.matchAll(/^ {2}([A-Za-z][A-Za-z0-9]*):/gm)].map((match) => match[1])
-  assert.equal(routes.length, 111) // 2026-12-27、社会・理科の実力診断の2画面で 111（requests/2026-12-27-junior-subject-diagnostic.json）、和英辞書の画面で 109（2026-12-25、requests/2026-12-25-waei-dictionary.json）、会話表現の3画面で 108（2026-12-23、requests/2026-12-23-conversation-story.json）、現代文の読解の要点で 105（2026-12-18、requests/2026-12-18-gendai-reading-structure.json）、語の成り立ちの元の語から開く同じ語源の単語の一覧で 104（2026-12-17、requests/2026-12-17-etymology-origin-word-lists.json）、国語辞書の画面で 103（2026-12-12）、数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）、現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
+  // 2026-12-27、漢文の読解の2画面で111（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(routes.length, 113) // 2026-12-27、社会・理科の実力診断の2画面で 111（requests/2026-12-27-junior-subject-diagnostic.json）、和英辞書の画面で 109（2026-12-25、requests/2026-12-25-waei-dictionary.json）、会話表現の3画面で 108（2026-12-23、requests/2026-12-23-conversation-story.json）、現代文の読解の要点で 105（2026-12-18、requests/2026-12-18-gendai-reading-structure.json）、語の成り立ちの元の語から開く同じ語源の単語の一覧で 104（2026-12-17、requests/2026-12-17-etymology-origin-word-lists.json）、国語辞書の画面で 103（2026-12-12）、数学の入試の計算の2画面で 102（2026-12-11）、国語の語彙の4画面で 100（2026-12-11）、国語アプリのホームで 96（2026-12-08）、現代文アプリの3画面で 95（2026-12-04）、 出典の画面を外して 91 から 90（2026-11-04）、文法の実力診断の画面で 91（2026-11-13）、語形変化の学習ページで 92（2026-11-26）
   assert.ok(!routes.includes('login'))
   assert.doesNotMatch(app, /LoginScreen|screens\/Login/)
 

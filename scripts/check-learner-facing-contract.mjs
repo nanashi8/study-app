@@ -501,7 +501,8 @@ if (PROGRESS_RESET_GROUPS.length !== 7) {
 // 2026-12-11、国語の語彙の記録（kokugoVocabSrs）を「復習の記録と予定」に足して 52（requests/2026-12-11-kokugo-vocab-quiz.json）。
 // 2026-12-23、会話表現の滞在の記録（conversationStory）を「学習を終えた記録」に足して 53（requests/2026-12-23-conversation-story.json）。
 // 2026-12-27、社会・理科の実力診断の記録（subjectDiagnostics）を「診断・テスト結果」に足して 54（requests/2026-12-27-junior-subject-diagnostic.json）。
-if (RESETTABLE_PROGRESS_FIELDS.length !== 54 || RESET_PRESERVED_PROGRESS_FIELDS.length !== 3) {
+// 2026-12-27、漢文の読解の記録（kanbunReadings）を足して 55（requests/2026-12-27-university-exam-gaps.json）。
+if (RESETTABLE_PROGRESS_FIELDS.length !== 55 || RESET_PRESERVED_PROGRESS_FIELDS.length !== 3) {
   errors.push(`履歴リセットの対象数が不一致: 対象${RESETTABLE_PROGRESS_FIELDS.length}・保持${RESET_PRESERVED_PROGRESS_FIELDS.length}`)
 }
 if (new Set(coveredProgressFields).size !== coveredProgressFields.length) {

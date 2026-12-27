@@ -226,7 +226,8 @@ test('教材の一覧（全教材）で、単語帳に入る教材は選んで�
   }
   assert.deepEqual(problems.slice(0, 30), [])
   // 2026-12-23、会話表現（単語帳に入らない）で none が 10（requests/2026-12-23-conversation-story.json）。
-  assert.deepEqual(counted, { mode: 16, always: 7, none: 10 })
+  // 2026-12-27、漢文の読解（requests/2026-12-27-university-exam-gaps.json）で always が8。
+  assert.deepEqual(counted, { mode: 16, always: 8, none: 10 })
 })
 
 test('単語帳の一覧から選んでも、登録先の冊へ入る', async () => {

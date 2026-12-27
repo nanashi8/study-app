@@ -177,6 +177,7 @@ const CATEGORY_SPECIFIC_GATES = Object.freeze({
   'kanbun-grammar': ['classicsKanbun'],
   'kanbun-culture': ['classicsKanbun'],
   'kanbun-kundoku': ['classicsKanbun'],
+  'kanbun-reading': ['classicsKanbun'],
   gendai: ['gendai'],
   literature: ['literature'],
   math: ['math'],

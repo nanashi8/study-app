@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url'
 import { KOTEN_CULTURE_CONTEXT_EXAM } from '../../src/data/koten-culture-questions-exam.js'
 import { KOTEN_GRAMMAR_CONTEXT_EXAM } from '../../src/data/koten-grammar-questions-exam.js'
 import { KOTEN_INTERPRETATION_EXAM } from '../../src/data/koten-interpretations-exam.js'
+import { KANBUN_READING_PASSAGES, KANBUN_READINGS } from '../../src/data/kanbun-readings.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../../src/data/kanbun-kundoku.js'
 import { UNIVERSITY_READING_QUESTIONS } from '../../src/data/reading-questions-university.js'
 import { getReadingQuestions } from '../../src/data/reading-questions.js'
@@ -40,6 +41,9 @@ export function addedUniversityQuestions() {
     kotenGrammar: byId(KOTEN_GRAMMAR_CONTEXT_EXAM),
     kotenCulture: byId(KOTEN_CULTURE_CONTEXT_EXAM),
     kotenInterpretation: byId(KOTEN_INTERPRETATION_EXAM),
+    // 2026-12-27、漢文の読解の本文12編と問い60問（requests/2026-12-27-university-exam-gaps.json）。
+    kanbunPassages: byId(KANBUN_READING_PASSAGES),
+    kanbunReading: byId(KANBUN_READINGS),
     kanbunKundoku: byId(KANBUN_KUNDOKU_EXERCISES.slice(-KUNDOKU_ADDED)),
     reading,
     listening,

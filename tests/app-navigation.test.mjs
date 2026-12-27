@@ -163,7 +163,7 @@ test('共通バーのアプリ名は保存画面を開かず、いまのアプ�
 test('漢文の暗記・テスト中も上部の「漢文」から直接ホームへ戻れる', () => {
   const original = useStore.getState()
   try {
-    for (const screen of ['kanbunStudy', 'kanbunQuiz', 'kanbunKundokuQuiz']) {
+    for (const screen of ['kanbunStudy', 'kanbunQuiz', 'kanbunKundokuQuiz', 'kanbunReadingQuiz']) {
       useStore.setState({
         screen,
         params: { id: 'in-progress' },

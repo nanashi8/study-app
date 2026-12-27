@@ -8,6 +8,7 @@ const QUIZ_SCREENS = [
   'src/screens/DictationPlay.jsx',
   'src/screens/GrammarQuiz.jsx',
   'src/screens/KanbunKundokuQuiz.jsx',
+  'src/screens/KanbunReadingQuiz.jsx',
   'src/screens/KanbunQuiz.jsx',
   'src/screens/KotenCultureQuiz.jsx',
   'src/screens/KotenGrammarQuiz.jsx',
@@ -33,9 +34,9 @@ const WORKED_SCREENS = [
   'src/screens/MathExamSolve.jsx',
 ]
 
-test('問題数を選べる全19画面で、前へ・進捗・次へを一つの共通表示にする', () => {
+test('問題数を選べる全20画面で、前へ・進捗・次へを一つの共通表示にする', () => {
   const allScreens = [...QUIZ_SCREENS, ...STUDY_SCREENS, ...WORKED_SCREENS]
-  assert.equal(allScreens.length, 19)
+  assert.equal(allScreens.length, 20) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
   for (const path of allScreens) {
     const source = read(path)
     assert.match(source, /QuestionSessionControls/, `${path}: 前後移動がない`)
@@ -46,8 +47,8 @@ test('問題数を選べる全19画面で、前へ・進捗・次へを一つの
   }
 })
 
-test('正誤をすぐ示す全11テストで、正解後の自動送りを切り替えられる', () => {
-  assert.equal(QUIZ_SCREENS.length, 11)
+test('正誤をすぐ示す全12テストで、正解後の自動送りを切り替えられる', () => {
+  assert.equal(QUIZ_SCREENS.length, 12)
   for (const path of QUIZ_SCREENS) {
     const source = read(path)
     assert.match(source, /showAutoAdvance/, `${path}: 自動送り切替がない`)
@@ -83,7 +84,7 @@ test('正解後に自動で次へ進む全画面は、共通の待ち時間だ�
     .filter((name) => name.endsWith('.jsx'))
     .map((name) => `src/screens/${name}`)
     .filter((path) => /showAutoAdvance/.test(read(path)))
-  assert.equal(screens.length, 16)
+  assert.equal(screens.length, 17) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
   for (const path of screens) {
     const source = read(path)
     assert.match(source, /autoAdvanceSignal=/, `${path}: 正解と自動送りがつながっていない`)
@@ -100,13 +101,13 @@ const ETYMOLOGY_SCREENS = [
   'src/screens/EtymologyStudy.jsx',
 ]
 
-test('暗記・テストの全21画面は上部を1本のバーにまとめ、数字進捗も中に入れ、「×」を置かない', () => {
+test('暗記・テストの全22画面は上部を1本のバーにまとめ、数字進捗も中に入れ、「×」を置かない', () => {
   const controls = read('src/components/QuestionSessionControls.jsx')
   // 途中でやめる操作は上部バーの共通「戻る」が受け持つ。バー側に終了の差し込み口を残さない。
   assert.doesNotMatch(controls, /leadingAction/)
 
   const screens = [...QUIZ_SCREENS, ...STUDY_SCREENS, ...WORKED_SCREENS, ...ETYMOLOGY_SCREENS]
-  assert.equal(screens.length, 21)
+  assert.equal(screens.length, 22) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
   for (const path of screens) {
     const source = read(path)
     // バーは画面の先頭。上に「×」や「2/10」だけの行を戻さない。
@@ -288,6 +289,7 @@ test('単語帳に入る教材のテストは、上部バーの右端に単語�
     'src/screens/KotenInterpretationQuiz.jsx',
     'src/screens/KanbunQuiz.jsx',
     'src/screens/KanbunKundokuQuiz.jsx',
+    'src/screens/KanbunReadingQuiz.jsx',
   ]
   for (const path of screens) {
     assert.match(

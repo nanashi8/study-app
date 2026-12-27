@@ -56,7 +56,7 @@ function fakeAudioContext() {
 // 学習者の答え・印を記録するストアの操作。これを呼ぶファイルは、どれも表（ANSWER_SITES）で分ける。
 const RECORD_ACTIONS = [
   'review', 'reviewSpelling', 'reviseReview', 'reviewEtymology', 'reviewKoten', 'reviewKotenGrammar', 'reviewSubjectTerm',
-  'reviewKotenCulture', 'reviewKokugoVocab', 'reviewKotenInterpretation', 'reviewKanbun', 'reviewKanbunKundoku',
+  'reviewKotenCulture', 'reviewKokugoVocab', 'reviewKotenInterpretation', 'reviewKanbun', 'reviewKanbunKundoku', 'reviewKanbunReading',
   'reviewLearningContent', 'reviewCustomCard', 'recordGrammarDiagnosticAnswer', 'recordMathExamAttempt',
   'recordMathCalcAttempt', 'recordSubjectPractice', 'recordGrammarReference', 'recordMathStory',
   'recordContentQuizResult', 'recordSkillResult', 'recordDiagnosticResult', 'recordWritingCompletion',
@@ -74,6 +74,7 @@ const ANSWER_SITES = Object.freeze({
   'src/screens/EtymologyStudy.jsx': { sounds: ['playResultSound'] },
   'src/screens/GrammarQuiz.jsx': { sounds: ['playResultSound'] },
   'src/screens/KanbunKundokuQuiz.jsx': { sounds: ['playResultSound'] },
+  'src/screens/KanbunReadingQuiz.jsx': { sounds: ['playResultSound'] },
   'src/screens/KanbunQuiz.jsx': { sounds: ['playResultSound'] },
   'src/screens/KanbunStudy.jsx': { sounds: ['playResultSound'] },
   'src/screens/KokugoVocabQuiz.jsx': { sounds: ['playResultSound'] },
@@ -222,7 +223,7 @@ test('暗記カード・テスト：答えを記録する行（receipts.set）�
     })
   }
   // 選ぶテスト・暗記カードの26画面 × 最初の答えと選び直しの2か所。
-  assert.equal(total, 52)
+  assert.equal(total, 54) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で2か所増えた（requests/2026-12-27-university-exam-gaps.json）。
 })
 
 test('暗記カード：「覚えた」「まだ」は暗記カードの音、テストの答えは正解・不正解の音に分かれる', () => {
@@ -238,7 +239,7 @@ test('完了：学習を終える表示のすべてに完了の音がある', ()
   // 画面ごとの終わりの表示（if (done) / if (finished) で返す画面）。
   const doneScreens = SCREEN_FILES.filter((file) => /^\s*if \((done|finished)( && completedResult)?\) \{\s*$/m.test(read(file)))
   // 2026-12-23、会話表現の会話の画面（ConversationPlay.jsx）で 26（requests/2026-12-23-conversation-story.json）。
-  assert.equal(doneScreens.length, 26)
+  assert.equal(doneScreens.length, 27) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
   for (const file of doneScreens) {
     const text = read(file)
     const block = text.slice(text.search(/^\s*if \((done|finished)( && completedResult)?\) \{\s*$/m))

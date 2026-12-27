@@ -428,13 +428,14 @@ function withInitialState(patch, run) {
 }
 const renderDock = (patch) => withInitialState(patch, () => renderToStaticMarkup(React.createElement(modules.console.GlobalSpeechConsole)))
 
-test('出題を全32画面に出す：暗記・テストのどの画面にも下部の「出題」があり、英単語はすべての出題元で出す', () => {
+test('出題を全33画面に出す：暗記・テストのどの画面にも下部の「出題」があり、英単語はすべての出題元で出す', () => {
   const screens = studyScreens()
   // スペルのテスト（SpellingQuiz.jsx）は vocabQuiz・phraseQuiz の中で開くので、画面は 29 のまま、ファイルは 2 つ多い。
   // 2026-12-11、国語の語彙の暗記・テスト（KokugoVocabStudy.jsx・KokugoVocabQuiz.jsx）で 31画面・33ファイル（requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 同じ日、数学の入試の計算を解く画面（MathCalcSolve.jsx）で 32画面・34ファイル（requests/2026-12-11-math-calc-from-exams.json）。
-  assert.equal(uniqueStudyScreens().length, 32)
-  assert.equal(screens.length, 34)
+  // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で 33画面・35ファイル（requests/2026-12-27-university-exam-gaps.json）。
+  assert.equal(uniqueStudyScreens().length, 33)
+  assert.equal(screens.length, 35)
   assert.deepEqual([...modules.mix.STUDY_MIX_SCREENS].sort(), uniqueStudyScreens().map(({ screen }) => screen).sort())
   for (const { file, screen } of screens) {
     const source = read(`src/screens/${file}`)
@@ -679,6 +680,7 @@ test('今の出題順の上で：出題バランスの6段が、全29画面の�
       'KotenCultureQuiz.jsx': /freshShare: currentStudyMixShare\(\),/,
       'KanbunQuiz.jsx': /freshShare: currentStudyMixShare\(\),/,
       'KanbunKundokuQuiz.jsx': /freshShare: currentStudyMixShare\(\),/,
+      'KanbunReadingQuiz.jsx': /freshShare: currentStudyMixShare\(\),/,
       'PhraseStudy.jsx': /freshShare: currentStudyMixShare\(\),/,
       'PhraseQuiz.jsx': /freshShare: currentStudyMixShare\(\),/,
       'GrammarQuiz.jsx': /freshShare: currentStudyMixShare\(\) \}/,
@@ -694,7 +696,7 @@ test('今の出題順の上で：出題バランスの6段が、全29画面の�
       'CustomCardStudy.jsx': /pickCustomCards\(ids, \{ srs, size, freshShare: currentStudyMixShare\(\), preserveOrder \}\)/,
       'CustomCardQuiz.jsx': /freshShare: currentStudyMixShare\(\),/,
     }
-    assert.equal(Object.keys(wiring).length, 26)
+    assert.equal(Object.keys(wiring).length, 27)
     for (const [file, pattern] of Object.entries(wiring)) assert.match(read(`src/screens/${file}`), pattern, file)
     // 下部の説明も今の出題順で書く。
     assert.match(read('src/lib/vocabMix.js'), /adaptive \? 'たまり具合で自動' : '苦手→復習→未修の順'/)
@@ -766,12 +768,12 @@ function notebookWithBooks(titles) {
   return { notebook, ids }
 }
 
-// 単語帳ボタンを持つ全37ファイル（カード・一覧・まとめて入れるボタン）。2026-12-07、ロングリーディングの重点語ケースと
+// 単語帳ボタンを持つ全38ファイル（カード・一覧・まとめて入れるボタン）。2026-12-07、ロングリーディングの重点語ケースと
 // その意味の窓をなくし、ExtendedReader.jsx が抜けて 37（requests/2026-12-07-reading-cases-and-guides.json）。自作カードの一覧のカードは CustomCardItems.jsx。
 const WORD_BOOK_FILES = [
   'components/CustomCardItems.jsx', 'components/GrammarReferenceParts.jsx', 'components/LayeredReadingText.jsx',
   'screens/CustomCardQuiz.jsx', 'screens/CustomCardStudy.jsx', 'screens/DictationPlay.jsx', 'screens/EtymologyQuiz.jsx',
-  'screens/EtymologyStudy.jsx', 'screens/GrammarQuiz.jsx', 'screens/KanbunCatalog.jsx', 'screens/KanbunKundokuQuiz.jsx',
+  'screens/EtymologyStudy.jsx', 'screens/GrammarQuiz.jsx', 'screens/KanbunCatalog.jsx', 'screens/KanbunKundokuQuiz.jsx', 'screens/KanbunReadingQuiz.jsx',
   'screens/KanbunQuiz.jsx', 'screens/KanbunStudy.jsx', 'screens/KotenCulture.jsx', 'screens/KotenCultureQuiz.jsx',
   'screens/KotenCultureStudy.jsx', 'screens/KotenGrammar.jsx', 'screens/KotenGrammarQuiz.jsx', 'screens/KotenGrammarStudy.jsx',
   'screens/KotenInterpretationPrep.jsx', 'screens/KotenInterpretationQuiz.jsx', 'screens/KotenQuiz.jsx', 'screens/KotenStudy.jsx',
@@ -840,9 +842,9 @@ test('下部の単語帳：登録先を切り替え、単語帳の設定を開�
     modules.dock.closeWordBookSettings()
   }
 
-  // 単語帳ボタンのある全36ファイルが、押すと登録先へ入れる部品（useWordBookSlot か、それを使う WordBookToggle・WordBookButton）を使う。
+  // 単語帳ボタンのある全37ファイルが、押すと登録先へ入れる部品（useWordBookSlot か、それを使う WordBookToggle・WordBookButton）を使う。
   // 2026-12-18、場面の束の部品（components/SceneBundles.jsx）をなくして 37 から 36（requests/2026-12-18-reading-key-points.json）。
-  assert.equal(WORD_BOOK_FILES.length, 36)
+  assert.equal(WORD_BOOK_FILES.length, 37) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
   for (const file of WORD_BOOK_FILES) {
     const source = read(`src/${file}`)
     assert.match(source, /useWordBookSlot\(|<WordBookToggle\b|<WordBookButton\b/, file)

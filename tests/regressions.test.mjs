@@ -311,6 +311,7 @@ test('学習記録の全永続項目は端末保存・画面発行・クラウ�
     kanbunGrammarSrs: { kgw001: entry(22) },
     kanbunCultureSrs: { kcw001: entry(23) },
     kanbunKundokuSrs: { kk001: entry(24) },
+    kanbunReadingSrs: { kr_shushu_1: entry(24) },
     battleStars: 123,
     battleXpSpent: 50,
     battleStoryStep: 5,
@@ -325,6 +326,7 @@ test('学習記録の全永続項目は端末保存・画面発行・クラウ�
   assert.deepEqual(restored.kanbunGrammarSrs, portable.kanbunGrammarSrs)
   assert.deepEqual(restored.kanbunCultureSrs, portable.kanbunCultureSrs)
   assert.deepEqual(restored.kanbunKundokuSrs, portable.kanbunKundokuSrs)
+  assert.deepEqual(restored.kanbunReadingSrs, portable.kanbunReadingSrs)
   // 漢文の登録リストは保存項目ではなく、単語帳（learningNotebook）で持ち運ぶ。
   assert.equal('kanbunVocabList' in restored, false)
 
@@ -334,6 +336,7 @@ test('学習記録の全永続項目は端末保存・画面発行・クラウ�
     'kanbunGrammarSrs',
     'kanbunCultureSrs',
     'kanbunKundokuSrs',
+    'kanbunReadingSrs',
   ]) {
     assert.deepEqual(restoredFromCloud[field], portable[field], field)
   }
@@ -374,12 +377,13 @@ test('履歴リセットの7分類は全57永続項目を漏れなく一度だ�
   // 英単語・熟語のスペルのテストの記録（spellingSrs）を足した（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
   // 国語の語彙の記録（kokugoVocabSrs）を足した（2026-12-11、requests/2026-12-11-kokugo-vocab-quiz.json）。
   // 会話表現の滞在の記録（conversationStory）を足した（2026-12-23、requests/2026-12-23-conversation-story.json）。
+  // 2026-12-27、漢文の読解の記録（kanbunReadingSrs）を足した（requests/2026-12-27-university-exam-gaps.json）。
   // 2026-12-27、社会・理科の実力診断の記録（subjectDiagnostics）を足した（requests/2026-12-27-junior-subject-diagnostic.json）。
-  assert.equal(PERSISTED_PROGRESS_FIELDS.length, 57)
+  assert.equal(PERSISTED_PROGRESS_FIELDS.length, 58)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('myList'), false)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('kotenWordList'), false)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('kanbunCultureList'), false)
-  assert.equal(RESETTABLE_PROGRESS_FIELDS.length, 54) // subjectDiagnostics を「診断・テスト結果」で消す（2026-12-27）。 conversationStory を「学習を終えた記録」で消す（2026-12-23）。 spellingSrs・kokugoVocabSrs を「復習の記録と予定」で消す（2026-12-11）
+  assert.equal(RESETTABLE_PROGRESS_FIELDS.length, 55) // subjectDiagnostics を「診断・テスト結果」で消す（2026-12-27）。 conversationStory を「学習を終えた記録」で消す（2026-12-23）。 spellingSrs・kokugoVocabSrs を「復習の記録と予定」で消す（2026-12-11）
   assert.equal(RESET_PRESERVED_PROGRESS_FIELDS.length, 3)
   assert.equal(new Set(combinedFields).size, combinedFields.length, '保存項目を二重分類しない')
   assert.deepEqual(

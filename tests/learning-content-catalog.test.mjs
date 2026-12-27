@@ -56,6 +56,7 @@ const EXPECTED_COUNTS = Object.freeze({
   'kanbun-grammar': 131,
   'kanbun-culture': 95,
   'kanbun-kundoku': 60,
+  'kanbun-reading': 60,
   // 2026-12-11、国語の語彙の漢字の書き（requests/2026-12-11-kokugo-vocab-quiz.json）。同じ日、高校の段を広げた（requests/2026-12-11-kokugo-vocab-high-expand.json）。
   'kokugo-kanji-write': 1352,
   'kokugo-kanji-read': 1383,
@@ -137,10 +138,10 @@ function reviewEntry({ memoryAt, testAt, failed = false, day }) {
   }
 }
 
-test('全33教材・46,494項目を一覧行へ重複も欠落もなく変換する', () => {
+test('全34教材・46,554項目を一覧行へ重複も欠落もなく変換する', () => {
   // 2026-12-11、数学の入試の計算の教材を足して32教材（requests/2026-12-11-math-calc-from-exams.json）。
   // 2026-12-23、会話表現の教材（349表現）を足して33教材（requests/2026-12-23-conversation-story.json）。
-  assert.equal(LEARNING_CONTENTS.length, 33)
+  assert.equal(LEARNING_CONTENTS.length, 34) // 2026-12-27、漢文の読解（60問）（requests/2026-12-27-university-exam-gaps.json）
   // 2026-12-01、中学の社会に文で書く問題580問と語句2,255語を足した（requests/2026-12-01-junior-social-80.json）。
   // 2026-12-01、中学の社会の資料を読む問題986問・資料を読んで書く問題580問と語句2語を足した（requests/2026-12-01-junior-social-100.json）。
   // 2026-12-01、資料ごとに設問を2つ以上にするため、選ぶ設問567問を足した（requests/2026-12-01-material-sets.json）。
@@ -169,7 +170,9 @@ test('全33教材・46,494項目を一覧行へ重複も欠落もなく変換す
     // 同じ依頼で、現代文の大学入試コースに本文5本（28問）を足した。
     + 5
     // 同じ依頼で、大学入試の段のリスニング50問を足した。
-    + 50)
+    + 50
+    // 2026-12-27、漢文の読解60問を足した（requests/2026-12-27-university-exam-gaps.json）。
+    + 60)
   // 同じ日、共通テストの評価で見つけた抜けを埋めた問題35問・語句57語を足した（requests/2026-12-04-high-school-common-test-100.json の exam-90）。
   assert.deepEqual(
     Object.fromEntries(LEARNING_CONTENTS.map((content) => [content.id, content.items.length])),
@@ -280,7 +283,7 @@ test('日付を持たない読了記録と、日付を持つ作文・独立テ�
   assert.equal(writingRow.memoryAt, 20_000 * DAY_MS)
 })
 
-test('33教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
+test('34教材すべてに既存の学習画面への開始契約と一覧への帰り先がある', () => {
   const expectedScreens = {
     vocab: 'vocabStudy',
     usage: 'phraseStudy',
@@ -300,6 +303,7 @@ test('33教材すべてに既存の学習画面への開始契約と一覧への
     'kanbun-grammar': 'kanbunStudy',
     'kanbun-culture': 'kanbunStudy',
     'kanbun-kundoku': 'kanbunKundokuQuiz',
+    'kanbun-reading': 'kanbunReadingQuiz',
     'kokugo-kanji-write': 'kokugoVocabStudy',
     'kokugo-kanji-read': 'kokugoVocabStudy',
     'kokugo-yoji': 'kokugoVocabStudy',
@@ -601,6 +605,7 @@ test('一覧から始めた各教材は選択順と一覧への帰り先を受�
     'KotenInterpretationQuiz.jsx',
     'KanbunStudy.jsx',
     'KanbunKundokuQuiz.jsx',
+    'KanbunReadingQuiz.jsx',
     'ListeningQuiz.jsx',
   ]
   const sources = Object.fromEntries(files.map((file) => [
@@ -617,6 +622,7 @@ test('一覧から始めた各教材は選択順と一覧への帰り先を受�
     'KotenInterpretationQuiz.jsx',
     'KanbunStudy.jsx',
     'KanbunKundokuQuiz.jsx',
+    'KanbunReadingQuiz.jsx',
     'ListeningQuiz.jsx',
   ]) {
     assert.match(sources[file], /params\.returnTo\?\.screen/, `${file}: 一覧への帰り先`)

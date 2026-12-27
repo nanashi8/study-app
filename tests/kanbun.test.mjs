@@ -167,7 +167,9 @@ test('古文と漢文を国語アプリの中に別の入口として置き、�
     'kanbunStudy',
     'kanbunQuiz',
     'kanbunKundoku',
+    'kanbunReading',
     'kanbunKundokuQuiz',
+    'kanbunReadingQuiz',
   ]) {
     assert.match(app, new RegExp(`${screen}:`), screen)
   }

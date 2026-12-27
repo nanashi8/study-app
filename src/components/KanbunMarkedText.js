@@ -66,6 +66,7 @@ function unitLabel(unit) {
   const parts = []
   if (unit.secondReading) parts.push(`二度目の読み${unit.secondReading}`)
   if (unit.marks.length) parts.push(unit.marks.map((mark) => returnMarkMeta(mark)?.name ?? mark).join('・'))
+  if (unit.linked) parts.push('竪点')
   return parts.length ? `${reading}に${parts.join('・')}` : reading
 }
 
@@ -120,7 +121,7 @@ export function KanbunMarkedText({
         'data-kanbun-character-unit': unit.character,
         'data-kanbun-return-mark-count': unit.marks.length,
         // レ点を境目に置く字は右に少し間を空け、次の字の返り点と重ならないようにする。
-        className: classes('relative inline-grid shrink-0 grid-cols-[auto_auto] font-serif leading-none', hasReMark && 'mr-1.5'),
+        className: classes('relative inline-grid shrink-0 grid-cols-[auto_auto] font-serif leading-none', (hasReMark || unit.linked) && 'mr-1.5'),
       },
       createElement(
         'span',
@@ -166,12 +167,22 @@ export function KanbunMarkedText({
       ),
       // 境目（この字の右端と次の字の左端の間）にレの縦線が来るよう、右端から外へ出す。
       hasReMark ? markBadge(classes('absolute right-[calc(-5px-0.4em)]', scale.reTop)) : null,
+      // 竪点。二字の熟語をつなぐ短い線を、字と字の間の真ん中に引く。
+      unit.linked
+        ? createElement(
+            'span',
+            { 'aria-hidden': 'true', 'data-kanbun-linking-mark': '', className: classes('absolute -right-2 inline-flex w-2 items-center', scale.row) },
+            createElement('span', { className: classes('h-0.5 w-full rounded', inverse ? 'bg-amber-200' : 'bg-rose-700') }),
+          )
+        : null,
     )
   })
 
-  const legend = parsed.secondReadingCount
-    ? '字の右は送り仮名、字の下は返り点です。青い仮名は再読文字の二度目の読みです。'
-    : '字の右は送り仮名、字の下は返り点です。'
+  const legend = [
+    '字の右は送り仮名、字の下は返り点です。',
+    parsed.secondReadingCount ? '青い仮名は再読文字の二度目の読みです。' : '',
+    parsed.units.some((unit) => unit.linked) ? '字と字の間の線は竪点で、二字を続けて読みます。' : '',
+  ].join('')
 
   return createElement(
     inline ? 'span' : 'figure',
@@ -237,6 +248,7 @@ export function KanbunPatternText({ pattern = '' }) {
           },
           ...returnMarkContent(unit.marks),
         ),
+        unit.linked ? '‐' : null,
         createElement(
           'span',
           { className: 'sr-only' },

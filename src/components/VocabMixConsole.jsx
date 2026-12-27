@@ -30,6 +30,7 @@ export const STUDY_MIX_SCREENS = Object.freeze([
   'kanbunStudy',
   'kanbunQuiz',
   'kanbunKundokuQuiz',
+  'kanbunReadingQuiz',
   'writingGrammarReview',
   'mathExamSolve',
   'mathCalcSolve',

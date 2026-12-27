@@ -23,6 +23,7 @@ import { KANBUN_VOCAB_GROUPS } from '../../src/data/kanbun-vocab-groups.js'
 import { KANBUN_GRAMMAR } from '../../src/data/kanbun-grammar.js'
 import { KANBUN_GRAMMAR_SYSTEMS } from '../../src/data/kanbun-grammar-systems.js'
 import { KANBUN_CULTURE } from '../../src/data/kanbun-culture.js'
+import { KANBUN_READING_PASSAGES, KANBUN_READINGS } from '../../src/data/kanbun-readings.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../../src/data/kanbun-kundoku.js'
 import { GRAMMAR_RULE_EXPLANATIONS } from '../../src/data/grammar-rule-explanations.js'
 import { LOANWORD_HINTS } from '../../src/data/loanword-hints.js'
@@ -148,6 +149,7 @@ export const READ_GROUPS = {
   'lookalike-pairs': { title: '似た語の対比', items: everyEntry(LOOKALIKE_PAIR_DIFFERENCES) },
   'lookalike-roots': { title: '語根カードの似た語', items: everyEntry(ROOT_LOOKALIKES) },
   'kanbun-kundoku': { title: '漢文の訓読の練習', items: everyItem(KANBUN_KUNDOKU_EXERCISES) },
+  'kanbun-readings': { title: '漢文の読解の本文と問い', items: () => [...everyItem(KANBUN_READING_PASSAGES)(), ...everyItem(KANBUN_READINGS)()] },
   'word-forms': { title: 'ほかの品詞の形の組', items: everyItem(WORD_FORM_GROUPS) },
   'word-form-extras': { title: 'ほかの品詞の形（見出しにない語）', items: everyItem(WORD_FORM_EXTRAS) },
   'lookalike-forms': { title: '形は似ているが別の語', items: everyItem(LOOKALIKE_FORMS) },

@@ -14,6 +14,7 @@ import { KANBUN_VOCAB } from '../src/data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR } from '../src/data/kanbun-grammar.js'
 import { KANBUN_CULTURE } from '../src/data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../src/data/kanbun-kundoku.js'
+import { KANBUN_READINGS } from '../src/data/kanbun-readings.js'
 import { GENDAI_PASSAGES, GENDAI_RULES } from '../src/data/gendai/index.js'
 import { NOTEBOOK_DOMAIN_BY_ID } from '../src/lib/learningNotebook.js'
 import { wordBookCanStudy } from '../src/lib/wordBookLaunch.js'
@@ -38,6 +39,7 @@ const SOURCES = [
   ...KANBUN_GRAMMAR.map((item) => `kanbunGrammar:${item.id}`),
   ...KANBUN_CULTURE.map((item) => `kanbunCulture:${item.id}`),
   ...KANBUN_KUNDOKU_EXERCISES.map((item) => `kanbunKundoku:${item.id}`),
+  ...KANBUN_READINGS.map((item) => `kanbunReading:${item.id}`),
   ...GENDAI_RULES.map((item) => `gendaiRule:${item.id}`),
   ...GENDAI_PASSAGES.map((item) => `gendaiPassage:${item.id}`),
 ]
@@ -50,7 +52,7 @@ test('抽象語句に「パラダイム」があり、国語辞書で引ける',
   assert.equal(hits[0]?.id, `abstract:${paradigm.id}`)
 })
 
-test('国語アプリの11教材の全項目が、1件ずつ辞書の見出しになる', () => {
+test('国語アプリの12教材の全項目が、1件ずつ辞書の見出しになる', () => {
   assert.equal(new Set(SOURCES).size, SOURCES.length)
   assert.equal(KOKUGO_DICTIONARY_ENTRIES.length, SOURCES.length)
   const missing = SOURCES.filter((id) => !KOKUGO_DICTIONARY_BY_ID[id])

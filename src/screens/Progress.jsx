@@ -216,7 +216,7 @@ export function ProgressScreen() {
   }
 
   const openContent = (content) => {
-    if (content.id.startsWith('kanbun-') && content.id !== 'kanbun-kundoku') {
+    if (content.id.startsWith('kanbun-') && !['kanbun-kundoku', 'kanbun-reading'].includes(content.id)) {
       navigate(content.screen, { domain: content.id.replace('kanbun-', '') })
       return
     }
@@ -313,6 +313,7 @@ export function ProgressScreen() {
           kanbunGrammarSrs={full.kanbunGrammarSrs}
           kanbunCultureSrs={full.kanbunCultureSrs}
           kanbunKundokuSrs={full.kanbunKundokuSrs}
+          kanbunReadingSrs={full.kanbunReadingSrs}
           socialTermSrs={full.socialTermSrs}
           scienceTermSrs={full.scienceTermSrs}
           skillStats={full.skillStats}

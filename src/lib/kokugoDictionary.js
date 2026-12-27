@@ -3,7 +3,7 @@
 // 2026-12-12 の依頼（requests/2026-12-12-kokugo-dictionary.json）。
 // 対象は国語アプリの全教材の全項目：
 //   語彙（漢字の書き・漢字の読み・四字熟語・ことわざ慣用句・抽象語句）・古文単語・古典文法・古典常識・短文解釈・
-//   漢語・漢文法・漢文常識・返り点・現代文の読み方のルール・現代文の本文
+//   漢語・漢文法・漢文常識・返り点・漢文の読解・現代文の読み方のルール・現代文の本文
 // 見出しは読み（あれば）の五十音順。引くときは、見出し・読みに当たるものを先に、意味、ほかの欄の順に並べる。
 // 項目を変えるのは各教材のデータだけで、この索引は毎回そこから作る（写しを持たない）。
 
@@ -21,6 +21,7 @@ import { KANBUN_VOCAB } from '../data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR } from '../data/kanbun-grammar.js'
 import { KANBUN_CULTURE } from '../data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../data/kanbun-kundoku.js'
+import { KANBUN_READINGS, getKanbunReadingPassage } from '../data/kanbun-readings.js'
 import { KANBUN_LEVEL_BY_ID } from '../data/kanbun-meta.js'
 import { GENDAI_COURSES, GENDAI_PASSAGES, GENDAI_RULES } from '../data/gendai/index.js'
 import { GENDAI_PASSAGE_SUMMARIES } from '../data/gendai/passage-summaries.js'
@@ -49,6 +50,7 @@ export const KOKUGO_DICTIONARY_TYPES = Object.freeze([
   { id: 'kanbunGrammar', group: 'kanbun', label: '漢文法', color: '#be123c', notebook: 'kanbunGrammar' },
   { id: 'kanbunCulture', group: 'kanbun', label: '漢文常識', color: '#7c3aed', notebook: 'kanbunCulture' },
   { id: 'kanbunKundoku', group: 'kanbun', label: '返り点', color: '#9f1239', notebook: 'kanbunKundoku' },
+  { id: 'kanbunReading', group: 'kanbun', label: '漢文の読解', color: '#9f1239', notebook: 'kanbunReading' },
   { id: 'gendaiRule', group: 'gendai', label: '読み方', color: '#0369a1', notebook: null },
   { id: 'gendaiPassage', group: 'gendai', label: '現代文', color: '#0369a1', notebook: null },
 ].map((type) => Object.freeze(type)))
@@ -231,6 +233,26 @@ function kanbunKundokuEntry(item) {
   }
 }
 
+function kanbunReadingEntry(item) {
+  const lines = getKanbunReadingPassage(item.passageId).lines.filter((line) => !line.omitted)
+  return {
+    type: 'kanbunReading',
+    itemId: item.id,
+    head: item.title,
+    readings: [],
+    level: KANBUN_LEVEL_BY_ID[item.level]?.label ?? '',
+    meaning: item.question,
+    fields: [
+      field('問い', item.question),
+      field('出典', item.source),
+      field('傍線部', item.target),
+      field('書き下し文', lines.map((line) => line.kakikudashi).join('')),
+      field('現代語訳', lines.map((line) => line.translation).join('')),
+      field('読み方の手がかり', item.clue),
+    ],
+  }
+}
+
 function gendaiRuleEntry(rule) {
   return {
     type: 'gendaiRule',
@@ -281,6 +303,7 @@ const RAW_ENTRIES = [
   ...KANBUN_GRAMMAR.map((item) => kanbunEntry('kanbunGrammar', item)),
   ...KANBUN_CULTURE.map((item) => kanbunEntry('kanbunCulture', item)),
   ...KANBUN_KUNDOKU_EXERCISES.map(kanbunKundokuEntry),
+  ...KANBUN_READINGS.map(kanbunReadingEntry),
   ...GENDAI_RULES.map(gendaiRuleEntry),
   ...GENDAI_PASSAGES.map(gendaiPassageEntry),
 ]

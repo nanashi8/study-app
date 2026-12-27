@@ -65,6 +65,7 @@ export const LEARNING_SKILLS = {
   kanbun_grammar: { label: '漢文法', emoji: '🧭', color: '#be123c' },
   kanbun_culture: { label: '漢文常識', emoji: '🏛️', color: '#7c3aed' },
   kanbun_kundoku: { label: '返り点・訓読', emoji: '🔁', color: '#0369a1' },
+  kanbun_reading: { label: '漢文の読解', emoji: '📜', color: '#9f1239' },
   kokugo_kanji_write: { label: '漢字の書き', emoji: '✍️', color: '#0f766e' },
   kokugo_kanji_read: { label: '漢字の読み', emoji: '📖', color: '#2563eb' },
   kokugo_yoji: { label: '四字熟語', emoji: '🀄', color: '#b45309' },

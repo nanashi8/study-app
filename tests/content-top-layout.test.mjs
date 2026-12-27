@@ -56,6 +56,7 @@ const CLASSICS_TOPS = {
   'src/screens/KotenInterpretationList.jsx': { tile: '<WordBookTile domain="kotenInterpretation"', marker: 'data-koten-interpretation-today' },
   'src/screens/KanbunCatalog.jsx': { tile: '<WordBookTile domain={wordBookDomain}', marker: 'data-kanbun-catalog-today={domain}' },
   'src/screens/KanbunKundoku.jsx': { tile: '<WordBookTile domain="kanbunKundoku"', marker: 'data-kanbun-kundoku-today' },
+  'src/screens/KanbunReading.jsx': { tile: '<WordBookTile domain="kanbunReading"', marker: 'data-kanbun-reading-today' },
 }
 
 test('古典・漢文のアプリのホームはコンテンツを選ぶだけにし、各コンテンツのトップを単語画面の形にそろえる', () => {

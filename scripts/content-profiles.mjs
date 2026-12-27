@@ -74,6 +74,7 @@ export const PROFILES = {
   'kanbun-grammar': { data: /^data\/kanbun-grammar/, screens: /^kanbun(Catalog|Study|Quiz)/, notes: ['返り点の数は固定値'] },
   'kanbun-culture': { data: /^data\/kanbun-culture/, screens: /^kanbun(Catalog|Study|Quiz)/, notes: [] },
   'kanbun-kundoku': { data: /^data\/kanbun-kundoku/, screens: /^kanbunKundoku/, notes: ['訓読60題の点数は固定値'] },
+  'kanbun-reading': { data: /^data\/kanbun-readings/, screens: /^kanbunReading/, notes: ['本文は原典との照合の記録（docs/audits/classics-text-collation.json）と一字ずつ合わせる', 'ふりがなは本文に「漢字《よみ》」で直接書く'] },
   // 国語の語彙（2026-12-11）。5分野のデータは1つのフォルダで、公開した分野だけが教材になる（KOKUGO_VOCAB_READY_DOMAINS）。
   'kokugo-kanji-write': {
     data: /^data\/kokugo-vocab\//,

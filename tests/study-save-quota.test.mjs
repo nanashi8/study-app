@@ -232,6 +232,7 @@ test('記録を書くストアの全操作が、保存に失敗しても例外�
     ['reviewKotenInterpretation', () => state().reviewKotenInterpretation('ki-test', 'wrong'), 'kotenInterpretationSrs'],
     ['reviewKanbun', () => state().reviewKanbun('vocab', 'kv-test', 'remembered'), 'kanbunVocabSrs'],
     ['reviewKanbunKundoku', () => state().reviewKanbunKundoku('kk-test', 'correct'), 'kanbunKundokuSrs'],
+    ['reviewKanbunReading', () => state().reviewKanbunReading('kr-test', 'correct'), 'kanbunReadingSrs'],
     ['reviewKokugoVocab', () => state().reviewKokugoVocab('kw-test', 'remembered'), 'kokugoVocabSrs'],
     ['reviewLearningContent', () => state().reviewLearningContent('vocab', ALL_WORDS[3].id, 'remembered'), 'srs'],
     ['reviewCustomCard', () => state().reviewCustomCard('c-test', 'remembered'), 'customCardSrs'],

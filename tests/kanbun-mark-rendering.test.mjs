@@ -115,6 +115,31 @@ test('返り点の階層どおりに読む順を組み立てる', () => {
   }
 })
 
+// 2026-12-27、漢文の読解の「駢死」「封閉」で使うため足した（requests/2026-12-27-university-exam-gaps.json）。
+test('竪点の付いた二字の熟語は、一字目へ返ってから二字を続けて読む', () => {
+  for (const [marked, expected, kakikudashi] of [
+    ['封㆓㆐閉シ宮室ヲ㆒。', '宮室封閉', '宮室を封閉し。'],
+    ['封㆑㆐閉ス宮ヲ。', '宮封閉', '宮を封閉す。'],
+    ['不㆘封㆓㆐閉シテ宮室ヲ㆒去ラ㆖。', '宮室封閉去不', '宮室を封閉して去らず。'],
+  ]) {
+    const reading = kanbunReadingOrder(marked)
+    assert.deepEqual(reading.errors, [], marked)
+    assert.equal(reading.text, expected, marked)
+    assert.equal(kanbunKakikudashiMatch(marked, kakikudashi).ok, true, marked)
+    assert.deepEqual(kanbunNotationIssues(marked), [], marked)
+    assert.equal(kanbunPlainText(marked).includes('㆐'), false)
+    const html = renderToStaticMarkup(KanbunMarkedText({ marked }))
+    assert.match(html, /data-kanbun-linking-mark/)
+    assert.match(html, /二字を続けて読みます/)
+  }
+  // 返り点のない字の竪点、二字目に付けた返り点、つなぐ字のない竪点は落とす。
+  assert.ok(kanbunReadingOrder('封㆐閉ス').errors.some((error) => error.type === 'linking-mark-without-return-mark'))
+  assert.ok(kanbunReadingOrder('封㆓㆐閉㆑宮㆒').errors.some((error) => error.type === 'marks-on-linked-character'))
+  assert.ok(kanbunReadingOrder('封㆑㆐。').errors.some((error) => error.type === 'unattached-linking-mark'))
+  // すぐ下の一字から返るときは、熟語でもレ点で書く。
+  assert.ok(kanbunNotationIssues('封㆓㆐閉ス宮ヲ㆒').some((issue) => issue.type === 'adjacent-return-needs-re-mark'))
+})
+
 test('規則から外れた返り点は読む順を作らずに落とす', () => {
   // レ点と二点は同じ字に同居できない（複合できるのは一・上・甲・天のレ点付き）。
   assert.ok(kanbunReadingOrder('使㆓㆑人読書').errors.some((error) => error.type === 'return-mark-conflict'))

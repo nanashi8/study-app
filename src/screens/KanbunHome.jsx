@@ -9,6 +9,7 @@ import {
   Book,
   BookOpen,
   Cards,
+  Scroll,
   Headphones,
   Lightbulb,
   Refresh,
@@ -49,6 +50,13 @@ export function KanbunHomeScreen() {
           label="返り点・訓読"
           onClick={() => navigate('kanbunKundoku')}
           data-kanbun-entry="kundoku"
+        />
+        <ContentMenuButton
+          icon={Scroll}
+          color="#b45309"
+          label="漢文の読解"
+          onClick={() => navigate('kanbunReading')}
+          data-kanbun-entry="reading"
         />
         <ContentMenuButton
           icon={Headphones}

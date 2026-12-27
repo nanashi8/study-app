@@ -27,6 +27,7 @@ import { PUBLIC_DOMAIN_LITERATURE, getLiteratureWork } from '../src/data/public-
 import { literatureSentences } from '../src/data/literature-sentences.js'
 import { KOTEN_INTERPRETATIONS } from '../src/data/koten-interpretations.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../src/data/kanbun-kundoku.js'
+import { KANBUN_READING_PASSAGES, KANBUN_READINGS } from '../src/data/kanbun-readings.js'
 
 const corpus = kokugoReadingCorpus()
 const usageById = new Map(KOKUGO_DICTIONARY_ENTRIES.map((entry) => [entry.id, kokugoEntryUsages(entry)]))
@@ -41,10 +42,11 @@ test('読解本文：現代文・名作の日本古典と漢文・短文解釈�
   }
   assert.equal(count('interpretation'), KOTEN_INTERPRETATIONS.length)
   assert.equal(count('kundoku'), KANBUN_KUNDOKU_EXERCISES.length)
+  assert.equal(count('kanbunReading'), KANBUN_READING_PASSAGES.reduce((sum, passage) => sum + passage.lines.filter((line) => !line.omitted).length, 0))
 })
 
-test('用例：全8,136項目を本文と照らし、出した文はどれもその語を含むか本文に結んだ id で当たり、行き先がある', () => {
-  assert.equal(usageById.size, 8136)
+test('用例：全8,196項目を本文と照らし、出した文はどれもその語を含むか本文に結んだ id で当たり、行き先がある', () => {
+  assert.equal(usageById.size, 8196) // 2026-12-27、漢文の読解60問を足した（requests/2026-12-27-university-exam-gaps.json）。
   for (const entry of KOKUGO_DICTIONARY_ENTRIES) {
     const usage = usageById.get(entry.id)
     assert.ok(usage.items.length <= USAGE_LIMIT, entry.id)
@@ -68,6 +70,7 @@ test('用例：全8,136項目を本文と照らし、出した文はどれもそ
       const target = item.target
       if (target.entryId) assert.ok(KOKUGO_DICTIONARY_BY_ID[target.entryId], target.entryId)
       else if (target.screen === 'gendaiLesson') assert.ok(GENDAI_PASSAGES.some((passage) => passage.id === target.params.passageId))
+      else if (target.screen === 'kanbunReadingQuiz') assert.ok(target.params.ids.every((id) => KANBUN_READINGS.some((question) => question.id === id)), item.id)
       else {
         assert.equal(target.screen, 'literatureReader')
         const work = getLiteratureWork(target.params.workId)
@@ -98,7 +101,8 @@ test('用例：当たる項目の数（2026-12-12 に現代文の当たり全671
     abstract: 87,
     kanbunCulture: 1,
     kanbunGrammar: 22,
-    kanbunVocab: 40,
+    // 2026-12-27、漢文の読解の本文で左右・諸侯・百姓が当たった（天下も含めて全部読み、意味ちがいなし。requests/2026-12-27-university-exam-gaps.json）。
+    kanbunVocab: 43,
     kanjiRead: 47,
     kanjiWrite: 99,
     kotenGrammar: 68,

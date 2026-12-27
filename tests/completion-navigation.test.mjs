@@ -95,13 +95,14 @@ test('完了画面の上部・画面内の戻るは履歴から終了済み画�
   }
 })
 
-test('親階層へ直接戻す13画面はnavigateで履歴を積み直さない', () => {
+test('親階層へ直接戻す14画面はnavigateで履歴を積み直さない', () => {
   const paths = [
     'src/screens/VocabStudy.jsx',
     'src/screens/VocabQuiz.jsx',
     'src/screens/PhraseQuiz.jsx',
     'src/screens/ListeningQuiz.jsx',
     'src/screens/KanbunKundokuQuiz.jsx',
+    'src/screens/KanbunReadingQuiz.jsx',
     'src/screens/KanbunQuiz.jsx',
     'src/screens/KanbunStudy.jsx',
     'src/screens/KotenCultureQuiz.jsx',
@@ -112,7 +113,7 @@ test('親階層へ直接戻す13画面はnavigateで履歴を積み直さない'
     'src/screens/MathIntro.jsx',
   ]
 
-  assert.equal(paths.length, 13)
+  assert.equal(paths.length, 14)
   for (const path of paths) {
     const source = read(path)
     assert.match(source, /const returnTo = useStore/, path)

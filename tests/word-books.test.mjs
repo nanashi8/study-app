@@ -348,6 +348,7 @@ test('熟語・文法・古典・漢文などほかの教材も単語帳に入�
     'src/screens/KotenCultureStudy.jsx': 'kotenCulture',
     'src/screens/KotenInterpretationQuiz.jsx': 'kotenVocab',
     'src/screens/KanbunKundokuQuiz.jsx': 'kanbunKundoku',
+    'src/screens/KanbunReadingQuiz.jsx': 'kanbunReading',
   }
   for (const [path, domain] of Object.entries(toggles)) {
     assert.ok(read(`../${path}`).includes(`<WordBookToggle domain="${domain}"`), path)

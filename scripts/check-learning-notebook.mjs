@@ -12,6 +12,7 @@ import { KANBUN_VOCAB } from '../src/data/kanbun-vocab.js'
 import { KANBUN_GRAMMAR } from '../src/data/kanbun-grammar.js'
 import { KANBUN_CULTURE } from '../src/data/kanbun-culture.js'
 import { KANBUN_KUNDOKU_EXERCISES } from '../src/data/kanbun-kundoku.js'
+import { KANBUN_READINGS } from '../src/data/kanbun-readings.js'
 import { SUBJECTS, subjectQuestions, subjectTerms } from '../src/data/subjects/index.js'
 import { KOKUGO_VOCAB } from '../src/data/kokugo-vocab/index.js'
 import { customCardList, registerCustomCards } from '../src/lib/customCards.js'
@@ -62,6 +63,7 @@ const sources = {
   kanbunGrammar: KANBUN_GRAMMAR,
   kanbunCulture: KANBUN_CULTURE,
   kanbunKundoku: KANBUN_KUNDOKU_EXERCISES,
+  kanbunReading: KANBUN_READINGS,
   kokugoVocab: KOKUGO_VOCAB,
   socialTerms: subjectTerms('social'),
   socialPractice: subjectQuestions('social'),
@@ -73,7 +75,8 @@ const domainCount = NOTEBOOK_DOMAIN_IDS.length
 
 // 2026-09-30、中学の社会・理科（重要語句・演習）で4つ、自作カードで1つ増えた。
 // 2026-12-11、国語の語彙で1つ増えた（requests/2026-12-11-kokugo-vocab-quiz.json）。
-if (domainCount !== 20) fail(`教材の種類が20ではありません: ${domainCount}`)
+// 2026-12-27、漢文の読解で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
+if (domainCount !== 21) fail(`教材の種類が21ではありません: ${domainCount}`)
 for (const domain of NOTEBOOK_DOMAIN_IDS) {
   if (!sources[domain]) fail(`${domain}: 監査する正本データがありません`)
 }
@@ -165,7 +168,7 @@ for (const route of [
   'vocabStudy', 'vocabQuiz', 'phraseStudy', 'phraseQuiz', 'grammarQuiz',
   'listeningQuiz', 'dictationPlay', 'etymologyStudy', 'etymologyQuiz', 'kotenStudy', 'kotenQuiz',
   'kotenGrammarStudy', 'kotenGrammarQuiz', 'kotenCultureStudy', 'kotenCultureQuiz',
-  'kotenInterpretationPrep', 'kanbunStudy', 'kanbunQuiz', 'kanbunKundokuQuiz',
+  'kotenInterpretationPrep', 'kanbunStudy', 'kanbunQuiz', 'kanbunKundokuQuiz', 'kanbunReadingQuiz',
   'socialStudy', 'socialQuiz', 'socialPractice', 'scienceStudy', 'scienceQuiz', 'sciencePractice',
   'customCardStudy', 'customCardQuiz',
 ]) {
@@ -243,6 +246,7 @@ const wordBookScreens = {
   kotenCulture: ['KotenCultureStudy.jsx'],
   kotenInterpretation: ['KotenInterpretationQuiz.jsx'],
   kanbunKundoku: ['KanbunKundokuQuiz.jsx'],
+  kanbunReading: ['KanbunReadingQuiz.jsx'],
   customCards: ['CustomCardStudy.jsx'],
 }
 for (const [domain, files] of Object.entries(wordBookScreens)) {

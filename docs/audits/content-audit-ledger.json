@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-27T06:50:53.537Z",
+  "auditedAt": "2026-12-27T07:04:21.024Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
   "failures": [],
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
-    "categoryCount": 33,
-    "learningItemCount": 46494,
-    "quizItemCount": 46888,
+    "categoryCount": 34,
+    "learningItemCount": 46554,
+    "quizItemCount": 46948,
     "storedAndGeneratedQuestionPathCount": 28385,
     "storedAndGeneratedChoicePathCount": 111558,
-    "overallContentSha256": "48a8307961481494eeff3b24677fa27c229d1888308378ae7abe0fcf1c3f5144"
+    "overallContentSha256": "b3663fa20510aa1dc148a348f7f30c328911627dc8af9d9aa0347dac6813aec7"
   },
   "completionCriteria": [
-    "全33教材カテゴリのID・母数・重複・内容ハッシュが一致する",
+    "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
     "全問題バンクで選択肢が重複せず、正答が一つだけ存在し、問題別解説がある",
     "英語長文と学習診断の読解の正解・全誤答・わからない1,334経路で、本文の根拠を示す解説と出題した選択肢すべての説明を表示する",
     "英文法は全3,450問・全13,800選択肢に問題文固有の根拠を持つ",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "46b165f7abdbdf934367eedadb2966387a7ed67a7a27c25d3c164567ecc7bc38",
+    "sha256": "313d3f5ed09d6c3dbfd5b8782213eb1ca6d3e97d652de28fba6c57467a8fa59d",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -679,6 +679,7 @@
       "tests/tts-quality.test.mjs",
       "tests/unified-reading-method-prototype.test.mjs",
       "tests/university-exam-expand.test.mjs",
+      "tests/university-exam-gaps.test.mjs",
       "tests/unknown-choice.test.mjs",
       "tests/unused-files.test.mjs",
       "tests/usage-guide-cards.test.mjs",
@@ -1060,7 +1061,7 @@
       "quizItemCount": 96,
       "learningIdOrderSha256": "b53da0de7c9634f67048a12ae9bba1f833041518591f2461d92d081ebbf293b5",
       "quizIdOrderSha256": "b53da0de7c9634f67048a12ae9bba1f833041518591f2461d92d081ebbf293b5",
-      "contentSha256": "eb7ea38cb83b2a3ff4127fbb0e24c362b4c3c1a0b8adefd44704ff2ecbb3c8e3",
+      "contentSha256": "76ace7cbda8c76682fac3f626fed5ee79f18dab9e5178f746240038501de5d2c",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1153,6 +1154,29 @@
       "learningIdOrderSha256": "76944033e7cf68e7ad8863e99a9890a2f5d201610f84da69c9d6f5d7314b0a47",
       "quizIdOrderSha256": "76944033e7cf68e7ad8863e99a9890a2f5d201610f84da69c9d6f5d7314b0a47",
       "contentSha256": "6c51ce8fe526f68200ad788dd7943a429f056b014bb66e077c7d00b02f2ec6db",
+      "auditGateIds": [
+        "inventory",
+        "coreData",
+        "behavior",
+        "learnerCopy",
+        "routesAndProgress",
+        "classicsKanbun"
+      ],
+      "result": "pass",
+      "failureCount": 0,
+      "failures": []
+    },
+    {
+      "id": "kanbun-reading",
+      "group": "kanbun",
+      "label": "漢文の読解",
+      "learningUnit": "問",
+      "quizUnit": "問",
+      "learningItemCount": 60,
+      "quizItemCount": 60,
+      "learningIdOrderSha256": "8d7931ba1f95d72070b71ae4e96cf6e8505fa36d3a4c468090cf663a92748c56",
+      "quizIdOrderSha256": "8d7931ba1f95d72070b71ae4e96cf6e8505fa36d3a4c468090cf663a92748c56",
+      "contentSha256": "48c1f18b57706e71c862039aa306d15d23f8b7831b8d5d1de7945acf0152c10c",
       "auditGateIds": [
         "inventory",
         "coreData",

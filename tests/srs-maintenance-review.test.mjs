@@ -92,6 +92,7 @@ test('共通SRSを使う全10保存領域が維持復習の60日段階へ進む'
     'kanbunGrammarSrs',
     'kanbunCultureSrs',
     'kanbunKundokuSrs',
+    'kanbunReadingSrs',
   ]
   const seeded = Object.fromEntries(fields.map((field) => [field, {
     [id]: { box: 6, correct: 8, wrong: 0, due: day, lastAt: timestamp - 30 * DAY_MS },
@@ -111,6 +112,7 @@ test('共通SRSを使う全10保存領域が維持復習の60日段階へ進む'
       () => useStore.getState().reviewKanbun('grammar', id, 'correct'),
       () => useStore.getState().reviewKanbun('culture', id, 'correct'),
       () => useStore.getState().reviewKanbunKundoku(id, 'correct'),
+      () => useStore.getState().reviewKanbunReading(id, 'correct'),
     ]
     actions.forEach((action) => action())
 

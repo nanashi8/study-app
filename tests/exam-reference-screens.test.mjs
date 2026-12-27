@@ -124,6 +124,26 @@ test('英語の長文の設問とリスニングは、答えたあとの解説�
   }
 })
 
+test('漢文の読解は、答える前は傍線部を白文で出し、答えたあとに訓点・書き下し文・訳・竪点を出す。375px で横にはみ出さない', async () => {
+  const wide = () => page.evaluate(() => {
+    const frame = document.querySelector('.study-app-content')
+    return Math.max(frame.scrollWidth - frame.clientWidth, document.documentElement.scrollWidth - innerWidth)
+  })
+  await open('kanbunReadingQuiz', { ids: ['kr_hakuraku_2'], preserveOrder: true }, '[data-kanbun-reading-passage]')
+  await shown('共通テスト', '漢文の読解')
+  const target = page.locator('[data-kanbun-reading-target]')
+  assert.equal((await target.first().innerText()).replace(/\s/gu, ''), '不以千里称也', '答える前の傍線部は白文')
+  // 本文の中の「駢死」は、二字を続けて読む竪点の線でつなぐ。
+  assert.ok(await page.locator('[data-kanbun-linking-mark]').count() >= 1)
+  assert.equal(await page.locator('[data-kanbun-reading-passage]').getByText('その馬が千里を走れることを').count(), 0, '答える前に訳を出さない')
+  assert.ok(await wide() <= 0, '答える前に横にはみ出す')
+  await page.getByRole('button', { name: /千里を以て称せられざるなり/u }).first().click()
+  await page.getByText('選択肢解説').first().waitFor({ timeout: 10_000 })
+  assert.match((await target.first().innerText()).replace(/\s/gu, ''), /セラレ/u, '答えたあとの傍線部に送り仮名')
+  assert.ok(await page.locator('[data-kanbun-reading-passage]').getByText('その馬が千里を走れることを').count() >= 1)
+  assert.ok(await wide() <= 0, '答えたあとに横にはみ出す')
+})
+
 test('国語の語彙は答えの面と答え合わせに、現代文は題の下に出る', async () => {
   await open('kokugoVocabStudy', { ids: ['kw-偉大'], domain: 'kanjiWrite', preserveOrder: true }, 'text=思い出してからタップ')
   assert.equal(await page.locator('[data-exam-reference]').count(), 0, '答えを見る前は出さない')

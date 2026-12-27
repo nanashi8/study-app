@@ -37,7 +37,7 @@ export const APP_HOMES = [
     parent: 'kokugo',
     screens: [
       'kanbunHome', 'kanbunCatalog', 'kanbunStudy', 'kanbunQuiz',
-      'kanbunKundoku', 'kanbunKundokuQuiz',
+      'kanbunKundoku', 'kanbunKundokuQuiz', 'kanbunReading', 'kanbunReadingQuiz',
     ],
   },
   {

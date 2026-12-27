@@ -24,6 +24,13 @@ import {
   KANBUN_KUNDOKU_EXERCISES,
   isCorrectKanbunKundokuOrder,
 } from '../src/data/kanbun-kundoku.js'
+import {
+  KANBUN_READINGS,
+  KANBUN_READING_FOCUS,
+  KANBUN_READING_PASSAGES,
+  kanbunReadingChoiceNoteFor,
+  kanbunReadingTargetPieces,
+} from '../src/data/kanbun-readings.js'
 import { KANBUN_LEVELS } from '../src/data/kanbun-meta.js'
 import {
   kanbunKakikudashiMatch,
@@ -49,6 +56,7 @@ const exactCounts = {
   kanbunGrammar: 131,
   kanbunCulture: 95,
   kanbunKundoku: 60,
+  kanbunReading: 60,
 }
 
 assert.deepEqual({
@@ -62,6 +70,7 @@ assert.deepEqual({
   kanbunGrammar: KANBUN_GRAMMAR.length,
   kanbunCulture: KANBUN_CULTURE.length,
   kanbunKundoku: KANBUN_KUNDOKU_EXERCISES.length,
+  kanbunReading: KANBUN_READINGS.length,
 }, exactCounts, '古典・漢文の全対象件数が契約と不一致です')
 
 for (const word of KOTEN_WORDS) {
@@ -147,6 +156,40 @@ for (const exercise of KANBUN_KUNDOKU_EXERCISES) {
 assert.equal(kanbunReturnMarkCount, 180, '返り点60題の点数が監査基準と不一致です')
 assert.equal(kanbunOkuriganaCount, 273, '返り点60題の送り仮名の数が監査基準と不一致です')
 
+// ── 漢文の読解：本文の全行の訓点・ふりがなと、全問の傍線部・選択肢 ──────────────
+assert.equal(KANBUN_READING_PASSAGES.length, 12)
+for (const passage of KANBUN_READING_PASSAGES) {
+  assert.ok(passage.lead && passage.summary && passage.notes.length, `${passage.id}: リード・注・まとめがありません`)
+  for (const line of passage.lines) {
+    if (line.omitted) continue
+    kundokuMismatch(`${passage.id}: ${line.marked}`, line.marked, line.kakikudashi)
+    assert.equal(line.ruby.map((segment) => segment.text).join(''), line.kakikudashi, `${passage.id}: ふりがなの本文が書き下し文と違います`)
+    for (const segment of line.ruby) {
+      assert.ok(segment.reading || !/[一-鿿々]/u.test(segment.text), `${passage.id}: ふりがなの振り漏れ ${segment.text}`)
+      // ふりがなは現代仮名遣い（こうおう・いえども）。歴史的仮名遣いの「くわ・ゐ・ゑ」や、ア段＋うの長音を残さない。
+      assert.doesNotMatch(segment.reading ?? '', /[ゐゑ]|くわ|[かさたなはまやらわがざだば]う/u, `${passage.id}: 歴史的仮名遣いのふりがな ${segment.reading}`)
+    }
+    assert.ok(line.translation, `${passage.id}: 現代語訳がありません`)
+  }
+  const questions = KANBUN_READINGS.filter((item) => item.passageId === passage.id)
+  assert.deepEqual(questions.map((item) => item.focus), Object.keys(KANBUN_READING_FOCUS), `${passage.id}: 5つの問い方がそろっていません`)
+  for (const item of questions) {
+    assert.equal(new Set(item.choices).size, 4, item.id)
+    assert.equal(item.answer, item.choices[0], item.id)
+    assert.ok(item.question && item.clue && item.reference, item.id)
+    for (const choice of item.choices) {
+      assert.ok(kanbunReadingChoiceNoteFor(item, choice).length >= 12, `${item.id}: 選択肢の説明がありません（${choice}）`)
+      // 返り点つきの選択肢は、誤りの選択肢でも読む順を組み立てられる形にする。
+      if (/[㆐-㆟]/u.test(choice)) assert.deepEqual(kanbunReadingOrder(choice.split(' ― ')[0]).errors, [], `${item.id}: ${choice}`)
+    }
+    assert.ok(item.grammarIds.every((id) => KANBUN_GRAMMAR.some((grammar) => grammar.id === id)), `${item.id}: 漢文法の番号`)
+    if (item.target) {
+      assert.ok(kanbunReadingTargetPieces(passage.lines, item.target).flat().some((piece) => piece.target), `${item.id}: 傍線部が本文にありません`)
+    }
+    if (item.material) kundokuMismatch(`${item.id}: 資料`, item.material.marked, item.material.kakikudashi)
+  }
+}
+
 let exampleReturnMarkCount = 0
 let exampleOkuriganaCount = 0
 let markedExampleCount = 0
@@ -204,6 +247,8 @@ for (const screen of [
   'kanbunQuiz',
   'kanbunKundoku',
   'kanbunKundokuQuiz',
+  'kanbunReading',
+  'kanbunReadingQuiz',
 ]) {
   assert.match(appSource, new RegExp(`${screen}:`), `${screen}: 公開ルート未接続`)
 }
@@ -213,6 +258,7 @@ const kanbunProgressFields = [
   'kanbunGrammarSrs',
   'kanbunCultureSrs',
   'kanbunKundokuSrs',
+  'kanbunReadingSrs',
 ]
 for (const field of kanbunProgressFields) {
   assert.ok(PERSISTED_PROGRESS_FIELDS.includes(field), `${field}: 保存契約にありません`)
@@ -261,6 +307,7 @@ console.log('古典・漢文全件監査: PASS')
 console.log(`  古典: 暗記${KOTEN_WORDS.length + KOTEN_GRAMMAR.length + KOTEN_CULTURE.length}項目 / 選択問題${KOTEN_WORDS.length + KOTEN_GRAMMAR_QUESTIONS.length + KOTEN_CULTURE_QUESTIONS.length}問相当（出題は3択） / 短文読解${KOTEN_INTERPRETATIONS.length}問 / ${KOTEN_CURRICULUM_PATHS.length}段階`)
 const kanbunItemCount = KANBUN_VOCAB.length + KANBUN_GRAMMAR.length + KANBUN_CULTURE.length
 console.log(`  漢文: 暗記${kanbunItemCount}項目 / 自動生成3択${kanbunItemCount}問 / 返り点・訓読60題・返り点${kanbunReturnMarkCount}個・送り仮名を付けた字${kanbunOkuriganaCount}を親字へ固定 / ${KANBUN_LEVELS.length}段階`)
+console.log(`  漢文の読解: 本文${KANBUN_READING_PASSAGES.length}編 / 問い${KANBUN_READINGS.length}問 / 訓読文は全文が書き下し文と一字残らず一致`)
 console.log(`  用例の訓点: ${markedExampleCount}例文に返り点${exampleReturnMarkCount}個・送り仮名を付けた字${exampleOkuriganaCount} / 訓読文は全件が書き下し文と一字残らず一致`)
-console.log(`  保存契約: 漢文4項目 / 全${PERSISTED_PROGRESS_FIELDS.length}永続項目`)
+console.log(`  保存契約: 漢文5項目 / 全${PERSISTED_PROGRESS_FIELDS.length}永続項目`)
 console.log('  ふりがな: 見出し語・書き下し文の振り漏れ0 / 白文は書き下し文と必ず対')

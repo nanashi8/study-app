@@ -73,6 +73,12 @@ after(async () => {
 
 const store = (fn, arg) => page.evaluate(fn, arg)
 const current = () => page.locator('[data-quiz-swipe]').getAttribute('data-quiz-item')
+// 今の問題が id に変わるのを待って確かめる。機械が混んでいると切り替わりが決まった待ち時間より遅れ、前の問題を読んで落ちていた
+// （2026-12-27、requests/2026-12-27-university-exam-gaps.json の公開の監査）。変わらなければ、これまでどおり落ちる。
+async function assertCurrent(id) {
+  await page.waitForSelector(`[data-quiz-swipe][data-quiz-item="${id}"]`, { timeout: 10_000 }).catch(() => {})
+  assert.equal(await current(), id)
+}
 
 async function openQuiz(screen, params) {
   await store(() => window.__skipTest.store.setState({ srs: {}, spellingSrs: {} }))
@@ -112,27 +118,27 @@ for (const { name, screen, items, record, params } of SCREENS) {
   test(`${name}：スキップ・左右のスワイプで問題を変え、飛ばした問題は記録せず後でまた出る`, async () => {
     const [a, b, c] = items.map((item) => item.id)
     await openQuiz(screen, params)
-    assert.equal(await current(), a)
+    await assertCurrent(a)
     // 答える前は下のボタンが「スキップ」。押しても記録は付かない。
     const skip = page.locator('[data-quiz-skip]')
     assert.match(await skip.innerText(), /スキップ/)
     await skip.click()
-    assert.equal(await current(), b)
+    await assertCurrent(b)
     assert.deepEqual(await records(record), [])
     // 左へ払うと次、右へ払うと前。
     await swipe('next')
-    assert.equal(await current(), c)
+    await assertCurrent(c)
     await swipe('previous')
-    assert.equal(await current(), b)
+    await assertCurrent(b)
     assert.deepEqual(await records(record), [])
     // 答えた問題は輪から抜け、次は後ろのまだ答えていない問題、末尾の次は先頭の飛ばした問題。
     await unknown()
     assert.equal(await page.locator('[data-quiz-skip]').count(), 0)
     await page.getByRole('button', { name: /次の問題へ/ }).last().click()
-    assert.equal(await current(), c)
+    await assertCurrent(c)
     await unknown()
     await swipe('next')
-    assert.equal(await current(), a)
+    await assertCurrent(a)
     await unknown()
     assert.deepEqual((await records(record)).sort(), [a, b, c].sort())
     // 全部答えたら結果へ。
@@ -145,7 +151,7 @@ test('スペル：途中まで置いた問題から離れて戻ると、枠は�
   const [a] = WORDS.map((word) => word.id)
   const answer = spellingPuzzleForWord(WORDS[0]).answer
   await openQuiz('vocabQuiz', SCREENS[2].params)
-  assert.equal(await current(), a)
+  await assertCurrent(a)
   const wrong = [...new Set(answer)].find((char) => char !== answer[0])
   const tilesNow = await page.locator('[data-spelling-tile]').allInnerTexts()
   if (wrong && tilesNow.includes(wrong)) await page.locator(`[data-spelling-tile="${wrong}"]`).first().click()
@@ -155,7 +161,7 @@ test('スペル：途中まで置いた問題から離れて戻ると、枠は�
   await swipe('next')
   assert.notEqual(await current(), a)
   await swipe('previous')
-  assert.equal(await current(), a)
+  await assertCurrent(a)
   assert.equal(await page.locator('[data-spelling-slot="filled"]').count(), 0)
   assert.equal(await page.locator('[data-spelling-tile-used]').count(), 0)
   // 間違い・ヒントは無かったことになり、正しく置けば正解として残る。
