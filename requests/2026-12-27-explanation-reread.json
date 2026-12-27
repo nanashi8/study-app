@@ -8,7 +8,7 @@
   "sessions": [
     "1b6d1715-7526-429e-9e59-d0697223b532"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "subjects",
@@ -63,8 +63,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の変更 全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo",
-      "progress": "読み終えた分を 746e9687 などで公開した。残り全部をこの区切りで公開する。"
+      "status": "done",
+      "progress": "1回目 746e9687 と、その後の区切りを公開し、残り全部を f5b983ff で公開した。全教材監査が通り、公開の処理が成功した。"
     }
   ]
 }
