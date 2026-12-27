@@ -18,6 +18,7 @@ import {
   latestSubjectPractice,
   pressNumberKey,
 } from '../lib/subjectPractice.js'
+import { SUBJECT_DIAGNOSTIC_VERDICTS, summarizeSubjectDiagnosticRound } from '../lib/subjectDiagnostic.js'
 import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
@@ -208,6 +209,60 @@ function WrittenBoard({ question, draft, onChange, record }) {
   )
 }
 
+// 要点を読み直す単元の行。押すと単元の要点を開く。verdict は実力診断の出来（弱点・あやふや）。
+function ReviewUnitButton({ meta, subject, unit, verdict = null }) {
+  const navigate = useStore((state) => state.navigate)
+  return (
+    <button
+      type="button"
+      onClick={() => navigate(meta.screens.unit, { unitId: unit.id })}
+      className={cx(
+        'flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-transform active:scale-[0.98]',
+        verdict === 'unsure' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-rose-200 bg-rose-50 text-rose-800',
+      )}
+      data-subject-review-unit={unit.id}
+      data-verdict={verdict ?? undefined}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-extrabold"><SubjectText>{unit.title}</SubjectText></span>
+        <span className="block text-[11px] font-bold opacity-75">
+          {`${verdict ? `${SUBJECT_DIAGNOSTIC_VERDICTS[verdict]}・` : ''}${bookMeta(subject, unit.book)?.label}・要点と重要語句`}
+        </span>
+      </span>
+      <BookOpen size={18} />
+    </button>
+  )
+}
+
+// 実力診断の1区切りの終わり。すすめる単元は診断の判定で決め、結果の画面の弱点・あやふやとそろえる。
+function DiagnosticRoundUnits({ meta, subject, questionIds }) {
+  const diagnostics = useStore((state) => state.subjectDiagnostics)
+  const { weak, unsure, pending } = summarizeSubjectDiagnosticRound(diagnostics, subject, questionIds)
+  return (
+    <>
+      {weak.length + unsure.length > 0 && (
+        <section className="w-full space-y-2 text-left" data-subject-round-review>
+          <p className="px-1 text-xs font-extrabold text-rose-700">{'弱点・あやふやの単元の要点を読み直す'}</p>
+          {weak.map((unit) => <ReviewUnitButton key={unit.id} meta={meta} subject={subject} unit={unit} verdict="weak" />)}
+          {unsure.map((unit) => <ReviewUnitButton key={unit.id} meta={meta} subject={subject} unit={unit} verdict="unsure" />)}
+        </section>
+      )}
+      {pending.length > 0 && (
+        <section className="w-full rounded-2xl bg-white p-3 text-left shadow-card" data-subject-round-pending>
+          <p className="text-xs font-extrabold text-ink/60">{'次の区切りで確かめる単元'}</p>
+          <ul className="mt-1.5 space-y-1">
+            {pending.map((unit) => (
+              <li key={unit.id} className="text-sm font-bold leading-relaxed text-ink" data-subject-pending-unit={unit.id}>
+                <SubjectText>{unit.title}</SubjectText>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  )
+}
+
 const emptyWrittenDraft = (question) => ({ text: '', revealed: false, checks: question.rubric.map(() => null) })
 
 function SubjectPracticeScreen({ subject }) {
@@ -353,23 +408,11 @@ function SubjectPracticeScreen({ subject }) {
             ))}
           </div>
 
-          {missedUnits.length > 0 && (
+          {diagnostic && <DiagnosticRoundUnits meta={meta} subject={subject} questionIds={params.ids ?? []} />}
+          {!diagnostic && missedUnits.length > 0 && (
             <section className="w-full space-y-2 text-left" data-subject-missed-units>
               <p className="px-1 text-xs font-extrabold text-rose-700">解き直す前に、単元の要点を読み直す</p>
-              {missedUnits.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigate(meta.screens.unit, { unitId: item.id })}
-                  className="flex w-full items-center gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-3 text-left text-rose-800 transition-transform active:scale-[0.98]"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-extrabold"><SubjectText>{item.title}</SubjectText></span>
-                    <span className="block text-[11px] font-bold text-rose-700/75">{`${bookMeta(subject, item.book)?.label}・要点と重要語句`}</span>
-                  </span>
-                  <BookOpen size={18} />
-                </button>
-              ))}
+              {missedUnits.map((item) => <ReviewUnitButton key={item.id} meta={meta} subject={subject} unit={item} />)}
             </section>
           )}
 

@@ -184,6 +184,20 @@ export function summarizeSubjectDiagnostic(record, subject, attempt = null) {
   }
 }
 
+// 1区切りを解き終えたときのまとめ。その区切りに出た単元を、診断の判定で分ける（まちがえた問題の有無では決めない）。
+// 弱点・あやふやは結果の画面と同じ順、判定がまだの単元（途中）は次の区切りに出る順。
+export function summarizeSubjectDiagnosticRound(record, subject, questionIds) {
+  const summary = summarizeSubjectDiagnostic(record, subject)
+  if (!summary) return { weak: [], unsure: [], pending: [] }
+  const asked = new Set(questionIds.map((id) => getSubjectQuestion(id)?.unitId))
+  const inRound = (unit) => asked.has(unit.id)
+  return {
+    weak: summary.weak.filter(inRound),
+    unsure: summary.unsure.filter(inRound),
+    pending: subjectDiagnosticOrder(subject).filter((unit) => inRound(unit) && summary.verdictOf(unit) === 'pending'),
+  }
+}
+
 /** 回ごとの成績（新しい回から）。どちらも解き終えた回なら、前の回から弱点がいくつ増減したかをつける。 */
 export function subjectDiagnosticHistory(record, subject) {
   const base = normalizeSubjectDiagnostics(record)

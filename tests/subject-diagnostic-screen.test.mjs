@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { startSubjectScreens } from './subject-screen-harness.mjs'
 import { getSubjectQuestion } from '../src/data/subjects/index.js'
 import { emptySubjectDiagnostics, recordSubjectDiagnosticAnswer, startSubjectDiagnostic } from '../src/lib/subjectDiagnosticRecord.js'
-import { nextSubjectDiagnosticRound, summarizeSubjectDiagnostic } from '../src/lib/subjectDiagnostic.js'
+import { nextSubjectDiagnosticRound, summarizeSubjectDiagnostic, summarizeSubjectDiagnosticRound } from '../src/lib/subjectDiagnostic.js'
 
 let screens
 
@@ -150,5 +150,63 @@ for (const [subject, label, total] of [['social', '社会', 58], ['science', '�
     assert.equal(await page.locator('[data-subject-diagnostic-past]').count(), 1)
     assert.deepEqual(await cells(), Object.fromEntries(summary.units.map((unit) => [unit.id, summary.verdictOf(unit)])))
     if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/${subject}-past.png` })
+  })
+
+  test(`${label}：区切りの終わりは、判定の弱点・あやふやと次に確かめる単元を分けて出し、ふだんの演習は今までどおり`, async () => {
+    const { page } = screens
+    const listed = () => page.$$eval('[data-subject-review-unit]', (rows) => rows.map((row) => [row.dataset.verdict ?? null, row.dataset.subjectReviewUnit]))
+    const pendingUnits = () => page.$$eval('[data-subject-pending-unit]', (rows) => rows.map((row) => row.dataset.subjectPendingUnit))
+    // 1区切り目を、全単元で2問ともまちがい・1問だけまちがいがまざるように解いた記録から、2区切り目を始める。
+    // 確かめに選ぶ問題（画面で正解を押せる）が2つ以上出る種を使う。
+    let record
+    let ids
+    let choiceChecks = []
+    let half
+    for (let seed = 1; choiceChecks.length < 2 || !half.has(getSubjectQuestion(choiceChecks[0]).unitId); seed += 1) {
+      assert.ok(seed < 500, '確かめの問題の形がそろう種がない')
+      record = startSubjectDiagnostic(emptySubjectDiagnostics(), subject, 20_000, seed)
+      half = new Set()
+      nextSubjectDiagnosticRound(record, subject).forEach((id, index) => {
+        const ok = index < 5 && index % 2 === 0
+        if (ok) half.add(getSubjectQuestion(id).unitId)
+        record = recordSubjectDiagnosticAnswer(record, subject, getSubjectQuestion(id).unitId, id, ok)
+      })
+      ids = nextSubjectDiagnosticRound(record, subject)
+      choiceChecks = ids.slice(0, 5).filter((id) => getSubjectQuestion(id).kind === 'choice')
+    }
+    await page.evaluate((value) => window.__subjectTest.store.setState({ subjectDiagnostics: value }), record)
+    await screens.open(`${subject}Diagnostic`)
+    await page.click('[data-subject-diagnostic-next]')
+    await waitScreen(`${subject}Practice`)
+    assert.deepEqual((await state('params')).ids, ids)
+    // 確かめの選ぶ問題は正解し（1問だけまちがえた単元はあやふや、2問ともまちがえた単元は弱点）、ほかは全部まちがえる。
+    for (const id of ids) await solve(id, choiceChecks.includes(id))
+    await page.waitForSelector('[data-subject-practice-result]')
+    const round = summarizeSubjectDiagnosticRound(await state('subjectDiagnostics'), subject, ids)
+    assert.ok(round.weak.length && round.unsure.length && round.pending.length === 5)
+    const expected = ['weak', 'unsure'].flatMap((verdict) => round[verdict].map((unit) => [verdict, unit.id]))
+    assert.deepEqual(await listed(), expected)
+    assert.deepEqual(await pendingUnits(), round.pending.map((unit) => unit.id))
+    assert.equal(await page.locator('[data-subject-missed-units]').count(), 0)
+    assert.deepEqual(await screens.overflow('区切りの終わり'), [])
+    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/${subject}-round.png` })
+
+    // まちがえた問題を解き直しても、診断の判定とすすめる単元は変わらない。
+    await page.locator('button', { hasText: /^\s*解き直す/ }).click()
+    for (const id of ids.filter((item) => !choiceChecks.includes(item))) await solve(id, true)
+    await page.waitForSelector('[data-subject-practice-result]')
+    assert.deepEqual(await listed(), expected)
+
+    // すすめた単元は、結果の画面の弱点の一覧にも同じ順で出る。
+    await page.locator('button', { hasText: '診断の結果へ' }).click()
+    await waitScreen(`${subject}Diagnostic`)
+    assert.deepEqual(await page.$$eval('[data-subject-diagnostic-unit]', (rows) => rows.map((row) => row.dataset.subjectDiagnosticUnit)), round.weak.map((unit) => unit.id).slice(0, 5))
+
+    // ふだんの演習の終わりは、まちがえた単元をすすめる。
+    await screens.open(`${subject}Practice`, { ids: [ids[0]], preserveOrder: true })
+    await solve(ids[0], false)
+    await page.waitForSelector('[data-subject-missed-units]')
+    assert.deepEqual(await listed(), [[null, getSubjectQuestion(ids[0]).unitId]])
+    assert.equal(await page.locator('[data-subject-round-review], [data-subject-round-pending]').count(), 0)
   })
 }

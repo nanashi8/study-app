@@ -16,6 +16,7 @@ import {
   subjectDiagnosticPracticeIds,
   subjectDiagnosticUnits,
   summarizeSubjectDiagnostic,
+  summarizeSubjectDiagnosticRound,
 } from '../src/lib/subjectDiagnostic.js'
 import {
   emptySubjectDiagnostics,
@@ -118,6 +119,41 @@ for (const [subject, total] of Object.entries(SUBJECTS)) {
       for (const ids of rounds) {
         const seen = ids.map((id) => getSubjectQuestion(id).unitId)
         if (new Set(seen).size > 1) assert.ok(seen.every((id, index) => index === 0 || id !== seen[index - 1]), seen.join())
+      }
+    }
+  })
+
+  // 2026-12-27：区切りの終わりが「まちがえた単元」をすすめ、弱点・あやふやと食い違っていた。
+  test(`${subject}：どの区切りの終わりも、全${total}単元ですすめる単元が判定の弱点・あやふやと同じ`, () => {
+    for (let shift = 0; shift < PATTERNS.length; shift += 1) {
+      const patternOf = new Map(units.map((unit, index) => [unit.id, PATTERNS[(index + shift) % PATTERNS.length]]))
+      let record = startSubjectDiagnostic(emptySubjectDiagnostics(), subject, 100, 2000 + shift)
+      const slots = {}
+      const told = { weak: [], unsure: [] }
+      let waiting = []
+      for (let ids = nextSubjectDiagnosticRound(record, subject); ids.length; ids = nextSubjectDiagnosticRound(record, subject)) {
+        // 前の区切りで「次に確かめる」とした単元が、同じ順でこの区切りの初めに出る。
+        assert.deepEqual(ids.slice(0, waiting.length).map((id) => getSubjectQuestion(id).unitId), waiting)
+        for (const id of ids) {
+          const { unitId } = getSubjectQuestion(id)
+          const slot = slots[unitId] ?? 0
+          slots[unitId] = slot + 1
+          record = answer(record, subject, id, patternOf.get(unitId).answers[slot])
+        }
+        const round = summarizeSubjectDiagnosticRound(record, subject, ids)
+        const summary = summarizeSubjectDiagnostic(record, subject)
+        const asked = new Set(ids.map((id) => getSubjectQuestion(id).unitId))
+        for (const verdict of ['weak', 'unsure']) {
+          assert.deepEqual(round[verdict].map((unit) => unit.id), summary[verdict].filter((unit) => asked.has(unit.id)).map((unit) => unit.id))
+          told[verdict].push(...round[verdict].map((unit) => unit.id))
+        }
+        waiting = round.pending.map((unit) => unit.id)
+        assert.deepEqual([...waiting].sort(), units.filter((unit) => summary.verdictOf(unit) === 'pending').map((unit) => unit.id).sort())
+      }
+      assert.deepEqual(waiting, [])
+      // 1回を通すと、弱点・あやふやの全単元を1度ずつすすめる。
+      for (const verdict of ['weak', 'unsure']) {
+        assert.deepEqual(told[verdict].sort(), units.filter((unit) => patternOf.get(unit.id).verdict === verdict).map((unit) => unit.id).sort())
       }
     }
   })

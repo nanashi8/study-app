@@ -27,11 +27,27 @@ export async function startSubjectScreens({ width = 375, height = 740, cacheDir 
   })
   await vite.listen()
   const base = `http://127.0.0.1:${port}/`
-  const browser = await chromium.launch()
+  let browser = null
+  const close = async () => {
+    await browser?.close()
+    await vite.close()
+  }
+  // 準備の途中で失敗すると、呼び出し側は閉じる道具を受け取れない。ここで閉じないと、ブラウザと開発サーバーが残って
+  // テストが終わらず、失敗も出ない（2026-12-27、機械が混んで最初の読み込みが30秒を超え、4つのテストが固まった）。
+  try {
+    browser = await chromium.launch()
+    return { ...await openScreens({ browser, base, width, height }), close }
+  } catch (error) {
+    await close()
+    throw error
+  }
+}
+
+async function openScreens({ browser, base, width, height }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
   await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
   const page = await context.newPage()
-  await page.goto(base)
+  await page.goto(base, { timeout: 60_000 })
   await page.waitForSelector('.study-app-content', { timeout: 60_000 })
   await page.evaluate(async () => {
     const moduleUrl = (path) => performance.getEntriesByType('resource')
@@ -75,9 +91,5 @@ export async function startSubjectScreens({ width = 375, height = 740, cacheDir 
     }
     return found.slice(0, 3)
   }, label)
-  const close = async () => {
-    await browser.close()
-    await vite.close()
-  }
-  return { page, open, settle, overflow, close }
+  return { page, open, settle, overflow }
 }
