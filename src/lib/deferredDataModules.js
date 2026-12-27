@@ -6,5 +6,10 @@ export {
   recordGrammarDiagnosticAnswer,
   startGrammarDiagnostic,
 } from './grammarDiagnostic.js'
+export {
+  normalizeSubjectDiagnostics,
+  recordSubjectDiagnosticAnswer,
+  startSubjectDiagnostic,
+} from './subjectDiagnosticRecord.js'
 export { SUBJECTS } from '../data/subjects/meta.js'
 export { learningContentCatalogReviewCommand } from './learningContentCatalogReview.js'

@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-27-junior-subject-diagnostic",
+  "title": "高校受験の社会・理科に、弱点の単元が分かる実力診断を作る（英文法の実力診断の社会・理科版）",
+  "asked": [
+    "高校受験の社会・理科についても、弱点の単元が分かるように、英文法の実力診断のように、実力診断を作成しなさい。不明点は私に確認しなさい。",
+    "（確認への答え）1単元の問題数：2問ずつ＋確かめ1問／範囲：全範囲だけ／問題の形：自動で採点できる形だけ／弱点の並べ方：入試によく出る順"
+  ],
+  "sessions": [
+    "3ffb1a05-7d23-4b05-b9a9-79e15e43c041"
+  ],
+  "status": "open",
+  "note": "2問とも正解＝できた。1問でもまちがえたら確かめの1問を出し、3問中2問正解＝あやふや、1問以下＝弱点。文で書く問題は診断に出さない。",
+  "criteria": [
+    {
+      "id": "exam-frequency-all-items",
+      "text": "「入試によく出る順」の根拠として、もとにした公立高校入試の全小問に単元を決め、単元ごとの出題数を画面のデータと同じ数にする",
+      "population": "台帳にある公立高校入試の社会（問題作りの17回・評価用の11回）と理科（問題作りの22回・評価用の13回）の全小問",
+      "check": "node --test tests/junior-exam-frequency.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "deck-covers-every-unit",
+      "text": "診断が中学の全単元から2問ずつ出し、1問でもまちがえた単元にだけ確かめの別の1問を出す。問題は入試の段の、自動で採点できる形（選ぶ・数を入れる・並べる）だけ。判定が決めたとおりになり、受け直すと前の回と別の問題になる",
+      "population": "中学の社会58単元・理科44単元と、その入試の段の自動で採点できる全問題",
+      "check": "node --test tests/subject-diagnostic.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "result-finds-weak-units",
+      "text": "結果の画面で、全単元の出来がマップに並び、弱点・あやふやの単元が入試によく出る順に並んで、要点・その単元の演習・弱点まとめての演習へ進める。回ごとの成績の履歴も見られる",
+      "population": "社会58単元・理科44単元の全部",
+      "check": "node --test tests/subject-diagnostic.test.mjs tests/subject-diagnostic-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "connected-and-saved",
+      "text": "社会・理科アプリのトップに入口があり、今の演習の画面で解き、記録が端末の保存・記録のファイル・端末間の同期・記録の消去に入り、途中でやめても続きから解ける",
+      "population": "社会・理科アプリのトップ、演習の画面、保存する進捗の全項目",
+      "check": "node --test tests/subject-diagnostic.test.mjs tests/subject-diagnostic-screen.test.mjs tests/regressions.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "全教材監査の全段と、公開の全ワークフロー",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

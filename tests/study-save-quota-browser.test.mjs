@@ -270,7 +270,8 @@ test('前の版が localStorage に残した記録を、前の版の読み戻し
     // スペルのテストの記録（spellingSrs）で 54（2026-12-11、requests/2026-12-11-vocab-test-meaning-spelling.json）。
     // 2026-12-11、国語の語彙の記録（kokugoVocabSrs）で 55（requests/2026-12-11-kokugo-vocab-quiz.json）。
     // 2026-12-23、会話表現の滞在の記録（conversationStory）で 56（requests/2026-12-23-conversation-story.json）。
-    assert.equal(PERSISTED_PROGRESS_FIELDS.length, 56)
+    // 2026-12-27、社会・理科の実力診断の記録（subjectDiagnostics）で 57（requests/2026-12-27-junior-subject-diagnostic.json）。
+    assert.equal(PERSISTED_PROGRESS_FIELDS.length, 57)
     assert.equal(await page.evaluate(() => window.__readIdb()), legacy, '引き継いだ記録をそのまま IndexedDB へ写していない')
     assert.equal(await page.evaluate((key) => localStorage.getItem(key), KEY), null, 'localStorage の古い記録が残った')
     // 読み直しても、IndexedDB から同じ記録が戻る。

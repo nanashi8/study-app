@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-27T04:48:16.026Z",
+  "auditedAt": "2026-12-27T06:01:04.777Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "583281bb354720e053049ee582de2e804ee4668b364008a93e4675c24ff8f474",
+    "sha256": "c6039609fb59aafb35d809a069ca9c50fbe627afc31af5e84a9b625f383ce68c",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -410,6 +410,7 @@
       "tests/instructor-explanations.test.mjs",
       "tests/irregular-forms.test.mjs",
       "tests/japanese-reply.test.mjs",
+      "tests/junior-exam-frequency.test.mjs",
       "tests/junior-exam-questions.test.mjs",
       "tests/junior-exam-screens.test.mjs",
       "tests/junior-science-expand.test.mjs",
@@ -650,6 +651,8 @@
       "tests/subject-choice-kind-audit.test.mjs",
       "tests/subject-choice-match.test.mjs",
       "tests/subject-content-audit.test.mjs",
+      "tests/subject-diagnostic-screen.test.mjs",
+      "tests/subject-diagnostic.test.mjs",
       "tests/subject-figure-clarity.test.mjs",
       "tests/subject-mask-dock.test.mjs",
       "tests/subject-point-blackout-screen.test.mjs",

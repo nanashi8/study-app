@@ -65,8 +65,8 @@ export const SCOPE_SCREENS = Object.freeze({
     'mathExam', 'mathExamUnit', 'mathExamSolve', 'mathCalc', 'mathCalcSolve',
   ],
   // 社会・理科アプリの画面。重要語句の暗記・語句テスト・演習が、同じ教科の値を使う。
-  socialHome: ['socialHome', 'socialUnit', 'socialStudy', 'socialQuiz', 'socialPractice'],
-  scienceHome: ['scienceHome', 'scienceUnit', 'scienceStudy', 'scienceQuiz', 'sciencePractice'],
+  socialHome: ['socialHome', 'socialUnit', 'socialStudy', 'socialQuiz', 'socialPractice', 'socialDiagnostic'],
+  scienceHome: ['scienceHome', 'scienceUnit', 'scienceStudy', 'scienceQuiz', 'sciencePractice', 'scienceDiagnostic'],
 })
 
 // 自作カードの暗記・テストが使う、教科のアプリの設定（英語は英単語の値）。

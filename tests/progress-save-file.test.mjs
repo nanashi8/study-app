@@ -79,6 +79,9 @@ function fillWithActions() {
   store.recordSubjectPractice('social', 'geo-01-q01', 'correct', 30)
   store.recordSubjectPractice('science', 'sc1-01-q01', 'correct', 30)
   store.startGrammarDiagnostic('nankan')
+  store.startSubjectDiagnostic('social')
+  store.recordSubjectDiagnosticAnswer('social', 'geo-01', 'geo-01-q30', true)
+  store.startSubjectDiagnostic('science')
   store.recordDiagnosticResult(scoreDiagnostic(Object.fromEntries(DIAGNOSTIC_QUESTIONS.map((question) => [question.id, question.answer]))))
   store.recordDragonVeinSession({ sessionId: 'save-1', source: 'vocab', correct: 3, answered: 4 })
 }

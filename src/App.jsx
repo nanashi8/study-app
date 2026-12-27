@@ -187,6 +187,8 @@ const SocialQuizScreen = deferredScreen(() => import('./screens/SubjectQuiz.jsx'
 const ScienceQuizScreen = deferredScreen(() => import('./screens/SubjectQuiz.jsx'), 'ScienceQuizScreen')
 const SocialPracticeScreen = deferredScreen(() => import('./screens/SubjectPractice.jsx'), 'SocialPracticeScreen')
 const SciencePracticeScreen = deferredScreen(() => import('./screens/SubjectPractice.jsx'), 'SciencePracticeScreen')
+const SocialDiagnosticScreen = deferredScreen(() => import('./screens/SubjectDiagnostic.jsx'), 'SocialDiagnosticScreen')
+const ScienceDiagnosticScreen = deferredScreen(() => import('./screens/SubjectDiagnostic.jsx'), 'ScienceDiagnosticScreen')
 const KanbunKundokuQuizScreen = lazyScreen(
   () => import('./screens/KanbunKundokuQuiz.jsx'),
   'KanbunKundokuQuizScreen',
@@ -297,11 +299,13 @@ const SCREENS = {
   socialStudy: SocialStudyScreen,
   socialQuiz: SocialQuizScreen,
   socialPractice: SocialPracticeScreen,
+  socialDiagnostic: SocialDiagnosticScreen,
   scienceHome: ScienceHomeScreen,
   scienceUnit: ScienceUnitScreen,
   scienceStudy: ScienceStudyScreen,
   scienceQuiz: ScienceQuizScreen,
   sciencePractice: SciencePracticeScreen,
+  scienceDiagnostic: ScienceDiagnosticScreen,
 }
 
 // 全公開画面はAppShell上部の戻る・メニュー入口を共有する。

@@ -55,8 +55,10 @@ const bytes = (files) => [...files].reduce((sum, file) => sum + fs.statSync(file
 const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
 
 // 記録の保存（store/useStore.js）が後から読む処理を使う操作。これを呼ぶ画面は、後から読む処理を読み終えてから開く。
-const DEFERRED_ACTIONS = /\b(advanceGrammarStrand|setGrammarStrandPos|startGrammarDiagnostic|recordGrammarDiagnosticAnswer|reviewSubjectTerm|recordSubjectPractice|reviewLearningContent|importCode)\b/
-const DEFERRED_OWNERS = new Set(['src/store/useStore.js', 'src/lib/deferredData.js', 'src/lib/deferredDataModules.js', 'src/lib/cloudSync.js'].map(at))
+const DEFERRED_ACTIONS = /\b(advanceGrammarStrand|setGrammarStrandPos|startGrammarDiagnostic|recordGrammarDiagnosticAnswer|startSubjectDiagnostic|recordSubjectDiagnosticAnswer|reviewSubjectTerm|recordSubjectPractice|reviewLearningContent|importCode)\b/
+const DEFERRED_OWNERS = new Set(['src/store/useStore.js', 'src/lib/deferredData.js', 'src/lib/deferredDataModules.js', 'src/lib/cloudSync.js',
+  // 社会・理科の実力診断の記録の処理そのもの（トップの入口は、まとめを出すために読むだけで、記録の操作は呼ばない）。
+  'src/lib/subjectDiagnosticRecord.js'].map(at))
 const callsDeferred = (files) => [...files].filter((file) => !DEFERRED_OWNERS.has(file) && DEFERRED_ACTIONS.test(stripComments(read(file)))).map(rel)
 
 const ENTRY = at('src/main.jsx')
@@ -101,7 +103,7 @@ test('後から読む処理を呼ぶ画面だけが、それを読み終えて�
   }
   assert.deepEqual(wrong, [])
   // 2026-12-17 は 104画面（メニューの本体を含む）中 12画面が待つ（文法の3画面・社会理科の6画面・結果・記録・進捗コード）。
-  assert.equal(appScreens.filter((screen) => screen.kind === 'deferredScreen').length, 12)
+  assert.equal(appScreens.filter((screen) => screen.kind === 'deferredScreen').length, 14) // 2026-12-27、社会・理科の実力診断の2画面で 14（requests/2026-12-27-junior-subject-diagnostic.json）
 })
 
 test('deferredScreen は後から読む処理を待ち、lazyScreen は待たない', () => {

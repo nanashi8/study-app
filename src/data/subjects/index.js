@@ -142,6 +142,13 @@ const SCIENCE_ADDED_SOURCES = Object.freeze({
 /** 単元の、入試の形で広げた理科の問題の並び（図解を読む問題、前の評価用の入試9回の穴を埋めた問題 scienceGapFill.js の順に続く）。 */
 export const scienceAddedQuestions = (unitId) => [...(SCIENCE_ADDED_SOURCES[unitId] ?? []), ...(SCIENCE_DIAGRAM_QUESTIONS[unitId] ?? []), ...(SCIENCE_GAP_QUESTIONS[unitId] ?? [])]
 
+/** 単元の問題のうち、入試をもとに足した問題（そのあとに文で書く問題・資料の問題・理科の入試の形で広げた問題が続く）。中学の単元で使う。 */
+export const examBasedQuestions = (unit) => {
+  const after = writtenSourceQuestions(unit.id).length + materialSourceQuestions(unit.id).length + scienceAddedQuestions(unit.id).length
+  const end = unit.questions.length - after
+  return unit.questions.slice(end - examSourceQuestions(unit.id).length, end)
+}
+
 /** 単元の、scienceGapFill.js の問題の並び（scienceAddedQuestions のいちばん後ろの部分）。 */
 export const scienceGapQuestions = (unitId) => SCIENCE_GAP_QUESTIONS[unitId] ?? []
 

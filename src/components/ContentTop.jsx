@@ -88,7 +88,8 @@ export function ReviewTodayRow({ state, due = 0, nextInDays = Infinity, unit = '
 /** 級・分野のほかの選び方の入口を、同じ大きさ・同じ形でそろえて並べる。1つだけなら横長の1行にする。 */
 export function ChooserTiles({ children, className = '', ...props }) {
   const tiles = Children.toArray(children).filter(isValidElement)
-  const columns = tiles.length >= 3 ? 'grid-cols-3' : tiles.length === 2 ? 'grid-cols-2' : 'grid-cols-1'
+  // 4枚は1段に収まらないので、2枚ずつ2段に並べる。
+  const columns = tiles.length === 3 ? 'grid-cols-3' : tiles.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
   return (
     <div className={cx('grid gap-2', columns, className)} {...props}>
       {tiles.length === 1 ? cloneElement(tiles[0], { wide: true }) : tiles}

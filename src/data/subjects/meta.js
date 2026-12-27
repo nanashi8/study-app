@@ -72,6 +72,7 @@ export const SUBJECTS = Object.freeze({
       study: 'socialStudy',
       quiz: 'socialQuiz',
       practice: 'socialPractice',
+      diagnostic: 'socialDiagnostic',
     }),
     // 記録の置き場所（暗記の記録・演習の記録）と、問題ごとの結果の教材ID。
     termSrsField: 'socialTermSrs',
@@ -126,6 +127,7 @@ export const SUBJECTS = Object.freeze({
       study: 'scienceStudy',
       quiz: 'scienceQuiz',
       practice: 'sciencePractice',
+      diagnostic: 'scienceDiagnostic',
     }),
     termSrsField: 'scienceTermSrs',
     practiceLogField: 'sciencePracticeLog',

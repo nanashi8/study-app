@@ -134,6 +134,8 @@ export function progressStateFromCloud(data = {}, current = useStore.getState())
     engPos: data.engPos ?? null,
     grammarStrandPos: data.grammarStrandPos ?? {},
     grammarDiagnostic: deferredData().normalizeGrammarDiagnostic(data.grammarDiagnostic),
+    // 古いクラウド保存にこの項目が無い場合、端末で残した社会・理科の実力診断の記録を消さない。
+    subjectDiagnostics: deferredData().normalizeSubjectDiagnostics(data.subjectDiagnostics ?? current.subjectDiagnostics),
     battleRelicLevel:
       Number.isSafeInteger(data.battleRelicLevel)
       && data.battleRelicLevel >= 1

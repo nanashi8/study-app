@@ -205,7 +205,8 @@ test('メニューの全教材・個人機能は公開ルートに存在し、�
   // 2026-12-18、現代文の読解の要点（gendaiKeyPoints）で 105。メニューの行は変わらない（requests/2026-12-18-gendai-reading-structure.json）。
   // 2026-12-23、会話表現の3画面（conversation・conversationPlay・conversationExpressions）で 108、メニューの教材の行「会話表現」で 35 行・画面の行 31（requests/2026-12-23-conversation-story.json）。
   // 2026-12-25、和英辞書の画面（waeiDictionary）で 109、メニューの画面の行「和英辞書」で 36 行・画面の行 32（requests/2026-12-25-waei-dictionary.json）。
-  assert.equal(publicScreens.size, 109)
+  // 2026-12-27、社会・理科の実力診断の2画面（socialDiagnostic・scienceDiagnostic）で 111。メニューの行は変わらない（requests/2026-12-27-junior-subject-diagnostic.json）。
+  assert.equal(publicScreens.size, 111)
   assert.equal(APP_MENU_ITEMS.length, 36)
   assert.equal(APP_MENU_SCREEN_DESTINATIONS.length, 32)
   assert.deepEqual(

@@ -161,6 +161,7 @@ import {
 } from '../lib/contentSettings.js'
 import { appendGrammarReferenceLog, normalizeGrammarReferenceLog } from '../lib/grammarReferenceLog.js'
 import { emptyGrammarDiagnostic } from '../lib/grammarDiagnosticEmpty.js'
+import { emptySubjectDiagnostics } from '../lib/subjectDiagnosticEmpty.js'
 import { appendMathStoryLog, normalizeMathStoryLog } from '../lib/mathStoryLog.js'
 import { appendMathExamLog, normalizeMathExamLog } from '../lib/mathExamLog.js'
 import { CONVERSATION_QUIZ_DOMAIN, emptyConversationStory, normalizeConversationStory } from '../lib/conversationStoryState.js'
@@ -371,6 +372,7 @@ export const createInitialLearningState = () => ({
   grammarStrandPos: {},
   // 文法の実力診断。{ current: 受けている診断（範囲・単元ごとの1問目と確かめの2問目）, history: 解き終えた診断の結果 }
   grammarDiagnostic: emptyGrammarDiagnostic(),
+  subjectDiagnostics: emptySubjectDiagnostics(), // 社会・理科の実力診断（教科ごとの受けている回と履歴）
   battleRelicLevel: null, // バトルへ持ち込む取得済み戦利品の解放LV。nullは最新を自動選択
   battleStars: 0, // 旧ゲーム表示との保存互換用スター
   battleXpSpent: 0, // 旧保存データとの往復だけに残す不活性な互換値
@@ -713,6 +715,7 @@ export function progressStateFromPayload(payload = {}) {
     engPos: payload.engPos ?? null,
     grammarStrandPos: payload.grammarStrandPos ?? {},
     grammarDiagnostic: deferredData().normalizeGrammarDiagnostic(payload.grammarDiagnostic),
+    subjectDiagnostics: deferredData().normalizeSubjectDiagnostics(payload.subjectDiagnostics),
     battleRelicLevel: payload.battleRelicLevel ?? null,
     battleStars,
     battleXpSpent: normalizeLegacyXp(payload.battleXpSpent),
@@ -1634,6 +1637,12 @@ export const useStore = create(
         set((st) => ({ grammarDiagnostic: deferredData().startGrammarDiagnostic(st.grammarDiagnostic, scopeId, today()) })),
       recordGrammarDiagnosticAnswer: (itemId, ok) =>
         set((st) => ({ grammarDiagnostic: deferredData().recordGrammarDiagnosticAnswer(st.grammarDiagnostic, itemId, ok, today()) })),
+
+      // 社会・理科の実力診断：新しい回を始める・1問ごとの答えを残す（演習の画面から呼ぶ）。
+      startSubjectDiagnostic: (subject) =>
+        set((st) => ({ subjectDiagnostics: deferredData().startSubjectDiagnostic(st.subjectDiagnostics, subject, today()) })),
+      recordSubjectDiagnosticAnswer: (subject, unitId, questionId, ok) =>
+        set((st) => ({ subjectDiagnostics: deferredData().recordSubjectDiagnosticAnswer(st.subjectDiagnostics, subject, unitId, questionId, ok) })),
 
       recordMathStory: (pageId, result) =>
         set((st) => ({

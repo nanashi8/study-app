@@ -21,7 +21,7 @@ test('英語アプリの各コンテンツのトップは、今日の学習・�
     assert.match(top, new RegExp(`export function ${name}\\b`), name)
   }
   // 入口が1つだけなら横長の1行、2つ・3つなら同じ大きさで並べる（外枠448pxなので sm: で列を増やさない）。
-  assert.match(top, /tiles\.length >= 3 \? 'grid-cols-3' : tiles\.length === 2 \? 'grid-cols-2' : 'grid-cols-1'/)
+  assert.match(top, /tiles\.length === 3 \? 'grid-cols-3' : tiles\.length === 1 \? 'grid-cols-1' : 'grid-cols-2'/)
   assert.doesNotMatch(top, /\bsm:/)
 
   for (const [path, { domain, marker }] of Object.entries(ENGLISH_TOPS)) {

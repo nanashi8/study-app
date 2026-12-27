@@ -1,0 +1,199 @@
+// 社会・理科の実力診断：高校入試の範囲（中学の全単元）から2問ずつ出し、まちがえた単元にだけ確かめの1問を足して、
+// 弱点の単元を見つける。問題は演習と同じ「入試」の段の、自動で採点できる形（選ぶ・数を入れる・並べる）だけを使い、
+// 1区切りずつ演習の画面（SubjectPractice）で解く。記録の形と出来の決め方は subjectDiagnosticRecord.js。
+import {
+  SUBJECTS,
+  examBasedQuestions,
+  getSubjectQuestion,
+  isHighSchoolBook,
+  subjectUnits,
+} from '../data/subjects/index.js'
+import { EXAM_FREQUENCY } from '../data/subjects/examFrequency.js'
+import {
+  SUBJECT_DIAGNOSTIC_BASE,
+  normalizeSubjectDiagnostics,
+  subjectDiagnosticNeed,
+  subjectDiagnosticVerdict,
+} from './subjectDiagnosticRecord.js'
+
+/** 1区切りに新しく出す単元の数（1単元2問なので10問）。 */
+export const SUBJECT_DIAGNOSTIC_ROUND = 5
+
+export const SUBJECT_DIAGNOSTIC_VERDICTS = Object.freeze({
+  ok: 'できた',
+  unsure: 'あやふや',
+  weak: '弱点',
+  pending: '途中',
+  todo: 'まだ',
+})
+
+export const subjectDiagnosticBooks = (subject) => SUBJECTS[subject].books.filter((book) => !isHighSchoolBook(book.id))
+
+/** 中学の全単元（教科書の順）。 */
+export const subjectDiagnosticUnits = (subject) => subjectDiagnosticBooks(subject).flatMap((book) => subjectUnits(subject, book.id))
+
+export const subjectDiagnosticUnit = (subject, unitId) => subjectDiagnosticUnits(subject).find((unit) => unit.id === unitId) ?? null
+
+/** 入試で単元が問われた小問の数。 */
+export const examFrequencyOf = (unit) => EXAM_FREQUENCY[unit.subject]?.[unit.id] ?? 0
+
+// 出す順：冊の中は教科書の順のまま、冊どうしを均等にまぜる。途中でやめても、どの冊も同じくらい見られる。
+export function subjectDiagnosticOrder(subject) {
+  return subjectDiagnosticBooks(subject)
+    .flatMap((book, bookIndex) => {
+      const units = subjectUnits(subject, book.id)
+      return units.map((unit, index) => ({ unit, bookIndex, place: (index + 0.5) / units.length }))
+    })
+    .sort((a, b) => a.place - b.place || a.bookIndex - b.bookIndex)
+    .map((row) => row.unit)
+}
+
+/** 診断に出せる問題：「入試」の段の、自動で採点できる形。 */
+export const subjectDiagnosticPool = (unit) => unit.questions.filter((question) => question.level === 'exam' && question.kind !== 'written')
+
+// 同じ回・同じ問題なら同じ値になる散らし方。
+function scatter(text) {
+  let hash = 2166136261
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index)
+    hash = Math.imul(hash, 16777619)
+  }
+  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b)
+  hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35)
+  return (hash ^ (hash >>> 16)) >>> 0
+}
+
+/** 前の回までに出した問題の回数。受けている回は数えない。 */
+function usageOf({ current, history }) {
+  const counts = new Map()
+  for (const entry of history) {
+    if (entry.attempt === current?.attempt) continue
+    for (const answers of Object.values(entry.units)) {
+      for (const { id } of answers) counts.set(id, (counts.get(id) ?? 0) + 1)
+    }
+  }
+  return counts
+}
+
+const answerKey = (question) => (question.kind === 'order' ? question.items.join('→') : String(question.answer))
+
+// 単元の次の1問。この回で出した問題は出さず、同じ資料・同じ答えの問題を避け、前の回までに出した回数の少ない問題、
+// 入試をもとにした問題の順に選ぶ。
+export function pickSubjectDiagnosticQuestion(unit, { seed = 0, exclude = [], usage = new Map() } = {}) {
+  const used = exclude.map(getSubjectQuestion).filter(Boolean)
+  const sets = new Set(used.map((question) => question.set).filter(Boolean))
+  const answers = new Set(used.map(answerKey))
+  const examBased = new Set(examBasedQuestions(unit).map((question) => question.id))
+  const ranked = subjectDiagnosticPool(unit)
+    .filter((question) => !exclude.includes(question.id))
+    .map((question) => ({
+      question,
+      score: [
+        (question.set && sets.has(question.set)) || answers.has(answerKey(question)) ? 1 : 0,
+        usage.get(question.id) ?? 0,
+        examBased.has(question.id) ? 0 : 1,
+        scatter(`${seed}:${question.id}`),
+      ],
+    }))
+    .sort((a, b) => {
+      for (let index = 0; index < a.score.length; index += 1) {
+        if (a.score[index] !== b.score[index]) return a.score[index] - b.score[index]
+      }
+      return 0
+    })
+  return ranked[0]?.question ?? null
+}
+
+// 次の1区切り：前の区切りでまちがえた単元の確かめの問題を先に、続けて新しい5単元を2問ずつ
+// （5単元の1問目のあとに2問目を出し、同じ単元を続けて出さない）。途中でやめた単元は残りの問題から続ける。
+export function nextSubjectDiagnosticRound(record, subject) {
+  const mine = normalizeSubjectDiagnostics(record)[subject]
+  if (!mine?.current) return []
+  const { seed, units } = mine.current
+  const usage = usageOf(mine)
+  const order = subjectDiagnosticOrder(subject)
+  const answersOf = (unit) => units[unit.id] ?? []
+  const pick = (unit, exclude) => pickSubjectDiagnosticQuestion(unit, { seed, exclude, usage })?.id ?? null
+  const checks = order
+    .filter((unit) => answersOf(unit).length >= SUBJECT_DIAGNOSTIC_BASE && answersOf(unit).length < subjectDiagnosticNeed(answersOf(unit)))
+    .map((unit) => pick(unit, answersOf(unit).map((answer) => answer.id)))
+  const open = order.filter((unit) => answersOf(unit).length < SUBJECT_DIAGNOSTIC_BASE)
+  // 1問だけ解いた単元を先に片付ける。
+  const started = open.filter((unit) => answersOf(unit).length)
+  const fresh = [...started, ...open.filter((unit) => !answersOf(unit).length)].slice(0, SUBJECT_DIAGNOSTIC_ROUND)
+  const firsts = []
+  const seconds = []
+  for (const unit of fresh) {
+    const done = answersOf(unit).map((answer) => answer.id)
+    if (!done.length) {
+      const first = pick(unit, [])
+      if (first) firsts.push(first)
+      done.push(first)
+    }
+    seconds.push(pick(unit, done))
+  }
+  return [...checks, ...firsts, ...seconds].filter(Boolean)
+}
+
+/** 弱点・あやふやの単元を並べる順：入試の出題が多い順、同じなら教科書の順。 */
+const byExamFrequency = (units) => [...units].sort((a, b) => examFrequencyOf(b) - examFrequencyOf(a) || a.order - b.order)
+
+// 結果のまとめ。attempt を渡すと、履歴に残ったその回のまとめ（渡さなければ受けている回）。
+export function summarizeSubjectDiagnostic(record, subject, attempt = null) {
+  const { current, history } = normalizeSubjectDiagnostics(record)[subject]
+  const entry = attempt == null || attempt === current?.attempt
+    ? current
+    : history.find((item) => item.attempt === attempt) ?? null
+  if (!entry) return null
+  const units = subjectDiagnosticUnits(subject)
+  const answersOf = (unit) => entry.units[unit.id] ?? []
+  const verdictOf = (unit) => subjectDiagnosticVerdict(answersOf(unit))
+  const counts = { ok: 0, unsure: 0, weak: 0, pending: 0, todo: 0 }
+  for (const unit of units) counts[verdictOf(unit)] += 1
+  const books = subjectDiagnosticBooks(subject).map((book) => {
+    const mine = units.filter((unit) => unit.book === book.id)
+    const solved = mine.filter((unit) => ['ok', 'unsure', 'weak'].includes(verdictOf(unit)))
+    const parts = []
+    for (const unit of mine) {
+      if (parts.at(-1)?.part === unit.part) parts.at(-1).units.push(unit)
+      else parts.push({ part: unit.part, units: [unit] })
+    }
+    return {
+      book,
+      units: mine,
+      parts,
+      weak: mine.filter((unit) => verdictOf(unit) === 'weak').length,
+      rate: solved.length ? solved.filter((unit) => verdictOf(unit) === 'ok').length / solved.length : null,
+    }
+  })
+  return {
+    subject,
+    attempt: entry.attempt,
+    day: entry.day,
+    isCurrent: entry.attempt === current?.attempt,
+    units,
+    answersOf,
+    verdictOf,
+    counts,
+    total: units.length,
+    solved: counts.ok + counts.unsure + counts.weak,
+    finished: counts.todo === 0 && counts.pending === 0,
+    books,
+    weak: byExamFrequency(units.filter((unit) => verdictOf(unit) === 'weak')),
+    unsure: byExamFrequency(units.filter((unit) => verdictOf(unit) === 'unsure')),
+  }
+}
+
+/** 回ごとの成績（新しい回から）。どちらも解き終えた回なら、前の回から弱点がいくつ増減したかをつける。 */
+export function subjectDiagnosticHistory(record, subject) {
+  const base = normalizeSubjectDiagnostics(record)
+  const rows = base[subject].history.map((entry) => summarizeSubjectDiagnostic(base, subject, entry.attempt))
+  return rows.map((row) => {
+    const previous = row.finished ? rows.filter((other) => other.finished && other.attempt < row.attempt).at(-1) : null
+    return { ...row, change: previous ? { attempt: previous.attempt, weak: row.counts.weak - previous.counts.weak } : null }
+  }).reverse()
+}
+
+/** 弱点の単元をまとめて演習するときの問題（入試の段の、文で書く問題をふくむ全部）。 */
+export const subjectDiagnosticPracticeIds = (units) => units
+  .flatMap((unit) => unit.questions.filter((question) => question.level === 'exam').map((question) => question.id))

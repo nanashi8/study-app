@@ -12,7 +12,7 @@ async function jsxFiles(directory) {
   return nested.flat()
 }
 
-test('公開中の全109ルートは共通の可読性レイヤー・上部戻る・上部メニューを通る', async () => {
+test('公開中の全111ルートは共通の可読性レイヤー・上部戻る・上部メニューを通る', async () => {
   const [app, shell] = await Promise.all([
     readFile(new URL('../src/App.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/AppShell.jsx', import.meta.url), 'utf8'),
@@ -28,7 +28,8 @@ test('公開中の全109ルートは共通の可読性レイヤー・上部戻�
   // 2026-12-18、現代文の読解の要点（gendaiKeyPoints）で 105（requests/2026-12-18-gendai-reading-structure.json）。
   // 2026-12-23、会話表現の3画面で 108（requests/2026-12-23-conversation-story.json）。
   // 2026-12-25、和英辞書の画面（waeiDictionary）で 109（requests/2026-12-25-waei-dictionary.json）。
-  assert.equal(routeCount, 109)
+  // 2026-12-27、社会・理科の実力診断の2画面で 111（requests/2026-12-27-junior-subject-diagnostic.json）。
+  assert.equal(routeCount, 111)
   assert.match(app, /<AppShell>/)
   assert.doesNotMatch(app, /BottomNav|nav=\{/)
   assert.match(shell, /study-app-surface/)

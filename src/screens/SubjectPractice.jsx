@@ -40,7 +40,7 @@ const REFERENCES = expandReferenceRanges(SUBJECT_REFERENCE_RANGES, '-q')
 
 // 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）・文で書く（書いてから模範解答と
 // 採点の観点を見て、観点ごとに自分で採点する）の4つの形。
-// 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）。
+// 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）・実力診断の1区切り（ids と diagnostic）。
 // 出題の順は、問題ごとの結果（contentQuizResults の social-practice / science-practice）から全教材共通の決まりで組む。
 // 答え合わせのあとは、正解・この問題の解説・出した選択肢すべての説明（計算は解き方、並べる問題は順の理由）を見せる。
 
@@ -217,6 +217,9 @@ function SubjectPracticeScreen({ subject }) {
   const returnTo = useStore((state) => state.returnTo)
   const practiceLog = useStore((state) => state[meta.practiceLogField])
   const recordPractice = useStore((state) => state.recordSubjectPractice)
+  const recordDiagnosticAnswer = useStore((state) => state.recordSubjectDiagnosticAnswer)
+  // 実力診断の1区切り（SubjectDiagnostic から開く）。答えを診断の記録にも残す。
+  const diagnostic = params.diagnostic === true
   const mixed = Boolean(params.mixed)
   const pool = useMemo(() => practicePool({
     subject,
@@ -316,6 +319,7 @@ function SubjectPracticeScreen({ subject }) {
     const seconds = Math.max(1, Math.round((Date.now() - (startedAt.current[index] ?? Date.now())) / 1000))
     playResultSound(result)
     recordPractice(subject, question.id, result, seconds)
+    if (diagnostic) recordDiagnosticAnswer(subject, question.unitId, question.id, result === 'correct')
     setRecord({ result, response })
     setTally((current) => ({ ...current, [result]: current[result] + 1 }))
     if (result !== 'correct') setMissedIds((ids) => [...new Set([...ids, question.id])])
@@ -373,7 +377,7 @@ function SubjectPracticeScreen({ subject }) {
             <Button variant="secondary" onClick={() => restart(missedIds)} disabled={!missedIds.length}>
               <Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}
             </Button>
-            <Button onClick={leave}>戻る</Button>
+            <Button onClick={leave}>{diagnostic ? '診断の結果へ' : '戻る'}</Button>
           </div>
         </div>
       </div>
