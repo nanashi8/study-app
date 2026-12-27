@@ -1,0 +1,183 @@
+{
+  "id": "2026-12-27-memory-shortage",
+  "title": "作業中（複数のセッションが全教材監査・テストを流している間）に起きているメモリ不足をなくす",
+  "asked": [
+    "至急現在の作業で生じているメモリ不足問題を解決しなさい。",
+    "そのままにする",
+    "そのまま続けなさい。"
+  ],
+  "sessions": [
+    "af2d81df-bd53-4f4b-b3ac-aee8b3b867a7"
+  ],
+  "status": "open",
+  "found": [
+    "2026-12-27 22:24 の実測：物理メモリ 16GB・スワップ 5,059MB／6,144MB・圧縮メモリ 7,346MB・空き 87MB・負荷 88。chrome-headless-shell 26個、node 28個。22:43 と 23:06〜23:35 には、テストのプロセス（node と chrome-headless-shell）の使用量の合計が 18.0〜18.2GB になった（物理メモリは 16GB）。",
+    "測り方：top の MEM（圧縮された分を含む）。ps の rss は圧縮・スワップされた分を含まず、足りないときほど小さく出る（rss の合計が 7.6GB のとき、MEM の合計は 17GB をこえていた）。",
+    "原因1：tests/ の部品経由でブラウザや開発サーバーを使うテスト17本が、重いテストの判定（テスト本体の文字だけを見る HEAVY_TEST）をすり抜け、順番を待たずに8本並べる軽い組で流れていた。tests/subject-screen-harness.mjs（ブラウザ＋開発サーバー）経由の画面テスト7本（english-text-size-screen・social-term-furigana-screen・subject-diagnostic-screen・subject-point-blackout-screen・subject-stage-labels・subject-term-write・subject-written-kind。実測は1本でページ 1.6GB＋node 0.7GB）と、tests/gendai-ssr.mjs（開発サーバー）経由の現代文のテスト10本。最初に手元の作業ツリー（origin より古く、テスト466本）で数えて4本としたが、origin/main（551本）で数え直して17本。",
+    "原因2：重いテストは4レーン固定・軽いテストは8本固定で、どちらも1つのセッションだけが流すときの数。順番を持つ1セッションの重い4レーンの最初の山だけで約11.4GB になり、ほかのセッションの軽い組・順番の外のテストと重なった合計を、どこも数えていなかった。",
+    "訂正：最初の報告で「2026-12-27 20:51 の全教材監査がブラウザを起動できずに落ちたのは、メモリ不足のせい」と書いたが、誤りだった。同じ日のほかのセッションの調べ（origin の 2d350d03）で、Mac からログアウトしていた間に流れたテストが、ブラウザを閉じられ、キーチェーンを読めずに落ちたと分かった（SecItemCopyMatching failed -50）。メモリ不足そのもの（上の実測）は、その失敗とは別に起きている。",
+    "1回目の全教材監査（最初の見込み：軽い 400MB・重い 2,400MB・ページを並べるテスト 4,300MB・枠 8,984MB）：全553本が通り（失敗0）、枠待ちは74回・合計 2,364秒（中央 23秒・最長 271秒）、待つのをやめて流したものは0回。ただし見込みが小さく、このセッションのテストの使用量は最大 9,191MB で、枠を303回の測定のうち2回こえた（軽い組は見込みの平均1.38倍。ページ1枚の重いテスト99本の実測の最大は 中央 2,099MB・90% 2,989MB・最大 3,937MB、ページ3枚のテストは 4,876〜6,953MB）。",
+    "見込みの直し：テストごとの実測の最大の表（scripts/test-cache/memory-measured.json。3回以上測れた54本）にあるテストは実測に1割足し、表にないテストは軽い 700MB・重い 3,000MB・ページを並べるテスト 7,000MB。枠は 16GB の機械で 9,084MB（表にない重いテスト3本が並ぶ大きさ）。",
+    "あわせて見つけた不具合：テストにかかった時間の控えが、順番や枠を待った時間を含んでいた。1回目の監査のあと、重い組のいちばん長いレーンの見込みが 1,405秒になり、tests/audit-commit-speed.test.mjs の上限（1,289秒）を次に流れたときにこえる。控えは待ったあとから数えるように直した（store.mjs・preload.mjs）。",
+    "1回目の公開は、監査が通って commit まで進んだあと、待つ間に origin が同じ道具（scripts/run-tests.mjs・tool-health.mjs・deadline.mjs）を変えていて（2d350d03）、重ね直しでぶつかって止まった。origin の変更を手元に重ねて、流し直す。",
+    "2回目の全教材監査（見込みを実測に合わせたあと。2026-12-28 00:04〜00:44）：全553本が通り（失敗0）、このセッションのテストの使用量は最大 7,013MB で、枠 9,084MB をこえた回数は244回の測定のうち0回。枠に取った見込みの最大は 9,000MB。枠待ちは71回・合計 3,797秒（中央 20秒・最長 408秒）、待つのをやめて流したものは0回。テストの段は 2,376秒（1回目は 2,935秒。重いテストの順番待ちが 575秒→30秒）。",
+    "2回目でテストごとに測れた243本のうち、実測が見込みをこえたのは8本（表になかった軽いテストが主：external-source-history 2,060MB・number-displays 1,775MB・study-priority-trend 1,236MB・meaning-readable 1,041MB・content-audit-ledger 918MB・grammar-diagnostic 849MB・struggling-word-families 734MB を 700MB と見込み、explanation-words 2,529MB を 2,300MB と見込んでいた）。この8本を含めて2回目の実測を表に足し、表は54本→89本。表の作り方も、1回でも見込みをこえたテストは測った回数が少なくても入れるように直した。",
+    "2回目の間も、機械全体ではテストのプロセスの合計が最大 16,393MB・スワップが最大 4,588MB・空きが最小 77MB になった。このセッションの分は 7,013MB 以下で、残りは直す前の道具で流れていたほかのセッションの監査の分（直した道具が main に入るまで、枠の外）。",
+    "2回目の公開は、監査が通って commit まで進んだあと、待つ間に origin が控えの道具の表（scripts/test-cache/scopes.mjs）に1行足していて、監査からのやり直しになった（ぶつからずに重なった）。控えの道具が変わると全553本が流れ直すので、いったん止めて、2回目の実測の反映も入れて流し直した。",
+    "このプロジェクトの外：ほかのプロジェクトの常駐の処理（launchd で起きるもの1つ）が 1,437MB（ほぼ全部が圧縮）を持っている。ほかのプロジェクトのものなので止めずに利用者へ報告し、2026-12-27 利用者「そのままにする」で、止めないと決まった（枠の計算では、テストの外に残す 7,400MB の中に見込んである）。"
+  ],
+  "criteria": [
+    {
+      "id": "heavy-tests-all-under-lock",
+      "text": "ブラウザ・開発サーバー・ビルドを使うテストは、共通の部品（tests/ の中の .mjs）経由で使うものも含めて、全件が重いテストの組に入り、機械全体の順番の中で流れる（全教材監査・commit と push の前の確認・origin での流し直しのどれでも）。",
+      "population": "origin/main の tests/*.test.mjs の全ファイル（2026-12-27 の 83fe2651 で552本＋この依頼のテスト1本＝553本。ブラウザ・開発サーバー・ビルドを使うのは、本体に印のある127本＋部品経由の17本＝144本）と、重いテストの判定を使う3か所（scripts/run-tests.mjs・scripts/test-cache/preload.mjs・scripts/checks/tool-health.mjs）",
+      "check": "node --test tests/test-memory-budget.test.mjs",
+      "status": "done",
+      "progress": "tests/*.test.mjs 553本を全件判定：ブラウザ・開発サーバー・ビルドを使う144本（本体に印127本＋部品経由17本）の144本が重いテストの組に入り、軽い組（409本）に残るものは0本。判定を使う3か所（run-tests.mjs・preload.mjs・tool-health.mjs）の3か所が同じ isHeavyTest を使う。"
+    },
+    {
+      "id": "parallel-fits-memory",
+      "text": "実際に流すテストは、使う見込みの分だけ機械全体のメモリの枠を取り、足りなければ並んだ順に待つ。見込みは、実測の表にあるテストは実測の最大以上、表にないテストは実測から決めた種類ごとの値。同時に流れるテストの見込みの合計が、物理メモリからテストの外の分を引いた枠をこえない（全教材監査・commit と push の前の確認・origin での流し直しのどれでも、セッションをまたいで）。枠を待つ時間は、時間切れにも、かかった時間の控えにも数えず、20分待っても空かなければ流す。",
+      "population": "全教材監査のテストの段が流す2つの組（軽い組・重い組）と、物理メモリ 8GB・16GB・24GB・32GB・64GB の機械",
+      "check": "node --test tests/test-memory-budget.test.mjs",
+      "status": "done",
+      "progress": "2つの組（軽い409本・重い144本）の全553本が、実際に流すときに見込みの分だけ機械全体の枠を取る。見込みは、実測の表にある89本は実測の最大に1割足した値（700〜7,700MB）、名指し1本（道具のテスト）は 3,000MB、表にない軽いテストは 700MB、表にない重いテストは 3,000MB（ページを並べるものは 7,000MB）。2回の監査で実測の取れたテストのうち、今の見込みが実測より小さいものは0本。枠は 8GB→3,000MB・16GB→9,084MB・24GB→17,276MB・32GB→25,468MB・64GB→58,236MB の5つの機械で、枠＋テストの外の 7,300MB が物理メモリ以下（8GB は重いテスト1本ずつ）。レーンの数と組の時間切れは変えていない（枠を待つ時間は時間切れに数えない）。"
+    },
+    {
+      "id": "measured-after-fix",
+      "text": "直した道具で検証用の clone の全教材監査を流し、その間のメモリを10秒ごとに測る。見込みと実測の差を数字で出して見込みを実測に合わせ、合わせたあとの全教材監査で、このセッションのテストの使用量が枠をこえないことを確かめる。",
+      "population": "全教材監査のテストの段の全時間（1回目：最初の見込みで 303回の測定。2回目：見込みを実測に合わせたあと）",
+      "check": "node --test tests/test-memory-budget.test.mjs",
+      "status": "done",
+      "progress": "1回目（最初の見込み）：テストの段の全時間で303回測り、このセッションのテストの使用量の最大 9,191MB・枠 8,984MB をこえた回数 2回。見込みを実測に合わせた2回目：全時間で244回測り、使用量の最大 7,013MB・枠 9,084MB をこえた回数 0回・枠に取った見込みの最大 9,000MB。テストごとには243本を測り、見込みをこえた8本の8本を表に足した。やっていないこと：89本の表にしたあとの見込みでの測り直しは、この公開の全教材監査（3回目）の間に取り、報告に書く。機械全体（ほかのセッションをふくむ）の改善は、ほかのセッションが直した道具を使い始めてからでないと測れない。"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる（ほかのセッションの検証用の clone が、次の公開から直した道具を使う）。",
+      "population": "この依頼で変えた全ファイル",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "裏で流す公開の道具（scripts/ship-from-clone.sh。記録は scratchpad/ship.out）の全教材監査・push・公開の処理の終わり。1回目・2回目とも監査は通ったが、待つ間に origin が同じ道具を変えていて、ぶつかり・やり直しになった。"
+    }
+  ],
+  "measured": {
+    "before": {
+      "at": "2026-12-27 22:24",
+      "physicalMb": 16384,
+      "swapUsedMb": 5059,
+      "swapTotalMb": 6144,
+      "compressorMb": 7346,
+      "unusedMb": 87,
+      "load": 88,
+      "allTestMemoryMaxMb": 18061
+    },
+    "first": {
+      "at": "2026-12-27 23:02:14〜23:51:12",
+      "estimates": "軽い 400MB・重い 2,400MB・ページを並べるテスト 4,300MB",
+      "samples": 303,
+      "seconds": 2935,
+      "capacityMb": 8984,
+      "peakHeldMb": 7200,
+      "peakTestMemoryMb": 9191,
+      "overCapacitySamples": 2,
+      "tests": {
+        "files": 553,
+        "failed": 0
+      },
+      "waits": {
+        "count": 74,
+        "totalSeconds": 2364,
+        "medianSeconds": 23,
+        "maxSeconds": 271,
+        "gaveUp": 0
+      },
+      "heavyMeasured": {
+        "tests": 105,
+        "of": 144,
+        "singlePage": 99,
+        "medianMb": 2099,
+        "p90Mb": 2989,
+        "maxMb": 3937,
+        "pagedMinMb": 4876,
+        "pagedMaxMb": 6953
+      },
+      "lightActualPerEstimate": {
+        "mean": 1.38,
+        "max": 2.09
+      },
+      "machine": {
+        "swapMaxMb": 6677,
+        "unusedMinMb": 77,
+        "allTestMemoryMaxMb": 18234,
+        "note": "直す前の道具で流れていた、ほかのセッションの監査の分を含む"
+      }
+    },
+    "after": {
+      "at": "2026-12-28 00:04:54〜00:44:17",
+      "estimates": "実測の表54本＋表にない軽い 700MB・重い 3,000MB・ページを並べるテスト 7,000MB",
+      "samples": 244,
+      "seconds": 2376,
+      "capacityMb": 9084,
+      "peakHeldMb": 9000,
+      "peakTestMemoryMb": 7013,
+      "overCapacitySamples": 0,
+      "tests": {
+        "files": 553,
+        "failed": 0
+      },
+      "waits": {
+        "count": 71,
+        "totalSeconds": 3797,
+        "medianSeconds": 20,
+        "maxSeconds": 408,
+        "gaveUp": 0
+      },
+      "perTest": {
+        "measured": 243,
+        "threeOrMoreSamples": 62,
+        "overEstimate": 8
+      },
+      "overEstimate": [
+        [
+          "tests/explanation-words.test.mjs",
+          2529
+        ],
+        [
+          "tests/external-source-history.test.mjs",
+          2060
+        ],
+        [
+          "tests/number-displays.test.mjs",
+          1775
+        ],
+        [
+          "tests/study-priority-trend.test.mjs",
+          1236
+        ],
+        [
+          "tests/meaning-readable.test.mjs",
+          1041
+        ],
+        [
+          "tests/content-audit-ledger.test.mjs",
+          918
+        ],
+        [
+          "tests/grammar-diagnostic.test.mjs",
+          849
+        ],
+        [
+          "tests/struggling-word-families.test.mjs",
+          734
+        ]
+      ],
+      "machine": {
+        "swapMaxMb": 4588,
+        "unusedMinMb": 77,
+        "compressorMaxMb": 8042,
+        "allTestMemoryMaxMb": 16393,
+        "note": "直す前の道具で流れていた、ほかのセッションの監査の分を含む"
+      }
+    }
+  }
+}

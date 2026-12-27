@@ -6,11 +6,14 @@
 import { spawn, spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { waitingPids } from './lock.mjs'
+import { waitingPids as lockWaitingPids } from './lock.mjs'
+import { memoryWaitingPids } from './memory.mjs'
 
 export const TIMED_OUT_STATUS = 124
 // 機械全体の順番待ちの列（lock.mjs）に並んでいる間は、固まりではない。その時間は、時間切れにも「CPU が動かない」にも数えない
 // （2026-12-10、done の確認がほかのセッションの重いテストの後ろで15分並び、「固まった」と止められて commit できなかった）。
+// 2026-12-27 から、機械全体のメモリの枠（memory.mjs）を待って並んでいる間も同じに扱う。
+const waitingPids = () => new Set([...lockWaitingPids(), ...memoryWaitingPids()])
 const inLine = (table, pid, waiting) => waiting.size > 0 && (waiting.has(pid) || descendants(table, pid).some((row) => waiting.has(row.pid)))
 const POLL_MS = 5000
 

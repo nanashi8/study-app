@@ -15,6 +15,8 @@ export const TEST_SCOPES = Object.freeze({
   'tests/audit-speed.test.mjs': TOOLS,
   'tests/audit-hang-guard.test.mjs': TOOLS,
   'tests/test-lock-queue.test.mjs': TOOLS,
+  // 機械全体のメモリの枠を、一時フォルダの枠と本物の node の子で動かす（2026-12-27）。
+  'tests/test-memory-budget.test.mjs': TOOLS,
   'tests/ship-tool-health.test.mjs': TOOLS,
   'tests/ship-slots.test.mjs': TOOLS,
   // 公開の道具の作業場所を絶対の場所に直す数行を、bash で流す。結果を決めるのは道具の本体だけ（2026-12-18）。

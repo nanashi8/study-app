@@ -123,7 +123,10 @@ function addRecord(cacheDir, owner, record) {
  * state：流し始めたときと終わったときの作業ツリーの指紋（tree.mjs の treeState）。読んだものが分からないテストは、
  * 2つが同じとき（流している間に誰も中身を変えなかったとき）だけ、その指紋で控える。
  */
-export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt, state, scope = null }) {
+export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt, ranAt = startedAt, state, scope = null }) {
+  // かかった時間は、順番（lock.mjs）とメモリの枠（memory.mjs）を待ったあと（ranAt）から数える。待った時間まで入れると、
+  // 重いテストのレーン分け（run-tests.mjs の lanes）と時間の見積もりが、その日の混み具合で変わる（2026-12-27、枠待ちの
+  // 合計 2,364秒が入り、重い組のいちばん長いレーンの見込みが 1,405秒になった）。
   // 読んだものが分からないテスト：node 以外のコマンドを使った・ビルドは Rust の中で読む。読んだファイルで比べられないので、
   // 作業ツリーの中身の指紋で控える（全監査で通ったものを commit・push の前の確認で流し直さない。2026-11-05）。
   if (trace.uncacheable.size) {
@@ -135,15 +138,15 @@ export function saveRecord({ root, cacheDir, owner, signature, trace, startedAt,
     if (scope) {
       // 範囲を申告したテスト：範囲の指紋と、テスト自身が読んだファイルで控える（HEAD・index は見ない）。
       const deps = tracedDeps(root, trace, startedAt)
-      if (deps) addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, tree: before.tree, scope: [...scope], deps })
+      if (deps) addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - ranAt, tree: before.tree, scope: [...scope], deps })
       return
     }
     if (before.git !== after.git) return
-    addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, tree: before.tree, git: needsGitState(reasons) ? before.git : undefined, deps: {} })
+    addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - ranAt, tree: before.tree, git: needsGitState(reasons) ? before.git : undefined, deps: {} })
     return
   }
   const deps = tracedDeps(root, trace, startedAt)
-  if (deps) addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - startedAt, deps })
+  if (deps) addRecord(cacheDir, owner, { owner, signature, passedAt: Date.now(), durationMs: Date.now() - ranAt, deps })
 }
 
 /** テストが読んだファイルと今の中身。流している間に書き換わったファイルがあれば null（どの中身で合格したか分からない）。 */

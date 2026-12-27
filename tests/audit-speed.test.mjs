@@ -335,7 +335,7 @@ test('全監査は段ごとの時間を出し、最初に順番を取らない�
   assert.doesNotMatch(audit, /acquireTestLock\(/)
   assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /let status = await run\('light'[\s\S]*heavyWillRun\(heavy, full\) \? acquireTestLock\('重いテスト'\)/)
   assert.doesNotMatch(readFileSync('scripts/check-requests.mjs', 'utf8'), /acquireTestLock\(/)
-  assert.match(readFileSync('scripts/test-cache/preload.mjs', 'utf8'), /appendMiss\(MISS_LOG, owner, verdict\.reason\)\n    \}\n[\s\S]{0,400}if \(!process\.env\[LOCK_HELD_ENV\] && HEAVY_TEST\.test\(source\)\) acquireTestLock\(/)
+  assert.match(readFileSync('scripts/test-cache/preload.mjs', 'utf8'), /appendMiss\(MISS_LOG, owner, verdict\.reason\)\n    \}\n[\s\S]{0,600}const heavy = isHeavyTest\(process\.argv\[1\], source\)\n\s+if \(!process\.env\[LOCK_HELD_ENV\] && heavy\) acquireTestLock\(/)
 })
 
 test('CLAUDE.md に工程の決まり（関係するテストを先に・全監査は省かない・流し直した理由を見る）がある', () => {

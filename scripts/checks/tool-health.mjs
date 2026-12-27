@@ -21,7 +21,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'n
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { acquireTestLock, HEAVY_TEST } from '../test-cache/lock.mjs'
+import { acquireTestLock, isHeavyTest } from '../test-cache/lock.mjs'
+import { acquireMemory, LIGHT_MB, testMemoryMb } from '../test-cache/memory.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)))
 export const SHIP_RUNS = () => process.env.STUDY_APP_SHIP_RUNS ?? join(homedir(), '.cache', 'study-app-ship-runs.jsonl')
@@ -166,14 +167,20 @@ export function originCheck(logText, { cwd = process.cwd(), run = spawnSync, awa
   }
   const command = tests ? [process.execPath, ['--test', ...onOrigin]] : ['npm', ['run', 'check:content']]
   // 重いテストは、ほかのセッションの重いテストと重ねない（順番は並んだ順。lock.mjs）。
-  const heavy = onOrigin.some((file) => HEAVY_TEST.test(readFileSync(join(cwd, file), 'utf8')))
-  const release = heavy ? acquireTestLock('main の確かめ') : () => {}
+  const heavyFiles = onOrigin.filter((file) => isHeavyTest(join(cwd, file)))
+  const release = heavyFiles.length ? acquireTestLock('main の確かめ') : () => {}
+  // 流し直すテストが使う見込みのメモリの分だけ、機械全体の枠を取る（scripts/test-cache/memory.mjs）。ここで流す node --test は
+  // テストの道具の環境を渡さないので、子は自分では枠を取らない。check:content は node 1つ分。
+  const releaseMemory = acquireMemory('main の確かめ', tests
+    ? onOrigin.reduce((sum, file) => sum + testMemoryMb(file, readFileSync(join(cwd, file), 'utf8'), heavyFiles.includes(file)), 0)
+    : LIGHT_MB)
   let result
   try {
     // テストの道具の環境（控え・順番を持つ印・node --test の子の印）は渡さない。渡すと結果が親へ流れて終了コードが当てにならない。
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(NODE_OPTIONS|NODE_USE_SYSTEM_CA|NODE_TEST_|AUDIT_TEST_|STUDY_APP_TEST_LOCK_HELD)/.test(key)))
     result = run(command[0], command[1], { cwd, encoding: 'utf8', timeout: 30 * 60 * 1000, env })
   } finally {
+    releaseMemory()
     release()
   }
   if (git('stash', 'pop', '-q').status !== 0) return { verdict: 'tool', step, failed: files, reason: '写したファイルを戻せない（git stash pop）' }

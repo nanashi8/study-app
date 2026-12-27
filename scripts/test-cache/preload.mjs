@@ -12,7 +12,8 @@ import {
 } from './store.mjs'
 import { scopeOf } from './scopes.mjs'
 import { treeState } from './tree.mjs'
-import { acquireTestLock, HEAVY_TEST, LOCK_HELD_ENV } from './lock.mjs'
+import { acquireTestLock, isHeavyTest, LOCK_HELD_ENV } from './lock.mjs'
+import { acquireMemory, testMemoryMb } from './memory.mjs'
 
 const require = createRequire(import.meta.url)
 const fs = require('node:fs')
@@ -61,7 +62,15 @@ function start() {
     // 重ねない。scripts/test-cache/lock.mjs）。全監査・run-tests の中では、もう順番を持っているので待たない（LOCK_HELD_ENV）。
     // commit・push の前の確認は最初に順番を取らず、ここで取る。控えで済むテストと軽いテストは、ほかのセッションの
     // 全教材監査を待たない（2026-12-08、数秒の確認が約14分待った）。
-    if (!process.env[LOCK_HELD_ENV] && HEAVY_TEST.test(source)) acquireTestLock(`確認のテスト ${owner}`)
+    // 部品（tests/ の .mjs）経由でブラウザを使うテストも重いテスト（lock.mjs の isHeavyTest）。
+    const heavy = isHeavyTest(process.argv[1], source)
+    if (!process.env[LOCK_HELD_ENV] && heavy) acquireTestLock(`確認のテスト ${owner}`)
+    // 実際に流すテストは、軽いテストも重いテストも、使う見込みのメモリの分だけ機械全体の枠を取る（足りなければ並んで待つ。
+    // scripts/test-cache/memory.mjs）。順番は重いテストどうしを重ねないためのもので、軽いテストや、ほかのセッションの
+    // 軽い組との合計は数えない（2026-12-27、合計が物理メモリをこえてスワップ 5GB になった）。控えで済むテストは取らない。
+    acquireMemory(owner, testMemoryMb(owner, source, heavy))
+    // かかった時間の控えは、順番と枠を待ったあとから数える（store.mjs の saveRecord）。
+    const ranAt = Date.now()
     // 流す前の作業ツリーの指紋（読んだものが分からないテストは、終わったときの指紋と同じなら控える）。包む前に取る。
     state()
     process.env.AUDIT_TEST_OWNER = owner
@@ -92,7 +101,7 @@ function start() {
         return
       }
       saveRecord({
-        root: ROOT, cacheDir: CACHE_DIR, owner, signature, trace: merged, startedAt,
+        root: ROOT, cacheDir: CACHE_DIR, owner, signature, trace: merged, startedAt, ranAt,
         state: { before, after: () => treeState(ROOT, rawSpawnSync, scope) },
         scope,
       })

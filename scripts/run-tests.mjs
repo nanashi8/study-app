@@ -7,7 +7,7 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher, withoutSystemCa } from './test-cache/deadline.mjs'
-import { acquireTestLock, HEAVY_TEST, LOCK_HELD_ENV } from './test-cache/lock.mjs'
+import { acquireTestLock, isHeavyTest, LOCK_HELD_ENV } from './test-cache/lock.mjs'
 import { currentRecord, envSignature, evaluateRecord, lastDurationMs, missSummary } from './test-cache/store.mjs'
 import { treeStates } from './test-cache/tree.mjs'
 
@@ -17,12 +17,14 @@ export const CACHE_DIR = process.env.AUDIT_TEST_CACHE_DIR ?? join(homedir(), '.c
 export const LIGHT_CONCURRENCY = 8
 // 重いテストのレーンの数。2026-12-08 に3から4へ（重い画面テストはクリックの往復を待つ時間がほとんどで、CPU は空いている。
 // 中学の社会・理科の画面テスト4本は、テストの中でもページを4枚並べる。tests/parallel-pages.mjs）。
+// 2026-12-27：ここの本数（軽い8本・重い4レーン）は、同時に起こすテストの数の上限。メモリが足りるかは本数では決めず、
+// テストが実際に流れるときに取る機械全体のメモリの枠（scripts/test-cache/memory.mjs）で決める。枠が足りないレーンは並んで待つ。
 export const HEAVY_CONCURRENCY = 4
-const HEAVY = HEAVY_TEST
 
 export function testGroups(root = ROOT) {
   const files = readdirSync(join(root, 'tests')).filter((name) => name.endsWith('.test.mjs')).sort().map((name) => `tests/${name}`)
-  const heavy = files.filter((file) => HEAVY.test(readFileSync(join(root, file), 'utf8')))
+  // テストの本体と、読み込む tests/ の部品に、ブラウザ・開発サーバー・ビルドの印があれば重いテスト（lock.mjs の isHeavyTest）。
+  const heavy = files.filter((file) => isHeavyTest(join(root, file)))
   return { light: files.filter((file) => !heavy.includes(file)), heavy }
 }
 

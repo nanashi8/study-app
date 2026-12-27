@@ -10,11 +10,52 @@
 // 見込みは、順番を持った時間の控え（<順番>.stats.json。種類ごとに最近の5回）の平均から出す。
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 
 // ブラウザや開発サーバーを使う重いテスト（scripts/run-tests.mjs が本数をしぼる組）。メモリを多く使うのはこれなので、
 // commit・push の前の確認で流すテストのうち、順番を待つのはこれだけ（scripts/test-cache/preload.mjs）。
 export const HEAVY_TEST = /playwright|createServer\(\{|startCustomCardBrowser|preview\(\{|\bbuild\(\{/
+
+// テストが tests/ の中の部品（tests/subject-screen-harness.mjs など）を読み込み、その部品がブラウザや開発サーバーを使うなら、
+// そのテストも重いテスト。2026-12-27、部品経由でブラウザや開発サーバーを使うテスト17本（ブラウザを開く画面テスト7本・
+// 開発サーバーだけの10本）が、本体に印の語がないために軽いテストの組（8本並べる・順番を待たない）で流れ、ほかのセッションの
+// 重いテストと重なってメモリが足りなくなった（画面テストは1本で 2.3〜3.0GB）。
+// たどるのは tests/ の中だけ（scripts/ の道具は、印の語を説明や判定の式として持つだけのものがある）。
+const RELATIVE_IMPORT = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)['"](\.{1,2}\/[^'"]+)['"]/g
+
+/**
+ * 重いテスト（ブラウザ・開発サーバー・ビルドを使う）か。テストの本体だけでなく、読み込む tests/ の部品もたどる。
+ * 全教材監査の組分け（run-tests.mjs）・確認のテストの順番取り（preload.mjs）・origin での流し直し（tool-health.mjs）が、
+ * どれもこの1つの判定を使う（判定が場所ごとに違うと、どこかで順番の外に出る）。
+ * @param {string} path テストのファイルの場所  @param {string} [source] 読んであれば中身
+ */
+export function isHeavyTest(path, source) {
+  const start = resolve(path)
+  const folder = dirname(start)
+  const seen = new Set([start])
+  const pending = [[start, source]]
+  while (pending.length) {
+    const [file, known] = pending.pop()
+    let text = known
+    if (text === undefined) {
+      try {
+        text = readFileSync(file, 'utf8')
+      } catch {
+        // ない部品は読めない（テストを流せば、そこで落ちる）。
+        continue
+      }
+    }
+    if (HEAVY_TEST.test(text)) return true
+    for (const [, target] of text.matchAll(RELATIVE_IMPORT)) {
+      const next = resolve(dirname(file), target)
+      // テストと同じフォルダ（tests/）の部品だけをたどる。
+      if (dirname(next) !== folder || seen.has(next)) continue
+      seen.add(next)
+      pending.push([next, undefined])
+    }
+  }
+  return false
+}
 
 // 順番を持っている処理の子は、同じ順番の中で動く（持っている処理から呼ばれたテストが自分を待たない）。
 export const LOCK_HELD_ENV = 'STUDY_APP_TEST_LOCK_HELD'
