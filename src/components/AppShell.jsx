@@ -88,8 +88,9 @@ export function AppShell({ children, showGlobalMenu = true }) {
         if (Math.abs(element.scrollTop - top) > 1) reached = false
       }
       const now = Date.now()
-      // 一覧をあとから読む画面（NormalLearningRecordListLoader.jsx）は、読み終えて行が並んでから数え始める。
-      if (scrollArea.querySelector('[data-record-list-loading]')) {
+      // 画面そのもの（App.jsx の ScreenLoader）や一覧（NormalLearningRecordListLoader.jsx）を読んでいる間は待ち、
+      // 読み終えて行が並んでから数え始める。
+      if (scrollArea.querySelector('[data-screen-loading], [data-record-list-loading]')) {
         started = now
         reached = false
       }

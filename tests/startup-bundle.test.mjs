@@ -131,9 +131,10 @@ test('画面の中で後から読む部品（import()）は、後から読む処
   assert.ok(lazyParts.some(({ part, waits }) => part === at('src/components/NormalLearningRecordList.jsx') && waits))
 })
 
-test('一覧の中断した場所へ戻す処理は、一覧を読み込み中のあいだ待ち続ける', () => {
+test('一覧の中断した場所へ戻す処理は、画面と一覧を読み込み中のあいだ待ち続ける', () => {
+  assert.match(read(at('src/App.jsx')), /data-screen-loading/)
   assert.match(read(at('src/components/NormalLearningRecordListLoader.jsx')), /data-record-list-loading/)
-  assert.match(read(at('src/components/AppShell.jsx')), /if \(scrollArea\.querySelector\('\[data-record-list-loading\]'\)\) \{\s*started = now/)
+  assert.match(read(at('src/components/AppShell.jsx')), /if \(scrollArea\.querySelector\('\[data-screen-loading\], \[data-record-list-loading\]'\)\) \{\s*started = now/)
 })
 
 test('記録の保存とクラウド同期が後から読む処理として使う名前は、すべて deferredDataModules.js が出す', () => {

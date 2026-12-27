@@ -985,7 +985,7 @@ r@tg25-2 Shall we take a taxi? => Let’s take a taxi, ___?
 = タクシーに乗りましょうか。
 ~ Shall we を Let’s 〜, shall we? に言いかえる
 ! Shall we 〜? と Let’s 〜, shall we? はどちらもさそう言い方です。Let’s の文には shall we? を付けます。
-- 命令文に付ける形なので、Let’s には合わない / Let’s の文に付ける決まった形になる / Let’s の文に don’t we は付けない / 付加疑問の形になっていない
+- 命令文に付ける形なので、Let’s には合わない / Let’s の文に付ける決まった形になる / Let’s の文に don’t we は付けない / 付加疑問は shall we のように「助動詞＋主語」で作る
 
 d@mi7-1 A: You haven’t had lunch yet, have you? / B: ___ I’m so hungry.
 > Yes, I have. / *No, I haven’t. / No, I have. / Yes, I haven’t.

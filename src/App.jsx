@@ -337,7 +337,7 @@ function MainApp() {
 
 function ScreenLoader() {
   return (
-    <div className="flex min-h-full flex-col items-center justify-center gap-3 text-ink/50">
+    <div className="flex min-h-full flex-col items-center justify-center gap-3 text-ink/50" data-screen-loading>
       <div className="h-7 w-7 animate-spin rounded-full border-4 border-brand-200 border-t-brand-500" />
       <p className="text-xs font-bold">画面を読み込み中…</p>
     </div>

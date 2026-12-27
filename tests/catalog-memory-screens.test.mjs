@@ -181,3 +181,34 @@ test('一覧を確認の全12画面で、隠した行・学習とテストの切
   assert.deepEqual(problems, [])
   assert.equal(checked, 12)
 })
+
+// 2026-12-27、機械が混んで画面の読み込みに2.5秒以上かかると、位置を戻す処理が画面の出る前にあきらめ、
+// 一覧の先頭に戻っていた。画面の読み込みをわざと4秒遅らせて、それでも中断した場所へ戻ることを確かめる。
+test('画面の読み込みに時間がかかっても、一覧の中断した場所へ戻る', async () => {
+  const [label, screen, params] = screens.find(([, name]) => name === 'readingPrep')
+  await open(screen, params)
+  await page.evaluate(() => {
+    const scroller = [...document.querySelectorAll('.study-app-content [data-return-scroll]')].find((area) => area.scrollHeight > area.clientHeight + 5)
+      ?? document.querySelector('.study-app-content')
+    scroller.scrollTop = Math.min(600, scroller.scrollHeight - scroller.clientHeight)
+  })
+  await page.waitForTimeout(500)
+  const top = await scrollerTop()
+  assert.ok(top >= 100, `一覧を動かせない（${top}）`)
+  let delayed = 0
+  const isScreenFile = (url) => url.pathname === '/src/screens/ReadingPrep.jsx'
+  await page.route(isScreenFile, async (route) => {
+    delayed += 1
+    await new Promise((resolve) => setTimeout(resolve, 4000))
+    await route.continue()
+  })
+  try {
+    await page.reload()
+    await boot()
+    await open(screen, params)
+    assert.equal(await waitTop(top, `${label}（読み込みが遅いとき）`), null)
+    assert.ok(delayed > 0, '画面の読み込みを遅らせられていない')
+  } finally {
+    await page.unroute(isScreenFile)
+  }
+})

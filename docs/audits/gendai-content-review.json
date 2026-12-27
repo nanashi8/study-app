@@ -539,7 +539,7 @@
     },
     {
       "id": "gd_failure#connectives",
-      "hash": "d1e3159173a585d3",
+      "hash": "6b587135a8ba6a30",
       "verdict": "ok"
     },
     {
@@ -592,7 +592,7 @@
     },
     {
       "id": "gd_kiroku#explain-line",
-      "hash": "4514c184c3562756",
+      "hash": "e32edcc3d89cbcde",
       "verdict": "ok"
     },
     {

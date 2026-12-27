@@ -257,7 +257,7 @@ d@se-4 A: Today is our wedding anniversary. / B: Congratulations! ___
 = A: 今日は私たちの結婚記念日なんです。 B: おめでとうございます。これからも末長くお幸せに。
 ~ お祝いの言葉を May you で言う
 ! お祝いのあとに願いを続けています。May you have 〜 と may を主語の前に出し、原形の have を続けます。
-- 推量の順で、ago とも合わず願いにならない / may を前に出し、これからの幸せを願っている / 主語と動詞の順番が正しくない / 質問の形になり、助動詞も重なっている
+- 推量の順で、ago とも合わず願いにならない / may を前に出し、これからの幸せを願っている / May のすぐ後ろは主語 you。have を先に置けない / 質問の形になり、助動詞も重なっている
 
 f@ai-4 Long ___ the spirit of our team! (live)
 > lives / living / to live / *live
