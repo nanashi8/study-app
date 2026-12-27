@@ -51,7 +51,7 @@ export default [
   "Organizations=組織は / remember=覚えます / what they have learned=自分が学んだことを / through their formal procedures=正式な手続きを通して / rather than through the memories=記憶を通してではなく / of their staff=働く人の",
   "A form=書類は / that asks=（その書類は）たずねる / an awkward and apparently useless question=気まずくて一見役に立たない問いを / is very often=とてもしばしば / the trace=あとです / of an old and extremely expensive mistake=古くてとても高くついたまちがいの",
   "Removing such questions=そうした問いを取り除くことは / in order to save a little time=少しの時間を節約するために / can quietly bring back=静かに連れもどしうる / the failure=失敗を / they were designed to prevent=（その失敗を）それらは防ぐために作られた",
-  "Making a procedure simpler=手続きをもっと簡単にすることは / is valuable,=価値があります / but it=しかしそれは / should always begin=いつも始めるべきです / by asking=たずねることから / what each step=それぞれの手順が何の / was originally built for=もともと作られた目的かを",
+  "Making a procedure simpler=手続きをもっと簡単にすることは / is valuable,=価値があります / but it=しかしそれは / should always begin=いつも始めるべきです / by asking=たずねることから / what each step=それぞれの手順が何の（ために） / was originally built for=もともと作られたのかを",
   "Automation=自動化は / removes=取り除きます / particular tasks=特定の作業を / rather than whole occupations=職業全体ではなく / in almost every single case=ほとんどすべての場合に / that has been carefully recorded=（その場合は）注意深く記録された",
   "A job=仕事は / that is made up of ten separate tasks=（その仕事は）十の別々の作業でできている / may lose=失うかもしれません / four of them=そのうちの四つを / and become=そしてなるかもしれません / a different job=ちがう仕事に / with exactly the same title=まったく同じ名前の",
   "The person=人は / doing that job=その仕事をしている / experiences=受けとめます / the change=その変化を / as a demand=求めとして / for new skills=新しい技能への / rather than as the simple loss=単に失うことではなく / of employment=仕事を",

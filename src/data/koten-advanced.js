@@ -91,7 +91,7 @@ export const KOTEN_ADVANCED = [
     note: '事態が悪い方へ進み、嫌悪や嘆きを感じる。',
     example: { ja: 'うたてきことを聞く', gendai: 'いやなことを聞く' } },
   { word: 'いぎたなし', kana: 'いぎたなし', pos: '形', category: 'hito',
-    meanings: ['寝坊だ', '寝相が悪い', '寝ぼけている'],
+    meanings: ['寝坊だ', 'ぐっすり眠りこんでいる', '寝姿がだらしない'],
     note: '「寝汚し」。眠り込んで起きず、寝姿も見苦しい。',
     example: { ja: '朝までいぎたなく寝たり', gendai: '朝までだらしなく寝ている' } },
   { word: 'さがなし', kana: 'さがなし', pos: '形', category: 'hito',

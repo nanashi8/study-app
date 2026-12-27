@@ -228,7 +228,7 @@ export const CORE_READING_PRACTICE_QUESTIONS = Object.freeze({
       vocabIds: ['museum', 'benefit'],
       choices: [
         ['benefit', '利点', '博物館の側にも良い点があるという本文の流れに合う。'],
-        ['burden', '負担', '重荷を表す語で、続く「明らかだ」という肯定的な評価と合わない。'],
+        ['burden', '負担', '重荷を表す語。次の文で、展示が親しみやすくなるなど博物館にとって良い点が続くので、内容と逆になる。'],
         ['barrier', '障壁', '妨げを表し、利点を述べる文脈にならない。'],
         ['balance', '均衡', '釣り合いを表し、片方に生じる良い点は示せない。'],
       ],

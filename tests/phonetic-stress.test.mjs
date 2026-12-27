@@ -9,6 +9,7 @@ import test from 'node:test'
 import { dictionary } from 'cmu-pronouncing-dictionary'
 
 import { arpaToIPA } from '../scripts/arpa-ipa.mjs'
+import { IPA_CORRECTIONS, ipaForWord } from '../scripts/ipa-corrections.mjs'
 import { PHONETICS } from '../src/data/phonetics.js'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { PHONETIC_OVERRIDES } from '../src/data/phonetic-overrides.js'
@@ -66,7 +67,7 @@ test('主強勢を2つ付けていた語：辞書の書き方どおり、残す�
   }
   for (const [word, ipa] of Object.entries(expected)) {
     assert.equal(arpaToIPA(dictionary[word]), ipa, word)
-    assert.equal(PHONETICS[word], ipa, `${word} の見出し語の発音記号`)
+    assert.equal(PHONETICS[word], ipaForWord(word, firstArpa(dictionary[word])), `${word} の見出し語の発音記号`)
   }
 })
 
@@ -110,4 +111,42 @@ test('語頭の母音が強勢を持つ語は、語頭の子音がいくつ続�
     if (!/^\/[ˈˌ]/.test(ipa)) bad.push(`${word} ${ipa}`)
   }
   assert.deepEqual(bad.slice(0, 20), [], `強勢記号が語頭にない語 ${bad.length}件`)
+})
+
+// 2026-12-27：CMU 辞書そのものに強勢・母音の誤りがあり、全見出し語とほかの品詞の形を読んで直した。
+const shownIpa = [
+  ...ALL_WORDS.map((word) => [word.word, word.phonetic]),
+  ...WORD_FORM_EXTRAS.map(([, word, , , phonetic]) => [word, phonetic]),
+  ...SPELLING_CONFUSABLE_EXTRAS.map(([, word, , phonetic]) => [word, phonetic]),
+]
+
+test('発音記号は生成の道具（CMU 辞書＋直しの表）と一致する', () => {
+  for (const [word, ipa] of Object.entries(PHONETICS)) assert.equal(ipa, ipaForWord(word, firstArpa(dictionary[word])), word)
+  const expected = {
+    insecure: '/ˌɪnsəˈkjʊɹ/', endurance: '/ɛnˈdʊɹəns/', inventory: '/ˈɪnvənˌtɔɹi/', circulation: '/ˌsɝkjəˈleɪʃən/',
+    insignificant: '/ˌɪnsɪɡˈnɪfɪkənt/', decade: '/ˈdɛkeɪd/', overcome: '/ˌoʊvɚˈkʌm/', unhappy: '/ʌnˈhæpi/', ability: '/əˈbɪləti/',
+    important: '/ɪmˈpɔɹtənt/', rapacious: '/ɹəˈpeɪʃəs/',
+  }
+  for (const [word, ipa] of Object.entries(expected)) assert.equal(PHONETICS[word], ipa, word)
+})
+
+test('直しの表の語は、見出し語・ほかの品詞の形・つづり注意の語のどれかにある', () => {
+  const shown = new Set(shownIpa.map(([word]) => word.toLowerCase()))
+  assert.deepEqual(Object.keys(IPA_CORRECTIONS).filter((word) => !shown.has(word)), [])
+})
+
+test('学習者に見せる発音記号の全件に、CMU 辞書の誤りの型と書き方の混ざりがない', () => {
+  assert.ok(shownIpa.length > 11_000, `発音記号 ${shownIpa.length}件`)
+  const rules = [
+    ['長音記号・r・g・単独の e など、ほかの書き方', (word, ipa) => /[ːrgɒɜ]|e(?!ɪ)/.test(ipa)],
+    ['2音節以上なのに主強勢がない', (word, ipa) => !ipa.includes('ˈ') && (ipa.match(/[aeiouæɑɔəɛɪʊʌɝɚ]+/g) ?? []).length > 1],
+    ['-ation・-ition・-ution の主強勢が直前の音節にない', (word, ipa) => /^\S+[aiu]tions?$/.test(word) && word !== 'equation' && !/ˈ[^ˈˌ]*ʃənz?\/$/.test(ipa)],
+    ['-ity の主強勢が直前の音節にない', (word, ipa) => /[a-z]{3}ity$/.test(word) && !/ˈ[^ˈˌ]+$/.test(ipa)],
+    ['語尾の弱い音節に副強勢', (word, ipa) => /(?:ty|ly|dy|cy)$/.test(word) && /ˌ[^aeiouæɑɔəɛɪʊʌɝɚ]{1,2}i\/$/.test(ipa)],
+    ['語頭の弱い音節に副強勢', (word, ipa) => /^\/ˌ[ɪɛi][^aeiouæɑɔəɛɪʊʌɝɚˈˌ]*[ˈˌ]/.test(ipa)],
+    ['un- が ə になっている', (word, ipa) => /^un(?!til|less)/.test(word) && /^\/ə/.test(ipa)],
+  ]
+  const bad = []
+  for (const [word, ipa] of shownIpa) for (const [name, wrong] of rules) if (wrong(word.toLowerCase(), String(ipa))) bad.push(`${name}: ${word} ${ipa}`)
+  assert.deepEqual(bad, [], `${bad.length}件`)
 })

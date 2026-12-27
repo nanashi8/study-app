@@ -28,7 +28,7 @@ export const EXPANDED_READING_WORD_DEFINITIONS = Object.freeze([
   { id: 'closet', pos: '名', level: 'pre2', meaning: '戸棚・クローゼット', field: '食・生活' },
   { id: 'grower', surface: 'growers', pos: '名', level: '2', meaning: '栽培者・生産者', field: '農業' },
   { id: 'herb', surface: 'herbs', pos: '名', level: '2', meaning: 'ハーブ・香草', field: '農業' },
-  { id: 'pollinator', surface: 'pollinators', pos: '名', level: '2', meaning: '受粉を助ける生物', field: '自然', phonetic: '/ˈpɑləˌneɪtər/' },
+  { id: 'pollinator', surface: 'pollinators', pos: '名', level: '2', meaning: '受粉を助ける生物', field: '自然', phonetic: '/ˈpɑləˌneɪtɚ/' },
   { id: 'construction', pos: '名', level: '2', meaning: '建設・建造', field: '社会' },
   { id: 'sunset', pos: '名', level: 'pre1', meaning: '日没・夕暮れ', field: '時間・数量' },
   { id: 'much', pos: '形', level: '4', meaning: '多くの・どのくらい', field: '時間・数量' },

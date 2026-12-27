@@ -40,7 +40,7 @@ export default [
   "Now,=さて / there were two possessions=二つの持ち物があった / of the James Dillingham Youngs=ジェームズ・ディリンガム・ヤング夫妻の / in which they both=（それに）二人ともが / took a mighty pride=大いにほこりをいだいていた",
   "One=一つは / was Jim’s gold watch=ジムの金時計だった / that had been his father’s=（それは）父のもので / and his grandfather’s=そして祖父のものだった",
   "The other=もう一つは / was Della’s hair=デラの髪だった",
-  "Had the queen of Sheba=もしシバの女王が / lived=住んでいたなら / in the flat=アパートに / across the airshaft,=通気たてこうの向かいの / Della=デラは / would have let her hair hang out=髪を垂らしたことだろう / the window=窓から / some day=いつか / to dry=かわかすために / just to depreciate=ただ見下させるために / Her Majesty’s jewels and gifts=女王陛下の宝石や贈り物を",
+  "Had the queen of Sheba=もしシバの女王が / lived=住んでいたなら / in the flat=アパートに / across the airshaft,=通風孔の向かいの / Della=デラは / would have let her hair hang out=髪を垂らしたことだろう / the window=窓から / some day=いつか / to dry=かわかすために / just to depreciate=ただ見下させるために / Her Majesty’s jewels and gifts=女王陛下の宝石や贈り物を",
   "Had King Solomon=もしソロモン王が / been the janitor,=管理人だったなら / with all his treasures=すべての宝を / piled up=積み上げて / in the basement,=地下室に / Jim=ジムは / would have pulled out=取り出したことだろう / his watch=時計を / every time he passed,=通るたびに / just to see him=ただ彼が〜のを見るために / pluck at his beard=あごひげを引っぱる / from envy=うらやましさで",
   "So now=そうして今 / Della’s beautiful hair=デラの美しい髪は / fell about her=彼女のまわりに垂れた / rippling and shining=波打ちかがやきながら / like a cascade=滝のように / of brown waters=茶色の水の",
   "It=それは / reached=届き / below her knee=ひざの下まで / and made itself=そしてなった / almost a garment=ほとんど衣服に / for her=彼女の",

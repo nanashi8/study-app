@@ -222,7 +222,7 @@ export const BASIC_READING_STRUCTURES_2 = Object.freeze({
         ['only when a doctor tells them to.', '医者に言われたときだけ'],
       ],
       notes: {
-        'only when a doctor tells them to.': '最後の to は to take antibiotics の省略です。くり返しをさけて to だけを残しています。',
+        'only when a doctor tells them to.': '最後の to は to take antibiotics の省略です。繰り返しをさけて to だけを残しています。',
       },
     }),
     bs('[S This problem] [V is] [M now] [V considered] [C one {前| of the biggest threats {前| to public health}}].', {

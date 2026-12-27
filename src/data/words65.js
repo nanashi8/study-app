@@ -55,7 +55,7 @@ const RAW = [
   ['lofty', '形', '1', '高い・高尚な・高慢な', 'The old church has a lofty ceiling painted with stars.', 'その古い教会には、星の絵が描かれた高い天井がある。', 'loft(屋根裏)+ -y。', { syn: [{ w: 'elevated', m: '高い' }, { w: 'noble', m: '高貴な' }], ant: [{ w: 'lowly', m: '卑しい' }], field: '性質・状態' }],
   ['log', '名', 'pre1', '丸太・記録・記録する(動)', 'We sat on a log and ate our lunch by the lake.', '私たちは湖のそばで丸太に座って昼食を食べた。', '中英語 logge(丸太)。', { syn: [{ w: 'record', m: '記録' }, { w: 'journal', m: '日誌' }], field: '技術' }],
   ['logic', '名', 'pre1', '論理・理屈', "I don't understand the logic behind this new school rule.", 'この新しい校則の理屈が、私には理解できない。', 'ギリシャ logos(言葉・理性)。', { syn: [{ w: 'reasoning', m: '推論' }, { w: 'rationale', m: '論拠' }], fam: [{ w: 'logical', m: '論理的な' }], field: '学問' }],
-  ['loiter', '動', '1', 'うろつく・たむろする', 'No loitering.', '立ち入り禁止（たむろ禁止）。', '中世オランダ loteren(ぐらつく)。', { syn: [{ w: 'linger', m: 'ぐずつく' }, { w: 'hang around', m: 'たむろする' }], ant: [{ w: 'hurry', m: '急ぐ' }], field: '一般' }],
+  ['loiter', '動', '1', 'うろつく・たむろする', 'A group of teenagers loitered outside the store.', '十代の若者の一団が店の外でたむろしていた。', '中世オランダ loteren(ぐらつく)。', { syn: [{ w: 'linger', m: 'ぐずつく' }, { w: 'hang around', m: 'たむろする' }], ant: [{ w: 'hurry', m: '急ぐ' }], field: '一般' }],
   ['longitude', '名', '1', '経度', 'Sailors once found it hard to measure longitude at sea.', 'かつて船乗りたちは、海上で経度を測るのに苦労した。', 'ラテン longitudo(長さ)→ long と同系。', { ant: [{ w: 'latitude', m: '緯度' }], fam: [{ w: 'long', m: '長い' }], field: '地理' }],
 ]
 

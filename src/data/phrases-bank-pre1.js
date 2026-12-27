@@ -102,7 +102,7 @@ be inherent in	〜に本来備わっている	Risk is inherent in any experiment
 be liable to	〜しがちである・〜する可能性がある	Small samples are liable to produce unstable results.	小標本は不安定な結果を生みやすい。	preposition	好ましくない可能性によく使う。法的責任の意味もある。	liable(縛られた立場の)＋to do(〜する方へ)。ラテン語の「縛る」から来た語で、〜しやすい立場に縛られていることから「〜しがちである」。法的に縛られることから「責任がある」の意味もある。
 be obliged to	〜せざるを得ない・〜する義務がある	be obliged to revise the schedule	日程を改訂せざるを得ない	preposition	外的事情・義務による必要を表す。	obliged(義務を負わされた)＋to do(〜することを)。ob(〜に)＋lige(縛る)で、〜するように縛られていることから「〜せざるを得ない・〜する義務がある」。
 be peculiar to	〜に特有である	a custom peculiar to the island	その島に特有の習慣	preposition	他には見られない特徴を to で結ぶ。	peculiar(独特の)＋to(〜だけに)。ラテン語の「自分の財産」から来た語で、〜だけが持つ独特のものということから「〜に特有である」。
-be prone to	〜しがちである	be prone to making hasty judgments	早計な判断をしがちである	preposition	to は前置詞なので後ろは名詞・動名詞。	prone(前に傾いた)＋to(〜の方へ)。もとは「前のめりの」という意味で、〜の方へ傾きやすいことから「〜しがちである」。
+be prone to	〜しがちである	be prone to making hasty judgments	早計な判断をしがちである	preposition	to の後ろは名詞・動名詞が基本。be prone to do の形も使う。	prone(前に傾いた)＋to(〜の方へ)。もとは「前のめりの」という意味で、〜の方へ傾きやすいことから「〜しがちである」。
 be qualified for	〜の資格がある	be qualified for the position	その職の資格がある	preposition	職・機会を for で示す。行為なら qualified to do。	qualified(資格のある)＋for(〜のための)。for が資格を満たす職や機会を示し、「〜の資格がある」。
 be representative of	〜を代表している	The sample is representative of the population.	その標本は母集団を代表している。	preposition	代表される集団・傾向を of で示す。	representative(代わりに示す)＋of(〜の)。re(再び)＋present(示す)で、全体の姿を代わりに示せることから「〜を代表している」。
 be resistant to	〜に抵抗力がある・抵抗する	be resistant to sudden temperature changes	急な温度変化に強い	preposition	影響・変化を受けにくい対象を to で示す。	resistant(抵抗する)＋to(〜に対して)。re(逆らって)＋sist(立つ)で、〜に逆らって立つことから「〜に抵抗力がある・抵抗する」。

@@ -230,7 +230,7 @@ export const CURRENT_AFFAIRS_READING_STUDY = Object.freeze({
       'debris_more_than',
       '2',
       'more than ...',
-      '〜を超える・〜以上の',
+      '〜を超える・〜より多い',
       'More than ten thousand satellites now travel around the Earth, and thousands more are planned.',
       '現在1万を超える人工衛星が地球のまわりを回っており、さらに数千基が計画されています。',
       '数量の下限を示す。thousands more の more も「さらに追加で」という比較の目印になる。',

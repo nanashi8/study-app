@@ -751,7 +751,7 @@
 1	p_ext_2000_customs_across_borders	53	1,2	revived custom	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	p_ext_2000_customs_across_borders	53	14,15	original version	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	p_ext_2000_customs_across_borders	55	0,1	Objects outlive	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
-1	p_ext_2000_customs_across_borders	55	15,16	paper documents	keep	paper documents＝書かれた文書
+1	p_ext_2000_customs_across_borders	55	15,16	paper documents	keep	paper documents＝紙の文書
 1	p_ext_2000_customs_across_borders	56	8,9	wooden chest	keep	wooden chest＝木の櫃
 1	p_ext_2000_customs_across_borders	56	16,17	surviving manuscript	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）
 1	p_ext_2000_customs_across_borders	57	12,13	ordinary rooms	drop	1語ずつの意味で和訳と合う（1つの名詞のまとまりではない）

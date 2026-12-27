@@ -365,7 +365,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
         question: '本文の内容に合うものはどれですか。',
         choices: [
           ['Members can borrow all the books in the library.', '「会員は図書館のすべての本を借りられる」。第8文に Not every book とあるので、all は言いすぎです。'],
-          ['Every student in the city must join the club.', '「市のすべての生徒がクラブに入らなければならない」。本文は Join our club と誘っているだけで、must は言いすぎです。'],
+          ['Every student in the city must join the club.', '「市のすべての生徒がクラブに入らなければならない」。本文は Join our Summer Reading Club と誘っているだけで、must は言いすぎです。'],
           ['Students who read twenty books in the summer will get a special prize.', '「夏に20冊読んだ生徒は特別な賞品をもらえる」。第7文と同じ強さで言っています。'],
           ['The reading room is always open.', '「閲覧室はいつも開いている」。第10文は火曜日から日曜日なので、always は言いすぎです。'],
         ],
@@ -469,7 +469,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
       S('But she is proud of it, because her parents are very busy.', 'でも、両親がとても忙しいので、ナナはその仕事をほこりに思っています。'),
       P('Helping at home teaches children to be careful and to think about other people.', '家の手伝いは、子どもに注意深くなることと、ほかの人のことを考えることを教えてくれます。'),
       S('It is also a good way to learn useful skills.', 'それは、役に立つ技術を身につけるよい方法でもあります。'),
-      S('Some children also cook dinner for their families.', '夕食を作って家族に出す子どももいます。'),
+      S('Some children also cook dinner for their families.', '家族のために夕食を作る子どももいます。'),
       S('So children should try to help at home a little every day.', 'だから子どもは、毎日少しずつ家の手伝いをしてみるとよいでしょう。'),
     ],
     lessons: [
@@ -590,7 +590,7 @@ export const BASIC_READING_LEVEL_4 = Object.freeze([
     sentences: [
       P('Elephants are the largest animals living on land.', 'ゾウは陸にすむいちばん大きな動物です。'),
       S('A big African elephant is heavier than four cars.', '大きなアフリカゾウは、車4台よりも重いです。'),
-      P('Elephants use their long noses, called trunks, in many ways.', 'ゾウはトランクと呼ばれる長い鼻を、いろいろな使い方をします。'),
+      P('Elephants use their long noses, called trunks, in many ways.', 'ゾウはトランクと呼ばれる長い鼻を、いろいろなことに使います。'),
       S('They pick up food with their trunks, drink water with them, and touch their friends with them.', 'ゾウはその鼻で食べ物をつまみ上げたり、水を飲んだり、仲間にふれたりします。'),
       P('Elephants eat a lot of grass and leaves every day.', 'ゾウは毎日たくさんの草や葉を食べます。'),
       S('They spend sixteen hours a day eating.', 'ゾウは1日に16時間を食べることに使います。'),

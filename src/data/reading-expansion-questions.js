@@ -172,7 +172,7 @@ export const EXPANDED_READING_QUESTIONS = Object.freeze({
       q: 'What broader responsibility does the passage identify?',
       choices: ['Along with local reuse efforts, manufacturers should make durable, repairable products.', 'Volunteers should solve every material problem alone.', 'Consumers should replace clothing whenever styles change.', 'Schools should report only successful exchanges.'],
       answer: 'Along with local reuse efforts, manufacturers should make durable, repairable products.',
-      explain: '広い責任は最後の段落にあります。第23文の ◯{also} で「地元のボランティアだけでは解けない問題」が足され、第25文で Manufacturers（作る会社）が出てきます。最後の第26文の ▷◁{but} の前（二度目の生は交換と修理から始まる）をいったん認め、後ろ（〓{it} ◯{also} depends on durable design：長もちする作りにもよる）が筆者の伝えたいことです。▷◁ の前と後ろを両方を言う選択肢を選びます。',
+      explain: '広い責任は最後の段落にあります。第23文の ◯{also} で「地元のボランティアだけでは解けない問題」が足され、第25文で Manufacturers（作る会社）が出てきます。最後の第26文の ▷◁{but} の前（二度目の生は交換と修理から始まる）をいったん認め、後ろ（〓{it} ◯{also} depends on durable design：長もちする作りにもよる）が筆者の伝えたいことです。▷◁ の前と後ろの両方を言う選択肢を選びます。',
       paraphrase: [[[26,"begins with exchange and repair"],["選","Along with local reuse efforts"]],[[25,"decide whether products can be repaired"],[26,"durable design"],["選","manufacturers should make durable, repairable products"]]],
     },
   ]),

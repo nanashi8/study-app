@@ -460,7 +460,7 @@ export default Object.freeze([
       'was in constant requisition;': 'in requisition は「求められて・引っぱりだこで」。',
       'now, stringing up long rows of miscellaneous criminals;': 'now …, now … で「あるときは…、あるときは…」。string up は「（首を）つるす」、miscellaneous は「雑多な」。',
       'now, hanging a housebreaker on Saturday who had been taken on Tuesday;': 'who had been taken on Tuesday は a housebreaker を説明する関係詞節で、間に on Saturday がはさまっています。捕まってすぐ処刑されたことを表します。',
-      'now, burning people in the hand at Newgate by the dozen,': 'burn A in the hand は「A の手に焼き印を押す」（当時の刑罰）。Newgate はロンドンの監獄、by the dozen は「何十人単位で」。',
+      'now, burning people in the hand at Newgate by the dozen,': 'burn A in the hand は「A の手に焼き印を押す」（当時の刑罰）。Newgate はロンドンの監獄、by the dozen は「一度に十数人ずつ・何人もまとめて」。',
       'and to-morrow of a wretched pilferer': 'and to-morrow (taking the life) of … の taking the life が省かれています。pilferer は「こそ泥」。',
       'who had robbed a farmer’s boy of sixpence.': 'rob A of B で「A から B を奪う」。六ペンスはわずかな金額で、重すぎる刑罰への皮肉です。',
     },

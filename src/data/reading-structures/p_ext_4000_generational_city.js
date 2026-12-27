@@ -1125,7 +1125,7 @@ export default Object.freeze([
       'around what they confidently expect': 'expect ＋ 目的語 ＋ to ＋ 動詞 で「〜が…すると見込む」。',
     },
   }),
-  st('[S Procedure] [V is] [M very often] [V criticized] [M {前| as useless delay}], [接 and] [S a part {前| of that criticism}] [V is entirely justified].', {
+  st('[S Procedure] [V is] [M very often] [V criticized] [C {前| as useless delay}], [接 and] [S a part {前| of that criticism}] [V is entirely justified].', {
     chunks: [
       ['Procedure is very often criticized', '手続きはしばしば批判されます'],
       ['as useless delay,', '無用な遅れとして'],
@@ -1207,7 +1207,7 @@ export default Object.freeze([
       'Naming the responsible office well in advance': 'well in advance で「かなり前もって」。',
     },
   }),
-  st('[S Transparency] [V is] [M frequently] [V offered] [M {前| to the public}] [M {前| as a {並列| complete | and sufficient answer {前| to every kind {前| of distrust}}}}].', {
+  st('[S Transparency] [V is] [M frequently] [V offered] [M {前| to the public}] [C {前| as a {並列| complete | and sufficient answer {前| to every kind {前| of distrust}}}}].', {
     chunks: [
       ['Transparency is frequently offered to the public', '透明性はしばしば人々に差し出されます'],
       ['as a complete and sufficient answer', '完全で十分な答えとして'],

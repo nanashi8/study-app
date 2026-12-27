@@ -273,7 +273,7 @@ test('5つのテンプレート × 分類3種（教科・作ったカテゴリ�
       for (const entry of entries) assert.ok(book.refs.includes(`${english ? 'vocab' : 'customCards'}:${entry.id}`), `${label}：単語帳`)
       if (english) {
         const libraryWord = entries.find((word) => word.word === 'library')
-        assert.deepEqual([libraryWord.meanings, libraryWord.pos, libraryWord.level, libraryWord.phonetic], [['図書館'], '名', '4', '/ˈlaɪbɹɛˌɹi/'])
+        assert.deepEqual([libraryWord.meanings, libraryWord.pos, libraryWord.level, libraryWord.phonetic], [['図書館'], '名', '4', '/ˈlaɪbɹɛɹi/'])
         assert.deepEqual(entries.find((word) => word.word === 'borrow').pos, '動')
       }
       if (item.template === 'koten') assert.equal(entries.find((card) => card.front === 'あはれなり').pos, '形動ナリ')

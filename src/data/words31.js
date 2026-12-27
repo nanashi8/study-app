@@ -45,7 +45,7 @@ const RAW = [
   ['robust', '形', '1', '頑健な・堅固な', 'The economy remains robust.', '経済は堅調を保っている。', 'ラテン robur(樫の木・力)。', { syn: [{ w: 'strong', m: '強い' }, { w: 'sturdy', m: '頑丈な' }], ant: [{ w: 'fragile', m: 'もろい' }], field: '性質・状態' }],
   ['brittle', '形', '1', 'もろい・壊れやすい', 'Old paper becomes brittle.', '古い紙はもろくなる。', '中英語 britel→ break と同系。', { syn: [{ w: 'fragile', m: '壊れやすい' }], ant: [{ w: 'flexible', m: 'しなやかな' }], field: '性質・状態' }],
   ['sturdy', '形', 'pre1', '頑丈な・たくましい', 'It is a sturdy table.', 'それは頑丈な机だ。', '古フランス estourdi(向こう見ずな)。', { syn: [{ w: 'strong', m: '丈夫な' }, { w: 'robust', m: '頑健な' }], ant: [{ w: 'flimsy', m: 'もろい' }], field: '性質・状態' }],
-  ['flimsy', '形', '1', '薄っぺらな・もろい・説得力のない', 'It was a flimsy excuse.', 'それは見え透いた言い訳だった。', '由来不確か(18世紀)。', { syn: [{ w: 'weak', m: '弱い' }, { w: 'feeble', m: '貧弱な' }], ant: [{ w: 'sturdy', m: '頑丈な' }], field: '性質・状態' }],
+  ['flimsy', '形', '1', '薄っぺらな・もろい・説得力のない', 'It was a flimsy excuse.', 'それは説得力のない言い訳だった。', '由来不確か(18世紀)。', { syn: [{ w: 'weak', m: '弱い' }, { w: 'feeble', m: '貧弱な' }], ant: [{ w: 'sturdy', m: '頑丈な' }], field: '性質・状態' }],
   ['bleak', '形', '1', '暗い・荒涼とした・わびしい', 'The future looks bleak.', '将来は暗そうだ。', '古ノルド bleikr(青白い)→ bleach と同系。', { syn: [{ w: 'gloomy', m: '陰気な' }, { w: 'dismal', m: '陰うつな' }], ant: [{ w: 'bright', m: '明るい' }], field: '性質・状態' }],
   ['serene', '形', '1', '穏やかな・静かな', 'The lake looked serene in the early morning mist.', '早朝の霧の中で、湖は穏やかで静かに見えた。', 'ラテン serenus(澄んだ)。', { syn: [{ w: 'calm', m: '穏やかな' }], ant: [{ w: 'turbulent', m: '荒れた' }], field: '性質・状態' }],
   // 接続副詞

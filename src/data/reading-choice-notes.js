@@ -283,7 +283,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "They could receive a different menu from every class.": "クラスごとに献立が違うとは書かれていない。選べたのは皿の大きさ（第8文）。",
   },
   "p_3_lunch_food_waste#4": {
-    "Leftover food fell by almost half.": "第11文 After one month, food waste was almost half of the earlier amount. と一致する。",
+    "Leftover food fell to almost half.": "第11文 After one month, food waste was almost half of the earlier amount. と一致する。",
     "The cafeteria stopped serving bread.": "パンは、残った量を測った食べ物の一つ（第6文）で、出すのをやめたとは書かれていない。",
     "Sports practice moved to the morning.": "運動部の練習は、上級生がもっと食べたい理由として出てくるだけ（第5文）。",
     "The school closed its cooking room.": "調理室を閉めたとは書かれていない。スタッフは記録を使って量を調整している（第13文）。",
@@ -735,7 +735,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   "p_pre2_crowded_town_tourism#4": {
     "Tourism must serve the people who live in the town every day.": "最後の第24文 tourism must serve the people who live there every day と一致する。",
     "Tourism should be stopped until the streets become wider.": "第10文で、町議会は観光を止めたくなかったと書かれている。",
-    "Tourism brings only problems to small mountain towns.": "新しい仕事が生まれ、空き家が喫茶店と宿になった（第5文）。問題だけではない。",
+    "Tourism brings only problems to small mountain towns.": "新しい仕事が生まれ、空いていた2つの建物が喫茶店と小さなホテルになった（第5文）。問題だけではない。",
     "Tourism should be managed by the bus company alone.": "バス会社には朝の便を増やすよう頼んだだけ（第13文）。ボランティアや地元の団体も関わっている（第14・15文）。",
   },
   "p_pre2plus_rural_bus_future#1": {

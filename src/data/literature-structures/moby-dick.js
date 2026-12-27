@@ -863,8 +863,8 @@ export default Object.freeze([
     ja: 'そして、コックとして行くことについては——たしかにコックは船の上ではいわば士官で、かなりの栄誉があることは認めるけれど——それでも、どういうわけか、鶏をあぶり焼きにするのは好きになれなかった。——もっとも、ひとたびこんがり焼けて、ほどよくバターを塗られ、塩と胡椒を見事に振られたなら、焼いた鶏について、私ほどうやうやしく、いや崇めんばかりに語る者はいないだろう。',
     chunks: [
       ['And as for going as cook, —', 'そして、コックとして行くことについては——'],
-      ['though I confess there is considerable glory in that,', 'それにかなりの栄誉があることは認めるし'],
-      ['a cook being a sort of officer on ship-board —', 'コックは船の上ではいわば士官なのだが——'],
+      ['though I confess there is considerable glory in that,', 'それにかなりの栄誉があることは認めるけれど'],
+      ['a cook being a sort of officer on ship-board —', 'コックは船の上ではいわば士官なのだから——'],
       ['yet, somehow, I never fancied broiling fowls; —', 'それでも、どういうわけか、鶏をあぶり焼きにするのは好きになれなかった——'],
       ['though once broiled, judiciously buttered,', 'もっとも、ひとたび焼き上がり、ほどよくバターを塗られ'],
       ['and judgmatically salted and peppered,', '塩と胡椒を見事に振られたなら'],

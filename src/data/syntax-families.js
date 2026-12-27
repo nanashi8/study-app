@@ -429,7 +429,7 @@ export const SYNTAX_FAMILY_GUIDES = Object.freeze([
       { form: 'cannot ... too / cannot ... enough', meaning: 'いくら〜してもしすぎではない', example: 'You cannot be too careful.', ja: 'いくら注意してもしすぎることはありません。' },
     ],
     examTip: 'not all は some ... not と言い換えられる部分否定、none は全否定です。選択肢では範囲語の位置を見ます。',
-    pitfalls: ['Not both A and B は「両方とも〜ではない」であり「どちらも〜ない」とは限りません。', 'hardly / scarcely 自体に否定の意味があるため、not を重ねません。'],
+    pitfalls: ['Not both A and B は「両方とも〜というわけではない（どちらか一方だけ）」という意味です。「どちらも〜ない」は neither A nor B で表します。', 'hardly / scarcely 自体に否定の意味があるため、not を重ねません。'],
   }),
   family({
     id: 'inversion-emphasis',

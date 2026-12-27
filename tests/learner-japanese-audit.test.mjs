@@ -516,6 +516,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-26、入試をもとにした文法・語法の問題1,270問（src/data/grammar-exam/）と、解く部品 src/components/GrammarExamQuestion.jsx・文法の入口の「入試」の区分で +15（requests/2026-12-26-grammar-exam-questions.json）。
     + 15
+    // 2026-12-27、漢語「江」の例文に当てる読み（江流・こうりゅう）で +2（requests/2026-12-27-rest-of-content-read.json）。
+    + 2
     // 2026-12-27、実力診断の「すすめ方」に、入試に出る形の問題から先に出す説明を1文足した（requests/2026-12-27-grammar-exam-track-mix.json）。
     + 1
     // 2026-12-27、文法の「なぜ」の説明（src/data/grammar-whys/ の10ファイル・部品 src/components/GrammarWhys.jsx・src/lib/grammarWhyKey.js）で（requests/2026-12-27-grammar-why-explanations.json）。
@@ -673,6 +675,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-26、入試をもとにした文法・語法の問題1,270問（src/data/grammar-exam/）と、解く部品 src/components/GrammarExamQuestion.jsx・文法の入口の「入試」の区分で +6（requests/2026-12-26-grammar-exam-questions.json）。
     + 6
+    // 2026-12-27、漢語「江」の例文に当てる読み（江流・こうりゅう）で +2（requests/2026-12-27-rest-of-content-read.json）。
+    + 2
     // 2026-12-27、実力診断の「すすめ方」に、入試に出る形の問題から先に出す説明を1文足した（requests/2026-12-27-grammar-exam-track-mix.json）。
     + 1
     // 2026-12-27、文法の「なぜ」の説明（src/data/grammar-whys/ の10ファイル・部品 src/components/GrammarWhys.jsx・src/lib/grammarWhyKey.js）で（requests/2026-12-27-grammar-why-explanations.json）。
@@ -1001,7 +1005,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-27、数学の入試演習の説明・漢字の読み書き・使い分けカードの直しで +2（同じ依頼）。
   // 2026-12-27、数学の計算ドリルの説明の直し（ひくまちがいの説明・因数分解の説明・解の公式の分母の誤りの一手）で +6（同じ依頼）。
   // 2026-12-27、10〜14字の短い説明のうち、打ち消すだけ・問いをくり返すだけの861件を書き直し、表の行（選択肢・元の説明・新しい説明）で +2574（同じ依頼）。
-  assert.equal(result.sourceJapaneseEntries, 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
+  // 2026-12-27、英単語・熟語の例文と成り立ちを全件読んで直した文（短い例文の表・構文36件の文ごとの説明・成り立ち・使い分け・英作文と長文の説明の直し）で +233、名作の英語7作品の語の意味を文ごとに書いた表（954行を足し、出ていなかった121行を消した）などで +810（requests/2026-12-27-rest-of-content-read.json）。
+  assert.equal(result.sourceJapaneseEntries, 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1
     // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
     + 41879
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問（問題文・解き方・計算の経過のタイルの説明）を足して +5418（requests/2026-12-25-math-exam-expand.json）。
@@ -1267,6 +1272,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     - 5
     // 2026-12-26、入試をもとにした文法・語法の問題1,270問（src/data/grammar-exam/）と、解く部品 src/components/GrammarExamQuestion.jsx・文法の入口の「入試」の区分で +433（requests/2026-12-26-grammar-exam-questions.json）。
     + 433
+    // 2026-12-27、漢語「江」の例文に当てる読み（江流・こうりゅう）で +2（requests/2026-12-27-rest-of-content-read.json）。
+    + 2
     // 2026-12-27、実力診断の説明の1文と、入試の区分とちがう入試にならった問題を止める文、書き直した16問の文（requests/2026-12-27-grammar-exam-track-mix.json）。
     + 2
     // 2026-12-27、文法の「なぜ」の説明（src/data/grammar-whys/ の10ファイル・部品 src/components/GrammarWhys.jsx・src/lib/grammarWhyKey.js）で（requests/2026-12-27-grammar-why-explanations.json）。

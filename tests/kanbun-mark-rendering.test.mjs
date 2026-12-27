@@ -158,7 +158,8 @@ test('訓読文を返り点どおりに読んで送り仮名をつなぐと、�
   }
   assert.equal(checked, 481)
   // 2026-12-27：漢語「異」「古」「社稷」と漢文法の抑揚・詠嘆の例文を直し、送り仮名の付く字が1つ減った（1827→1826）。
-  assert.equal(okuriganaCount, 1826)
+  // 同日：漢語「江」の例文を「江流ハ天地ノ外」（江流は天地の外）に直し、もう1つ減った（1826→1825）。
+  assert.equal(okuriganaCount, 1825)
   assert.equal(secondReadingCount, 26)
 })
 
@@ -183,7 +184,7 @@ test('送り仮名・返り点・二度目の読み・句読点を一つでも�
     })
   }
   assert.deepEqual(survivors, [])
-  assert.equal(mutations, 3462)
+  assert.equal(mutations, 3461) // 上と同じ「江」の例文で1つ減った（3462→3461）
 })
 
 test('返り点ドリルの正解のタップ順は、訓読文の読む順と同じ', () => {

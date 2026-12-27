@@ -1339,7 +1339,7 @@ export const READING_PHRASE_TAPS = Object.freeze({
     51: [["syn_whether_or","whether ... or ~","〜かどうか／〜であろうと",[0,5]],["curr_idm_pre2_rather_than","rather than","〜ではなく・〜するよりも",[12,13]]],
     53: [["curr_idm_pre1_serve_a_purpose","serve a purpose","目的を果たす",[10,11]]],
     54: [["exam_idm_pay_for","pay for","〜の代金を払う",[11,12]],["curr_idm_pre2_leave_out","leave out","省く・除外する",[17,18]]],
-    55: [[null,"paper documents","書かれた文書",[15,16]]],
+    55: [[null,"paper documents","紙の文書",[15,16]]],
     56: [[null,"wooden chest","木の櫃",[8,9]]],
     58: [["exam_idm_belong_to","belong to","〜に属する・〜のものである",[7,8]],["curr_idm_pre1_at_the_same_time","at the same time","同時に・その一方で",[13,14,16,17]]],
     60: [["curr_idm_4_each_other","each other","お互いに",[10,11]]],

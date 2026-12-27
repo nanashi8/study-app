@@ -313,13 +313,13 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       {
         rule: 'paragraph-map',
         sentences: [3, 4, 5, 6],
-        how: '段落ごとに役割を付けると、第1段落は「コアラはなまけ者？という疑問」、第2段落は「よく眠る理由（食べ物の性質）」、第3段落は「結論（なまけ者ではない）」です。第2段落は、消化しにくい葉・少ないエネルギーと、眠る理由を説明しています。',
+        how: '段落ごとに役割を付けると、第1段落は「コアラはなまけ者？という疑問」、第2段落は「よく眠る理由（食べ物の性質）」、第3段落は「結論（なまけ者ではない）」、第4段落は「今の危険と保護の活動」です。第2段落は、消化しにくい葉・少ないエネルギーと、眠る理由を説明しています。',
         question: '第2段落（Koalas eat the leaves から始まる段落）の役割として、もっとも合うものはどれですか。',
         choices: [
           ['コアラがすむ場所を紹介する', 'すむ場所は第1段落の内容です。'],
           ['コアラがよく眠る理由を、食べ物の性質から説明する', '消化しにくい葉と、葉から得られる少ないエネルギーを挙げて、眠る理由を説明しています。'],
           ['コアラがなまけ者ではないという結論を述べる', '結論は So koalas are not lazy. で始まる第3段落です。'],
-          ['コアラを守るための方法を提案する', 'コアラを守る方法は、本文に出てきません。'],
+          ['コアラを守るための方法を提案する', 'コアラが危険にさらされていることと、守る活動の話は第4段落の内容です。'],
         ],
         answer: 1,
       },
@@ -375,7 +375,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
       P('The next day, Mai said sorry to Saki, and they practiced together after school.', '次の日、マイはサキにあやまり、二人は放課後にいっしょに練習しました。'),
       S('At the concert, Saki played beautifully, and Mai was the happiest person in the hall.', 'コンサートでサキは美しく演奏し、マイは会場でいちばん幸せな人でした。'),
       S('After the concert, the two friends promised to support each other in the future, too.', 'コンサートのあと、二人はこれからもおたがいを支え合おうと約束しました。'),
-      S('Mai realized that a true friend is someone who can be happy about your success.', 'マイは、本当の友達とは、あなたの成功を喜んでくれる人なのだと気づきました。'),
+      S('Mai realized that a true friend is someone who can be happy about your success.', 'マイは、本当の友達とは、自分の成功を喜んでくれる人なのだと気づきました。'),
     ],
     lessons: [
       {

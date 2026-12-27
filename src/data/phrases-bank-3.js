@@ -101,7 +101,7 @@ side by side	並んで	sit side by side	並んで座る	fixed	2人・2物が横�
 face to face	面と向かって	talk face to face	面と向かって話す	fixed	直接対面することを表す。	face(顔)＋to(〜に向かって)＋face(顔)。顔と顔を向き合わせることから「面と向かって」。
 all over	〜じゅうに・至る所に	travel all over Japan	日本中を旅行する	fixed	範囲全体に広がることを表す。	all(すべて)＋over(〜の上一面に)。ある範囲の上一面にということから「〜じゅうに・至る所に」。
 all around	周囲の至る所に	trees all around the house	家の周りのいたる所にある木々	fixed	中心を取り囲む範囲全体を表す。	all(すべて)＋around(ぐるりと周りに)。周りのすべてにということから「周囲の至る所に」。
-make a plan	計画を立てる	make a plan for the weekend	週末の計画を立てる	collocation	plan は日本語の「作る」に引かれず make と結ぶ。	make(作る)＋a plan(計画)。計画を一つ組み立てることから「計画を立てる」。
+make a plan	計画を立てる	make a plan for the weekend	週末の計画を立てる	collocation	日本語の「立てる」につられず、plan は make と結ぶ。	make(作る)＋a plan(計画)。計画を一つ組み立てることから「計画を立てる」。
 make a promise	約束する	make a promise to my friend	友達に約束する	collocation	約束の相手は to、内容は to do / that節で続ける。	make(作る)＋a promise(約束)。相手との間に約束を一つ作ることから「約束する」。
 make a wish	願い事をする	make a wish on a star	星に願い事をする	collocation	wish を具体的な願い事として数える。	make(作る)＋a wish(願い事)。心の中で願い事を一つ作ることから「願い事をする」。
 make money	お金を稼ぐ	make money from a small business	小さな事業でお金を稼ぐ	collocation	earn money と同義。money は数えられない。	make(作り出す)＋money(お金)。働いてお金を生み出すことから「お金を稼ぐ」。

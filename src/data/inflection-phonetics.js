@@ -142,7 +142,6 @@ export const INFLECTION_PHONETICS = Object.freeze({
   'tear|複数形': '/ˈtɛɹz/',
   'tear|3単現': '/ˈtɛɹz/',
   'reuse|3単現': '/ɹiˈjuzɪz/',
-  'reuse|複数形': '/ɹiˈjusɪz/',
   'addict|3単現': '/əˈdɪkts/',
   'surcharge|複数形': '/ˈsɝˌtʃɑɹdʒɪz/',
   'expatriate|複数形': '/ɛkˈspeɪtɹiəts/',

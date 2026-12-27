@@ -1288,7 +1288,7 @@ export const UNIVERSITY_WRITING_THEMES = [
           some: '{say that} {AI is} [convenient] {because it} {gives quick answers} {to almost any question} {in seconds}',
           true: '{AI is} [convenient] {because it} {gives quick answers} {to almost any question} {in seconds}',
         }, 'poor1', null, 'wg_concession'),
-        option('[new ideas]', 'AIが新しい考えをくれると信じる人もいる', 'that we could not find alone が ideas を後ろから説明する。', {
+        option('[new ideas]', 'AIが新しい考えをくれると信じる人もいる', 'that we could never find on our own が ideas を後ろから説明する。on our own は「自分たちだけで」。', {
           some: '{believe that} {AI gives us} [new ideas] {that we could never} {find on our own}',
           true: '{AI can give us} [new ideas] {that we could never} {find on our own}',
         }, 'poor1', null, 'wg_concession'),
@@ -2312,7 +2312,7 @@ export const UNIVERSITY_WRITING_THEMES = [
           subject: 'This would encourage them to vote and to [stay involved]',
           conclusion: 'this would encourage them to vote and to [stay involved]',
         }, null, null, 'wg_encourage_to'),
-        option('[the future]', '若者の参加が国の未来を形づくる', 'the future these decisions create で「これらの決定が生む未来」。After all は「結局のところ」。', {
+        option('[the future]', '若者の参加が国の未来を形づくる', 'the future these decisions create で「これらの決定が生む未来」。live with A は「Aを引き受けて生きていく」。', {
           subject: '{Young people} are {the ones} who {will live with} [the future] {these decisions create}',
           conclusion: '{young people} are {the ones} who {will live with} [the future] {these decisions create}',
         }, null, null, 'wg_contact_clause'),

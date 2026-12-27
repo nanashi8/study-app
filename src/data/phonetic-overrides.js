@@ -44,20 +44,20 @@ export const PHONETIC_OVERRIDES = {
   degenerate: '/dɪˈdʒɛnɚˌeɪt/', // 動詞
   detach: '/diˈtætʃ/', // 動詞
   diffuse: '/dɪˈfjuz/', // 動詞
-  disabuse: '/dɪsəˈbjuz/', // 動詞
+  disabuse: '/ˌdɪsəˈbjuz/', // 動詞
   discount: '/ˈdɪskaʊnt/', // 名詞
   duplicate: '/ˈdupləˌkeɪt/', // 動詞
   elaborate: '/ɪˈlæbɚˌeɪt/', // 動詞
   estimate: '/ˈɛstəˌmeɪt/', // 動詞
   excuse: '/ɪkˈskjuz/', // 動詞「許す」
   expatriate: '/ɛkˈspeɪtɹiət/', // 名詞・形容詞
-  exploit: '/ˌɛkˈsplɔɪt/', // 動詞
+  exploit: '/ɪkˈsplɔɪt/', // 動詞
   extract: '/ɪkˈstɹækt/', // 動詞
   illuminate: '/ɪˈluməˌneɪt/', // 動詞
   impact: '/ˈɪmpækt/', // 名詞
   insubordinate: '/ˌɪnsəˈbɔɹdənət/', // 形容詞
   insult: '/ˈɪnˌsʌlt/', // 名詞
-  invalid: '/ˌɪnˈvæləd/', // 形容詞「無効な」
+  invalid: '/ɪnˈvæləd/', // 形容詞「無効な」
   invigorate: '/ɪnˈvɪɡɚˌeɪt/', // 動詞
   nominate: '/ˈnɑməˌneɪt/', // 動詞
   outlast: '/aʊtˈlæst/', // 動詞

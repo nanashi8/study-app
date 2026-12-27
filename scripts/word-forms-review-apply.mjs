@@ -20,7 +20,7 @@
 // --pass2 をつけると、同じ品詞の派生語と別の品詞の意味の見直し（derivativesReviewed・secondaryReviewed）として記録する。
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dictionary } from 'cmu-pronouncing-dictionary'
-import { arpaToIPA } from './arpa-ipa.mjs'
+import { ipaForWord } from './ipa-corrections.mjs'
 import { ALL_WORDS, getWord } from '../src/data/vocab.js'
 import * as F from '../src/data/word-forms.js'
 import { SPELLING_CONFUSABLE_EXTRAS, SPELLING_CONFUSABLE_PAIRS } from '../src/data/spelling-confusables.js'
@@ -123,7 +123,7 @@ for (const line of lines) {
     else {
       const arpa = dictionary[spelling.toLowerCase()]
       if (!arpa) { errors.push(`発音辞書にない: ${spelling}`); continue }
-      confusableExtras.push([of, spelling, meaning, arpaToIPA(arpa)])
+      confusableExtras.push([of, spelling, meaning, ipaForWord(spelling, arpa)])
     }
     continue
   }
@@ -144,7 +144,7 @@ for (const line of lines) {
   if (!POS.includes(pos)) { errors.push(`品詞がない: ${line}`); continue }
   if (!meaning) { errors.push(`意味がない: ${line}`); continue }
   const arpa = dictionary[spelling.toLowerCase()]
-  const phonetic = arpa ? arpaToIPA(arpa) : manualPhonetic
+  const phonetic = ipaForWord(spelling, arpa) || manualPhonetic
   if (!phonetic || !/^\/.+\/$/.test(phonetic)) { errors.push(`発音辞書にないので発音記号を6列目に書く: ${spelling}`); continue }
   if (extras.some(([o, w]) => o === of && w.toLowerCase() === spelling.toLowerCase())) continue
   extras.push([of, spelling, pos, meaning, phonetic, ...(note ? [note] : [])])

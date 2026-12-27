@@ -22,7 +22,7 @@ const RAW = [
   ['ally', '名', '1', '同盟国・味方', 'The two nations are allies.', '両国は同盟国だ。', 'ラテン ad+ligare(結ぶ)→ ligature と同系。', { ant: [{ w: 'enemy', m: '敵' }, { w: 'foe', m: '敵' }], field: '軍事' }],
   ['enemy', '名', '3', '敵', 'They defeated the enemy.', '彼らは敵を破った。', 'ラテン in(否定)+amicus(友)→ amity と同系。', { syn: [{ w: 'foe', m: '敵' }, { w: 'opponent', m: '相手' }], ant: [{ w: 'ally', m: '味方' }], field: '軍事' }],
   // 歴史・社会
-  ['empire', '名', 'pre1', '帝国', 'The Roman empire was vast.', 'ローマ帝国は広大だった。', 'ラテン imperium(支配)→ emperor と同源。', { field: '歴史' }],
+  ['empire', '名', 'pre1', '帝国', 'The Roman Empire was vast.', 'ローマ帝国は広大だった。', 'ラテン imperium(支配)→ emperor と同源。', { field: '歴史' }],
   ['dynasty', '名', '1', '王朝', 'The dynasty ruled for centuries.', 'その王朝は数世紀続いた。', 'ギリシャ dynasteia(支配)→ dynamic と同系。', { syn: [{ w: 'reign', m: '治世' }], field: '歴史' }],
   ['ancestor', '名', 'pre1', '祖先', 'Her ancestors came from Spain.', '彼女の先祖はスペイン出身だ。', 'ラテン ante+cedere(先に行く)→ cess と同源。', { ant: [{ w: 'descendant', m: '子孫' }], field: '歴史' }],
   ['slavery', '名', 'pre1', '奴隷制', 'They fought to end slavery.', '彼らは奴隷制廃止のため戦った。', 'slave(スラブ人→奴隷)+ -ry。', { ant: [], field: '歴史' }],

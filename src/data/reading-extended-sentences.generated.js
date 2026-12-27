@@ -876,8 +876,8 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
         "source": "shared-vocabulary-example"
       },
       {
-        "en": "She is a famous celebrity.",
-        "ja": "彼女は有名人だ。",
+        "en": "I talked with a celebrity at the airport.",
+        "ja": "私は空港で有名人と話した。",
         "targetId": "celebrity",
         "targetWord": "celebrity",
         "field": "メディア",
@@ -7887,8 +7887,8 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
         "source": "shared-vocabulary-example"
       },
       {
-        "en": "This box contains old photos.",
-        "ja": "この箱は古い写真を含んでいる。",
+        "en": "This juice contains a lot of sugar.",
+        "ja": "このジュースは砂糖をたくさん含んでいる。",
         "targetId": "contain",
         "targetWord": "contain",
         "field": "動作・行為",
@@ -13651,7 +13651,7 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
       },
       {
         "en": "The storm disrupted the trains.",
-        "ja": "嵐は電車を混乱させた。",
+        "ja": "嵐は電車の運行を混乱させた。",
         "targetId": "disrupt",
         "targetWord": "disrupt",
         "field": "動作・行為",
@@ -14973,7 +14973,7 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
       },
       {
         "en": "She felt conspicuous in red.",
-        "ja": "赤い服で彼女は目立った。",
+        "ja": "赤い服を着て、彼女は自分が目立っていると感じた。",
         "targetId": "conspicuous",
         "targetWord": "conspicuous",
         "field": "性質・状態",
@@ -15069,7 +15069,7 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
       },
       {
         "en": "It was a flimsy excuse.",
-        "ja": "それは見え透いた言い訳だった。",
+        "ja": "それは説得力のない言い訳だった。",
         "targetId": "flimsy",
         "targetWord": "flimsy",
         "field": "性質・状態",
@@ -15116,8 +15116,8 @@ export const EXTENDED_READING_GENERATED = Object.freeze({
         "source": "shared-vocabulary-example"
       },
       {
-        "en": "They gave a hostile look.",
-        "ja": "彼らは敵意ある目を向けた。",
+        "en": "They gave us a hostile look.",
+        "ja": "彼らは私たちに敵意のある目を向けた。",
         "targetId": "hostile",
         "targetWord": "hostile",
         "field": "性質・状態",

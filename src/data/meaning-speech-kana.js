@@ -2288,7 +2288,7 @@ export const MEANING_SPEECH_KANA = Object.freeze({
   "departmental": "部門=ぶもん,省庁=しょうちょう",
   "departure": "出発=しゅっぱつ,退去=たいきょ,逸脱=いつだつ",
   "depend": "頼=たよ,依存=いぞん,次第=しだい",
-  "dependence": "依存=いぞん,依頼=いらい",
+  "dependence": "依存=いぞん,頼=たよ",
   "dependency": "依存=いぞん,従属=じゅうぞく",
   "dependent": "依存=いぞん,次第=しだい",
   "depict": "描写=びょうしゃ",

@@ -164,7 +164,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       S('In hospitals, some robots help nurses lift patients, so the nurses do not hurt their backs.', '病院では、看護師が患者をかかえ上げるのを手伝うロボットもあり、看護師は腰を痛めずにすみます。'),
       P('Many people welcome these robots because there are not enough workers in many jobs.', '多くの仕事で働く人が足りないので、こうしたロボットを歓迎する人がたくさんいます。'),
       S('However, some people worry that robots will take away their jobs.', 'しかし、ロボットに仕事をうばわれるのではと心配する人もいます。'),
-      S('Robots are good at repeating the same work, but they are not good at understanding people\'s feelings.', 'ロボットは同じ作業をくり返すのは得意ですが、人の気持ちを理解するのは苦手です。'),
+      S('Robots are good at repeating the same work, but they are not good at understanding people\'s feelings.', 'ロボットは同じ作業を繰り返すのは得意ですが、人の気持ちを理解するのは苦手です。'),
       P('In the future, the most important skill for workers may be the ability to work well with robots.', '将来、働く人にとっていちばん大切な技能は、ロボットとうまくいっしょに働く力かもしれません。'),
       S('At one factory, for example, robots carry heavy parts, while workers check the quality of the products.', 'たとえばある工場では、ロボットが重い部品を運び、働く人が製品の質を確かめています。'),
       S('Robots may change many jobs, but they will also create new ones, such as designing and repairing robots.', 'ロボットは多くの仕事を変えるかもしれませんが、ロボットを設計したり修理したりする新しい仕事も生み出すでしょう。'),
@@ -189,10 +189,10 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'contrast-concession',
         sentences: [7],
-        how: '第8文の but の前「ロボットは同じ作業をくり返すのが得意」から「何でも人の代わりにできる」と予想させ、後ろの「人の気持ちを理解するのは苦手」でくつがえしています。最後の段落の「ロボットとうまく働く力が大切」という結論につながるのは、but の後ろの側（ロボットには苦手なことがある）です。',
+        how: '第8文の but の前「ロボットは同じ作業を繰り返すのが得意」から「何でも人の代わりにできる」と予想させ、後ろの「人の気持ちを理解するのは苦手」でくつがえしています。最後の段落の「ロボットとうまく働く力が大切」という結論につながるのは、but の後ろの側（ロボットには苦手なことがある）です。',
         question: '第8文で、筆者が重く見ていて、最後の段落の結論につながるのはどちらの内容ですか。',
         choices: [
-          ['ロボットは同じ作業をくり返すのが得意なこと', '前半は「ふつうはこう思う」という予想の部分です。'],
+          ['ロボットは同じ作業を繰り返すのが得意なこと', '前半は「ふつうはこう思う」という予想の部分です。'],
           ['ロボットは工場の中だけにいること', '第1文でもう工場だけではないと言っていて、本文と合いません。'],
           ['ロボットは人の気持ちを理解するのが苦手なこと', 'but の後ろの内容で、人とロボットが協力する力が大切という結論につながります。'],
           ['ロボットが看護師の腰を守ること', '第5文の例で、第8文の but の前後で比べている内容ではありません。'],
@@ -277,7 +277,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
           ['元気いっぱいの', '十分に眠らない人の様子で、次の文の「目を開けていられない」とも合いません。'],
           ['おなかがすいた', '食事の話はなく、次の文は目を開けていられないという眠気の話です。'],
           ['眠い', 'feel の後ろの形容詞で、睡眠不足の人の様子と、次の文の「目を開けていられない」から推測できます。'],
-          ['怒っている', '怒る理由は書かれておらず、次の文の内容とつながりません。'],
+          ['怒っている', 'いらいらしやすくなる話は第12文に出てきますが、すぐ次の文は、目を開けていられないという眠気の話です。'],
         ],
         answer: 2,
       },
@@ -572,7 +572,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       P('During the last few years, many schools have started to use online classes.', 'ここ数年で、多くの学校がオンライン授業を使い始めました。'),
       S('Some people think that schools should use them more often.', '学校はもっとオンライン授業を使うべきだと考える人もいます。'),
       P('Online classes have some clear good points.', 'オンライン授業には、いくつかのはっきりしたよい点があります。'),
-      S('Students can watch a lesson again and again, and they can study at their own pace.', '生徒は授業をくり返し見ることができ、自分のペースで勉強できます。'),
+      S('Students can watch a lesson again and again, and they can study at their own pace.', '生徒は授業を繰り返し見ることができ、自分のペースで勉強できます。'),
       S('Students who live far from school also save time.', '学校から遠くに住む生徒は、時間の節約にもなります。'),
       S('Online classes also allow students in remote areas to take courses that their local schools cannot offer.', 'オンライン授業があれば、へき地の生徒も、地元の学校では受けられない講座を受けられます。'),
       P('However, I believe that students still need to go to school.', 'しかし、わたしは、生徒はやはり学校へ行く必要があると考えます。'),
@@ -684,7 +684,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
       {
         rule: 'repair-monitor',
         sentences: [3, 4, 7, 8],
-        how: '第4文で「知らない人と話すのが好きではなかった」ダイキが、第8文では「土曜日を一度も休まなかった」とあり、話がひっ繰り返ったように感じます。立ち止まって間の第6・7文を読み直すと、おじいさんを手伝って喜ばれた出来事があり、第9文で「人を助けると自分も幸せになれると学んだ」と分かります。今も緊張はするので、性格がすっかり変わったのではありません。',
+        how: '第4文で「知らない人と話すのが好きではなかった」ダイキが、第8文では「土曜日を一度も休まなかった」とあり、話が逆になったように感じます。立ち止まって間の第6・7文を読み直すと、おじいさんを手伝って喜ばれた出来事があり、第9文で「人を助けると自分も幸せになれると学んだ」と分かります。今も緊張はするので、性格がすっかり変わったのではありません。',
         question: '「知らない人と話すのが好きではなかった」ダイキが「土曜日を一度も休まなかった」のは、話が合わないように見えます。読み直すと分かる理由はどれですか。',
         choices: [
           ['ダイキが、知らない人と話すのが好きになったから', '第9文に、今でも初めての人に会うと緊張するとあり、すっかり好きになったとは書かれていません。'],

@@ -118,7 +118,7 @@ const RAW = [
   ['copyright', '名', '2', '著作権', 'The copyright of the song belongs to the singer.', 'その歌の著作権は歌手が持っている。', 'copy「写し」＋ right「権利」。copy はラテン語 cōpia「豊かさ」、right は古英語 riht「正しい」から。', { field: '法律' }],
   ['cosmic', '形', '1', '宇宙の・壮大な', 'Scientists study cosmic rays from deep space.', '科学者たちは宇宙のかなたから来る宇宙線を研究している。', 'cosmos「宇宙」＋ -ic「〜の」。ギリシャ語 kosmos「秩序・宇宙」から。', { field: '科学' }],
   ['cosmology', '名', '1', '宇宙論', 'Cosmology tries to explain how the universe began.', '宇宙論は宇宙がどのように始まったかを説明しようとする。', 'ギリシャ語 kosmos「宇宙」＋ -logia「学問」から。', { field: '科学' }],
-  ['counterexample', '名', '1', '反例', 'One counterexample is enough to show that the rule is wrong.', 'その決まりが誤りだと示すには、反例が1つあれば十分だ。', 'counter-「反対の」＋ example「例」。counter- はラテン語 contrā「反対に」、example はラテン語 exemplum「見本」から。', { field: '数学', phonetic: '/ˈkaʊntərɪɡˌzæmpəl/' }],
+  ['counterexample', '名', '1', '反例', 'One counterexample is enough to show that the rule is wrong.', 'その決まりが誤りだと示すには、反例が1つあれば十分だ。', 'counter-「反対の」＋ example「例」。counter- はラテン語 contrā「反対に」、example はラテン語 exemplum「見本」から。', { field: '数学', phonetic: '/ˈkaʊntɚɪɡˌzæmpəl/' }],
   ['courier', '名', '1', '宅配便（の配達人）・急使', 'The documents were sent by courier.', 'その書類は宅配便で送られた。', '古フランス語 courier から、もとはラテン語 currere「走る」。', { field: 'ビジネス' }],
   ['coverage', '名', 'pre1', '報道・（保険などの）補償範囲', 'The news coverage of the election was huge.', 'その選挙の報道はとても多かった。', 'cover「おおう・扱う」＋ -age「〜すること」。cover は古フランス語 covrir から、もとはラテン語 cooperīre「すっかりおおう」。', { field: 'メディア' }],
   ['cramp', '名', '1', '（筋肉の）けいれん・こむら返り', 'I got a cramp in my leg while swimming.', '泳いでいる間に足がつった。', '古フランス語 crampe から。ゲルマン系の「曲がった」の語がもと。', { field: '医学' }],

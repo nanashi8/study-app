@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // 全単語の発音記号(IPA)を CMU Pronouncing Dictionary から生成 → src/data/phonetics.js
 // 使い方: npm run phonetics
-// ARPABET → IPA 変換は arpa-ipa.mjs。
+// ARPABET → IPA 変換は arpa-ipa.mjs、CMU の誤りと余分な副強勢の直しは ipa-corrections.mjs。
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { dictionary } from 'cmu-pronouncing-dictionary'
 import { ALL_WORDS } from '../src/data/vocab.js'
-import { arpaToIPA } from './arpa-ipa.mjs'
+import { ipaForWord } from './ipa-corrections.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -19,7 +19,7 @@ for (const w of ALL_WORDS) {
   if (seen.has(key)) continue
   seen.add(key)
   const arpa = dictionary[key]
-  if (arpa) map[key] = arpaToIPA(typeof arpa === 'string' ? arpa : arpa[0])
+  if (arpa) map[key] = ipaForWord(key, typeof arpa === 'string' ? arpa : arpa[0])
   else missing.push(w.word)
 }
 

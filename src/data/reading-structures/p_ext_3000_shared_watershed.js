@@ -322,7 +322,7 @@ export default Object.freeze([
       'This asymmetry between damage and repair': 'asymmetry は「つり合っていないこと」。',
     },
   }),
-  st('[S Species {関係>Species| [S that] [V arrive] [M {前| from elsewhere}]}] [V are described] [M {前| as harmful}] [M only] [M {副詞節:時| [接 after] [S they] [V have already spread] [M widely]}].', {
+  st('[S Species {関係>Species| [S that] [V arrive] [M {前| from elsewhere}]}] [V are described] [C {前| as harmful}] [M only] [M {副詞節:時| [接 after] [S they] [V have already spread] [M widely]}].', {
     chunks: [
       ['Species that arrive from elsewhere', 'よそから来た種が'],
       ['are described as harmful only', '有害だと言われるのはようやく（いつかは次へ）'],
@@ -465,7 +465,7 @@ export default Object.freeze([
       'It takes several centuries to build up': 'It takes ＋ 時間 ＋ to ＋ 動詞 で「〜するのに…かかる」。',
     },
   }),
-  st('[S Bare ground {前| between two harvests}] [V is] [C the moment {関係>the moment| [M at which] [S a field] [V is] [M most likely] [V to wash away]}].', {
+  st('[S Bare ground {前| between two harvests}] [V is] [C the moment {関係>the moment| [M at which] [S a field] [V is] [C most likely {to:副詞(形容詞)| [V to wash away]}]}].', {
     chunks: [
       ['Bare ground between two harvests', '収穫と収穫のあいだの裸の地面こそ'],
       ['is the moment', 'その瞬間です（どんな瞬間かは次へ）'],
@@ -898,7 +898,7 @@ export default Object.freeze([
       'It is also the cheapest new supply': 'supply はここでは「供給・水源」。',
     },
   }),
-  st('[S Roads] [V change] [O a basin] [M quite as much] [M {前| as any dam}], [M {副詞節:譲歩| [接 although] [S they] [V are] [M rarely] [V counted] [M {前| as water projects}] [M {前| at all}]}].', {
+  st('[S Roads] [V change] [O a basin] [M quite as much] [M {前| as any dam}], [M {副詞節:譲歩| [接 although] [S they] [V are] [M rarely] [V counted] [C {前| as water projects}] [M {前| at all}]}].', {
     chunks: [
       ['Roads change a basin quite as much as any dam,', '道路はどのダムにも劣らず流域を変えます'],
       ['although they are rarely counted', 'ただし数えられることはまれです'],

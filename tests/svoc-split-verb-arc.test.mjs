@@ -22,9 +22,10 @@ test('pairs-all-decided: 構造台帳の全文の、同じ節で続く V の組�
     '構造台帳か決め方が変わった。変わった組を読んで node scripts/svoc-split-verb-arcs.mjs で書き直す')
   // 2026-12-16 着手時：3,201文・1,588組・つなぐ399組。
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
+  // 2026-12-27、is most likely to wash away を is unlikely to ～ と同じ C の形にそろえ、V の組が1つ減った（requests/2026-12-27-rest-of-content-read.json）。
   assert.equal(survey.sentences, 3201 - 5)
-  assert.equal(survey.pairs.length, 1588 + 8)
-  assert.equal(survey.pairs.filter((pair) => pair.link).length, 399 + 3)
+  assert.equal(survey.pairs.length, 1588 + 8 - 1)
+  assert.equal(survey.pairs.filter((pair) => pair.link).length, 399 + 3 - 1)
   for (const pair of survey.pairs) assert.ok(ledger.reasons[pair.reason], `${pair.sentence}：理由 ${pair.reason} の説明がない`)
 })
 

@@ -13,5 +13,5 @@ export default [
   "Making washi=和紙を作ることは / takes=必要とします / a lot of patience,=たくさんのがまん強さを / because each piece of paper=なぜなら紙の一枚一枚が / is made=作られるから / carefully=ていねいに / by hand=手で",
   "The work=その仕事は / also needs=必要ともします / clean, cold water,=きれいで冷たい水を / so many makers=だから多くの作り手は / live=住んでいます / in rural areas=いなかの地域に / near rivers=川の近くの",
   "Each region=それぞれの地域は / is proud=ほこりに思っています / of its own kind of washi=自分たちの種類の和紙を",
-  "By using washi products,=和紙の製品を使うことで / we=わたしたちは / can help=助けられます / preserve=守るのを / this valuable tradition=この価値ある伝統を / for the future=未来のために",
+  "By using washi products,=和紙の製品を使うことで / we=わたしたちは / can help=手助けできます / preserve=守ることを / this valuable tradition=この価値ある伝統を / for the future=未来のために",
 ]

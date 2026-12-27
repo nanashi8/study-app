@@ -83,14 +83,14 @@ swimming	名	4	水泳	Swimming is part of our summer program.	水泳は私たち
 symbol	名	3	象徴・記号	The dove is often used as a symbol of peace.	ハトはしばしば平和の象徴として使われる。	ギリシャ語 symbolon（合わせて確認するしるし）から、意味を表す記号を指すようになった。	コミュニケーション
 symmetry	名	2	対称・釣り合い	The building's symmetry gives it a calm appearance.	その建物の対称性が落ち着いた外観を与えている。	ギリシャ語 syn-（一緒に）＋metron（尺度）から、「同じ尺度で釣り合うこと」を表す。	数学
 syndrome	名	pre2	症候群・一連の兆候	The syndrome can affect sleep and memory.	その症候群は睡眠と記憶に影響することがある。	ギリシャ語 syn-（一緒に）＋dromos（走ること）から、共に現れる症状の組を表す。	医学
-table tennis	名	5	卓球	We play table tennis after school.	私たちは放課後に卓球をする。	table（台）＋tennis（テニス）の複合競技名。	スポーツ	/ˈteɪbəl ˌtenɪs/
+table tennis	名	5	卓球	We play table tennis after school.	私たちは放課後に卓球をする。	table（台）＋tennis（テニス）の複合競技名。	スポーツ	/ˈteɪbəl ˌtɛnɪs/
 technique	名	pre2	技法・技術	The coach taught us a safer climbing technique.	コーチは私たちにより安全な登り方を教えた。	ギリシャ語 tekhne（技術・技）をフランス語 technique を経て取り入れた。	技術
 telephone	名	4	電話	The telephone rang during dinner.	夕食中に電話が鳴った。	ギリシャ語 tele-（遠く）＋phone（音・声）から、「遠くへ声を伝えるもの」を表す。	技術
 tenth	形	3	10番目の	The tenth page contains the answer key.	10ページ目に解答が載っている。	ten（10）＋序数を作る -th。	時間・数量
 textile	名	2	織物・繊維製品	The region is known for its textile industry.	その地域は繊維産業で知られている。	ラテン語 texere（織る）から、織って作る布やその産業を表す。	ビジネス
 texture	名	2	手触り・質感・構造	The bread has a soft, light texture.	そのパンは柔らかく軽い食感だ。	ラテン語 texere（織る）から、織り目のような表面や構造を表すようになった。	性質・状態
 Thailand	名	4	タイ	Thailand is located in Southeast Asia.	タイは東南アジアに位置する。	Thai（タイ人・自由な人を表す民族名）＋land（土地）の英語形。	地理
-the U.K.	名	4	イギリス・英国	The U.K. consists of four constituent countries.	英国は四つの構成国から成る。	United Kingdom（連合王国）の頭文字を取った略称で、定冠詞 the を伴う。	地理	/ðə ˌjuː ˈkeɪ/
+the U.K.	名	4	イギリス・英国	The U.K. consists of four constituent countries.	英国は四つの構成国から成る。	United Kingdom（連合王国）の頭文字を取った略称で、定冠詞 the を伴う。	地理	/ðə ˌju ˈkeɪ/
 theirs	代	5	彼らのもの・彼女らのもの	The bicycles by the gate are theirs.	門のそばの自転車は彼らのものです。	their（彼らの）に所有代名詞を作る -s が付いた形。	機能語
 thermal	形	2	熱の・保温用の	The camera records thermal energy from the building.	そのカメラは建物からの熱エネルギーを記録する。	ギリシャ語 therme（熱）＋-al（〜に関する）から、「熱に関する」を表す。	科学
 third	形	5	3番目の・3分の1の	She came third in the race.	彼女は競走で3位になった。	three（3）と同系の古い序数形で、語形が規則的な threeth にはならない。	時間・数量
@@ -104,7 +104,7 @@ toast	名	4	トースト・乾杯	I had toast and fruit for breakfast.	私は朝
 ton	名	3	トン・大量	The truck can carry ten tons of sand.	そのトラックは砂を10トン運べる。	大きなたるを表す古フランス語 tonne から、その容量・重量を示す単位になった。	測定
 tone	名	pre2	調子・口調・音色	Her calm tone helped everyone relax.	彼女の落ち着いた口調で皆が安心した。	ギリシャ語 tonos（張り・音の高さ）をラテン語・フランス語を経て取り入れた語。	コミュニケーション
 tonight	副	4	今夜	We will finish the project tonight.	私たちは今夜その企画を終える。	to-（この）＋night（夜）から、「この夜に」を表す。	時間・数量
-toothache	名	3	歯痛	He went to the dentist because of a toothache.	彼は歯痛のため歯科医へ行った。	tooth（歯）＋ache（痛み）の複合語。	医学	/ˈtuːθˌeɪk/
+toothache	名	3	歯痛	He went to the dentist because of a toothache.	彼は歯痛のため歯科医へ行った。	tooth（歯）＋ache（痛み）の複合語。	医学	/ˈtuθˌeɪk/
 topping	名	4	上に載せる具・トッピング	Fresh fruit makes a good yogurt topping.	生の果物はヨーグルトによく合うトッピングだ。	top（上）＋-ing から、食べ物の上に載せる物を表す。	料理
 transplant	動	2	移植する・移し植える	Doctors transplanted healthy tissue to the damaged area.	医師たちは損傷部へ健康な組織を移植した。	trans-（越えて）＋plant（植える）から、別の場所へ植え替えることを表す。	医学
 trap	名	pre2	わな・苦境	The animal escaped from the trap.	その動物はわなから逃げた。	古英語系または古ノルド語系の「踏む仕掛け」に関係し、逃げにくい状況へ意味が広がった。	一般

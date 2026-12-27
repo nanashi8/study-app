@@ -10,12 +10,12 @@
     "two-subjects": "つながない：主語が2つある（別の節）"
   },
   "sentences": 3196,
-  "total": 1596,
-  "linked": 402,
+  "total": 1595,
+  "linked": 401,
   "counts": {
     "between": 1069,
     "main-verb": 49,
-    "split": 402,
+    "split": 401,
     "outside": 69,
     "two-subjects": 7
   },
@@ -4147,14 +4147,6 @@
       "to": "to replace",
       "reason": "outside",
       "link": false
-    },
-    {
-      "sentence": "p_ext_3000_shared_watershed#46",
-      "from": "is",
-      "between": "most likely",
-      "to": "to wash away",
-      "reason": "split",
-      "link": true
     },
     {
       "sentence": "p_ext_3000_shared_watershed#48",

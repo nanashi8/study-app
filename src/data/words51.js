@@ -89,7 +89,7 @@ const RAW = [
   ['earn', '動', 'pre1', '稼ぐ・得る', 'She earns a good salary.', '彼女は高給を稼ぐ。', '古英語 earnian(得る)。', { syn: [{ w: 'gain', m: '得る' }, { w: 'make', m: '稼ぐ' }], ant: [{ w: 'lose', m: '失う' }], fam: [{ w: 'earnings', m: '収入' }], field: '経済' }],
   ['earth', '名', 'pre1', '地球・地面・土', 'The earth goes around the sun.', '地球は太陽の周りを回っている。', '古英語 eorthe(大地)。', { syn: [{ w: 'ground', m: '地面' }, { w: 'soil', m: '土' }], field: '地理' }],
   ['echo', '動', 'pre1', '反響する・繰り返す・反響(名)', 'Her voice echoed.', '彼女の声が響いた。', 'ギリシャ echo(音)。', { syn: [{ w: 'reverberate', m: '鳴り響く' }, { w: 'resonate', m: '共鳴する' }], field: '科学' }],
-  ['economic', '形', '2', '経済の・経済学の', 'The closing of the factory caused serious economic problems for the town.', '工場の閉鎖は、その町に深刻な経済の問題をもたらした。', 'economy(経済)+ -ic', { fam: [{ w: 'economy', m: '経済' }], syn: [], field: '経済' }],
+  ['economic', '形', '2', '経済の・経済学の', 'The closing of the factory caused serious economic problems for the town.', '工場の閉鎖は、その町に深刻な経済問題をもたらした。', 'economy(経済)+ -ic', { fam: [{ w: 'economy', m: '経済' }], syn: [], field: '経済' }],
   ['economics', '名', 'pre1', '経済学', 'He studies economics.', '彼は経済学を学ぶ。', 'economy(経済)+ -ics。', { syn: [{ w: 'finance', m: '財政学' }], fam: [{ w: 'economy', m: '経済' }], field: '経済' }],
   ['economist', '名', 'pre1', '経済学者', 'The economist on the news said that food prices would keep rising.', 'ニュースに出ていた経済学者は、食料品の価格は上がり続けるだろうと言った。', 'economy(経済)+ -ist。', { fam: [{ w: 'economy', m: '経済' }], field: '経済' }],
   ['edict', '名', '1', '王の命令・公式の発表', 'The king issued an edict that all shops must close on Sundays.', '王は、すべての店は日曜日に閉めなければならないという命令を出した。', 'ラテン e+dicere(言う)→ dict と同系。', { syn: [{ w: 'decree', m: '法令' }], field: '法律' }],

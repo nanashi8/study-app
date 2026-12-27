@@ -9,7 +9,7 @@ export default [
   "Growing, carrying, and storing food=食べ物を育て、運び、たくわえることは / uses=使い / a lot of water and energy,=たくさんの水やエネルギーを / and the disposal=そして処分は / of food waste=食べ物のごみの / produces=生みます / gases=気体を / that warm the planet=（その気体は）地球をあたためる",
   "Some companies and local governments=いくつかの会社や地方の役所は / are now taking action=今行動しています",
   "Some stores=いくつかの店は / sell=売り / vegetables=野菜を / with strange shapes=変わった形の / at lower prices,=もっと安い値段で / and others=そしてほかの店は / distribute=配ります / surplus food=あまった食べ物を / to people in need=困っている人々に",
-  "At home,=家では / we=わたしたちは / can help=助けられます / by planning our meals,=食事を計画したり / checking=確かめたり / what we already have,=すでに持っているものを / and buying only=そして〜だけを買うことによって / what we will eat=食べるものだけを",
+  "At home,=家では / we=わたしたちは / can help=手助けできます / by planning our meals,=食事を計画したり / checking=確かめたり / what we already have,=すでに持っているものを / and buying only=そして〜だけを買うことによって / what we will eat=食べるものだけを",
   "Reducing food waste=食べ物のむだを減らすことは / is a simple way=簡単な方法です / for consumers=買う人にとって / to save money=お金を節約し / and protect the environment=そして環境を守る / at the same time=同時に",
   "In France,=フランスでは / a law=法律が / prohibits=禁止しています / large supermarkets=大きなスーパーマーケットに / from throwing away=捨てることを / edible food=食べられる食べ物を",
   "Instead,=そのかわりに / stores=店は / donate=寄付し / it=それを / to charities,=慈善団体に / and similar efforts=そして似た取り組みが / are becoming widespread=広まってきています / in other countries=ほかの国でも",

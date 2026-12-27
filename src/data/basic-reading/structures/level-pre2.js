@@ -330,7 +330,7 @@ export const BASIC_READING_STRUCTURES_PRE2 = Object.freeze({
     bs(`[S Robots] [V are] [C good {前| at {動名詞| [V repeating] [O the same work]}}], [接 but] [S they] [V are not] [C good {前| at {動名詞| [V understanding] [O people's feelings]}}].`, {
       chunks: [
         ['Robots are good at', 'ロボットは得意です'],
-        ['repeating the same work,', '同じ作業をくり返すことが'],
+        ['repeating the same work,', '同じ作業を繰り返すことが'],
         ['but they are not good at', 'しかし得意ではありません'],
         ["understanding people's feelings.", '人の気持ちを理解することは'],
       ],

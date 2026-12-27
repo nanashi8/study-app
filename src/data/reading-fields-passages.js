@@ -253,7 +253,7 @@ export const FIELD_PASSAGES = [
       s('The museum depends on public money for a part of its costs.', 'その博物館は費用の一部を公的な資金に頼っています。'),
       s('A town cannot preserve every old building in this way.', '町がこのやり方ですべての古い建物を保存できるわけではありません。'),
       s('The group therefore starts each project with a hard question.', 'そこでその団体は、それぞれの計画を難しい問いから始めます。'),
-      s('They ask which places still teach something that photographs cannot.', '写真にはできない何かを今も教える場所はどこかを、彼らは問います。'),
+      s('They ask which places still teach something that photographs cannot.', '写真では伝えられない何かを今も教えてくれる場所はどこかを、彼らは問います。'),
     ],
   },
 

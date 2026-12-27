@@ -133,7 +133,8 @@ export function PhraseStudyCard({
             </div>
           )}
           <LongSentenceTranslation guide={longSentenceTranslation} />
-          {item.note && (
+          {/* 構文カードは「この文のポイント」に同じ説明が入っているので、注意書きを重ねて出さない。 */}
+          {item.note && !item.origin?.includes(item.note) && (
             <div className="flex gap-2 rounded-2xl bg-hint-soft/70 p-3">
               <span className="mt-0.5 shrink-0 text-hint"><Lightbulb size={18} /></span>
               <p className="text-sm font-bold leading-relaxed text-amber-900/90">{item.note}</p>

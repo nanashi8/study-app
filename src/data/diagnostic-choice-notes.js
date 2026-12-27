@@ -97,7 +97,7 @@ export const DIAGNOSTIC_CHOICE_NOTES = Object.freeze({
   },
   diag_g_4: {
     have: '現在形。電話がかかってきたのは過去（called）なので、時制が合わない。',
-    had: '過去形。「夕食をとった」と出来事全体を表し、電話の時点で食事の途中だったことは表せない。',
+    'have had': '現在完了形。when he called us のように過去の時をはっきり示す語句とは一緒に使えない。',
     'were having': '過去進行形。電話がかかってきた時点で、夕食の途中だったことを表す。',
     'are having': '現在進行形。called は過去なので、時制が合わない。',
   },
@@ -207,7 +207,7 @@ export const DIAGNOSTIC_CHOICE_NOTES = Object.freeze({
   diag_r_3_c: {
     'His showers became warmer.': '「シャワーが温かくなった」。シャワーは短くしただけで、温度の話はない。',
     'He bought a new toothbrush.': '「新しい歯ブラシを買った」。歯磨き中に蛇口を閉めただけで、買い物の話はない。',
-    'The water meter reading decreased.': '「水道メーターの値が下がった」。the water meter showed a clear decrease とある。',
+    'His water bill went down.': '「水道料金が下がった」。his water bill was much lower とあり、使う水が減ったことが分かる。',
     'A month had passed.': '「1か月たった」。時間がたったことは、節水の効果を示すものではない。',
   },
   diag_r_pre2_b: {

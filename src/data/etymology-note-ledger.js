@@ -7506,7 +7506,7 @@ export const ETYMOLOGY_NOTE_LEDGER = Object.freeze([
   'infrastructure fcbec9363cc943d9',
   'archive fd5515d2c757c907',
   'accountability 011bf7f7dd29cd7a',
-  'feedback 52a57d7989fda1bd',
+  'feedback 32d6dc627e172ded',
   'maladaptation 6380db8f7bc4bfbe',
   'intervention 311ed9d66e459ace',
   'retention 6363135a2aeee373',

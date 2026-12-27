@@ -380,7 +380,7 @@ function PhraseQuizMeaningScreen() {
                 {!isGenericPhraseOrigin(item.origin) && (
                   <p className="text-sm font-bold leading-relaxed text-ink">{item.origin}</p>
                 )}
-                {item.note && !isGenericPhraseNote(item.note) && (
+                {item.note && !isGenericPhraseNote(item.note) && !item.origin?.includes(item.note) && (
                   <p className="mt-1 text-xs font-bold leading-relaxed text-ink/55">{item.note}</p>
                 )}
               </div>

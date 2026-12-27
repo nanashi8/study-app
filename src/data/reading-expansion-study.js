@@ -29,7 +29,7 @@ export const EXPANDED_READING_STUDY = Object.freeze({
       '金曜日に',
       'Our class will visit the city zoo on Friday.',
       '私たちのクラスは金曜日に市の動物園を訪れます。',
-      '曜日の前には前置詞onを置く。予定を読むときの時刻目印になる。',
+      '曜日の前には前置詞onを置く。予定を読むとき、いつのことかを知る目印になる。',
     ),
     expression(
       'weather_in_the_morning',
@@ -330,7 +330,7 @@ export const EXPANDED_READING_STUDY = Object.freeze({
       '参加を拒否する・離脱する',
       'The burden of opting out should be compared with the burden removed.',
       '拒否する負担は取り除かれる負担と比較されるべきです。',
-      '初期設定には参加したままにせず、退出を選ぶこと。',
+      'はじめから参加することになっている設定から、自分で選んで抜けること。',
     ),
     expression(
       'choice_neither_nor',

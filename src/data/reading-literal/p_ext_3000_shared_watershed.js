@@ -157,7 +157,7 @@ export default [
   "Treating it=それを扱うことは / as folklore=言い伝えとして / rather than as real evidence=本当の証拠としてではなく / discards=捨ててしまいます / information=情報を / that cannot be recovered=（その情報は）取りもどせない / later=あとで",
   "Consultation=話し合いは / that begins=（その話し合いは）始まる / after a plan=計画が〜あとに / is already complete=すでにできあがった（あとに） / is a formal step only,=形だけの手順にすぎず / and everyone=そしてみんなが / understands it=それをわかっています / as one=そういうものとして",
   "A basin authority=流域の管理機関は / works=うまく働きます / only when the people=人々が〜ときだけ / it governs=（その人々を）それが治める / can see=見られる（ときだけ） / what it decides=それが何を決めるかと / and why=そしてなぜ（決めるか）を",
-  "Publishing the data, the model, and the reasoning=データや模型や理由を公表することは / costs=かかります / very little=ほんの少ししか / and buys=そして買います / a great deal of patience=たくさんのがまんを",
+  "Publishing the data, the model, and the reasoning=データや模型や理由を公表することは / costs=かかります / very little=ほんの少ししか / and buys=そして手に入れます / a great deal of patience=たくさんのがまんを",
   "Communities=地域は / will accept=受け入れるでしょう / an unpopular decision=人気のない決定を / far more readily=はるかにすんなりと / when they=彼らが〜とき / can follow=たどれる（とき） / the whole argument=議論の全体を / behind it=その後ろの",
   "A shared river=分け合う川は / is finally governed=結局治められます / by whether the neighbors=となりの人たちが〜かどうかによって / who live along it=（その人たちは）それに沿って住む / can still talk=まだ話せる（かどうか） / to one another=おたがいに",
 ]

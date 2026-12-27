@@ -19,7 +19,9 @@ test('下線の意味は全件、和訳に出る・働きの印・1文ずつ読�
   // 2026-12-17、変化形の説明（haveの三人称単数 など）を和訳の言い方（あります など）に直し、和訳に出る下線に移った34件が減った
   // （requests/2026-12-17-form-description-glosses.json）。
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
-  assert.ok(count.read >= 13475 - 34 - 6, `1文ずつ読んだ下線が ${count.read} しかない`)
+  // 2026-12-27、語彙強化の長文の和訳に抜けていた語句を足し、和訳に出る下線・関係詞の印に移った分が減って 13,328件
+  // （requests/2026-12-27-rest-of-content-read.json）。
+  assert.ok(count.read >= 13328, `1文ずつ読んだ下線が ${count.read} しかない`)
   const problems = unreadGlosses(rows)
   assert.deepEqual(problems.slice(0, 20).map((row) => `${row.id}#${row.n} ${row.slot} ${row.word}=${row.gloss}：${row.reason}`), [])
   assert.equal(problems.length, 0)

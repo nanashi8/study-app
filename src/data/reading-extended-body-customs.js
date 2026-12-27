@@ -110,7 +110,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'What appears on the table matters far less than the obligations the meal quietly creates between host and guest.',
-          '食卓に並ぶものは、その食事が主人と客の間に静かに生む義務よりも、はるかに重要ではありません。',
+          '食卓に何が並ぶかよりも、その食事が主人と客の間に静かに生む義務のほうが、はるかに重要です。',
         ),
         s(
           'In many communities a guest who refuses food is understood to be refusing the relationship the food represents.',
@@ -122,7 +122,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Both rules are meticulous in their own way, and both remain invisible to anyone who has never been taught them.',
-          'どちらの規則も細やかで、どちらも教わったことのない人には見えないままです。',
+          'どちらの規則もそれぞれのやり方で細やかで、どちらも教わったことのない人には見えないままです。',
         ),
         p(
           'A host may spend days preparing a gorgeous meal, or may improvise something frugal from anything the kitchen happens to hold.',
@@ -138,7 +138,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Visitors who measure hospitality by cost alone will therefore misread the generosity in front of them almost entirely.',
-          'それゆえ、もてなしを費用だけで測る訪問者は、寛大さをほとんど完全に読み違えます。',
+          'それゆえ、もてなしを費用だけで測る訪問者は、目の前の寛大さをほとんど完全に読み違えます。',
         ),
         p(
           'Seating usually encodes rank, age, or the direction of a view that the household regards as honored.',
@@ -207,11 +207,11 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Neither change makes the festival false, since meaning is assigned by the people who actually keep it year after year.',
-          'どちらの変化も祭りを偽物にはしません。意味を与えるのは、実際にそれを続けている人々だからです。',
+          'どちらの変化も祭りを偽物にはしません。意味を与えるのは、実際に毎年それを守り続けている人々だからです。',
         ),
         p(
           'Music, dancing, and calligraphy often carry the parts of belief that formal doctrine states rather poorly or leaves out completely.',
-          '音楽や踊りや書は、公式の教義がうまく述べられない信仰の部分を運んでいることがよくあります。',
+          '音楽や踊りや書は、公式の教義がうまく述べられないか、まったく触れない信仰の部分を運んでいることがよくあります。',
         ),
         s(
           'A rhythm learned at an early age can resonate long after the theology that once explained it has been lost.',
@@ -219,7 +219,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'This is why an artifact removed from its festival can look like a pretty object inside a well-lit museum case.',
-          'だからこそ、祭りから切り離された工芸品は、博物館の陳列棚の中では単なる装飾に見えてしまうのです。',
+          'だからこそ、祭りから切り離された工芸品は、明るく照らされた博物館の陳列棚の中では、ただのきれいな物に見えることがあるのです。',
         ),
         p(
           'Superstition and principle are much harder to separate than outsiders usually assume them to be.',
@@ -231,7 +231,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Calling such a gesture irrational answers a question that the people performing it were never actually asking in the first place.',
-          'そうした身ぶりを非合理だと呼ぶことは、それを行う人々が実際には問うていなかった問いに答えることです。',
+          'そうした身ぶりを非合理だと呼ぶことは、それを行う人々がそもそも実際には問うていなかった問いに答えることです。',
         ),
         p(
           'Many festivals now serve two audiences at once: the community that keeps them and the visitors who photograph them.',
@@ -243,7 +243,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Whether this counts as preservation or as loss is a genuine disagreement rather than a question with a settled answer.',
-          'これが保存にあたるのか喪失にあたるのかは、決着した事実ではなく、本物の意見の対立です。',
+          'これが保存にあたるのか喪失にあたるのかは、答えの決まった問いではなく、本物の意見の対立です。',
         ),
         p(
           'Imperial history complicates the question further, since some traditions were suppressed and much later revived deliberately.',
@@ -251,7 +251,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'A revived custom is not less real, although it may serve purposes that the original version never had and could not have imagined.',
-          '復活した風習は現実味が薄いわけではありませんが、元の形が決して持たなかった目的に仕えていることはあります。',
+          '復活した風習は現実味が薄いわけではありませんが、元の形が決して持たず、想像もできなかった目的に役立っていることはあります。',
         ),
         s(
           'Reading a festival well therefore means asking who keeps it, who pays for it, and who is left out.',
@@ -268,7 +268,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'Objects outlive the people who made them, and they carry memory in a way that paper documents cannot.',
-          '物はそれを作った人より長く残り、書かれた文書にはできない仕方で記憶を運びます。',
+          '物はそれを作った人より長く残り、紙の文書にはできない仕方で記憶を運びます。',
         ),
         s(
           'A length of fabric, a brick, or a wooden chest can record a technique that no surviving manuscript ever describes.',
@@ -276,7 +276,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Museums preserve such things carefully, but they also remove them from the ordinary rooms that once explained them.',
-          '博物館はそうした物を丁寧に保存しますが、同時に、かつてそれを説明していた部屋からそれを引き離してもいます。',
+          '博物館はそうした物を丁寧に保存しますが、同時に、かつてそれを説明していたふつうの部屋からそれを引き離してもいます。',
         ),
         p(
           'A souvenir bought at a temple gate belongs to two systems of meaning at the very same time.',
@@ -288,11 +288,11 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Neither meaning is false, although the two sides rarely acknowledge each other in any explicit or public way.',
-          'どちらの意味も偽りではありませんが、両者が明示的に互いを認め合うことはめったにありません。',
+          'どちらの意味も偽りではありませんが、両者がはっきりと、または公に互いを認め合うことはめったにありません。',
         ),
         p(
           'Craft traditions usually pass through years of apprenticeship rather than through instruction that can be recorded and copied.',
-          '工芸の伝統はたいてい、書き記せる指導ではなく徒弟の関係を通って受け継がれます。',
+          '工芸の伝統はたいてい、記録して写せる指導ではなく、何年もの弟子としての修業を通って受け継がれます。',
         ),
         s(
           'A pedagogy built on watching and repeating transmits the kind of judgment that verbal rules would inevitably flatten.',
@@ -324,7 +324,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Reading it as a literal claim therefore misses the function that the story is actually performing for its readers.',
-          'それを事実の主張として読むことは、その物語が実際に果たしている働きを見落とすことです。',
+          'それを事実の主張として読むことは、その物語が読み手に対して実際に果たしている働きを見落とすことです。',
         ),
         p(
           'Every act of preservation is at the same time an act of selection that someone has to make.',
@@ -336,7 +336,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'Those decisions quietly shape what a later generation will believe that its own ancestors actually cared about.',
-          'そうした決定が、後の世代が自分たちの祖先は本当は何を大切にしていたと信じるかを形づくります。',
+          'そうした決定が、後の世代が自分たちの祖先は本当は何を大切にしていたと信じるかを、静かに形づくります。',
         ),
       ]),
     }),
@@ -349,7 +349,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'Languages move together with people, and they change again in the places where those people eventually arrive and settle.',
-          '言語は人とともに移動し、その人々がやがてたどり着いた場所で変化します。',
+          '言語は人とともに移動し、その人々がやがてたどり着いて住みついた場所で、また変化します。',
         ),
         s(
           'A dialect is not a corrupted version of a standard, because it is a variety with a history of its own.',
@@ -357,7 +357,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         s(
           'The variety that becomes the standard usually did so for political and economic reasons rather than for linguistic ones.',
-          '標準語になる変種がそうなったのは、たいてい言語的な理由ではなく政治的な理由によります。',
+          '標準語になる変種がそうなったのは、たいてい言語的な理由ではなく、政治的、経済的な理由によります。',
         ),
         p(
           'Migration is often described as a single decision, though it is normally a long sequence of smaller ones.',
@@ -385,11 +385,11 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         p(
           'Trade has always carried words along with the commodities that were being bought and sold across long distances.',
-          '交易は常に、売り買いされていた商品とともに言葉を運んできました。',
+          '交易は常に、長い距離を越えて売り買いされる商品とともに言葉を運んできました。',
         ),
         s(
           'A vendor who sells an imported textile gradually learns the name under which that cloth first travelled.',
-          '輸入された織物を売る商人は、その布がどんな名で旅してきたかを次第に覚えます。',
+          '輸入された織物を売る商人は、その布が最初にどんな名で旅をしたのかを次第に覚えます。',
         ),
         s(
           'Over time the borrowed word outlives the trade route that originally delivered it to the market.',
@@ -409,7 +409,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         p(
           'Bilingual communities are frequently described as being trapped somewhere awkwardly between two different worlds.',
-          '二言語の共同体は、二つの異なる世界のはざまに捕らわれているとしばしば描かれます。',
+          '二言語の共同体は、二つの異なる世界のはざまに居心地悪く捕らわれているとしばしば描かれます。',
         ),
         s(
           'That description flatters the observer more than it describes the speakers, who are usually managing both worlds competently.',
@@ -466,7 +466,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         p(
           'Comparison between cultures is unavoidable and, when it is careful enough, genuinely informative for both sides.',
-          '文化どうしの比較は避けられず、注意深く行われるなら本当に有益です。',
+          '文化どうしの比較は避けられず、注意深く行われるなら、双方にとって本当に有益です。',
         ),
         s(
           'The difficulty is that comparisons usually flatter the culture that happens to supply the standard of measurement.',
@@ -490,7 +490,7 @@ export const CUSTOMS_ACROSS_BORDERS_BODY = Object.freeze({
         ),
         p(
           'The aim of studying other customs is not simply to collect a store of facts about distant people.',
-          '他の風習を学ぶ目的は、遠くの人々についての事実を蓄えることではありません。',
+          '他の風習を学ぶ目的は、遠くの人々についての事実を蓄えることだけではありません。',
         ),
         s(
           'It is to notice that one’s own habits are also local, also learned, and also open to question.',

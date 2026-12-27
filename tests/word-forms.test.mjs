@@ -13,7 +13,7 @@ import {
 import { SPELLING_CONFUSABLE_EXTRAS, SPELLING_CONFUSABLE_PAIRS } from '../src/data/spelling-confusables.js'
 import { antonymWordsFor, confusablesFor, sameFormsFor, wordFormsFor, wordRelationsFor } from '../src/lib/wordRelations.js'
 import { wordFormCandidatePairs, wordFormExtraCandidates } from '../scripts/word-form-candidates.mjs'
-import { arpaToIPA } from '../scripts/arpa-ipa.mjs'
+import { ipaForWord } from '../scripts/ipa-corrections.mjs'
 
 // 単語・熟語のカードは、暗記と辞書・一覧の詳細で同じ部品（WordStudyCard・PhraseStudyCard）を使う。
 // 画面が出す中身は、画面のファイルとその画面が描くカードの部品を合わせて見る。
@@ -97,14 +97,14 @@ test('辞書に見出しのない形の候補は、載せるか理由をつけ�
     assert.ok(getWord(of), of)
     assert.ok(['動', '名', '形', '副'].includes(pos), `${word}: ${pos}`)
     assert.ok(meaning, word)
-    // 発音辞書にある語は辞書の読みと一致させ、ない語は見出し語と同じ書き方で手で書いた発音記号を持つ。
+    // 発音辞書にある語は辞書の読み（誤りは ipa-corrections.mjs で直す）と一致させ、ない語は見出し語と同じ書き方で手で書いた発音記号を持つ。
     const arpa = dictionary[word.toLowerCase()]
-    if (arpa) assert.equal(phonetic, arpaToIPA(arpa), `${word} の発音記号`)
+    if (arpa) assert.equal(phonetic, ipaForWord(word, arpa), `${word} の発音記号`)
     else assert.match(phonetic, /^\/[^/\s]+\/$/, `${word} の発音記号`)
   }
   for (const [of, word, meaning, phonetic] of SPELLING_CONFUSABLE_EXTRAS) {
     assert.ok(getWord(of) && meaning, word)
-    assert.equal(phonetic, arpaToIPA(dictionary[word.toLowerCase()]), `${word} の発音記号`)
+    assert.equal(phonetic, ipaForWord(word, dictionary[word.toLowerCase()]), `${word} の発音記号`)
   }
 })
 

@@ -18,7 +18,7 @@ const RAW = [
   ['prince', '名', '5', '王子', 'The prince lived in a big castle.', '王子は大きなお城に住んでいた。', 'ラテン princeps(第一人者)。', { field: '社会' }],
   ['princess', '名', '5', '王女・王妃', 'The princess wore a beautiful dress.', '王女は美しいドレスを着ていた。', 'prince(王子)の女性形。', { field: '社会' }],
   ['road', '名', '5', '道路・道', 'Be careful when you cross the road.', '道路を渡るときは気をつけて。', '古英語 rad(馬で行くこと)。', { field: '交通' }],
-  ['seat', '名', '5', '座席', 'Excuse me, is this seat taken?', 'すみません、この席は空いていますか？', '古ノルド sæti(座る所)。', { field: '一般' }],
+  ['seat', '名', '5', '座席', 'Please go back to your seat.', '自分の座席に戻ってください。', '古ノルド sæti(座る所)。', { field: '一般' }],
   ['ship', '名', '5', '船・輸送する(動)', 'A big ship is coming into the port.', '大きな船が港に入ってくる。', '古英語 scip(船)。', { field: '交通' }],
   ['shop', '名', '5', '店・買い物をする(動)', 'My aunt runs a flower shop in town.', 'おばは町で花屋をやっている。', '古英語 sceoppa(小屋)。', { field: 'ビジネス' }],
   ['shoulder', '名', '5', '肩', 'A bird landed on my shoulder.', '鳥が私の肩にとまった。', '古英語 sculdor(肩)。', { field: '一般' }],

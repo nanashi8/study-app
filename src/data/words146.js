@@ -70,7 +70,7 @@ const RAW = [
   ['heroin', '名', '1', 'ヘロイン（麻薬）', 'Heroin is a very dangerous drug.', 'ヘロインはとても危険な麻薬だ。', 'ドイツの会社の商品名 Heroin から。使う人が英雄（ギリシャ語 hērōs）になった気分になることからとされる。', { field: '医学' }],
   ['herring', '名', '1', 'ニシン', 'Herring is often eaten pickled in Europe.', 'ヨーロッパではニシンはよく酢漬けで食べられる。', '古英語 hǣring「ニシン」から。', { field: '料理' }],
   ['heterosexual', '形', '1', '異性愛の', 'The survey asked about heterosexual and gay couples.', 'その調査は異性愛と同性愛のカップルについてたずねた。', 'ギリシャ語 heteros「ほかの」＋ ラテン語 sexus「性」から19世紀に作られた語。', { field: '社会' }],
-  ['hexadecimal', '形', '1', '16進法の', 'Colors on the web are written in hexadecimal numbers.', 'ウェブの色は16進法の数で書かれる。', 'ギリシャ語 hex「6」＋ ラテン語 decem「10」から（6＋10＝16）。', { field: '数学', phonetic: '/ˌheksəˈdesəml/' }],
+  ['hexadecimal', '形', '1', '16進法の', 'Colors on the web are written in hexadecimal numbers.', 'ウェブの色は16進法の数で書かれる。', 'ギリシャ語 hex「6」＋ ラテン語 decem「10」から（6＋10＝16）。', { field: '数学', phonetic: '/ˌhɛksəˈdɛsəməl/' }],
   ['hey', '副', '3', 'おい・ねえ（呼びかけ）', 'Hey, wait for me!', 'ねえ、待って！', '人を呼ぶ声をまねた語。', { field: 'コミュニケーション' }],
   ['hideously', '副', '1', 'ひどく・ぞっとするほど', 'The hotel was hideously expensive.', 'そのホテルはひどく高かった。', 'hideous「ぞっとする」＋ -ly。hideous は古フランス語 hideus（hide「恐れ」）から。', { field: '様子・程度' }],
   ['highway', '名', 'pre2', '幹線道路・（アメリカ英語で）高速道路', 'Traffic on the highway was heavy.', '幹線道路の交通は混んでいた。', 'high「高い・主要な」＋ way「道」。どちらも古英語の語（hēah・weg）。', { field: '交通' }],

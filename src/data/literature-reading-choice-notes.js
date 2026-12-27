@@ -77,14 +77,14 @@ export const LITERATURE_READING_CHOICE_NOTES = Object.freeze({
   ],
   'prince-q1': [
     '「市庁舎の中」。像は街の上高く、高い円柱の上に立っていた。',
-    '「風見鶏のそば」。風見鶏は、評議員が像の美しさを例えた言葉に出てくるだけ。',
+    '「風見鶏のそば」。風見鶏は、町会議員が像の美しさを例えた言葉に出てくるだけ。',
     '「街の上高く、高い円柱の上」。High above the city, on a tall column と一致する。',
     '「小さな男の子の家の近く」。男の子は母親に「幸福な王子のようになれないの」と言われる人物で、像の場所とは関係がない。',
   ],
   'prince-q2': [
     '「像を撤去したかった」。本文にそのような話はない。',
     '「非実用的な人間だと思われるのを恐れた」。fearing lest people should think him unpractical と一致する。',
-    '「芸術の趣味を嫌っていた」。評議員は、芸術の趣味があるという評判を得たがっていた（wished to gain a reputation for having artistic tastes）。',
+    '「芸術の趣味を嫌っていた」。町会議員は、芸術の趣味があるという評判を得たがっていた（wished to gain a reputation for having artistic tastes）。',
     '「像が泣いていると思っていた」。泣いていたのは月を欲しがる男の子で、像ではない。',
   ],
   'prince-q3': [
@@ -102,7 +102,7 @@ export const LITERATURE_READING_CHOICE_NOTES = Object.freeze({
   'magi-q2': [
     '「食料品店・八百屋・肉屋で値切って」。bulldozing the grocer and the vegetable man and the butcher と一致する。',
     '「家具付きアパートを売って」。アパートは週8ドルで借りている部屋で、売った話はない。',
-    '「市の評議員のもとで働いて」。本文に評議員は出てこない。',
+    '「町会議員のもとで働いて」。本文に町会議員は出てこない。',
     '「長いすの下で硬貨を見つけて」。デラはみすぼらしい長いすに身を投げ出して泣いただけで、硬貨を見つけた話はない。',
   ],
   'magi-q3': [

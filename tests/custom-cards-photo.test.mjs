@@ -119,7 +119,7 @@ test('英単語：英語と日本語が並ぶ行は単語と意味（品詞の�
   const library = byFront(result, 'library')
   assert.deepEqual(
     [library.posId, library.level, library.phonetic, library.meaningFrom, library.suggested, library.kind],
-    ['名', '4', '/ˈlaɪbɹɛˌɹi/', 'photo', true, 'row'],
+    ['名', '4', '/ˈlaɪbɹɛɹi/', 'photo', true, 'row'],
   )
   assert.equal(byFront(result, 'borrow').posId, '動')
   assert.deepEqual([byFront(result, 'apple').phonetic, byFront(result, 'apple').posId], ['[ǽpl]', '名'])
@@ -282,10 +282,10 @@ test('登録できるか：欄の上限を超えるものは黙って切らず�
 })
 
 test('登録する中身：英単語は品詞・級・分野・発音記号、古文単語は品詞・活用を入れ、ほかのテンプレートには入れない', () => {
-  const english = photoEntryValues({ front: ' library ', back: '図書館', posId: '名', level: '4', field: null, phonetic: '/ˈlaɪbɹɛˌɹi/', pos: '' }, 'english')
-  assert.deepEqual([english.front, english.back, english.posId, english.level, english.phonetic], ['library', '図書館', '名', '4', '/ˈlaɪbɹɛˌɹi/'])
+  const english = photoEntryValues({ front: ' library ', back: '図書館', posId: '名', level: '4', field: null, phonetic: '/ˈlaɪbɹɛɹi/', pos: '' }, 'english')
+  assert.deepEqual([english.front, english.back, english.posId, english.level, english.phonetic], ['library', '図書館', '名', '4', '/ˈlaɪbɹɛɹi/'])
   const word = normalizeCustomWords([customWordInput(english, 'subject:english')])[0]
-  assert.deepEqual([word.word, word.meanings, word.pos, word.level, word.phonetic], ['library', ['図書館'], '名', '4', '/ˈlaɪbɹɛˌɹi/'])
+  assert.deepEqual([word.word, word.meanings, word.pos, word.level, word.phonetic], ['library', ['図書館'], '名', '4', '/ˈlaɪbɹɛɹi/'])
   const koten = photoEntryValues({ front: 'あはれなり', back: 'しみじみ', pos: '形動ナリ' }, 'koten')
   assert.equal(normalizeCustomCards([customCardInput('koten', koten, 'subject:koten')])[0].pos, '形動ナリ')
   assert.equal(photoEntryValues({ front: '蓋し', back: 'けだし', pos: '副詞' }, 'kanbun').pos, '')

@@ -20,7 +20,7 @@ const RAW = [
   ['epidemic', '名', '1', '流行病・蔓延', 'The flu epidemic spread fast.', 'インフルエンザの流行は急速に広がった。', 'ギリシャ epi(上に)+demos(民衆)。', { syn: [{ w: 'outbreak', m: '発生' }, { w: 'plague', m: '疫病' }], fam: [{ w: 'pandemic', m: '世界的流行' }, { w: 'endemic', m: '風土病の' }], field: '医学' }],
   ['antidote', '名', '1', '解毒剤・対策', 'There is no antidote for this poison.', 'この毒に解毒剤はない。', 'ギリシャ anti(反)+didonai(与える)。', { syn: [{ w: 'remedy', m: '治療法' }, { w: 'cure', m: '治療' }], field: '医学' }],
   ['ailment', '名', '1', '(軽い)病気・不調', 'She suffers from a minor ailment.', '彼女は軽い病気を患っている。', 'ail(悩ます)+ -ment。', { syn: [{ w: 'illness', m: '病気' }, { w: 'disorder', m: '不調' }], field: '医学' }],
-  ['hygiene', '名', '1', '衛生・衛生学', 'Good hygiene prevents disease.', '良い衛生は病気を防ぐ。', 'ギリシャ hygies(健康な)。', { syn: [{ w: 'cleanliness', m: '清潔' }, { w: 'sanitation', m: '公衆衛生' }], fam: [{ w: 'hygienic', m: '衛生的な' }], field: '医学' }],
+  ['hygiene', '名', '1', '衛生・衛生学', 'Good hygiene prevents disease.', '衛生をきちんと保てば病気を防げる。', 'ギリシャ hygies(健康な)。', { syn: [{ w: 'cleanliness', m: '清潔' }, { w: 'sanitation', m: '公衆衛生' }], fam: [{ w: 'hygienic', m: '衛生的な' }], field: '医学' }],
   ['posture', '名', 'pre1', '姿勢・態度', 'Good posture is important.', '良い姿勢は大切だ。', 'ラテン ponere(置く)→ pos と同系。', { syn: [{ w: 'pose', m: '姿勢' }, { w: 'stance', m: '構え' }], field: '医学' }],
   ['temperament', '名', '1', '気質・気性', 'He has a calm temperament.', '彼は穏やかな気質だ。', 'ラテン temperare(調合する)→ temper と同系。', { syn: [{ w: 'nature', m: '性質' }, { w: 'disposition', m: '気質' }], fam: [{ w: 'temperamental', m: '気まぐれな' }], field: '心理' }],
   ['disposition', '名', '1', '気質・傾向・配置', 'She has a cheerful disposition.', '彼女は明るい気質だ。', 'ラテン dis+ponere(配置する)→ pos と同系。', { syn: [{ w: 'temperament', m: '気質' }, { w: 'tendency', m: '傾向' }], field: '心理' }],

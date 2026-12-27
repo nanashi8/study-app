@@ -763,7 +763,7 @@ export default Object.freeze([
       'usually did so': 'did so は「そうした」で、becomes the standard を受けています。',
     },
   }),
-  st('[S Migration] [V is] [M often] [V described] [M {前| as a single decision}], [M {副詞節:譲歩| [接 though] [S it] [V is] [M normally] [C a long sequence {前| of smaller ones}]}].', {
+  st('[S Migration] [V is] [M often] [V described] [C {前| as a single decision}], [M {副詞節:譲歩| [接 though] [S it] [V is] [M normally] [C a long sequence {前| of smaller ones}]}].', {
     chunks: [
       ['Migration is often described as a single decision,', '移住はしばしば一つの決断として語られます'],
       ['though it is normally a long sequence', 'けれども、ふつうは長い連なりです'],
@@ -883,7 +883,7 @@ export default Object.freeze([
       'Registers separate people inside a single language': 'register はここでは「場面ごとの言葉づかい」。',
     },
   }),
-  st('[S Bilingual communities] [V are] [M frequently] [V described] [M {前| as {動名詞| [V being trapped] [M somewhere] [M awkwardly] [M {前| between two different worlds}]}}].', {
+  st('[S Bilingual communities] [V are] [M frequently] [V described] [C {前| as {動名詞| [V being trapped] [M somewhere] [M awkwardly] [M {前| between two different worlds}]}}].', {
     chunks: [
       ['Bilingual communities are frequently described', '二つの言語を使う共同体はしばしば描かれます'],
       ['as being trapped somewhere awkwardly', 'どこか居心地悪く閉じ込められていると'],
@@ -973,7 +973,7 @@ export default Object.freeze([
       'and has certainly not seen a whole nation': 'certainly not で「決して〜ない」と強く否定します。',
     },
   }),
-  st('[S Contrary cases] [V are] [M often] [V dismissed] [M {前| as exceptions}], [M {関係,>前の内容| [S which] [M quietly] [V protects] [O the original claim] [M {前| from any evidence}]}].', {
+  st('[S Contrary cases] [V are] [M often] [V dismissed] [C {前| as exceptions}], [M {関係,>前の内容| [S which] [M quietly] [V protects] [O the original claim] [M {前| from any evidence}]}].', {
     chunks: [
       ['Contrary cases are often dismissed as exceptions,', '反対の例はしばしば例外として片づけられます'],
       ['which quietly protects the original claim', 'そのことが元の主張を静かに守ります'],

@@ -1,14 +1,14 @@
 {
   "note": "和英辞書の全見出しの形と読みを人が読んだ記録。押し直しは node scripts/checks/waei-dictionary.mjs --stamp",
-  "heads": 15310,
+  "heads": 15309,
   "kana": {
     "あ": {
       "heads": 463,
       "hash": "5008b1f3cbdbcd49"
     },
     "い": {
-      "heads": 516,
-      "hash": "87317f765f49899f"
+      "heads": 515,
+      "hash": "acc62c3e097a5012"
     },
     "う": {
       "heads": 274,

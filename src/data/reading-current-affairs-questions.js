@@ -138,7 +138,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'The group without AI could not finish the task.',
       ],
       answer: 'The AI group finished faster but wrote general sentences.',
-      explain: '実験の結果は第13文です。▷◁{but} は逆向きのマークで、▷◁ の前がよい点（The AI group finished faster：AI の組は速く終えた）、後ろが悪い点（〓{their} sentences were often too general：文がおおざっぱすぎた）。結果を聞く設問は、▷◁ の前と後ろの両方を言っている選択肢を選びます。片方だけの選択肢は足りません。',
+      explain: '実験の結果は第13文です。▷◁{but} は逆向きのマークで、▷◁ の前がよい点（The AI group finished faster：AI の組は速く終えた）、後ろが悪い点（〓{their} sentences were often too general：文がおおざっぱすぎた）。この設問では、▷◁ の前と後ろの両方を言っている選択肢を選びます。片方だけの選択肢は足りません。',
       paraphrase: [[[13,"The AI group finished faster"],["選","The AI group finished faster"]],[[13,"their sentences were often too general"],["選","wrote general sentences"]]],
     },
     {

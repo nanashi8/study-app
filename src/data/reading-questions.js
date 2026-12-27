@@ -259,7 +259,7 @@ const RAW_READING_QUESTIONS = {
         'Local volunteers are required to accept dangerous jobs.',
       ],
       answer: 'Parts may be unavailable, and some products are difficult to open.',
-      explain: '第18文の ▷◁{However,} で、良い点から限界へ話の向きが変わります。▷◁ の後ろの第19・20文が課題です。第19文の ◯{and} の後ろ（交換の部品が手に入らない・高すぎる）、第20文の ◯{also} の後ろ（特別な道具がないと開けにくい作りの品がある）。〓{they} は Some modern products を指します。challenge（課題）を聞く設問は ▷◁ の後ろで答えます。',
+      explain: '第18文の ▷◁{However,} で、良い点から限界へ話の向きが変わります。▷◁ の後ろの第19・20文が課題です。第19文の ◯{and} の後ろ（交換の部品が手に入らない・高すぎる）、第20文の ◯{also} の後ろ（特別な道具がないと開けにくい作りの品がある）。〓{they} は Some modern products を指します。この文章の challenge（課題）は、▷◁ の後ろに書かれています。',
       paraphrase: [[[19,"replacement parts are sometimes unavailable"],["選","Parts may be unavailable"]],[[20,"they are difficult to open without special tools"],["選","some products are difficult to open"]]],
     },
     {
@@ -286,7 +286,7 @@ const RAW_READING_QUESTIONS = {
         'They prevent parents from traveling with children.',
       ],
       answer: 'They show where the platform is less crowded.',
-      explain: '第3文は for example の例で、大きな括弧でくくられています（駅のセンサーがホームのこみ具合をはかる）。どう役立つかは次の第4文です。▷{so} は結果のマークで、▷ の前（情報が表示やアプリに送られる）が仕組み、後ろ（passengers can choose a less crowded area：すいている場所を選べる）が乗客への助けです。How の設問は、▷ の後ろで答えます。',
+      explain: '第3文は for example の例で、大きな括弧でくくられています（駅のセンサーがホームのこみ具合をはかる）。どう役立つかは次の第4文です。▷{so} は結果のマークで、▷ の前（情報が表示やアプリに送られる）が仕組み、後ろ（passengers can choose a less crowded area：すいている場所を選べる）が乗客への助けです。この How（どのように役立つか）の答えは、▷ の後ろにあります。',
       paraphrase: [[[3,"sensors that measure how crowded each platform is"],["設","station sensors"]],[[4,"passengers can choose a less crowded area"],["選","They show where the platform is less crowded"]]],
     },
     {

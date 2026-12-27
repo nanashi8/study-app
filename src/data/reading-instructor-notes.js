@@ -248,7 +248,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
     ]),
   }),
   p_pre2plus_city_bird_count: Object.freeze({
-    lead: '5段落の論説文です。利点 → 問題点 → 対策 → 主張と進む型なので、However の段落と、First のように対策を並べる段落を区別して読みます。最後の not because A, but because B の形の文は必ず精読しましょう。',
+    lead: '5段落の論説文です。利点 → 問題点 → 対策 → 主張と進む型なので、However の段落と、They provide … のように対策を並べる段落を区別して読みます。最後の not because A, but because B の形の文は必ず精読しましょう。',
     points: Object.freeze([
       Object.freeze([8, 'However で、利点から問題点へ向きが変わります。cannot automatically ensure は「数が多いだけでは、確かなデータになるとは限らない」という部分の否定です。全部の否定と取りちがえないようにしましょう。']),
       Object.freeze([11, 'This は前の10文目（行きやすい場所ばかり訪れる）を指します。そのため報告が多い所と少ない所ができる、これが bias（かたより）です。設問の言い換え（行きやすい場所が多く報告される）に気づけるかが勝負です。']),
@@ -461,7 +461,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
   p_ext_3000_shared_watershed: Object.freeze({
     lead: '約3,000語・40段落の論説文です。この長さでは、トピックセンテンスだけで「どこに何が書いてあるか」の目次を作るのが正しい読み方です。たとえの文（far less like A than like B など）は、何を何にたとえているかを確かめます。',
     points: Object.freeze([
-      Object.freeze([7, 'far less like A than like B（Aよりもずっとbに近い）の比べる形で、流域を「単純な管」ではなく「表面のでこぼこなスポンジ」にたとえます。設問1は、このたとえの理由（雨がしみこんで、ゆっくり出てくる）を4〜6文目から答えます。']),
+      Object.freeze([7, 'far less like A than like B（AよりもずっとBに近い）の比べる形で、流域を「単純な管」ではなく「表面のでこぼこなスポンジ」にたとえます。設問1は、このたとえの理由（雨がしみこんで、ゆっくり出てくる）を4〜6文目から答えます。']),
       Object.freeze([31, 'This asymmetry は前の文の「こわすのは速くて安く、直すのは遅くて高い」を指します。This の中身は必ず前に戻って確かめます。「いちばん大事な事実」を聞く設問の根拠です。']),
       Object.freeze([150, 'rather than の対比で、条約をまとめているのは「中に書いた罰」ではなく「抜けるときの損」だと述べます。147文目（相手に我慢だけを求める合意は取引ではない）と合わせて読みます。']),
     ]),
@@ -474,7 +474,7 @@ export const READING_INSTRUCTOR_NOTES = Object.freeze({
   p_1_collective_memory: Object.freeze({
     lead: '1級の論説文です。冒頭で思いこみを Yet で打ち消し、論点を重ねていく文章です。Nor（〜もまた…ない）のように否定が続く所では、前の否定と同じ向きだと読みます。最後の段落の not A but B が、文章全体の答えになります。',
     points: Object.freeze([
-      Object.freeze([8, 'In practice, however で「実際には、情報が多いことが別の失い方を生む」と、7文目の思いこみをひっ繰り返します。設問1の「デジタルの豊かさの逆説」は、この however の後ろと10文目です。']),
+      Object.freeze([8, 'In practice, however で「実際には、情報が多いことが別の失い方を生む」と、7文目の思いこみをくつがえします。設問1の「デジタルの豊かさの逆説」は、この however の後ろと10文目です。']),
       Object.freeze([20, 'Calls for complete neutrality do not resolve the problem と、21文目の Nor does greater participation ... は、2つの解決案をどちらも退ける形です。Nor（〜もまた…ない）が出たら、前の否定と同じ向きの否定が続くと読みます。']),
       Object.freeze([45, 'not a passive act of storage but an active practice（受け身の保存ではなく、自分から続ける営み）が結論です。not A but B の B に、タイトルの「集合的記憶」についての筆者の答えがあります。']),
     ]),

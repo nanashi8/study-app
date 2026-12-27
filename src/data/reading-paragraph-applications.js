@@ -6,8 +6,8 @@
 export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
   "p_5_lost_notebook": [
     ["genre-prediction","最初の文が人物の紹介なので物語だと分かる。物語は「だれが」「何が起きて」「どう変わるか」を追えばよい"],
-    ["cause-result","because の後ろが理由：先生が絵をたくさん使うから、リナは英語が好き"],
     ["logic-connectors","After lunch → Then の順で、ノートをなくす → ケンと探す → ドアの近くで見つける、と出来事が並ぶ"],
+    ["cause-result","because の後ろがうれしい理由：見つかったノートに書いた物語を、好きな英語の授業で使えるから"],
   ],
   "p_4_library_event": [
     ["purpose-first","お知らせの文章なので、注目する点を「いつ」「何ができるか」「決まり」にしぼって読めばよい"],
@@ -272,7 +272,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["example-restatement","市の道具・会社の網代・子どもの訪問・秋の行事は、「町の見方が変わった」ことの例"],
   ],
   "p_pre2_morning_market": [
-    ["comparison-pairs","始まりのころの5人の生産者と、今の約30の供給者を比べ、市場が大きくなったと分かる"],
+    ["comparison-pairs","始まりのころの5人の生産者と、今の約30の出店者を比べ、市場が大きくなったと分かる"],
     ["cause-result","農場の名前をカードに書く、therefore 客が土や水や収穫を直接たずねられる。それが信頼と苦情の少なさにつながる"],
     ["reading-mode","温度と湿り気の点検は手順なので軽く読み、Accuracy is more important than speed の一文に時間を使う"],
     ["contrast-concession","少しの料金で清掃と輸送をまかなう一方、雨の多いときの損は売り手が自分で負う。therefore の後ろが手立て（長持ちする品を先に）"],
@@ -281,7 +281,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
   "p_2_injury_free_practice": [
     ["contrast-concession","先生は不運と言った、however 卒業生は練習の記録をとらせた、と二つの見方を対にする"],
     ["cause-result","けがの大半は週の距離が急にふえたあとに起きた（原因）。二つ目の要因は暑さで、湿気が危険を高めた"],
-    ["reference-chain","such stress の such は、前の文の「疲れた筋肉が形を失い、関節に負担がかかる」状態"],
+    ["logic-connectors","three daily habits のあと、距離を少しずつふやす・練習を早朝へ移す・数値が線を超えたら止める、と三つを数えて読む"],
     ["cause-result","痛みをかくしていたのは、チームの場所を失う不安から。therefore の後ろで、痛みの報告と選手の選び方を分けた"],
     ["comparison-pairs","2年目のけが人1人と、1年目の9人を比べ、大きく減ったと分かる。although の節は「練習時間はふやしていない」"],
     ["negation-scope","Records cannot predict every accident は部分否定。記録で全部の事故を予測できるわけではないが、早く手を打つ助けにはなる"],
@@ -307,7 +307,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["contrast-concession","知らせは1分以内に全部の電話に届いた、but 住民は動かなかった、と結果の食いちがいから問題を捉える"],
     ["cause-result","古い役所の言葉と難しい文法、機械翻訳が誘いに変えたことが原因。日本語では正しくても役に立たなかった"],
     ["example-restatement","絵を足したのは、避難所という言葉が分からなかった人がいたから。一つの知らせに一つの考え・一つの行動、が書き直しの決まり"],
-    ["negation-scope","Translation alone did not solve the problem. の alone で、翻訳「だけでは」解けないと分かる。だから避難所で通訳できる人を育てた"],
+    ["negation-scope","前の段落の終わりの文 Translation alone did not solve the problem. の alone で、翻訳「だけでは」解けないと分かる。この段落はその続きで、避難所で通訳できる人を育てた話になる"],
     ["reading-mode","毎年春の訪問・警報の段階の説明・最寄りの避難所の確認と、ふだんの備えを並べて速く読む"],
     ["contrast-concession","Simple language is not a service for foreign residents alone. の not … alone で、やさしい言葉はみんなのためだと分かる"],
     ["author-stance","限界（めずらしい言語・電源・文字）を認めたうえで、筆者たちの結論は最後の文：本当の安全はふだんからの人のつながりから育つ"],
@@ -437,14 +437,14 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["reference-chain","Those two roles は、前の文の「いちばん大きな出費」と「財産を持つ手段」という住まいの二つの役割。政策を反対の向きに引っぱる"],
     ["comparison-pairs","教育や家のために使う借金と、毎日の出費に使う借金を比べ、同じ道具がある家庭の安心を作り、別の家庭から安心をうばうと分かる"],
     ["cause-result","危険がまれでなくふつうになると（原因）、保険の仕組みが働かなくなり値段が急に上がる（結果）。海沿いの洪水の保険がその例"],
-    ["contrast-concession","市場は決まりの中で効率よく配る、but 決まりそのものは選べず、値段のない費用にも気づけない。だから市場の結果を公平の判定と取りちがえない"],
+    ["contrast-concession","市場は決まりの中では効率よく配るが、cannot choose と cannot notice の二つの否定で、決まりそのものは選べず、値段のない費用にも気づけない。だから市場の結果を公平の判定と取りちがえない"],
     ["contrast-concession","rather than from being clever in any one particular case で、制度の値打ちは一つ一つの賢さではなく、変わらず予測できることだと分かる"],
     ["reference-chain","that criticism は、前の文の「手続きはむだな遅れだ」という批判。一部は正しいが、残りは守りの仕組みをじゃまものと取りちがえている"],
     ["cause-result","責任を多くの役所にうすく広げると（原因）、だれも持ち主のいない決定が生まれる（結果）。だから前もって責任の役所を名指す"],
     ["reference-chain","of that kind は、前の文の「決定・理由・ほかの案・次の見直しの日を述べる」短い文。四百ページより信頼を生む"],
     ["author-stance","筆者は、公に前の決定を取り消せることが、組織がまだ生きているいちばんはっきりしたしるしだと見る。だから小さなことでわざと試すべき"],
     ["paragraph-map","トピックセンテンスは第123文：学校がだいじなのは、政策が直接届く唯一の部分だから。学校の外の大きな仕組みが支える"],
-    ["cause-result","呼び出し中心のテストが（原因）、呼び出し中心の教室を作る（結果）。therefore 試験を変えるのが教える中身を変えるいちばん速い道"],
+    ["cause-result","暗記中心のテストが（原因）、暗記中心の教室を作る（結果）。therefore 試験を変えるのが教える中身を変えるいちばん速い道"],
     ["negation-scope","measuring only what happens to be easy の only で、測りやすいものだけを測ると、ほかの価値をすてる仕組みになると分かる"],
     ["comparison-pairs","大人（経験・限られた時間・すぐ使う理由）と子どもを比べ、18さい向けの講座はその三つの強みをむだにすると分かる"],
     ["cause-result","だれかがお金をもらって保守しないと（条件）、公の知識は失われる。保管の仕事はほめられず、予算でまっ先に削られる"],
@@ -598,7 +598,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["reading-mode","マイとサキの紹介（小学生からの友達・オーケストラ・ピアノとバイオリン）を押さえて先へ進む"],
     ["contrast-concession","was happy for her friend, but she also felt a little sad の but の後ろが、マイのもう一つの気持ち"],
     ["reference-chain","It was from Saki. の It は、マイのかばんに入っていた手紙。手紙の中身が、マイがあやまるきっかけになる"],
-    ["author-stance","最後の文 Mai realized that … が物語のまとめ：本当の友達は、あなたの成功を喜べる人"],
+    ["author-stance","最後の文 Mai realized that … が物語のまとめ：本当の友達は、自分の成功を喜べる人"],
   ],
   "br3_recycling": [
     ["author-stance","Some people say … Others say … は他人の意見。次の段落の I believe … から筆者の意見が始まる"],
@@ -737,7 +737,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
   "br2_community_bus": [
     ["genre-prediction","Dear residents of Green Hills で始まる手紙なので、新しいバスについて何を知らせるかを読み取ればよいと見当をつける"],
     ["reading-mode","30分ごと・7時から8時・止まる場所、を一つずつ拾う。Central Station には止まらない（工事中）のに注意"],
-    ["reading-mode","運賃（おとな200円・12さい未満と70さい以上は無料）と、バリアフリー・半年後の見直しを押さえる"],
+    ["reading-mode","運賃（おとな200円・12さい未満と70さいをこえる人は無料）と、バリアフリー・半年後の見直しを押さえる"],
     ["reading-mode","Best regards が結びのことば、その後ろが差出人（グリーンヒルズ市役所）。軽く読む"],
   ],
   "lit_en_tale_two_cities_times": [
@@ -750,7 +750,7 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
   ],
   "lit_en_moby_dick_water_gazers": [
     ["reference-chain","It is a way I have … の It は、前の文の「船で海へ出ること」。気がふさいだときの、わたしなりの治し方"],
-    ["reading-mode","Corlears Hook・Coenties Slip などの地名は軽く読み、Look at the crowds of water-gazers there. で何を見せたいかを捉える"],
+    ["reading-mode","the Manhattoes・the battery などの地名は軽く読み、Look at the crowds of water-gazers there. で何を見せたいかを捉える"],
     ["contrast-concession","these are all landsmen の後ろで、平日は机や店にしばられている人々だと分かる。それなのに海を見に来ることが問いになる"],
     ["reference-chain","Nothing will content them の them は、水の方へまっすぐ向かう人々の群れ。陸のいちばん端でないと満足しない"],
     ["example-restatement","田舎の道はたいてい池に出る・ぼんやりした人は水へ向かう、は「人は水に引きよせられる」ことの例"],
@@ -763,13 +763,13 @@ export const READING_PARAGRAPH_APPLICATIONS = Object.freeze({
     ["punctuation-map","“ ” でくくられた一行は芝居のびら（番組表）のタイトル。大きな事件の題がまず来る"],
     ["punctuation-map","“ ” の中の二行目が「イシュメールの捕鯨の航海」。大きな事件にはさまれた小さな役だと分かる"],
     ["punctuation-map","三行目のタイトルで番組表が終わる。三つのタイトルの並びから、自分の航海がささやかな幕間だと読む"],
-    ["reference-chain","these motives は、前の段落の終わりの「運命がたくみに見せた動機」。その一つ目が大きなクジラそのもの"],
+    ["reference-chain","this shabby part of a whaling voyage は、前の番組表にのっていた自分の航海のこと。悲劇や喜劇のりっぱな役と比べて、ささやかな役だと言っている"],
     ["example-restatement","遠い荒れた海・名もない危険・ふしぎな景色と音は、「クジラにまつわること」の例。それが航海へ心を動かした"],
     ["reference-chain","By reason of these things の these things は、前の段落のクジラ・遠い海・危険・ふしぎ。それで捕鯨の航海が歓迎すべきものになった"],
   ],
   "lit_en_alice_rabbit_hole": [
     ["reference-chain","it had no pictures or conversations in it の it は、姉が読んでいた本。だからアリスは退屈した"],
-    ["reference-chain","There was nothing so very remarkable in that の that は、ピンクの目の白ウサギがそばを走っていったこと"],
+    ["logic-connectors","when suddenly の前は、暑さでぼんやり迷っているアリス。後ろで白ウサギが急に走ってきて、ここから話が動き出す"],
     ["contrast-concession","ひとりごとは変に思わなかった、but when the Rabbit actually took a watch out … で、時計を出したことがアリスを走らせた転機だと分かる"],
     ["reading-mode","down went Alice after it は倒置で、アリスが穴に飛びこむ場面。never once considering … で、出方を考えなかったと押さえる"],
     ["cause-result","so suddenly that Alice had not a moment to think … で、急に落ちこんだので止まるひまがなかったと分かる"],

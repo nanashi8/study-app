@@ -29,15 +29,15 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Its outer boundary is marked by ridges of high ground rather than by any line that a government has ever set out and agreed on.',
-          'その境界は、政府がこれまでに合意したどの線でもなく、尾根によって引かれています。',
+          'その外側の境界は、政府がこれまでに定めて合意したどの線でもなく、高い土地の尾根によって示されます。',
         ),
         s(
           'That single difference explains a great deal of the trouble that shared river basins tend to produce later.',
-          'このたった一つの違いが、のちに流域が生む厄介ごとの多くを説明します。',
+          'このたった一つの違いが、のちに共有の流域で生まれがちな厄介ごとの多くを説明します。',
         ),
         p(
           'Rain that falls on a forest does not reach the channel in the same way that rain falling on a paved road does.',
-          '森に降る雨は、道路に降る雨と同じようには川筋に届きません。',
+          '森に降る雨は、舗装された道路に降る雨と同じようには川筋に届きません。',
         ),
         s(
           'Leaves, roots, and the loose floor of a forest all slow the water down and let a large part of it sink into the ground.',
@@ -45,7 +45,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Water that sinks into the ground is stored up for later, while water that runs off the surface arrives quickly and all at once.',
-          'しみ込んだ水はのちのために蓄えられ、流れ去る水は速く、一度に到達します。',
+          '地面にしみ込んだ水はのちのために蓄えられ、地表を流れ去る水は速く、一度に到達します。',
         ),
         s(
           'A basin therefore behaves far less like a simple pipe than like a sponge with a very uneven surface.',
@@ -57,11 +57,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'A deep layer of winter snow collects several months of rainfall and then releases it slowly through the spring and the early summer.',
-          '冬の積雪は数か月分の降水を集め、春から初夏にかけてゆっくりと放出します。',
+          '冬の厚い積雪は数か月分の降水を集め、春から初夏にかけてゆっくりと放出します。',
         ),
         s(
           'When more of that rainfall arrives as rain instead of snow, the same annual total reaches the fields at the wrong time of year.',
-          'その降水がより多く雨として降るようになると、年間の総量は同じでも、届く時期が狂います。',
+          'その降水がより多く、雪ではなく雨として降るようになると、年間の総量は同じでも、畑に届く時期が狂います。',
         ),
         s(
           'The contrast between those two patterns matters far more than the average figure that most reports choose to quote.',
@@ -69,19 +69,19 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Fog, pollen, and fine sand are all carried into the basin by the same moving air that also brings the rain.',
-          '霧と花粉と細かな砂は、雨を運ぶのと同じ動く空気によって運ばれます。',
+          '霧と花粉と細かな砂はみな、雨も運んでくる同じ動く空気によって流域へ運び込まれます。',
         ),
         s(
           'What a river actually contains is therefore partly a record of what the wind has picked up along the way.',
-          'したがって川が実際に含んでいるものは、風が拾い上げてきたものの記録でもあります。',
+          'したがって川が実際に含んでいるものは、一部には、風が途中で拾い上げてきたものの記録でもあります。',
         ),
         s(
           'A lake near the middle of a basin acts as a quiet pool in which much of this drifting material can settle.',
-          '流域の中ほどにある湖は、この漂う物質の多くにとって沈殿槽の役目を果たします。',
+          '流域の中ほどにある湖は、この漂う物質の多くが沈むことのできる、静かなたまり場の役目を果たします。',
         ),
         s(
           'Its water leaves the lake much clearer than it entered, and its bed slowly gains a layer that scientists can later read.',
-          '湖から出る水はより澄み、その底には、科学者がのちに読み取れる層がゆっくりと積もります。',
+          '湖から出る水は入ったときよりずっと澄み、その底には、科学者がのちに読み取れる層がゆっくりと積もります。',
         ),
         p(
           'An anomaly in a single season is quite ordinary, but a long run of them is an indication of something else.',
@@ -93,7 +93,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Communities that begin keeping such records early can see a crisis approaching while it is still relatively cheap to answer.',
-          '早くから記録を取り始めた地域は、まだ安く対処できるうちに危機の接近を見て取れます。',
+          '早くから記録を取り始めた地域は、まだ比較的安く対処できるうちに危機の接近を見て取れます。',
         ),
         s(
           'Those that begin measuring only after a flood must argue about the past as well as about the future.',
@@ -101,7 +101,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'The first practical step in any river basin is therefore a plain one, which is simply to keep the numbers year after year.',
-          'したがってどの流域でも最初の実際的な一歩は地味なもの、すなわち数値を取り続けることです。',
+          'したがってどの流域でも最初の実際的な一歩は地味なもの、すなわち毎年、数値を取り続けることです。',
         ),
       ]),
     }),
@@ -114,11 +114,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'A river is not merely a volume of moving water, because it is also a corridor along which living things travel.',
-          '川は単なる水の量ではありません。生き物が移動する通り道でもあるからです。',
+          '川は単なる動く水の量ではありません。生き物が移動する通り道でもあるからです。',
         ),
         s(
           'Fish, insects, birds, and seeds all use the same narrow channel for purposes that have nothing to do with each other.',
-          '魚も昆虫も鳥も種子も、互いに関係のない目的で同じ川筋を使います。',
+          '魚も昆虫も鳥も種子も、互いに関係のない目的で同じ狭い川筋を使います。',
         ),
         s(
           'A change that seems small to an engineer can be devastating to a species that depends on one narrow stage of it.',
@@ -126,11 +126,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Temperature is perhaps the clearest example of a quiet variable that produces genuinely dramatic effects.',
-          '温度は、劇的な影響を持つ静かな変数の最も明確な例です。',
+          '温度は、本当に劇的な影響を生む静かな変数の、おそらく最も明確な例です。',
         ),
         s(
           'Many aquatic animals are highly susceptible to thermal change because they cannot regulate their own body heat.',
-          '多くの水生動物は自分の熱を調節できないため、温度の変化にきわめて弱いのです。',
+          '多くの水生動物は自分の体温を調節できないため、温度の変化にきわめて弱いのです。',
         ),
         s(
           'A rise of only two degrees may be adequate to end reproduction for one species while another becomes more energetic.',
@@ -138,11 +138,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'The result is not simply a loss but a new arrangement whose winners are very hard to predict in advance.',
-          'その結果は単なる喪失ではなく、勝者を前もって予測しにくい組み替えです。',
+          'その結果は単なる喪失ではなく、勝者を前もって予測するのがとても難しい、新しい組み替えです。',
         ),
         p(
           'The vegetation along a river bank does far more useful work than its modest appearance suggests.',
-          '岸辺の植生は、その見かけから思われるよりはるかに多くの仕事をしています。',
+          '川岸の植生は、その控えめな見かけから思われるよりはるかに多くの、役に立つ仕事をしています。',
         ),
         s(
           'Roots hold the soil in place, shade cools the water, and fallen leaves feed the insects that fish depend on.',
@@ -150,11 +150,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Removing that narrow strip is cheap and quick, while restoring the same function may take several decades.',
-          'その帯を取り除くのは安く速いのに、同じ働きを取り戻すには数十年かかることがあります。',
+          'その細い帯を取り除くのは安く速いのに、同じ働きを取り戻すには数十年かかることがあります。',
         ),
         s(
           'This asymmetry between damage and repair is probably the single most important fact about all living systems.',
-          'この損傷と修復のあいだの非対称こそ、生きた仕組みについて最も重要な事実です。',
+          'この損傷と修復のあいだの非対称は、おそらく、あらゆる生きた仕組みについて最も重要なただ一つの事実です。',
         ),
         p(
           'Species that arrive from elsewhere are described as harmful only after they have already spread widely.',
@@ -162,7 +162,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Before that point they simply look like an ordinary addition to a long list that nobody has the time to read.',
-          'その時点までは、誰も読む暇のない目録への目立たない追加に見えます。',
+          'その時点までは、誰も読む暇のない長い目録への、ありふれた追加にしか見えません。',
         ),
         s(
           'A prevalent new species can push a native population toward the verge of collapse within a few short seasons.',
@@ -174,11 +174,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Long chains of cause and effect make the whole system genuinely difficult to describe with any confidence.',
-          '因果の長い連なりが、その仕組み全体を自信をもって記述しにくくしています。',
+          '因果の長い連なりのために、その仕組み全体を自信をもって記述することは本当に難しくなります。',
         ),
         s(
           'A cautious scientist will therefore call an early conclusion tentative, and that careful word is not a weakness at all.',
-          'それゆえ慎重な科学者は初期の結論を暫定的と呼びますが、その語は弱さではありません。',
+          'それゆえ慎重な科学者は初期の結論を暫定的と呼びますが、その慎重な語は少しも弱さではありません。',
         ),
         s(
           'It records how much of the evidence has already arrived and how much of it is still on the way.',
@@ -190,7 +190,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'The useful question is never whether the science is fully certain, but rather which parts of it are settled enough to act on.',
-          '役に立つ問いは、科学が確実かどうかではなく、そのどの部分が行動できるほど固まっているかです。',
+          '役に立つ問いは、科学が完全に確実かどうかではなく、そのどの部分が行動できるほど固まっているかです。',
         ),
       ]),
     }),
@@ -211,15 +211,15 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'A change in the crops that farmers plant will move more water than any campaign aimed at households.',
-          '農民が何を植えるかの変化は、家庭に向けたどんな取り組みよりも多くの水を動かします。',
+          '農民が植える作物の変化は、家庭に向けたどんな取り組みよりも多くの水を動かします。',
         ),
         p(
           'Soil is the part of the whole system that is easiest to damage and hardest to replace.',
-          '土は、この仕組みの中で最も傷つけやすく、最も取り替えにくい部分です。',
+          '土は、この仕組み全体の中で最も傷つけやすく、最も取り替えにくい部分です。',
         ),
         s(
           'It takes several centuries to build up a few centimeters of good soil and a single wet season to lose them again.',
-          '数センチを作るのに何世紀もかかり、それを失うには一度の雨季で足ります。',
+          'よい土を数センチ作るのに何世紀もかかり、それを失うには一度の雨季で足ります。',
         ),
         s(
           'Bare ground between two harvests is the moment at which a field is most likely to wash away.',
@@ -231,11 +231,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Fertilizer that a plant does not take up does not simply vanish from the field where it was spread.',
-          '作物が吸収しなかった肥料は、畑から単に消えてなくなるわけではありません。',
+          '作物が吸収しなかった肥料は、まかれた畑から単に消えてなくなるわけではありません。',
         ),
         s(
           'It travels with the next heavy rain into a ditch, then into a stream, and finally into water that other people use.',
-          'それは次の雨とともに用水路へ、次に小川へ、そして最後に他の人が使う水へと移動します。',
+          'それは次の大雨とともに用水路へ、次に小川へ、そして最後に他の人が使う水へと移動します。',
         ),
         s(
           'Downstream the very same chemical that raised a yield can feed an enormous growth of water plants and weeds.',
@@ -247,7 +247,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Irrigation raises yields surely and steadily, and yet it also concentrates salt in the very ground that it waters.',
-          '灌漑は確実に収量を上げますが、水をやった土地に塩を集めもします。',
+          '灌漑は確実に、着実に収量を上げますが、水をやるまさにその土地に塩を集めもします。',
         ),
         s(
           'Every drop of water that evaporates leaves behind any minerals that it happened to be carrying.',
@@ -275,11 +275,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'A single export restriction can turn an ordinary shortage into a full crisis several borders away.',
-          '一度の輸出制限が、平凡な不足を、国境をいくつも越えた先で危機に変えることがあります。',
+          '一度の輸出制限が、平凡な不足を、国境をいくつも越えた先で全面的な危機に変えることがあります。',
         ),
         s(
           'Reading a food price therefore means reading rainfall, soil, policy, and shipping costs all at the same time.',
-          'したがって食料価格を読むとは、降水と土と政策と輸送を同時に読むことです。',
+          'したがって食料価格を読むとは、降水と土と政策と輸送費を同時に読むことです。',
         ),
       ]),
     }),
@@ -304,11 +304,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Every later advance in medicine rests on that basic separation rather than replacing it in any way.',
-          '医学のその後のあらゆる進歩は、その分離に取って代わるのではなく、その上に成り立っています。',
+          '医学のその後のあらゆる進歩は、その基本的な分離に取って代わるのではなく、その上に成り立っています。',
         ),
         p(
           'Incidence tells a community how many new cases of an illness appeared inside a clearly stated period of time.',
-          '発生率は、定められた期間の中で新しい患者が何人出たのかを地域に伝えます。',
+          '発生率は、はっきり定められた期間の中で、ある病気の新しい患者が何人出たのかを地域に伝えます。',
         ),
         s(
           'A number with no such period attached to it can be read to mean almost anything at all.',
@@ -320,27 +320,27 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'A place that tests its own people carefully will always appear less healthy than a place that tests rarely.',
-          '丁寧に検査する場所は、めったに検査しない場所より常に不健康に見えます。',
+          '自分の住民を丁寧に検査する場所は、めったに検査しない場所より常に不健康に見えます。',
         ),
         p(
           'Nutrition connects the same river to the same human body along a much slower and much quieter path.',
-          '栄養は、同じ川と同じ体を、もっと遅い経路で結び付けています。',
+          '栄養は、同じ川と同じ人の体を、もっとずっと遅く、ずっと静かな経路で結び付けています。',
         ),
         s(
           'Malnutrition weakens the immune response, so that an otherwise mild infection can become a serious one.',
-          '栄養不良は免疫の反応を弱め、軽い感染を重いものに変えます。',
+          '栄養不良は免疫の反応を弱め、そのために、本来なら軽い感染が重いものになることがあります。',
         ),
         s(
           'Protein and clean water are therefore treated together in any program that seriously expects to see results.',
-          'したがってたんぱく質と清潔な水は、成果を期待するどの計画でも一緒に扱われます。',
+          'したがってたんぱく質と清潔な水は、成果を本気で期待するどの計画でも一緒に扱われます。',
         ),
         s(
           'Treating either of them alone produces figures that look encouraging on paper and change very little.',
-          'どちらか一方だけを扱うと、励みになるように見えて実際はほとんど変わらない数字が出ます。',
+          'どちらか一方だけを扱うと、書類の上では励みになるように見えて、実際はほとんど何も変えない数字が出ます。',
         ),
         p(
           'A flood does a kind of damage that no clinic can ever record on an ordinary chart of injuries.',
-          '洪水は、どの診療所も外傷の記録票には書けない害をもたらします。',
+          '洪水は、どの診療所もふつうの外傷の記録票には書けない種類の害をもたらします。',
         ),
         s(
           'Families that have lost a house carry a strain that lasts long after the water itself has disappeared.',
@@ -352,15 +352,15 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Programs that ignore this part of the harm will consistently underestimate what a full recovery is going to cost.',
-          'この部分の害を無視する計画は、回復にかかる費用を決まって過小に見積もります。',
+          'この部分の害を無視する計画は、完全な回復にかかる費用を決まって過小に見積もります。',
         ),
         p(
           'Distance quietly decides how much of any of this treatment a household is actually able to obtain.',
-          '距離が、こうした手当てのどれだけを家庭が実際に受けられるかを決めます。',
+          '距離が、こうした手当てのどれだけを家庭が実際に受けられるかを、静かに決めます。',
         ),
         s(
           'A clinic two hours away is used only for emergencies and almost never for the small problems that precede them.',
-          '二時間かかる診療所は緊急時に使われ、その前に起こる小さな不調にはほとんど使われません。',
+          '二時間かかる診療所は緊急時にだけ使われ、その前に起こる小さな不調にはほとんど使われません。',
         ),
         s(
           'Telemedicine narrows part of that gap, although it can neither set a fracture nor deliver a vaccine.',
@@ -368,7 +368,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'The remaining distance has to be closed by better roads, by more staff, or by moving the service itself closer.',
-          '残った距離は、道路か、人員か、あるいは提供の場を近づけることで埋めるほかありません。',
+          '残った距離は、よりよい道路か、より多くの人員か、あるいは提供の場そのものを近づけることで埋めるほかありません。',
         ),
       ]),
     }),
@@ -381,7 +381,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'Most of the equipment that delivers water to a house is buried underground and therefore easy to forget.',
-          '家へ水を届ける設備の大半は埋められていて、それゆえ忘れられがちです。',
+          '家へ水を届ける設備の大半は地中に埋められていて、それゆえ忘れられがちです。',
         ),
         s(
           'A pipe installed a century ago may still work perfectly while the one beside it is close to failure.',
@@ -389,7 +389,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Nobody can separate the two from the surface alone without instruments and a careful survey of the network.',
-          '器具と丁寧な調査なしに、地表からその二つを見分けられる人はいません。',
+          '器具と、管網の丁寧な調査なしに、地表だけからその二つを見分けられる人はいません。',
         ),
         s(
           'Maintenance therefore competes for money against new projects that the public can actually see and even admire.',
@@ -397,15 +397,15 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'A network full of small leaks loses a fixed share of everything that is ever pumped into its pipes.',
-          '漏れのある管網は、送り込まれたものの一定の割合を失います。',
+          '小さな漏れの多い管網は、送り込まれたものすべてのうち、一定の割合を失います。',
         ),
         s(
           'In some cities that share reaches a third of the total, which is more than any conservation campaign could save.',
-          '都市によってはその割合が三分の一に達し、どんな節水の呼びかけで節約できる量も上回ります。',
+          '都市によってはその割合が全体の三分の一に達し、どんな節水の呼びかけで節約できる量も上回ります。',
         ),
         s(
           'Finding those leaks is quiet and patient work that produces no photograph worth printing in a newspaper.',
-          '漏れを見つけるのは、印刷する価値のある写真の一枚も生まない地味な仕事です。',
+          'そうした漏れを見つけるのは、新聞に印刷する価値のある写真の一枚も生まない、静かで根気の要る仕事です。',
         ),
         s(
           'It is also the cheapest new supply that is available to almost every older city in the world.',
@@ -417,11 +417,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'A hard paved surface sends rain straight to the nearest drain instead of letting it soak into the ground.',
-          '硬い舗装は、雨を地面にしみ込ませる代わりに最寄りの排水口へ送ります。',
+          '硬く舗装された地面は、雨を地面にしみ込ませる代わりに、最寄りの排水口へまっすぐ送ります。',
         ),
         s(
           'The same storm therefore produces a higher and much faster peak in a city than in an open field.',
-          'そのため同じ嵐でも、都市では畑よりも高く速い出水の頂点が生まれます。',
+          'そのため同じ嵐でも、都市では開けた野原より高く、はるかに速い出水の頂点が生まれます。',
         ),
         s(
           'Engineers can slow that peak with holding pools, gardens, and open surfaces that cost far less than a concrete wall.',
@@ -445,7 +445,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Every single one of these choices quietly moves some cost between the present and the future.',
-          'こうした選択のどれもが、現在と未来のあいだで費用を移し替えています。',
+          'こうした選択のどれもが、現在と未来のあいだで静かに費用を移し替えています。',
         ),
         s(
           'Deferring maintenance is not really saving money, because it is borrowing against a repair that only grows larger.',
@@ -453,11 +453,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'The interest on that loan is paid by the family that happens to be living there when the pipe finally breaks.',
-          'その借金の利子は、管がついに壊れたときたまたまそこに住んでいる人が払います。',
+          'その借金の利子は、管がついに壊れたときたまたまそこに住んでいる家族が払います。',
         ),
         s(
           'A budget that states all of this openly is far easier to defend than one that simply postpones the question.',
-          'これを率直に述べる予算は、問いを先送りするだけの予算より擁護しやすいのです。',
+          'これをすべて率直に述べる予算は、問いを先送りするだけの予算よりはるかに擁護しやすいのです。',
         ),
       ]),
     }),
@@ -470,11 +470,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'Water and energy are so closely linked together that neither of them can be planned on its own.',
-          '水とエネルギーは密接に結び付いていて、どちらも単独では計画できません。',
+          '水とエネルギーはとても密接に結び付いていて、どちらも単独では計画できません。',
         ),
         s(
           'Moving water up to a higher place takes electricity, and generating that electricity usually takes a great deal of water.',
-          '水を高い所へ動かすには電力が要り、電力を作るにはたいてい水が要ります。',
+          '水を高い所へ動かすには電力が要り、その電力を作るにはたいてい大量の水が要ります。',
         ),
         s(
           'A drought therefore reduces power output at exactly the moment when the demand for pumping water rises.',
@@ -482,7 +482,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Planning either of these two systems without the other guarantees a shortage that nobody in charge predicted.',
-          '一方を他方なしに計画することは、誰も予測しなかった不足を確実に招きます。',
+          'この二つの仕組みの一方を他方なしに計画することは、担当者の誰も予測しなかった不足を確実に招きます。',
         ),
         p(
           'A dam is the most visible machine in any basin and also the hardest one to evaluate honestly.',
@@ -502,7 +502,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Smaller machines now do a growing share of the work that used to require a large structure.',
-          'かつては大きな構造物を必要とした仕事の多くを、いまでは小さな機械が担うようになっています。',
+          'かつては大きな構造物を必要とした仕事のうち、ますます多くの部分を、いまではより小さな機械が担っています。',
         ),
         s(
           'A valve that opens on a fixed schedule can hold back a flood peak that would otherwise pass downstream.',
@@ -514,7 +514,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'These gains are quiet ones, and added together they often exceed what an entire new power plant could supply.',
-          'こうした改善は地味ですが、合わせれば新しい発電所が供給する量を上回ることもよくあります。',
+          'こうした改善は地味ですが、合わせれば新しい発電所がまるごと一つで供給する量を上回ることもよくあります。',
         ),
         p(
           'Control has now moved from valves and levers to software that runs on servers far away.',
@@ -522,31 +522,31 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'That shift makes a system quick to respond, and at the very same time it makes the whole system a target.',
-          'その移行は仕組みを応答的にし、同時に仕組みを標的にもします。',
+          'その移行は仕組みをすばやく反応するものにし、まさに同時に仕組み全体を標的にもします。',
         ),
         s(
           'A failure in connectivity can now stop a pump that has nothing at all mechanically wrong with it.',
-          '通信の障害はいまや、機械的にはどこも壊れていない揚水機を止めてしまいます。',
+          '通信の障害はいまや、機械的にはどこも壊れていない揚水機を止めてしまうことがあります。',
         ),
         s(
           'Cybersecurity therefore belongs inside a water plan rather than only inside some separate technology plan.',
-          'したがってサイバー安全保障は、技術の計画だけでなく水の計画にも属します。',
+          'したがってサイバー安全保障は、別に立てた技術の計画の中だけでなく、水の計画の中にも属します。',
         ),
         p(
           'Old equipment usually becomes obsolete long before it actually stops working out in the field.',
-          '古い設備は、動かなくなるずっと前に時代遅れになります。',
+          '古い設備はたいてい、現場で実際に動かなくなるずっと前に時代遅れになります。',
         ),
         s(
           'Parts stop being made, the engineers who understand it retire, and the records that explain it go missing.',
-          '部品が作られなくなり、それを理解する技術者が引退し、書類が行方不明になります。',
+          '部品が作られなくなり、それを理解する技術者が引退し、それを説明する記録が行方不明になります。',
         ),
         s(
           'A prototype that nobody ever fully described on paper is a risk disguised as a valuable asset.',
-          '完全な記録が残されなかった試作機は、資産の姿をした危険です。',
+          '誰も書類に完全には書き表さなかった試作機は、貴重な資産の姿をした危険です。',
         ),
         s(
           'Writing down how a machine actually works is therefore an ordinary and necessary part of keeping the machine running.',
-          'したがって機械が実際にどう働くのかを書き留めることは、それを動かし続けることの一部です。',
+          'したがって機械が実際にどう働くのかを書き留めることは、それを動かし続けるための、ふつうで欠かせない一部です。',
         ),
       ]),
     }),
@@ -559,7 +559,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'Every claim about a river finally rests on a measurement that someone once chose to make.',
-          '川についてのあらゆる主張は、誰かが行うと決めた測定の上に成り立っています。',
+          '川についてのあらゆる主張は、最終的に、かつて誰かが行うと決めた測定の上に成り立っています。',
         ),
         s(
           'Where the gauge sits, how often it is read, and what it ignores all help to shape the result.',
@@ -567,11 +567,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'A number is therefore a summary of a human decision quite as much as a summary of the world.',
-          'したがって数字は、世界の要約であると同時に、ある決定の要約でもあります。',
+          'したがって数字は、世界の要約であると同時に、ある人間の決定の要約でもあります。',
         ),
         p(
           'An average conceals the distribution that produced it, and that distribution is usually what really matters.',
-          '平均はそれを生んだ分布を覆い隠しますが、重要なのはたいてい分布のほうです。',
+          '平均はそれを生んだ分布を覆い隠しますが、本当に重要なのはたいてい分布のほうです。',
         ),
         s(
           'A basin with adequate rainfall on average can still fail in the three years that happen to fall below the minimum.',
@@ -591,11 +591,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Choosing a wet decade as the starting point makes almost any later period look like a decline.',
-          '出発点として雨の多い十年を選べば、その後のどの期間も減少に見えます。',
+          '出発点として雨の多い十年を選べば、その後のほとんどどの期間も減少に見えます。',
         ),
         s(
           'Choosing a dry decade instead makes exactly the same later period look like a welcome recovery.',
-          '乾いた十年を選べば、同じ期間が歓迎すべき回復に見えます。',
+          '代わりに乾いた十年を選べば、まったく同じ期間が歓迎すべき回復に見えます。',
         ),
         s(
           'Honest reports state the baseline first, because a reader cannot check any of the claims without it.',
@@ -607,7 +607,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Causation requires a mechanism, a clear sequence in time, and a case that fails when the mechanism is absent.',
-          '因果には、仕組みと、時間の順序と、その仕組みがないときに成り立たない事例が必要です。',
+          '因果には、仕組みと、時間の中の明確な順序と、その仕組みがないときに成り立たない事例が必要です。',
         ),
         s(
           'Reports that supply only the first of these are describing an accident of the record with great confidence.',
@@ -619,7 +619,7 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Different academic disciplines measure the very same basin and only rarely produce the same picture of it.',
-          '異なる分野が同じ流域を測り、同じ像を結ぶことはめったにありません。',
+          '異なる学問分野がまったく同じ流域を測っても、同じ像を結ぶことはめったにありません。',
         ),
         s(
           'A water scientist, a specialist in ecology, and an economist will each treat a different quantity as the important one.',
@@ -627,15 +627,15 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'None of them is simply wrong, and none of their separate pictures is complete on its own.',
-          'どの人も間違ってはいませんし、どの像も単独では完全ではありません。',
+          'どの人も単に間違っているわけではなく、別々の像のどれも、それだけでは完全ではありません。',
         ),
         s(
           'Work across several disciplines is slow precisely because the separate vocabularies have to be reconciled first.',
-          '分野を越えた仕事が遅いのは、まさに用語をすり合わせる必要があるからです。',
+          'いくつもの分野にまたがる仕事が遅いのは、まさに、別々の用語をまずすり合わせなければならないからです。',
         ),
         s(
           'A basin that funds that slow work early avoids having to argue about basic definitions during an emergency.',
-          'その遅い仕事に早くから資金を出す流域は、非常時に定義をめぐって争わずに済みます。',
+          'その遅い仕事に早くから資金を出す流域は、非常時に基本的な定義をめぐって争わずに済みます。',
         ),
       ]),
     }),
@@ -648,11 +648,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'A river gives a community near its source an advantage that no argument can ever fully remove.',
-          '川は上流の地域に、どんな議論でも取り除けない有利さを与えます。',
+          '川は水源に近い地域に、どんな議論でも完全には取り除けない有利さを与えます。',
         ),
         s(
           'Anything that happens above arrives below in time, and nothing that happens below ever travels back up again.',
-          '上で起きたことはすべて下へ届き、下で起きたことは何一つ上へは戻りません。',
+          '上で起きたことはすべてやがて下へ届き、下で起きたことは何一つ上へは戻りません。',
         ),
         s(
           'Every treaty about a shared river is an attempt to answer that one basic asymmetry somehow.',
@@ -660,35 +660,35 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Agreements that ignore this asymmetry collapse as soon as the first genuinely dry year finally arrives.',
-          'それを無視した合意は、最初の乾いた年が来るとすぐに崩れます。',
+          'この非対称を無視した合意は、最初の本当に乾いた年がついに来るとすぐに崩れます。',
         ),
         p(
           'A workable agreement gives the side near the source something valuable that it cannot obtain on its own.',
-          '機能する合意は、上流の側に、単独では得られない何かを与えます。',
+          '機能する合意は、水源に近い側に、単独では得られない価値のある何かを与えます。',
         ),
         s(
           'Electricity, access to markets, flood warnings, and shared observations have all served that purpose rather well.',
-          '電力、市場への参入、洪水の警報、そして共有された観測値が、いずれもその役目を果たしてきました。',
+          '電力、市場への参入、洪水の警報、そして共有された観測値は、いずれもその役目をかなりよく果たしてきました。',
         ),
         s(
           'An agreement that only asks the other side for restraint is a request rather than a bargain.',
-          '自制だけを求める合意は、取引ではなくお願いです。',
+          '相手側に自制だけを求める合意は、取引ではなくお願いです。',
         ),
         s(
           'Requests hold only while relations are warm and fail at exactly the moment when they are most needed.',
-          'お願いは関係が良好なあいだは保たれ、必要とされるまさにそのときに破れます。',
+          'お願いは関係が良好なあいだだけ保たれ、最も必要とされるまさにそのときに破れます。',
         ),
         p(
           'Sovereignty makes enforcement difficult even in cases where the text of a treaty is perfectly clear.',
-          '主権は、条約の文言が明確な場合でさえ、履行を難しくします。',
+          '主権は、条約の文言が完全に明確な場合でさえ、履行を難しくします。',
         ),
         s(
           'What holds an agreement together is usually the cost of leaving it rather than any penalty stated inside it.',
-          '合意をつなぎとめるのはたいてい、内部の罰則ではなく、そこから抜ける費用のほうです。',
+          '合意をつなぎとめるのはたいてい、合意の中に定められたどの罰則でもなく、そこから抜ける費用のほうです。',
         ),
         s(
           'Joint monitoring is valuable mainly because it makes any disagreement about the basic facts expensive and slow.',
-          '共同の観測が価値を持つのは、事実をめぐる不一致を高くつき遅いものにするからです。',
+          '共同の観測が価値を持つのは、主として、基本的な事実をめぐる不一致を高くつき遅いものにするからです。',
         ),
         s(
           'Two governments that share a single gauge will argue about policy instead of arguing about the numbers.',
@@ -696,19 +696,19 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         p(
           'Indigenous communities frequently hold the longest continuous record of how a particular basin actually behaves.',
-          '先住の共同体はしばしば、流域がどうふるまうかについての最も長い記録を保っています。',
+          '先住の共同体はしばしば、特定の流域が実際にどうふるまうかについての、最も長く途切れない記録を保っています。',
         ),
         s(
           'That record is stored in daily practice and in language rather than in any published series of numbers.',
-          'その記録は、公表された系列ではなく、実践と言語の中に蓄えられています。',
+          'その記録は、公表されたどの数値の系列でもなく、日々の実践と言語の中に蓄えられています。',
         ),
         s(
           'Treating it as folklore rather than as real evidence discards information that cannot be recovered later.',
-          'それを証拠ではなく民話として扱うことは、のちに取り戻せない情報を捨てることです。',
+          'それを本物の証拠ではなく民話として扱うことは、のちに取り戻せない情報を捨てることです。',
         ),
         s(
           'Consultation that begins after a plan is already complete is a formal step only, and everyone understands it as one.',
-          '計画ができあがったあとで始まる協議は形式にすぎず、そう受け取られます。',
+          '計画ができあがったあとで始まる協議は形式だけの段階にすぎず、誰もがそう理解しています。',
         ),
         p(
           'A basin authority works only when the people it governs can see what it decides and why.',
@@ -720,11 +720,11 @@ export const SHARED_WATERSHED_BODY = Object.freeze({
         ),
         s(
           'Communities will accept an unpopular decision far more readily when they can follow the whole argument behind it.',
-          '人々は、決定の背後にある論拠をたどれるとき、歓迎できない決定をはるかに受け入れやすくなります。',
+          '人々は、決定の背後にある論拠の全体をたどれるとき、歓迎できない決定をはるかに受け入れやすくなります。',
         ),
         s(
           'A shared river is finally governed by whether the neighbors who live along it can still talk to one another.',
-          '共有された川を最終的に治めるのは、隣り合う人々がなお互いに話せるかどうかです。',
+          '共有された川を最終的に治めるのは、その流れに沿って暮らす隣人どうしが、なお互いに話せるかどうかです。',
         ),
       ]),
     }),

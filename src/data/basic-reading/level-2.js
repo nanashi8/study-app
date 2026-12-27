@@ -164,7 +164,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       S('If young people learn these skills, they will be less likely to believe or share false news.', '若者がこうした技能を身につければ、うそのニュースを信じたり広めたりすることは少なくなるでしょう。'),
       S('Each of us should also stop and think before we share something online.', 'わたしたち一人一人も、ネットで何かを広める前に、立ち止まって考えるべきです。'),
       S('This kind of education is often called media literacy, and some countries already include it in their school curriculum.', 'こうした教育はメディアリテラシーと呼ばれることが多く、すでに学校の教育課程に取り入れている国もあります。'),
-      S('In the digital age, the ability to evaluate information carefully may be just as important as the ability to read and write.', 'デジタルの時代には、情報を正確に評価する力が、読み書きの力と同じくらい大切なのかもしれません。'),
+      S('In the digital age, the ability to evaluate information carefully may be just as important as the ability to read and write.', 'デジタルの時代には、情報を注意深く評価する力が、読み書きの力と同じくらい大切なのかもしれません。'),
       S('False information can also cause real harm; for example, misleading posts about health have led some people to avoid vaccines.', 'うその情報は実際の害をもたらすこともあります。たとえば、健康についての誤解をまねく投稿のせいで、ワクチンを避けた人もいます。'),
       S('We should not blame only the companies, because every user has a responsibility as well.', '会社だけを責めるべきではありません。利用者一人一人にも責任があるからです。'),
       S('Learning to think carefully about what we read is vital in today\'s world.', '読んだものについて注意深く考える力を身につけることは、今の世の中でとても大切です。'),
@@ -243,7 +243,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
       {
         rule: 'contrast-concession',
         sentences: [5],
-        how: '第6文の Although の節「宿題には問題もある」は、前の段落の内容を認める譲歩の部分です。そこから「だから宿題はやめるべきだ」と予想させ、主節で「やめるべきだとは思わない」とくつがえしています。そのあとの段落の内容（よい宿題の出し方）につながるのは、主節の側です。',
+        how: '第6文の Although の節「宿題には問題もある」は、前の段落の内容を認める譲歩の部分です。そこから「だから宿題はやめるべきだ」と予想させ、主節で「やめるべきだとは思わない」とくつがえしています。そのあとの内容（よい宿題の出し方）につながるのは、主節の側です。',
         question: '第6文 Although homework has its problems, I do not think schools should stop giving it. で、筆者が重く見ているのはどちらの内容ですか。',
         choices: [
           ['宿題には問題があること', 'Although の節は、相手の考えを一度認める譲歩の部分です。'],
@@ -602,7 +602,7 @@ export const BASIC_READING_LEVEL_2 = Object.freeze([
           ['water と energy', 'uses の目的語の名詞で、storing とは形が違います。'],
           ['uses と produces', '主語と組になる動詞で、-ing 形の storing とは形が違います。'],
           ['Growing と carrying', 'storing と同じ -ing 形（動名詞）で、三つで主語のかたまりを作っています。'],
-          ['garbage と gases', '後半の節の名詞で、storing と並んではいません。'],
+          ['disposal と gases', '後半の節の名詞で、storing と並んではいません。'],
         ],
         answer: 2,
       },

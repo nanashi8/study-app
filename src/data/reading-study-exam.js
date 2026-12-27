@@ -158,7 +158,7 @@ export const EXAM_READING_STUDY = {
         '〜の半分',
         'After one month, food waste was almost half of the earlier amount.',
         '1か月後、食品ロスは以前の量のほぼ半分になっていました。',
-        'half of 〜 で「〜の半分」。almost を前に置くと「ほぼ半分」で、半分よりわずかに多いことを表す。',
+        'half of 〜 で「〜の半分」。almost を前に置くと「ほぼ半分」で、ちょうど半分には少し届かないことを表す。',
       ),
       expression(
         'p3_require_rule',

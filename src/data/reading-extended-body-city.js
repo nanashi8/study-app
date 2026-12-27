@@ -45,7 +45,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'A high rate treats the distant future as almost worth nothing, while a low rate treats that same future as very nearly present indeed.',
-          '高い率は遠い未来をほとんど無価値として扱い、低い率は同じ未来を実にほぼ現在として扱います。',
+          '高い率は遠い未来をほとんど無価値として扱い、低い率は同じ未来をほとんど現在と同じものとして扱います。',
         ),
         s(
           'The choice of that single number therefore settles the answer long before any piece of evidence has actually been examined.',
@@ -69,7 +69,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'No individual has to behave badly at all for that pattern to repeat itself in one city after another for decades.',
-          'この型が何十年も次々と都市で繰り返されるのに、誰かが悪くふるまう必要はありません。',
+          'この型は都市から都市へと何十年も繰り返されますが、そのために誰か個人が悪くふるまう必要はまったくありません。',
         ),
         p(
           'Households face exactly the same problem on a much smaller scale, and they generally solve it rather badly.',
@@ -93,7 +93,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Decisions about land, water, pensions, and public buildings all outlast by many years the people who first make and approve them.',
-          '土地と水と年金と公共建築についての決定は、みなそれを最初に下した人より何年も長く残ります。',
+          '土地と水と年金と公共建築についての決定は、みなそれを最初に下して承認した人より何年も長く残ります。',
         ),
         s(
           'A city that plans in generations does not thereby become any wiser, but it does become considerably harder to surprise.',
@@ -162,7 +162,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         p(
           'Habits perform far more of the work of ordinary daily life than deliberate choices ever manage to perform.',
-          '日々の生活の仕事は、意識的な選択が果たすよりはるかに多くを習慣が果たしています。',
+          '日々の生活の仕事では、習慣が、意識的な選択よりはるかに多くを果たしています。',
         ),
         s(
           'A resident who has to think carefully about recycling every single week will in the end stop doing it completely.',
@@ -207,7 +207,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'A rule about wages, working hours, or safety reaches a household only through the one particular job that one member of it does.',
-          '賃金や労働時間や安全についての規則は、一人が就く特定の仕事を通じてしか家庭に届きません。',
+          '賃金や労働時間や安全についての規則は、家族の一人が就く特定の仕事を通じてしか家庭に届きません。',
         ),
         s(
           'Changing that rule therefore changes different households in ways that no average figure is able to show at all.',
@@ -263,7 +263,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Whether that demand is truly answered depends entirely on training that begins well before the change has arrived.',
-          'その要求が実際に満たされるかどうかは、変化が到達する前に始まる訓練にすべてかかっています。',
+          'その要求が実際に満たされるかどうかは、変化が到達するずっと前に始まる訓練にすべてかかっています。',
         ),
         p(
           'Transitions are where the whole cost of change concentrates, and they are almost always planned last of all.',
@@ -279,7 +279,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Timing, rather than generosity, therefore decides how much a transition program of this kind actually achieves.',
-          'したがって移行の施策が実際にどれだけ成し遂げるかを決めるのは、気前のよさではなく時期です。',
+          'したがってこの種の移行の施策が実際にどれだけ成し遂げるかを決めるのは、気前のよさではなく時期です。',
         ),
       ]),
     }),
@@ -300,7 +300,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'A single missed payment is a small trouble for one household and the beginning of a long spiral for another.',
-          '支払いの遅れは、ある家庭には小さな面倒であり、別の家庭には長い転落の始まりです。',
+          'たった一度の支払いの遅れは、ある家庭には小さな面倒であり、別の家庭には長い転落の始まりです。',
         ),
         s(
           'Any policy that ignores this asymmetry will end by describing the second of those households as being simply careless.',
@@ -312,11 +312,11 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Savings, family support, and secure housing all widen that distance without ever appearing in any published official figure.',
-          '貯蓄と家族の支えと安定した住まいは、公表されるどの数値にも現れずにその距離を広げます。',
+          '貯蓄と家族の支えと安定した住まいは、公表されるどの公式の数値にも現れずにその距離を広げます。',
         ),
         s(
           'Two households with identical incomes can therefore represent entirely different degrees of practical safety and personal freedom.',
-          'したがって同額の収入を持つ二つの家庭が、まったく異なる実際的な安全の度合いを表すことがあります。',
+          'したがって同額の収入を持つ二つの家庭が、まったく異なる度合いの実際的な安全と個人の自由を表すことがあります。',
         ),
         s(
           'Measuring income by itself hides most of what actually determines how a sudden shock is going to be absorbed.',
@@ -324,15 +324,15 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         p(
           'Time is the resource that inequality distributes most unevenly and that public policy notices least often.',
-          '時間は、不平等が最も不均等に分配し、政策が最も気づきにくい資源です。',
+          '時間は、不平等が最も不均等に分配し、公共政策が最も気づきにくい資源です。',
         ),
         s(
           'A long journey to work, an unpredictable shift, and a second job all consume exactly the hours that any serious planning requires.',
-          '長い通勤と予測できない勤務と二つ目の仕事は、どんな計画にも必要な時間をすべて奪います。',
+          '長い通勤と予測できない勤務と二つ目の仕事は、どんな真剣な計画にも必要な時間を、まさにすべて奪います。',
         ),
         s(
           'Advice that quietly assumes a free evening at home is entirely useless to the people who most need that advice.',
-          '空いた夜を暗に前提にした助言は、その助言を最も必要とする人にはまったく役立ちません。',
+          '家で過ごせる空いた夜を暗に前提にした助言は、その助言を最も必要とする人にはまったく役立ちません。',
         ),
         s(
           'Public services designed around the schedules of their own staff exclude exactly those residents most of all in practice.',
@@ -389,7 +389,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Both of those statements are entirely true, and any policy that admits only one of them will sooner or later be resisted.',
-          'その二つの言明はどちらもまったく真実であり、一方しか認めない政策は抵抗を受けます。',
+          'その二つの言明はどちらもまったく真実であり、一方しか認めない政策は遅かれ早かれ抵抗を受けます。',
         ),
         s(
           'Pairing a price signal with a direct payment is usually the cheapest available way to keep both effects at once.',
@@ -409,7 +409,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Cheaper housing is good for new buyers and bad for the existing owners who voted for the rules that are now in force.',
-          '住宅が安くなることは買い手にはよく、現行の規則に投票した既存の所有者には悪いことです。',
+          '住宅が安くなることは新しい買い手にはよく、現行の規則に投票した既存の所有者には悪いことです。',
         ),
         p(
           'Debt moves consumption from the future into the present at a price that is normally stated in advance.',
@@ -437,11 +437,11 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'When a risk becomes common rather than rare, that pool stops functioning properly and prices rise very sharply indeed.',
-          '危険がまれではなく当たり前になると、その集まりは働かなくなり、価格は実に急激に上がります。',
+          '危険がまれではなく当たり前になると、その集まりは正しく働かなくなり、価格は実に急激に上がります。',
         ),
         s(
           'Flood cover in an exposed coastal district is the clearest current example of exactly that kind of breakdown.',
-          '浸水しやすい地区の水害保険は、まさにその種の破綻の最も明確な現在の例です。',
+          '浸水の危険にさらされた沿岸の地区の水害保険は、まさにその種の破綻の最も明確な現在の例です。',
         ),
         p(
           'Markets allocate resources very efficiently within the rules that a society has already chosen to set out for them.',
@@ -482,7 +482,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'People arrange their whole lives around what they confidently expect an institution to do in the following year.',
-          '人は、制度が翌年に何をするかという確かな予想を軸に、生活を組み立てます。',
+          '人は、制度が翌年に何をするかという確かな予想を軸に、生活のすべてを組み立てます。',
         ),
         p(
           'Procedure is very often criticized as useless delay, and a part of that criticism is entirely justified.',
@@ -518,7 +518,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         p(
           'Transparency is frequently offered to the public as a complete and sufficient answer to every kind of distrust.',
-          '透明性はしばしば、不信への完全で十分な答えとして人々に差し出されます。',
+          '透明性はしばしば、あらゆる種類の不信への完全で十分な答えとして人々に差し出されます。',
         ),
         s(
           'Publishing a long document that nobody is actually able to read produces the appearance of openness and none of its substance.',
@@ -530,7 +530,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Four short sentences of that kind will usually do more for public trust than four hundred pages of technical detail.',
-          'その種の短い四つの文のほうが、たいてい四百ページの詳細より公共の信頼に寄与します。',
+          'その種の短い四つの文のほうが、四百ページの技術的な詳細より、たいてい公共の信頼に寄与します。',
         ),
         p(
           'Institutions decay very quietly, and that decay becomes visible only in the way they respond to a genuine surprise.',
@@ -542,7 +542,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'The ability to reverse an earlier decision in public is the clearest available sign that an institution is still fully alive.',
-          '以前の決定を公然と撤回できることは、制度がまだ生きている最も明確な証です。',
+          '以前の決定を公然と撤回できることは、制度がまだ十分に生きている最も明確な証です。',
         ),
         s(
           'A city should test that ability deliberately in small matters rather than waiting for a crisis to test it for them.',
@@ -575,7 +575,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         p(
           'Assessment shapes what is actually taught in a classroom far more powerfully than any curriculum document ever manages to do.',
-          '評価は、どの教育課程の文書よりもはるかに強く、実際に教えられる内容を形づくります。',
+          '評価は、どの教育課程の文書よりもはるかに強く、教室で実際に教えられる内容を形づくります。',
         ),
         s(
           'Teachers respond rationally to the things that are measured, and they are entirely right to respond in that way.',
@@ -595,15 +595,15 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Patience, curiosity, and a willingness to revise a strong belief all resist almost every simple instrument of measurement.',
-          '忍耐と好奇心と、固く抱いた信念を改める意志は、どんな単純な道具にも抵抗します。',
+          '忍耐と好奇心と、固く抱いた信念を改める意志は、測るためのほとんどどんな単純な道具にも抵抗します。',
         ),
         s(
           'Measuring only what happens to be easy therefore produces a system that quietly discards almost everything else of value.',
-          'したがってたまたま測りやすいものだけを測る仕組みは、それ以外のすべてを静かに捨てていきます。',
+          'したがってたまたま測りやすいものだけを測る仕組みは、それ以外の価値あるもののほとんどすべてを静かに捨てていきます。',
         ),
         s(
           'Stating a goal that is not measured in plain language is a weak defense, but it is a good deal better than nothing.',
-          '測られない目標を文書に明記しておくのは弱い防御ですが、何もないよりはましです。',
+          '測られない目標を分かりやすい言葉で明記しておくのは弱い防御ですが、何もないよりはずっとましです。',
         ),
         p(
           'Adults learn in quite a different way from children, and public systems rarely reflect that difference at all.',
@@ -611,7 +611,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'An adult brings experience, severely limited time, and an immediate practical reason for learning one particular thing.',
-          '大人は経験と、ひどく限られた時間と、あることを学ぶ差し迫った実際的な理由を持ち込みます。',
+          '大人は経験と、ひどく限られた時間と、ある特定のことを学ぶ差し迫った実際的な理由を持ち込みます。',
         ),
         s(
           'Courses that were designed for eighteen-year-old students will waste all three of those considerable advantages.',
@@ -623,7 +623,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         p(
           'Public knowledge decays steadily unless someone is actually paid to maintain and correct it year after year.',
-          '公共の知識は、誰かが実際に報酬を得て毎年維持しないかぎり、着実に朽ちていきます。',
+          '公共の知識は、誰かが実際に報酬を得て、毎年維持し、誤りを正さないかぎり、着実に朽ちていきます。',
         ),
         s(
           'Records are lost, formats become unreadable, and the people who once understood an old system quietly retire.',
@@ -660,7 +660,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Moving part of that budget earlier is difficult because the benefits then appear in the accounts of some other office.',
-          'その予算の一部を前倒しするのが難しいのは、利益が他の誰かの帳簿に現れるからです。',
+          'その予算の一部を前倒しするのが難しいのは、利益がどこか別の部署の帳簿に現れるからです。',
         ),
         p(
           'Prevention is very cheap when it is counted in total and yet completely invisible in every individual case.',
@@ -672,11 +672,11 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Treatment, by contrast, produces a grateful patient who can be photographed and publicly thanked by name.',
-          '対照的に治療は、写真に撮られ公に感謝される、感謝する患者を生みます。',
+          '対照的に治療は、写真に撮ることも、名前を挙げて公に礼を言うこともできる、感謝に満ちた患者を生みます。',
         ),
         s(
           'That difference in visibility explains most of the lasting imbalance in the way that health money is used.',
-          'この可視性の非対称が、保健予算の使われ方に根強く残る偏りの大半を説明します。',
+          'この見えやすさの違いが、保健予算の使われ方に根強く残る偏りの大半を説明します。',
         ),
         p(
           'Care for the very old and for the very young is largely invisible, and it hardly ever appears in any official set of figures.',
@@ -737,7 +737,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
       sentences: Object.freeze([
         p(
           'Every new tool that a city adopts creates a new capability and a new dependence on it at exactly the same moment.',
-          '都市が採用するどの道具も、まったく同じ瞬間に新しい能力と新しい依存を生み出します。',
+          '都市が採用するどの新しい道具も、まったく同じ瞬間に新しい能力とそれへの新しい依存を生み出します。',
         ),
         s(
           'A payment system that works perfectly for many years quietly becomes infrastructure that can no longer be turned off.',
@@ -753,7 +753,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         p(
           'Networks concentrate value at their center and concentrate most of the risk at their outer edges instead.',
-          'ネットワークは価値を中心に集め、危険を外側の周縁に集めます。',
+          'ネットワークは価値を中心に集め、危険の大半を外側の周縁に集めます。',
         ),
         s(
           'A service that absolutely everybody uses is highly efficient, and its failure then affects everybody at once.',
@@ -809,11 +809,11 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Adopting a tool without naming that failure guarantees that nobody will be able to evaluate it properly later.',
-          'その欠陥を名指しせずに道具を採用すれば、のちに誰もそれを評価できなくなります。',
+          'その欠陥を名指しせずに道具を採用すれば、のちに誰もそれをきちんと評価できなくなります。',
         ),
         s(
           'Stating the expected improvement in advance is much the cheapest form of accountability that is available to a public body.',
-          '期待される改善を前もって書き留めることは、利用できる最も安い説明責任の形です。',
+          '期待される改善を前もって書き留めることは、公的機関が利用できる最も安い説明責任の形です。',
         ),
       ]),
     }),
@@ -846,7 +846,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Doing nothing is itself a decision, and it is frequently the hardest decision of all to reverse at a later date.',
-          '何もしないこと自体が一つの決定であり、しばしば選べる中で最も取り消しにくい決定です。',
+          '何もしないこと自体が一つの決定であり、しばしば、のちに取り消すのが最も難しい決定です。',
         ),
         s(
           'Land that has been built on cannot easily be cleared again, and a species that is once lost does not come back.',
@@ -870,7 +870,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'That asymmetry explains why obsolete rules accumulate steadily in almost every long-lived public organization there is.',
-          'この非対称が、長く続くどの組織にも時代遅れの規則が着実に積み上がる理由を説明します。',
+          'この非対称が、長く続くほとんどどの公的な組織にも時代遅れの規則が着実に積み上がる理由を説明します。',
         ),
         p(
           'Residents who will live in this city in fifty years cannot speak at any meeting that is arranged today.',
@@ -878,11 +878,11 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'Any procedure that counts only the voices actually present in the room will systematically favor the people of the present.',
-          'その部屋にいる声だけを数える手続きは、体系的に現在を優遇することになります。',
+          'その部屋に実際にいる声だけを数える手続きは、体系的に現在の人々を優遇することになります。',
         ),
         s(
           'Some cities now appoint an officer whose one formal task is to state the long-term case at every public meeting.',
-          '長期的な立場をどの会合でも述べることを正式な職務とする職員を、いまでは置く都市もあります。',
+          '長期的な立場をどの公の会合でも述べることを唯一の正式な職務とする職員を、いまでは置く都市もあります。',
         ),
         s(
           'That device is far from perfect, and yet it is better than simply assuming that someone else will remember.',
@@ -894,7 +894,7 @@ export const GENERATIONAL_CITY_BODY = Object.freeze({
         ),
         s(
           'It leaves physical space, keeps its records, states its assumptions, and schedules the exact moment of the next review.',
-          'それは物理的な余地を残し、記録を保ち、前提を述べ、見直しの時を予定に組み込みます。',
+          'それは物理的な余地を残し、記録を保ち、前提を述べ、次の見直しの正確な時を予定に組み込みます。',
         ),
         s(
           'None of that guarantees a good outcome, for the simple reason that no arrangement at all can ever promise one.',

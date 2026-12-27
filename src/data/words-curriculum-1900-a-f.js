@@ -2,7 +2,7 @@ import { parseCurriculumWordRows } from './curriculum-word-utils.js'
 
 // 補完した単語。見出し語はアルファベット順。
 export const WORDS_CURRICULUM_1900_A_F = parseCurriculumWordRows(`
-a.m.	副	5	午前・午前の時刻	The first train leaves at six a.m.	始発列車は午前6時に出る。	ラテン語 ante meridiem（正午の前）の頭文字を取った時刻表現。	時間・数量	/ˌeɪ ˈem/
+a.m.	副	5	午前・午前の時刻	The first train leaves at six a.m.	始発列車は午前6時に出る。	ラテン語 ante meridiem（正午の前）の頭文字を取った時刻表現。	時間・数量	/ˌeɪ ˈɛm/
 accustom	動	2	慣れさせる	It took time to accustom the team to the new system.	チームを新しい仕組みに慣れさせるには時間がかかった。	古フランス語 acostumer（習慣にする）を経た語で、custom（習慣）と同じ語族に属する。	心理
 acoustic	形	2	音響の・音の	The hall has excellent acoustic design.	そのホールは優れた音響設計になっている。	ギリシャ語 akouein（聞く）に由来し、「聞こえる音に関する」という意味を表す。	科学
 actor	名	4	俳優・行為者	The actor practiced the final scene again.	その俳優は最後の場面をもう一度練習した。	ラテン語 agere（行う）からできた act に、人を表す -or が付いた語。	芸術
@@ -27,7 +27,7 @@ April	名	5	4月	The new school year begins in April.	新しい学年は4月に�
 archaeology	名	2	考古学	Archaeology reveals how ancient people lived.	考古学は古代の人々の暮らしを明らかにする。	ギリシャ語 archaios（古代の）＋-logy（学問）から、「古代を研究する学問」を表す。	学問
 arithmetic	名	2	算数・算術	Mental arithmetic helps students calculate quickly.	暗算は生徒が素早く計算するのに役立つ。	ギリシャ語 arithmos（数）からできた語で、数を扱う計算を表す。	数学
 arouse	動	2	呼び起こす・刺激する	The discovery aroused public interest.	その発見は世間の関心を呼び起こした。	a-（〜へ）＋rouse（目覚めさせる）から、感情や反応を起こす意味へ広がった。	心理
-arts and crafts	名	5	図画工作・美術工芸	We made paper animals in arts and crafts class.	図画工作の授業で紙の動物を作った。	arts（芸術活動）と crafts（手で作る工芸）を and で結んだ教科名の定型表現。	教育	/ˌɑːrts ən ˈkræfts/
+arts and crafts	名	5	図画工作・美術工芸	We made paper animals in arts and crafts class.	図画工作の授業で紙の動物を作った。	arts（芸術活動）と crafts（手で作る工芸）を and で結んだ教科名の定型表現。	教育	/ˌɑɹts ən ˈkɹæfts/
 Asian	形	3	アジアの・アジア人(名)	The festival introduces several Asian cultures.	その祭りはいくつかのアジア文化を紹介する。	地名 Asia に「〜の人・〜の」を表す -an が付いた語。	地理
 asteroid	名	pre2	小惑星	The telescope detected a small asteroid.	その望遠鏡は小さな小惑星を捉えた。	ギリシャ語 aster（星）＋-oid（〜のようなもの）から、「星のように見える天体」を表す。	科学
 astronaut	名	3	宇宙飛行士	The astronaut repaired equipment outside the station.	その宇宙飛行士は宇宙ステーションの外で装置を修理した。	ギリシャ語 astro-（星）＋naut（船乗り）から、「星の間を進む人」を表す。	科学
@@ -102,7 +102,7 @@ disguise	動	2	変装させる・隠す	He disguised his voice during the play.	
 dish	名	5	皿・料理	This dish is made with local vegetables.	この料理は地元の野菜で作られている。	古英語 disc を経てラテン語 discus（円盤）にさかのぼり、円い皿を表した。	食・生活
 disregard	動	pre2	無視する・軽視する	Do not disregard the safety warning.	安全上の警告を無視してはいけません。	dis-（否定・離れて）＋regard（注意を向ける）から、「注意を向けない」を表す。	動作・行為
 due	形	pre2	期限が来て・予定されて・〜が原因で	The report is due on Friday.	その報告書は金曜日が提出期限だ。	ラテン語 debere（負っている）を経た語で、「支払うべき」から期限・予定の意味へ広がった。	時間・数量
-e-mail	名	4	電子メール	I sent the teacher an e-mail yesterday.	私は昨日先生に電子メールを送った。	electronic（電子の）＋mail（郵便）を短く組み合わせた語。	情報	/ˈiːmeɪl/
+e-mail	名	4	電子メール	I sent the teacher an e-mail yesterday.	私は昨日先生に電子メールを送った。	electronic（電子の）＋mail（郵便）を短く組み合わせた語。	情報	/ˈimeɪl/
 eclipse	名	2	食・覆い隠すこと	We watched the lunar eclipse through a telescope.	私たちは望遠鏡で月食を観察した。	ギリシャ語 ekleipsis（姿を消すこと）から、天体が隠れる現象を表す。	科学
 edible	形	2	食べられる・食用の	Only the soft inner part of the plant is edible.	その植物では柔らかい内側の部分だけが食べられる。	ラテン語 edere（食べる）＋可能を表す -ible から、「食べることができる」を表す。	食・生活
 editor	名	pre2	編集者	The editor checked every fact in the article.	編集者は記事のすべての事実を確認した。	edit（編集する）＋人を表す -or。edit はラテン語 edere（世に出す）につながる。	メディア
@@ -131,7 +131,7 @@ feminine	形	2	女性の・女性的な・文法上の女性形の	This noun has
 fifteen	形	5	15の・15個の	The bus arrives in fifteen minutes.	バスは15分後に到着する。	five（5）＋-teen（10を加えた数）からできた語。	時間・数量
 fifth	形	3	5番目の	Her office is on the fifth floor.	彼女の事務所は5階にある。	five（5）に序数を作る -th が付き、発音と綴りが調整された形。	時間・数量
 fingerprint	名	pre2	指紋	The scanner recognizes each user's fingerprint.	その読み取り装置は利用者ごとの指紋を認識する。	finger（指）＋print（押して残る跡）の複合語。	科学
-fire station	名	3	消防署	The fire station is across from the park.	消防署は公園の向かいにある。	fire（火災）＋station（拠点）の複合語。	社会	/ˈfaɪər ˌsteɪʃən/
+fire station	名	3	消防署	The fire station is across from the park.	消防署は公園の向かいにある。	fire（火災）＋station（拠点）の複合語。	社会	/ˈfaɪɚ ˌsteɪʃən/
 fishing	名	4	釣り・漁業	We went fishing early in the morning.	私たちは朝早く釣りに出かけた。	fish（魚を捕る）＋-ing から、魚を捕る活動を表す。	食・生活
 flesh	名	2	肉・果肉	The peach has soft yellow flesh.	その桃は柔らかい黄色の果肉を持つ。	古英語 flaesc にさかのぼり、皮や骨に対する柔らかい肉の部分を表す。	医学
 flock	名	2	鳥や羊の群れ	A flock of birds crossed the evening sky.	鳥の群れが夕空を横切った。	古英語 flocc（群れ）に由来する集合名詞。	自然

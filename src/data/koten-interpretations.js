@@ -77,7 +77,7 @@ export const KOTEN_INTERPRETATIONS = [
     grammarTip: '連用形「おどろき」＋「て」が、前後の動作を順につないでいる。',
     culture: {
       title: '鐘で知る夜の時刻',
-      body: '時計のない時代、人々は寺の鐘や鶏の声、空の明るさなどで時刻を感じ取った。',
+      body: '身近に時計のない時代、人々は寺の鐘や鶏の声、空の明るさなどで時刻を感じ取った。',
     },
   },
   {
@@ -376,13 +376,13 @@ export const KOTEN_INTERPRETATIONS = [
     text: '少納言よ、香炉峰の雪いかならむ。',
     question: '「いかならむ」の意味として最も適切なものは？',
     choices: [
-      '今ごろどのようであろう。',
+      'どのようであろう。',
       '昔はどうであったのだろう。',
       'どうして雪が降ったのか。',
       '雪を見てはならない。',
     ],
-    answer: '今ごろどのようであろう。',
-    translation: '少納言よ、香炉峰の雪は今ごろどのようであろう。',
+    answer: 'どのようであろう。',
+    translation: '少納言よ、香炉峰の雪はどのようであろう。',
     wordIds: ['k120'],
     grammarIds: ['kg_adjectival_nari', 'kg_conjecture_mu'],
     vocabTip: '「いかなり」は「どのようだ」。目の前にない香炉峰の雪の様子を想像して「どのようであろう」と尋ねている。',
@@ -612,7 +612,7 @@ export const KOTEN_INTERPRETATIONS = [
     id: 'ki025',
     level: 'advanced',
     focus: 'grammar',
-    source: '在原業平「風吹けば…」',
+    source: '『伊勢物語』筒井筒「風吹けば…」',
     text: '風吹けば沖つ白波たつた山、夜半にや君がひとり越ゆらむ。',
     question: '「夜半にや…越ゆらむ」の意味として最も適切なものは？',
     choices: [
@@ -721,7 +721,7 @@ export const KOTEN_INTERPRETATIONS = [
     translation: '「忘れまい」というあなたの言葉が将来まで変わらないことは難しいので、幸せな今日を最後に命が尽きてほしい。',
     wordIds: ['k115'],
     grammarIds: ['kg_negative_ji', 'kg_conj_ba'],
-    vocabTip: '「もがな」は実現しにくい願望「…であればなあ」。ここでは「命もがな」の願い。',
+    vocabTip: '「もがな」は実現しにくい願望「…であればなあ」。ここでは「今日を限りの命ともがな（今日が最後の命であればなあ）」。',
     grammarTip: '「じ」は引用された相手の打消意志。「かたければ」は已然形＋ばで原因「難しいので」。',
     culture: {
       title: '恋の誓いへの不安',

@@ -11,7 +11,7 @@ export default [
   "Some cafes=いくつかのカフェは / have also stopped=やめもしました / using plastic straws=プラスチックのストローを使うのを",
   "These=これらは / are small changes,=小さな変化です / but they=しかしそれらは / can make=生みうる / a big difference=大きなちがいを / if many people=もし多くの人が / join in=加われば",
   "Each of us=わたしたち一人ひとりは / can start=始められます / by carrying=持ち歩くことから / our own bag and bottle=自分のふくろと水とうを",
-  "Companies=会社は / are also developing=開発してもいます / new materials=新しい素材を / that break down=（その素材は）分解される / in nature,=自然の中で / and consumers=そして買う人は / can help=助けられます / by choosing products=製品を選ぶことによって / made from them=それらから作られた",
+  "Companies=会社は / are also developing=開発してもいます / new materials=新しい素材を / that break down=（その素材は）分解される / in nature,=自然の中で / and consumers=そして買う人は / can help=手助けできます / by choosing products=製品を選ぶことによって / made from them=それらから作られた",
   "Protecting the ocean=海を守ることは / also means=意味もします / protecting the wildlife=野生の生き物を守ることを / that lives there=（その生き物は）そこにすむ",
   "Plastic=プラスチックは / is also made=作られてもいます / from oil,=石油から、つまり / a resource=資源から / that will not last forever=（その資源は）いつまでもはもたない",
   "In addition,=さらに / some chemicals=いくつかの化学物質は / in plastic=プラスチックの中の / may be harmful=害があるかもしれません / to human health=人の健康に",

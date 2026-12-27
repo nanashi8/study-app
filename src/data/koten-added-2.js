@@ -4,7 +4,7 @@ export const KOTEN_ADDED_2 = [
   // ── 人柄・性質 ──
   { word: 'こころばへ', kana: 'こころばえ', kanji: '心ばへ', pos: '名', category: 'hito', level: 'basic',
     meanings: ['気立て', '心づかい', '趣・味わい'],
-    note: '心が外へ「映え」出たもの。人の性格や心配りのほか、和歌や景色の趣向・味わいにも使う。',
+    note: '「延（は）ふ」（のばす）から、心が外へのびて表れたもの。人の性格や心配りのほか、和歌や景色の趣向・味わいにも使う。',
     example: { ja: 'かたちよりは心ばへこそ大事なれ', gendai: '容貌よりも気立てこそが大切だ' },
     background: null },
   { word: 'こころばせ', kana: 'こころばせ', kanji: '心馳せ', pos: '名', category: 'hito', level: 'standard',

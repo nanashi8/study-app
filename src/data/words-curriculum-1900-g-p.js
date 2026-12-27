@@ -28,7 +28,7 @@ holistic	形	2	全体論的な・総合的な	The clinic takes a holistic approa
 hug	動	3	抱きしめる	She hugged her friend at the airport.	彼女は空港で友人を抱きしめた。	古ノルド語 hugga（慰める）との関連が考えられる語。	動作・行為
 hunt	動	3	狩る・探し求める	The fox hunts mainly at night.	そのキツネは主に夜に狩りをする。	古英語 huntian にさかのぼるゲルマン系の動詞。	動作・行為
 hybrid	名	2	雑種・異なるものの組み合わせ	The new bus is a diesel-electric hybrid.	その新しいバスはディーゼルと電気のハイブリッドだ。	ラテン語 hybrida（異なる系統の間に生まれたもの）から、二方式の組み合わせへ意味が広がった。	技術
-ice cream	名	5	アイスクリーム	We shared ice cream after lunch.	私たちは昼食後にアイスクリームを分け合った。	ice（氷）＋cream（クリーム）から、凍らせた乳製品を表す複合語。	食・生活	/ˈaɪs ˌkriːm/
+ice cream	名	5	アイスクリーム	We shared ice cream after lunch.	私たちは昼食後にアイスクリームを分け合った。	ice（氷）＋cream（クリーム）から、凍らせた乳製品を表す複合語。	食・生活	/ˈaɪs ˌkɹim/
 imperial	形	pre2	帝国の・皇帝の	The palace once served the imperial family.	その宮殿はかつて皇族のために使われた。	ラテン語 imperium（支配・帝国）に由来し、「帝国や皇帝に関する」を表す。	歴史
 impossible	形	3	不可能な	It is impossible to finish this safely in one hour.	これを1時間で安全に終えるのは不可能だ。	im-（否定）＋possible（可能な）から、「可能ではない」を表す。	性質・状態
 inclined	形	2	〜する傾向がある・傾いた	I am inclined to agree with that proposal.	私はその提案に賛成する気持ちに傾いている。	incline（傾ける）の過去分詞から、心がある方向へ傾く状態を表す。	心理
@@ -72,10 +72,10 @@ mirror	名	4	鏡・反映するもの	The calm lake looked like a mirror.	静か
 mode	名	pre2	方式・状態・流行	Switch the camera to night mode.	カメラを夜間モードに切り替えてください。	ラテン語 modus（尺度・方法）から、物事の行い方や機器の状態を表す。	技術
 mom	名	4	お母さん	My mom works at the community center.	私の母は地域センターで働いている。	mama などと同じく幼児語の反復音から生まれた親しみのある呼び方。	家族・人
 monk	名	2	修道士・僧	The monk copied the old manuscript by hand.	その修道士は古い写本を手で書き写した。	ギリシャ語 monakhos（独りで暮らす人）をラテン語・古英語を経て取り入れた語。	宗教
-moral education	名	5	道徳教育	Moral education encourages students to consider others.	道徳教育は生徒に他者への配慮を促す。	moral（道徳の）＋education（教育）の定型的な教科名。	教育	/ˈmɔːrəl ˌedʒəˈkeɪʃən/
+moral education	名	5	道徳教育	Moral education encourages students to consider others.	道徳教育は生徒に他者への配慮を促す。	moral（道徳の）＋education（教育）の定型的な教科名。	教育	/ˈmɔɹəl ˌɛdʒəˈkeɪʃən/
 motor	名	pre2	モーター・原動機	A small electric motor drives the fan.	小さな電動モーターが扇風機を動かす。	ラテン語 movere（動かす）からできた「動かすもの」を表す語。	技術
 mount	動	pre2	据え付ける・乗る・増える	They mounted a camera above the door.	彼らはドアの上にカメラを取り付けた。	古フランス語 monter（上る）を経てラテン語 mons（山）に関連し、上に置く・上る意味を持つ。	動作・行為
-Mr.	名	5	〜さん・〜先生（男性への敬称）	Mr. Sato teaches our science class.	佐藤先生は私たちの理科を教えている。	master の短縮形から発達した男性への敬称。	コミュニケーション	/ˈmɪstər/
+Mr.	名	5	〜さん・〜先生（男性への敬称）	Mr. Sato teaches our science class.	佐藤先生は私たちの理科を教えている。	master の短縮形から発達した男性への敬称。	コミュニケーション	/ˈmɪstɚ/
 Mrs.	名	4	〜さん・〜先生（既婚女性への敬称）	Mrs. Lee welcomed us at the door.	リーさんは戸口で私たちを迎えた。	mistress の短縮形から発達した敬称で、現在は通常 Missus と発音する。	コミュニケーション	/ˈmɪsɪz/
 Mt.	名	4	山（Mountの略）	Mt. Fuji is visible from the train today.	今日は電車から富士山が見える。	mountain または地名の前の Mount を短く書く略記。	地理	/ˈmaʊnt/
 mummy	名	pre2	ミイラ	The museum displayed an ancient Egyptian mummy.	博物館は古代エジプトのミイラを展示していた。	ミイラの意味はペルシャ語 mum（ろう）をアラビア語などを経て取り入れた語。母を呼ぶ mummy とは別系統。	歴史
@@ -90,7 +90,7 @@ ninth	形	3	9番目の	The ninth question is the most difficult.	第9問が最�
 nonsense	名	pre2	無意味なこと・ばかげた話	The rumor turned out to be complete nonsense.	そのうわさはまったくのでたらめだと分かった。	non-（〜でない）＋sense（意味・道理）から、「道理がないこと」を表す。	コミュニケーション
 noodle	名	5	麺	She ordered a bowl of noodles.	彼女は麺料理を一杯注文した。	ドイツ語 Nudel を英語が取り入れた語。	食・生活
 numerous	形	pre2	多数の	Numerous volunteers helped clean the beach.	多数のボランティアが海岸清掃を手伝った。	ラテン語 numerus（数）＋-ous（〜に富む）から、「数が多い」を表す。	時間・数量
-o'clock	副	3	〜時	The meeting starts at three o'clock.	会議は3時に始まる。	of the clock（時計によれば）が短縮された時刻表現。	時間・数量	/əˈklɑːk/
+o'clock	副	3	〜時	The meeting starts at three o'clock.	会議は3時に始まる。	of the clock（時計によれば）が短縮された時刻表現。	時間・数量	/əˈklɑk/
 obsession	名	2	執着・取りつかれること	His obsession with speed affected every decision.	速さへの彼の執着がすべての判断に影響した。	ラテン語 ob-（前に）＋sedere（座る）から、考えが心の前に居座る状態を表すようになった。	心理
 odor	名	pre2	におい	A sweet odor came from the flowers.	花から甘い香りがした。	ラテン語 odor（におい）をフランス語を経て取り入れた語。	自然
 oil	名	3	油・石油	The machine needs a small amount of oil.	その機械には少量の油が必要だ。	ラテン語 oleum（オリーブ油）をフランス語を経て取り入れ、油全般を表すようになった。	自然
@@ -101,8 +101,8 @@ ongoing	形	2	継続中の	The report describes an ongoing investigation.	その
 oral	形	pre2	口頭の・口の	Each student gave a short oral presentation.	各生徒が短い口頭発表をした。	ラテン語 os, oris（口）から、「口に関する・口で行う」を表す。	コミュニケーション
 ours	代	5	私たちのもの	The larger classroom is ours.	大きい方の教室は私たちのものです。	our（私たちの）に所有代名詞を作る -s が付いた形。	機能語
 overall	形	pre2	全体的な・総合的な	The overall result was better than expected.	全体的な結果は予想よりよかった。	over（全体にわたって）＋all（すべて）から、「全体を通した」を表す。	様子・程度
-P.E.	名	5	体育	We play basketball in P.E. on Fridays.	私たちは金曜日の体育でバスケットボールをする。	physical education（体育）の頭文字を取った略語。	教育	/ˌpiː ˈiː/
-p.m.	副	5	午後・午後の時刻	The library closes at six p.m.	図書館は午後6時に閉まる。	ラテン語 post meridiem（正午の後）の頭文字を取った時刻表現。	時間・数量	/ˌpiː ˈem/
+P.E.	名	5	体育	We play basketball in P.E. on Fridays.	私たちは金曜日の体育でバスケットボールをする。	physical education（体育）の頭文字を取った略語。	教育	/ˌpi ˈi/
+p.m.	副	5	午後・午後の時刻	The library closes at six p.m.	図書館は午後6時に閉まる。	ラテン語 post meridiem（正午の後）の頭文字を取った時刻表現。	時間・数量	/ˌpi ˈɛm/
 pair	名	4	一組・一対	I bought a pair of warm socks.	私は暖かい靴下一足を買った。	ラテン語 par（等しい）をフランス語を経て取り入れ、二つで一組のものを表す。	時間・数量
 panda	名	4	パンダ	The panda was eating bamboo leaves.	そのパンダは竹の葉を食べていた。	ヒマラヤ地域の言語に由来する名称がフランス語を経て英語に入ったとされる。	自然
 peach	名	5	モモ	This peach is soft and sweet.	このモモは柔らかくて甘い。	ラテン語 malum Persicum（ペルシャのリンゴ）の「ペルシャの」に当たる部分から発達した。	食・生活
@@ -117,15 +117,15 @@ placebo	名	2	偽薬・プラセボ	Half of the participants received a placebo.
 plane	名	3	飛行機・平面	The plane flew above the clouds.	その飛行機は雲の上を飛んだ。	飛行機の意味は airplane の短縮。平面の plane はラテン語 planus（平らな）に由来する。	交通
 plight	名	2	苦境・窮状	The documentary drew attention to the refugees' plight.	そのドキュメンタリーは難民の苦境に注意を向けた。	古フランス語 plit（状態）を経た語で、現在は特に困難な状態を表す。	社会
 polar	形	pre2	極地の・正反対の	Polar ice reflects much of the sun's energy.	極地の氷は太陽エネルギーの多くを反射する。	pole（極）＋-ar（〜に関する）から、「地球の極に関する」を表す。	地理
-police officer	名	4	警察官	A police officer directed traffic near the school.	警察官が学校の近くで交通整理をした。	police（警察）＋officer（職務を担う人）の複合語。	社会	/pəˈliːs ˌɔːfɪsər/
-police station	名	3	警察署	We reported the lost bag at the police station.	私たちは警察署で紛失したかばんを届け出た。	police（警察）＋station（拠点）の複合語。	社会	/pəˈliːs ˌsteɪʃən/
+police officer	名	4	警察官	A police officer directed traffic near the school.	警察官が学校の近くで交通整理をした。	police（警察）＋officer（職務を担う人）の複合語。	社会	/pəˈlis ˌɔfɪsɚ/
+police station	名	3	警察署	We reported the lost bag at the police station.	私たちは警察署で紛失したかばんを届け出た。	police（警察）＋station（拠点）の複合語。	社会	/pəˈlis ˌsteɪʃən/
 political	形	pre2	政治の・政治的な	The students discussed a political issue calmly.	生徒たちは政治上の問題を冷静に話し合った。	politics（政治）＋-al（〜に関する）。politics はギリシャ語 polis（都市国家）につながる。	政治
 poll	名	2	世論調査・投票	A recent poll shows growing support for the plan.	最近の世論調査はその案への支持増加を示している。	もとは「頭」を表した語から、人頭を数えること、投票数、世論調査へ意味が広がった。	政治
 pollen	名	2	花粉	Bees carry pollen from flower to flower.	ハチは花から花へ花粉を運ぶ。	ラテン語 pollen（細かい粉）から、植物の微細な生殖細胞を表す。	自然
 pop	名	4	ポップ音楽・大衆的なもの	She listens to pop on the way to school.	彼女は通学中にポップ音楽を聴く。	popular（大衆的な）を短くした pop と、はじける音をまねた pop が同じ綴りで使われる。	音楽
 populate	動	pre2	居住する・人を住まわせる	Many bird species populate the wetlands.	多くの鳥類がその湿地に生息している。	ラテン語 populus（人々）をもとにした population から作られた動詞。	自然
 pose	動	pre2	引き起こす・ポーズを取る	The damaged bridge poses a serious risk.	損傷した橋は重大な危険をもたらす。	古フランス語 poser（置く・示す）から。さらにさかのぼると後期ラテン語 pausare（止まる・休む）で、ponere（置く）と同じ語根ではない。	動作・行為
-post office	名	4	郵便局	The post office opens at nine.	郵便局は9時に開く。	post（郵便）＋office（事務所）の複合語。	社会	/ˈpoʊst ˌɔːfɪs/
+post office	名	4	郵便局	The post office opens at nine.	郵便局は9時に開く。	post（郵便）＋office（事務所）の複合語。	社会	/ˈpoʊst ˌɔfɪs/
 pot	名	4	鍋・鉢	Heat the soup in a large pot.	大きな鍋でスープを温めなさい。	古英語 pott を経た基本語で、深い容器を表す。	食・生活
 prairie	名	pre2	大草原	Tall grasses cover much of the prairie.	背の高い草がその大草原の多くを覆っている。	フランス語 prairie（牧草地）を北米の草原地帯の名として英語が取り入れた。	地理
 pray	動	3	祈る・懇願する	They prayed for peace at the ceremony.	彼らは式典で平和を祈った。	ラテン語 precari（願う）を古フランス語を経て取り入れた語。	宗教

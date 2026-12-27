@@ -64,7 +64,7 @@ export const EXAM_READING_QUESTIONS = {
         'Look at bicycle lights.',
       ],
       answer: 'Replace expensive parts.',
-      explain: 'NOT（できないこと）を聞く設問です。第9文の ▷◁{but} は逆向きのマークで、▷◁ の前ができること（small problems を直す）、後ろができないこと（〓{they} cannot replace expensive parts）です。NOT の設問は ▷◁ の後ろを答えにします。〓{They} は前の文の Local shop workers を指します。',
+      explain: 'NOT（できないこと）を聞く設問です。第9文の ▷◁{but} は逆向きのマークで、▷◁ の前ができること（small problems を直す）、後ろができないこと（〓{they} cannot replace expensive parts）です。この設問は、cannot のある ▷◁ の後ろが答えです。〓{They} は前の文の Local shop workers を指します。',
       paraphrase: [[[8,"Local shop workers"],[9,"They"]],[[9,"cannot replace expensive parts"],["選","Replace expensive parts"]]],
     },
     {
@@ -133,14 +133,14 @@ export const EXAM_READING_QUESTIONS = {
     {
       q: 'What happened after one month?',
       choices: [
-        'Leftover food fell by almost half.',
+        'Leftover food fell to almost half.',
         'The cafeteria stopped serving bread.',
         'Sports practice moved to the morning.',
         'The school closed its cooking room.',
       ],
-      answer: 'Leftover food fell by almost half.',
+      answer: 'Leftover food fell to almost half.',
       explain: '設問の after one month と同じ語が、第11文の頭にあります。After 〓{one} month, food waste was almost half of the earlier amount（1か月後、食べ残しは前の量のほぼ半分になった）。続く第12文の ▷◁{but} は逆向きのマークで、「食べ終える生徒が増えた。しかし、おなかをすかせたままの人はいなかった」と、よい結果に悪い面がなかったことを足しています。',
-      paraphrase: [[[11,"food waste"],["選","Leftover food"]],[[11,"was almost half of the earlier amount"],["選","fell by almost half"]]],
+      paraphrase: [[[11,"food waste"],["選","Leftover food"]],[[11,"was almost half of the earlier amount"],["選","fell to almost half"]]],
     },
     {
       q: 'What lesson did the students learn?',
@@ -178,7 +178,7 @@ export const EXAM_READING_QUESTIONS = {
         'Afternoon activities ended earlier than before.',
       ],
       answer: 'Attendance and mood improved, but test scores did not rise right away.',
-      explain: '設問の in one experiment と同じ語が第7文の頭にあります。▷◁{although} は逆向きのマークで、▷◁ の前がよくなったこと（attendance ◯{and} mood improved：出席と気分がよくなった）、後ろがそうならなかったこと（test scores did not rise immediately：点数はすぐには上がらなかった）。結果を聞く設問は、▷◁ の前と後ろの両方を言う選択肢を選びます。',
+      explain: '設問の in one experiment と同じ語が第7文の頭にあります。▷◁{although} は逆向きのマークで、▷◁ の前がよくなったこと（attendance ◯{and} mood improved：出席と気分がよくなった）、後ろがそうならなかったこと（test scores did not rise immediately：点数はすぐには上がらなかった）。この設問では、▷◁ の前と後ろの両方を言う選択肢を選びます。',
       paraphrase: [[[7,"attendance and mood improved"],["選","Attendance and mood improved"]],[[7,"test scores did not rise immediately"],["選","test scores did not rise right away"]]],
     },
     {
@@ -355,7 +355,7 @@ export const EXAM_READING_QUESTIONS = {
         'Both are used only by small shops with narrow margins.',
       ],
       answer: 'Both may seem inefficient until a system failure makes them valuable.',
-      explain: 'たとえ（比べること）の役目を聞く設問です。第25文は just as（ちょうど〜のように）で、現金と予備の電源を並べています（ふだんの日にはむだに見える）。続く第26文の ▷◁{However,} の後ろが伝えたいことで、〓{this} apparent duplication（この、二重に見えること）が、ネットワークの故障のときに大切な回復の力になる。▷◁ の前（むだに見える）と後ろ（故障のとき役立つ）を両方を言う選択肢を選びます。',
+      explain: 'たとえ（比べること）の役目を聞く設問です。第25文は just as（ちょうど〜のように）で、現金と予備の電源を並べています（ふだんの日にはむだに見える）。続く第26文の ▷◁{However,} の後ろが伝えたいことで、〓{this} apparent duplication（この、二重に見えること）が、ネットワークの故障のときに大切な回復の力になる。▷◁ の前（むだに見える）と後ろ（故障のとき役立つ）の両方を言う選択肢を選びます。',
       paraphrase: [[[25,"appear inefficient"],[25,"appear wasteful on an ordinary day"],["選","Both may seem inefficient"]],[[26,"provides valuable resilience during a network failure"],["選","until a system failure makes them valuable"]]],
     },
     {

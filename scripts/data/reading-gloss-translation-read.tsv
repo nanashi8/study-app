@@ -2733,7 +2733,6 @@ p_1_synthetic_media_trust	2	10	was	〜だった	e02412e00a
 p_1_synthetic_media_trust	2	11	never	決して〜ない	e02412e00a
 p_1_synthetic_media_trust	2	12	absolute	絶対の	e02412e00a
 p_1_synthetic_media_trust	3	p:idm_depend_on:1,2	depend on	〜に依存する	2ab0f9036a
-p_1_synthetic_media_trust	3	6	that	その	2ab0f9036a
 p_1_synthetic_media_trust	3	7	was	〜だった	2ab0f9036a
 p_1_synthetic_media_trust	3	9	slow	時間のかかる	2ab0f9036a
 p_1_synthetic_media_trust	3	10	and	そして	2ab0f9036a
@@ -3188,8 +3187,9 @@ p_2_factory_museum	35	2	cannot	〜できない	ab12865ef5
 p_2_factory_museum	35	3	preserve	保存する	ab12865ef5
 p_2_factory_museum	35	p:jr_idm_in_this_way:7,8,9	in this way	このようにして	ab12865ef5
 p_2_factory_museum	36	2	therefore	したがって	81797445fb
-p_2_factory_museum	37	1	ask	たずねる	9fad68e2e7
-p_2_factory_museum	37	2	which	どの	9fad68e2e7
+p_2_factory_museum	37	1	ask	たずねる	b0e00655dc
+p_2_factory_museum	37	2	which	どの	b0e00655dc
+p_2_factory_museum	37	9	cannot	〜できない	b0e00655dc
 p_pre2_school_radio	1	10	ago	〜前に	cd351d2f35
 p_pre2_school_radio	2	7	ran	流れていた	0a858d0edd
 p_pre2_school_radio	2	8	for	〜の間	0a858d0edd
@@ -3485,7 +3485,6 @@ p_ext_1000_civic_decisions	47	0	Some	いくつかの	5eb07902f4
 p_ext_1000_civic_decisions	47	p:curr_idm_pre2_specialize_in:2,3	specialize in	〜を専門とする	5eb07902f4
 p_ext_1000_civic_decisions	47	p:jr_idm_and_then:7,8	and then	それから	5eb07902f4
 p_ext_1000_civic_decisions	47	14	away	去って	5eb07902f4
-p_ext_1000_civic_decisions	48	2	that	その	4cb3640a8c
 p_ext_1000_civic_decisions	48	4	for	〜に向けて	4cb3640a8c
 p_ext_1000_civic_decisions	48	9	not	〜ない	4cb3640a8c
 p_ext_1000_civic_decisions	48	11	it	それは	4cb3640a8c
@@ -3629,27 +3628,25 @@ p_ext_2000_customs_across_borders	18	14	and	そして	f5f64d09f2
 p_ext_2000_customs_across_borders	18	15	can	〜できる	f5f64d09f2
 p_ext_2000_customs_across_borders	19	p:curr_idm_4_one_of:4,5	one of	〜のうちの1つ	b18fb098c1
 p_ext_2000_customs_across_borders	19	17	he	彼は	b18fb098c1
-p_ext_2000_customs_across_borders	20	0	What	何	fd343e74ef
-p_ext_2000_customs_across_borders	20	5	matters	重要である	fd343e74ef
-p_ext_2000_customs_across_borders	20	6	far	はるかな	fd343e74ef
-p_ext_2000_customs_across_borders	20	p:curr_idm_4_less_than:7,8	less than	〜より少ない	fd343e74ef
-p_ext_2000_customs_across_borders	20	p:curr_idm_4_between_a_and_b:15,17	between A and B	AとBの間に	fd343e74ef
+p_ext_2000_customs_across_borders	20	5	matters	重要である	1774381c1b
+p_ext_2000_customs_across_borders	20	6	far	はるかな	1774381c1b
+p_ext_2000_customs_across_borders	20	p:curr_idm_4_less_than:7,8	less than	〜より少ない	1774381c1b
+p_ext_2000_customs_across_borders	20	p:curr_idm_4_between_a_and_b:15,17	between A and B	AとBの間に	1774381c1b
 p_ext_2000_customs_across_borders	22	5	twice	2回	8370d3ec64
 p_ext_2000_customs_across_borders	22	6	before	〜の前に	8370d3ec64
 p_ext_2000_customs_across_borders	22	8	and	そして	8370d3ec64
 p_ext_2000_customs_across_borders	22	p:jr_idm_stop_doing:12	stop doing	〜するのをやめる	8370d3ec64
 p_ext_2000_customs_across_borders	22	13	offering	勧めること	8370d3ec64
 p_ext_2000_customs_across_borders	22	18	too	〜すぎる	8370d3ec64
-p_ext_2000_customs_across_borders	23	0	Both	両方の	5aae1aac45
-p_ext_2000_customs_across_borders	23	3	meticulous	細やかな	5aae1aac45
-p_ext_2000_customs_across_borders	23	5	their	彼らの	5aae1aac45
-p_ext_2000_customs_across_borders	23	6	own	それぞれのやり方で	5aae1aac45
-p_ext_2000_customs_across_borders	23	7	way	方法	5aae1aac45
-p_ext_2000_customs_across_borders	23	8	and	〜て	5aae1aac45
-p_ext_2000_customs_across_borders	23	9	both	両方の	5aae1aac45
-p_ext_2000_customs_across_borders	23	10	remain	〜のままだ	5aae1aac45
-p_ext_2000_customs_across_borders	23	13	anyone	だれか	5aae1aac45
-p_ext_2000_customs_across_borders	23	19	them	それらを	5aae1aac45
+p_ext_2000_customs_across_borders	23	0	Both	両方の	c1db131083
+p_ext_2000_customs_across_borders	23	3	meticulous	細やかな	c1db131083
+p_ext_2000_customs_across_borders	23	5	their	彼らの	c1db131083
+p_ext_2000_customs_across_borders	23	7	way	方法	c1db131083
+p_ext_2000_customs_across_borders	23	8	and	〜て	c1db131083
+p_ext_2000_customs_across_borders	23	9	both	両方の	c1db131083
+p_ext_2000_customs_across_borders	23	10	remain	〜のままだ	c1db131083
+p_ext_2000_customs_across_borders	23	13	anyone	だれでも	c1db131083
+p_ext_2000_customs_across_borders	23	19	them	それらを	c1db131083
 p_ext_2000_customs_across_borders	24	2	may	〜かもしれない	3e675c0147
 p_ext_2000_customs_across_borders	24	3	spend	かける	3e675c0147
 p_ext_2000_customs_across_borders	24	9	or	あるいは	3e675c0147
@@ -3662,9 +3659,9 @@ p_ext_2000_customs_across_borders	25	11	generally	たいてい	39e1cceff9
 p_ext_2000_customs_across_borders	26	0	Where	〜するところで	2cbffeb162
 p_ext_2000_customs_across_borders	26	10	can	〜することがある	2cbffeb162
 p_ext_2000_customs_across_borders	26	p:curr_idm_4_more_than:12,13	more than	〜より多い	2cbffeb162
-p_ext_2000_customs_across_borders	27	7	will	〜だろう	ab6c5e0e37
-p_ext_2000_customs_across_borders	27	p:exam_idm_in_front_of:12,13,14	in front of	〜の前に	ab6c5e0e37
-p_ext_2000_customs_across_borders	27	15	them	彼らの	ab6c5e0e37
+p_ext_2000_customs_across_borders	27	7	will	〜だろう	4f70b352e5
+p_ext_2000_customs_across_borders	27	p:exam_idm_in_front_of:12,13,14	in front of	〜の前に	4f70b352e5
+p_ext_2000_customs_across_borders	27	15	them	彼らの	4f70b352e5
 p_ext_2000_customs_across_borders	28	15	as	〜として	a38a241f00
 p_ext_2000_customs_across_borders	29	12	and	そして	118f366941
 p_ext_2000_customs_across_borders	29	13	not	〜ない	118f366941
@@ -3709,35 +3706,32 @@ p_ext_2000_customs_across_borders	40	11	others	ほかの祭り	eac1972eb6
 p_ext_2000_customs_across_borders	41	3	can	〜することがある	b1be87239b
 p_ext_2000_customs_across_borders	41	8	and	〜て	b1be87239b
 p_ext_2000_customs_across_borders	41	12	can	〜することがある	b1be87239b
-p_ext_2000_customs_across_borders	42	0	Neither	どちらも〜ない	9e40cfa0bf
-p_ext_2000_customs_across_borders	42	2	makes	する	9e40cfa0bf
-p_ext_2000_customs_across_borders	42	5	false	偽物の	9e40cfa0bf
-p_ext_2000_customs_across_borders	42	10	by	〜によって	9e40cfa0bf
-p_ext_2000_customs_across_borders	42	17	year	年	9e40cfa0bf
-p_ext_2000_customs_across_borders	42	18	after	〜のあとに	9e40cfa0bf
-p_ext_2000_customs_across_borders	42	19	year	年	9e40cfa0bf
-p_ext_2000_customs_across_borders	43	14	rather	かなり	b35c13f650
-p_ext_2000_customs_across_borders	43	15	poorly	うまく〜ない	b35c13f650
-p_ext_2000_customs_across_borders	43	16	or	あるいは	b35c13f650
-p_ext_2000_customs_across_borders	43	p:curr_idm_pre2_leave_out:17,18	leave out	省く	b35c13f650
-p_ext_2000_customs_across_borders	43	19	completely	完全に	b35c13f650
+p_ext_2000_customs_across_borders	42	0	Neither	どちらも〜ない	4deb96fe60
+p_ext_2000_customs_across_borders	42	2	makes	する	4deb96fe60
+p_ext_2000_customs_across_borders	42	5	false	偽物の	4deb96fe60
+p_ext_2000_customs_across_borders	42	10	by	〜によって	4deb96fe60
+p_ext_2000_customs_across_borders	42	18	after	〜のあとに	4deb96fe60
+p_ext_2000_customs_across_borders	43	14	rather	かなり	f7db0c39d9
+p_ext_2000_customs_across_borders	43	15	poorly	うまく〜ない	f7db0c39d9
+p_ext_2000_customs_across_borders	43	16	or	あるいは	f7db0c39d9
+p_ext_2000_customs_across_borders	43	p:curr_idm_pre2_leave_out:17,18	leave out	省く	f7db0c39d9
+p_ext_2000_customs_across_borders	43	19	completely	完全に	f7db0c39d9
 p_ext_2000_customs_across_borders	44	4	an	1つの	cc732c914b
 p_ext_2000_customs_across_borders	44	7	can	〜することがある	cc732c914b
 p_ext_2000_customs_across_borders	44	10	after	〜の後で	cc732c914b
 p_ext_2000_customs_across_borders	44	15	explained	説明する	cc732c914b
-p_ext_2000_customs_across_borders	45	0	This	これ	85fa2fa6ff
-p_ext_2000_customs_across_borders	45	2	why	なぜ	85fa2fa6ff
-p_ext_2000_customs_across_borders	45	7	its	それの	85fa2fa6ff
-p_ext_2000_customs_across_borders	45	9	can	〜することがある	85fa2fa6ff
-p_ext_2000_customs_across_borders	45	p:exam_idm_look_like:10,11	look like	〜のように見える	85fa2fa6ff
+p_ext_2000_customs_across_borders	45	0	This	これ	37672a8ed5
+p_ext_2000_customs_across_borders	45	2	why	なぜ	37672a8ed5
+p_ext_2000_customs_across_borders	45	7	its	それの	37672a8ed5
+p_ext_2000_customs_across_borders	45	9	can	〜することがある	37672a8ed5
+p_ext_2000_customs_across_borders	45	p:exam_idm_look_like:10,11	look like	〜のように見える	37672a8ed5
 p_ext_2000_customs_across_borders	46	5	harder	しにくい	49b167d778
 p_ext_2000_customs_across_borders	46	12	them	それらを	49b167d778
 p_ext_2000_customs_across_borders	47	3	for	〜のために	ec4f4e94bc
 p_ext_2000_customs_across_borders	47	5	may	〜かもしれない	ec4f4e94bc
 p_ext_2000_customs_across_borders	47	6	also	〜もまた	ec4f4e94bc
 p_ext_2000_customs_across_borders	47	7	be	〜である	ec4f4e94bc
-p_ext_2000_customs_across_borders	48	1	such	そのような	e94de2630c
-p_ext_2000_customs_across_borders	48	p:curr1900_idm_2_in_the_first_place:17,18,19,20	in the first place	そもそも	e94de2630c
+p_ext_2000_customs_across_borders	48	1	such	そのような	2d0dbcf533
 p_ext_2000_customs_across_borders	49	4	two	2つの	d6de6cddd4
 p_ext_2000_customs_across_borders	49	12	them	それらを	d6de6cddd4
 p_ext_2000_customs_across_borders	49	18	them	それらを	d6de6cddd4
@@ -3747,44 +3741,44 @@ p_ext_2000_customs_across_borders	50	8	it	それに	0b3a2c9d25
 p_ext_2000_customs_across_borders	50	10	can	〜することがある	0b3a2c9d25
 p_ext_2000_customs_across_borders	50	11	also	〜もまた	0b3a2c9d25
 p_ext_2000_customs_across_borders	50	17	same	同じ	0b3a2c9d25
-p_ext_2000_customs_across_borders	51	p:syn_whether_or:0,5	whether ... or ~	〜かどうか	25265b59e8
-p_ext_2000_customs_across_borders	51	16	with	〜のある	25265b59e8
+p_ext_2000_customs_across_borders	51	p:syn_whether_or:0,5	whether ... or ~	〜かどうか	2b00f349b4
+p_ext_2000_customs_across_borders	51	16	with	〜のある	2b00f349b4
 p_ext_2000_customs_across_borders	52	2	complicates	複雑にする	9ca4a86306
 p_ext_2000_customs_across_borders	52	6	since	〜なので	9ca4a86306
 p_ext_2000_customs_across_borders	52	7	some	いくつかの	9ca4a86306
-p_ext_2000_customs_across_borders	53	3	is	〜です	b7cf14087b
-p_ext_2000_customs_across_borders	53	4	not	〜ない	b7cf14087b
-p_ext_2000_customs_across_borders	53	5	less	より少なく	b7cf14087b
-p_ext_2000_customs_across_borders	53	6	real	現実味がある	b7cf14087b
-p_ext_2000_customs_across_borders	53	7	although	〜だけれども	b7cf14087b
-p_ext_2000_customs_across_borders	53	8	it	それは	b7cf14087b
-p_ext_2000_customs_across_borders	53	9	may	〜かもしれない	b7cf14087b
-p_ext_2000_customs_across_borders	53	p:curr_idm_pre1_serve_a_purpose:10,11	serve a purpose	目的を果たす	b7cf14087b
-p_ext_2000_customs_across_borders	53	16	never	決して〜ない	b7cf14087b
-p_ext_2000_customs_across_borders	53	17	had	持っていた	b7cf14087b
-p_ext_2000_customs_across_borders	53	19	could	〜できた	b7cf14087b
-p_ext_2000_customs_across_borders	53	20	not	〜ない	b7cf14087b
+p_ext_2000_customs_across_borders	53	3	is	〜です	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	4	not	〜ない	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	5	less	より少なく	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	6	real	現実味がある	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	7	although	〜だけれども	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	8	it	それは	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	9	may	〜かもしれない	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	p:curr_idm_pre1_serve_a_purpose:10,11	serve a purpose	目的を果たす	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	16	never	決して〜ない	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	17	had	持っていた	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	19	could	〜できた	3bdf6e8a7c
+p_ext_2000_customs_across_borders	53	20	not	〜ない	3bdf6e8a7c
 p_ext_2000_customs_across_borders	54	5	means	〜ということだ	7aea9b4764
 p_ext_2000_customs_across_borders	54	7	who	だれ	7aea9b4764
 p_ext_2000_customs_across_borders	54	10	who	だれ	7aea9b4764
 p_ext_2000_customs_across_borders	54	p:exam_idm_pay_for:11,12	pay for	〜の代金を払う	7aea9b4764
 p_ext_2000_customs_across_borders	54	14	and	そして	7aea9b4764
 p_ext_2000_customs_across_borders	54	15	who	だれ	7aea9b4764
-p_ext_2000_customs_across_borders	55	6	them	それらを	9d73c1a145
-p_ext_2000_customs_across_borders	55	7	and	〜て	9d73c1a145
-p_ext_2000_customs_across_borders	55	8	they	それらは	9d73c1a145
+p_ext_2000_customs_across_borders	55	6	them	それらを	721f4b4428
+p_ext_2000_customs_across_borders	55	7	and	〜て	721f4b4428
+p_ext_2000_customs_across_borders	55	8	they	それらは	721f4b4428
 p_ext_2000_customs_across_borders	56	10	can	〜することがある	226cec9b9a
 p_ext_2000_customs_across_borders	56	11	record	記録する	226cec9b9a
 p_ext_2000_customs_across_borders	56	15	no	1つも〜ない	226cec9b9a
 p_ext_2000_customs_across_borders	56	18	ever	これまでに	226cec9b9a
-p_ext_2000_customs_across_borders	57	1	preserve	保存する	27f704bcaf
-p_ext_2000_customs_across_borders	57	2	such	そのような	27f704bcaf
-p_ext_2000_customs_across_borders	57	5	but	しかし	27f704bcaf
-p_ext_2000_customs_across_borders	57	6	they	それらは	27f704bcaf
-p_ext_2000_customs_across_borders	57	7	also	〜もまた	27f704bcaf
-p_ext_2000_customs_across_borders	57	9	them	それらを	27f704bcaf
-p_ext_2000_customs_across_borders	57	16	explained	説明する	27f704bcaf
-p_ext_2000_customs_across_borders	57	17	them	それらを	27f704bcaf
+p_ext_2000_customs_across_borders	57	1	preserve	保存する	decb012d7a
+p_ext_2000_customs_across_borders	57	2	such	そのような	decb012d7a
+p_ext_2000_customs_across_borders	57	5	but	しかし	decb012d7a
+p_ext_2000_customs_across_borders	57	6	they	それらは	decb012d7a
+p_ext_2000_customs_across_borders	57	7	also	〜もまた	decb012d7a
+p_ext_2000_customs_across_borders	57	9	them	それらを	decb012d7a
+p_ext_2000_customs_across_borders	57	16	explained	説明する	decb012d7a
+p_ext_2000_customs_across_borders	57	17	them	それらを	decb012d7a
 p_ext_2000_customs_across_borders	58	p:exam_idm_belong_to:7,8	belong to	〜に属する	a2ff470d09
 p_ext_2000_customs_across_borders	58	9	two	2つの	a2ff470d09
 p_ext_2000_customs_across_borders	58	15	very	まさに	a2ff470d09
@@ -3792,19 +3786,18 @@ p_ext_2000_customs_across_borders	59	4	may	〜かもしれない	48b0fc06f7
 p_ext_2000_customs_across_borders	59	5	be	〜である	48b0fc06f7
 p_ext_2000_customs_across_borders	59	8	while	一方で	48b0fc06f7
 p_ext_2000_customs_across_borders	59	17	of	〜の	48b0fc06f7
-p_ext_2000_customs_across_borders	60	0	Neither	どちらも〜ない	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	2	is	〜です	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	4	although	〜だけれども	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	8	rarely	めったに〜ない	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	p:curr_idm_4_each_other:10,11	each other	お互いに	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	13	any	どんな〜も	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	15	or	または	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	16	public	公の	6ec53b5ee8
-p_ext_2000_customs_across_borders	60	17	way	方法	6ec53b5ee8
-p_ext_2000_customs_across_borders	61	4	through	〜を通り抜けて	fb8c88769c
-p_ext_2000_customs_across_borders	61	5	years	年	fb8c88769c
-p_ext_2000_customs_across_borders	61	10	through	〜を通り抜けて	fb8c88769c
-p_ext_2000_customs_across_borders	61	13	can	〜できる	fb8c88769c
+p_ext_2000_customs_across_borders	60	0	Neither	どちらも〜ない	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	2	is	〜です	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	4	although	〜だけれども	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	8	rarely	めったに〜ない	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	p:curr_idm_4_each_other:10,11	each other	お互いに	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	13	any	どんな〜も	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	14	explicit	明示的な	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	16	public	公の	e1cf4ddf38
+p_ext_2000_customs_across_borders	60	17	way	方法	e1cf4ddf38
+p_ext_2000_customs_across_borders	61	4	through	〜を通り抜けて	586ebc792a
+p_ext_2000_customs_across_borders	61	10	through	〜を通り抜けて	586ebc792a
+p_ext_2000_customs_across_borders	61	13	can	〜できる	586ebc792a
 p_ext_2000_customs_across_borders	62	15	would	〜だろう	bfe43a9932
 p_ext_2000_customs_across_borders	62	17	flatten	平板にする	bfe43a9932
 p_ext_2000_customs_across_borders	63	p:jr_idm_not_a_but_b:7,10	not A but B	AではなくB	3c03c1d482
@@ -3830,35 +3823,31 @@ p_ext_2000_customs_across_borders	68	8	it	それは	6a6e979f12
 p_ext_2000_customs_across_borders	68	14	how	どのように	6a6e979f12
 p_ext_2000_customs_across_borders	68	15	people	人々	6a6e979f12
 p_ext_2000_customs_across_borders	68	16	should	〜すべきだ	6a6e979f12
-p_ext_2000_customs_across_borders	69	6	therefore	したがって	556e71b539
-p_ext_2000_customs_across_borders	69	16	for	〜のために	556e71b539
-p_ext_2000_customs_across_borders	69	17	its	それの	556e71b539
+p_ext_2000_customs_across_borders	69	6	therefore	したがって	bcfaca1766
+p_ext_2000_customs_across_borders	69	16	for	〜のために	bcfaca1766
+p_ext_2000_customs_across_borders	69	17	its	それの	bcfaca1766
 p_ext_2000_customs_across_borders	70	0	Every	すべての	83e6dbc115
-p_ext_2000_customs_across_borders	70	13	that	その	83e6dbc115
 p_ext_2000_customs_across_borders	70	p:curr1900_idm_3_have_to:15,16	have to	〜しなければならない	83e6dbc115
 p_ext_2000_customs_across_borders	71	10	and	そして	2142c66af0
 p_ext_2000_customs_across_borders	71	12	one	もの	2142c66af0
-p_ext_2000_customs_across_borders	72	0	Those	それらの	501dfc04b9
-p_ext_2000_customs_across_borders	72	2	quietly	静かに	501dfc04b9
-p_ext_2000_customs_across_borders	72	8	will	〜だろう	501dfc04b9
-p_ext_2000_customs_across_borders	72	11	its	それの	501dfc04b9
-p_ext_2000_customs_across_borders	72	p:curr_idm_3_care_about:15,16	care about	〜を大切にする	501dfc04b9
-p_ext_2000_customs_across_borders	73	1	move	移動する	1b842d9a3a
-p_ext_2000_customs_across_borders	73	p:jr_idm_together_with:2,3	together with	〜と一緒に	1b842d9a3a
-p_ext_2000_customs_across_borders	73	5	and	そして	1b842d9a3a
-p_ext_2000_customs_across_borders	73	6	they	それらは	1b842d9a3a
-p_ext_2000_customs_across_borders	73	7	change	変わる	1b842d9a3a
-p_ext_2000_customs_across_borders	73	8	again	さらに	1b842d9a3a
-p_ext_2000_customs_across_borders	73	13	those	それらの	1b842d9a3a
-p_ext_2000_customs_across_borders	73	18	settle	住みつく	1b842d9a3a
+p_ext_2000_customs_across_borders	72	0	Those	それらの	2dd616dcfc
+p_ext_2000_customs_across_borders	72	8	will	〜だろう	2dd616dcfc
+p_ext_2000_customs_across_borders	72	11	its	それの	2dd616dcfc
+p_ext_2000_customs_across_borders	72	p:curr_idm_3_care_about:15,16	care about	〜を大切にする	2dd616dcfc
+p_ext_2000_customs_across_borders	73	1	move	移動する	5755256d08
+p_ext_2000_customs_across_borders	73	p:jr_idm_together_with:2,3	together with	〜と一緒に	5755256d08
+p_ext_2000_customs_across_borders	73	5	and	そして	5755256d08
+p_ext_2000_customs_across_borders	73	6	they	それらは	5755256d08
+p_ext_2000_customs_across_borders	73	7	change	変わる	5755256d08
+p_ext_2000_customs_across_borders	73	8	again	さらに	5755256d08
+p_ext_2000_customs_across_borders	73	13	those	それらの	5755256d08
 p_ext_2000_customs_across_borders	74	3	not	〜ない	50662166a7
 p_ext_2000_customs_across_borders	74	10	because	〜なので	50662166a7
 p_ext_2000_customs_across_borders	74	11	it	それは	50662166a7
 p_ext_2000_customs_across_borders	74	15	with	〜のある	50662166a7
-p_ext_2000_customs_across_borders	75	9	for	〜のために	7755d271d6
-p_ext_2000_customs_across_borders	75	11	and	〜と	7755d271d6
-p_ext_2000_customs_across_borders	75	12	economic	経済的な	7755d271d6
-p_ext_2000_customs_across_borders	75	16	for	〜のために	7755d271d6
+p_ext_2000_customs_across_borders	75	9	for	〜のために	80ccb68326
+p_ext_2000_customs_across_borders	75	11	and	〜と	80ccb68326
+p_ext_2000_customs_across_borders	75	16	for	〜のために	80ccb68326
 p_ext_2000_customs_across_borders	76	8	though	〜だけれども	3f2b12f19f
 p_ext_2000_customs_across_borders	76	9	it	それは	3f2b12f19f
 p_ext_2000_customs_across_borders	77	2	may	〜かもしれない	0f0f5d861b
@@ -3883,14 +3872,11 @@ p_ext_2000_customs_across_borders	80	1	concentrates	集中する	7c29785545
 p_ext_2000_customs_across_borders	80	3	and	そして	7c29785545
 p_ext_2000_customs_across_borders	80	6	follows	たどる	7c29785545
 p_ext_2000_customs_across_borders	81	12	who	だれ	92f3d3232d
-p_ext_2000_customs_across_borders	82	p:curr1900_idm_2_along_with:5,6	along with	〜と一緒に	fd1f0e8068
-p_ext_2000_customs_across_borders	82	14	sold	売り買いされた	fd1f0e8068
-p_ext_2000_customs_across_borders	82	15	across	〜を越えて	fd1f0e8068
-p_ext_2000_customs_across_borders	82	p:long distances:16,17	long distances	長い距離	fd1f0e8068
-p_ext_2000_customs_across_borders	83	11	under	〜のもとで	a6d30b0941
-p_ext_2000_customs_across_borders	83	15	first	最初に	a6d30b0941
+p_ext_2000_customs_across_borders	82	p:curr1900_idm_2_along_with:5,6	along with	〜と一緒に	f4cd8d2063
+p_ext_2000_customs_across_borders	82	14	sold	売り買いされた	f4cd8d2063
+p_ext_2000_customs_across_borders	83	11	under	〜のもとで	aae5fd1a95
+p_ext_2000_customs_across_borders	83	16	travelled	旅してきた	aae5fd1a95
 p_ext_2000_customs_across_borders	84	0	Over	〜にわたって	453f52f55b
-p_ext_2000_customs_across_borders	84	9	that	その	453f52f55b
 p_ext_2000_customs_across_borders	84	10	originally	もとは	453f52f55b
 p_ext_2000_customs_across_borders	85	3	quite	まったく	f9924b5909
 p_ext_2000_customs_across_borders	85	p:jr_idm_as_blank_as_blank:4,6	as ... as ~	〜と同じくらい…	f9924b5909
@@ -3907,10 +3893,10 @@ p_ext_2000_customs_across_borders	87	2	people	人々	8c4a5ea5c5
 p_ext_2000_customs_across_borders	87	p:jr_idm_as_blank_as_blank:7,9	as ... as ~	〜と同じくらい…	8c4a5ea5c5
 p_ext_2000_customs_across_borders	87	13	them	人々を	8c4a5ea5c5
 p_ext_2000_customs_across_borders	87	15	it	それ	8c4a5ea5c5
-p_ext_2000_customs_across_borders	88	5	as	〜のように	b32f152022
-p_ext_2000_customs_across_borders	88	8	somewhere	どこかに	b32f152022
-p_ext_2000_customs_across_borders	88	10	between	〜の間に(2つ)	b32f152022
-p_ext_2000_customs_across_borders	88	11	two	2つの	b32f152022
+p_ext_2000_customs_across_borders	88	5	as	〜のように	3a5591041a
+p_ext_2000_customs_across_borders	88	8	somewhere	どこかに	3a5591041a
+p_ext_2000_customs_across_borders	88	10	between	〜の間に(2つ)	3a5591041a
+p_ext_2000_customs_across_borders	88	11	two	2つの	3a5591041a
 p_ext_2000_customs_across_borders	89	p:curr_idm_4_more_than:5,6	more than	〜より多い	b2641f4d48
 p_ext_2000_customs_across_borders	89	7	it	それが	b2641f4d48
 p_ext_2000_customs_across_borders	89	8	describes	描写する	b2641f4d48
@@ -3941,15 +3927,13 @@ p_ext_2000_customs_across_borders	99	0	If	もし〜なら	e811cb842a
 p_ext_2000_customs_across_borders	99	1	no	1つも〜ない	e811cb842a
 p_ext_2000_customs_across_borders	99	3	to	〜へ	e811cb842a
 p_ext_2000_customs_across_borders	99	p:curr1900_idm_pre2_at_all:8,9	at all	少しでも	e811cb842a
-p_ext_2000_customs_across_borders	100	1	between	〜の間に(2つ)	687ae3511b
-p_ext_2000_customs_across_borders	100	4	unavoidable	避けられない	687ae3511b
-p_ext_2000_customs_across_borders	100	5	and	〜て	687ae3511b
-p_ext_2000_customs_across_borders	100	6	when	〜とき	687ae3511b
-p_ext_2000_customs_across_borders	100	7	it	それが	687ae3511b
-p_ext_2000_customs_across_borders	100	10	enough	十分に	687ae3511b
-p_ext_2000_customs_across_borders	100	13	for	〜にとって	687ae3511b
-p_ext_2000_customs_across_borders	100	14	both	両方の	687ae3511b
-p_ext_2000_customs_across_borders	100	15	sides	側	687ae3511b
+p_ext_2000_customs_across_borders	100	1	between	〜の間に(2つ)	1df35f0e8c
+p_ext_2000_customs_across_borders	100	4	unavoidable	避けられない	1df35f0e8c
+p_ext_2000_customs_across_borders	100	6	when	〜とき	1df35f0e8c
+p_ext_2000_customs_across_borders	100	7	it	それが	1df35f0e8c
+p_ext_2000_customs_across_borders	100	10	enough	十分に	1df35f0e8c
+p_ext_2000_customs_across_borders	100	14	both	両方の	1df35f0e8c
+p_ext_2000_customs_across_borders	100	15	sides	側	1df35f0e8c
 p_ext_2000_customs_across_borders	101	p:curr1900_idm_2_happen_to_do:10,11	happen to do	たまたま〜する	44dd693d6f
 p_ext_2000_customs_across_borders	101	12	supply	提供する	44dd693d6f
 p_ext_2000_customs_across_borders	102	1	one	1つの	7c6215ec8a
@@ -3967,11 +3951,11 @@ p_ext_2000_customs_across_borders	105	1	those	あれら(の)	a46a55bada
 p_ext_2000_customs_across_borders	105	5	some	一部の	a46a55bada
 p_ext_2000_customs_across_borders	105	7	still	それでも	a46a55bada
 p_ext_2000_customs_across_borders	105	15	something	何か	a46a55bada
-p_ext_2000_customs_across_borders	106	3	studying	学ぶこと	ca00a0f6b3
-p_ext_2000_customs_across_borders	106	4	other	ほかの	ca00a0f6b3
-p_ext_2000_customs_across_borders	106	6	is	〜です	ca00a0f6b3
-p_ext_2000_customs_across_borders	106	7	not	〜ない	ca00a0f6b3
-p_ext_2000_customs_across_borders	106	8	simply	単に	ca00a0f6b3
+p_ext_2000_customs_across_borders	106	3	studying	学ぶこと	6a2249ab14
+p_ext_2000_customs_across_borders	106	4	other	ほかの	6a2249ab14
+p_ext_2000_customs_across_borders	106	6	is	〜です	6a2249ab14
+p_ext_2000_customs_across_borders	106	7	not	〜ない	6a2249ab14
+p_ext_2000_customs_across_borders	106	8	simply	単に	6a2249ab14
 p_ext_2000_customs_across_borders	107	10	local	土地に根ざした	46aaab464a
 p_ext_2000_customs_across_borders	107	15	open	開かれた	46aaab464a
 p_ext_2000_customs_across_borders	108	10	it	それを	c2fa9e2522
@@ -3980,18 +3964,17 @@ p_ext_3000_shared_watershed	1	9	from	〜から	0af57ddced
 p_ext_3000_shared_watershed	1	16	into	〜の中へ	0af57ddced
 p_ext_3000_shared_watershed	1	17	one	1つの	0af57ddced
 p_ext_3000_shared_watershed	1	18	single	一つの	0af57ddced
-p_ext_3000_shared_watershed	2	0	Its	それの	e957ea2642
-p_ext_3000_shared_watershed	2	1	outer	外側の	e957ea2642
-p_ext_3000_shared_watershed	2	p:curr_idm_pre2_rather_than:10,11	rather than	〜ではなく	e957ea2642
-p_ext_3000_shared_watershed	2	13	any	どんな〜も	e957ea2642
-p_ext_3000_shared_watershed	2	21	out	（引いて）出す	e957ea2642
-p_ext_3000_shared_watershed	2	p:curr_idm_pre2_agree_on:23,24	agree on	〜に合意する	e957ea2642
-p_ext_3000_shared_watershed	3	0	That	その	a7cb759138
-p_ext_3000_shared_watershed	3	3	explains	説明する	a7cb759138
-p_ext_3000_shared_watershed	3	p:curr_idm_2_a_great_deal_of:4,5,6,7	a great deal of	大量の	a7cb759138
-p_ext_3000_shared_watershed	3	11	shared	分け合う	a7cb759138
-p_ext_3000_shared_watershed	3	p:exam_syn_tend_to_do:14,15	tend to do	〜する傾向がある	a7cb759138
-p_ext_3000_shared_watershed	4	p:curr1900_idm_2_fall_on:2,3	fall on	〜に当たる	1bc535aa6b
+p_ext_3000_shared_watershed	2	0	Its	それの	0605cc9511
+p_ext_3000_shared_watershed	2	p:curr_idm_pre2_rather_than:10,11	rather than	〜ではなく	0605cc9511
+p_ext_3000_shared_watershed	2	13	any	どんな〜も	0605cc9511
+p_ext_3000_shared_watershed	2	21	out	（引いて）出す	0605cc9511
+p_ext_3000_shared_watershed	2	p:curr_idm_pre2_agree_on:23,24	agree on	〜に合意する	0605cc9511
+p_ext_3000_shared_watershed	3	0	That	その	dfa588aeb8
+p_ext_3000_shared_watershed	3	3	explains	説明する	dfa588aeb8
+p_ext_3000_shared_watershed	3	p:curr_idm_2_a_great_deal_of:4,5,6,7	a great deal of	大量の	dfa588aeb8
+p_ext_3000_shared_watershed	3	11	shared	分け合う	dfa588aeb8
+p_ext_3000_shared_watershed	3	p:exam_syn_tend_to_do:14,15	tend to do	〜する傾向がある	dfa588aeb8
+p_ext_3000_shared_watershed	4	p:curr1900_idm_2_fall_on:2,3	fall on	〜に当たる	2eb2eb4808
 p_ext_3000_shared_watershed	5	9	all	すべて	8c8a89f46f
 p_ext_3000_shared_watershed	5	p:curr1900_idm_2_slow_down:10,13	slow down	速度を落とす	8c8a89f46f
 p_ext_3000_shared_watershed	5	14	and	〜て	8c8a89f46f
@@ -3999,13 +3982,13 @@ p_ext_3000_shared_watershed	5	15	let	〜させる	8c8a89f46f
 p_ext_3000_shared_watershed	5	p:jr_idm_part_of:18,19	part of	〜の一部	8c8a89f46f
 p_ext_3000_shared_watershed	5	20	it	それ	8c8a89f46f
 p_ext_3000_shared_watershed	5	22	into	〜の中へ	8c8a89f46f
-p_ext_3000_shared_watershed	6	3	into	〜の中へ	480b77adf2
-p_ext_3000_shared_watershed	6	8	up	（たくわえて）おく	480b77adf2
-p_ext_3000_shared_watershed	6	11	while	一方で	480b77adf2
-p_ext_3000_shared_watershed	6	15	off	〜から離れて	480b77adf2
-p_ext_3000_shared_watershed	6	18	arrives	到達する	480b77adf2
-p_ext_3000_shared_watershed	6	20	and	〜て	480b77adf2
-p_ext_3000_shared_watershed	6	p:curr_idm_pre2_all_at_once:21,22,23	all at once	いっぺんに	480b77adf2
+p_ext_3000_shared_watershed	6	3	into	〜の中へ	4a1f5e58e3
+p_ext_3000_shared_watershed	6	8	up	（たくわえて）おく	4a1f5e58e3
+p_ext_3000_shared_watershed	6	11	while	一方で	4a1f5e58e3
+p_ext_3000_shared_watershed	6	15	off	〜から離れて	4a1f5e58e3
+p_ext_3000_shared_watershed	6	18	arrives	到達する	4a1f5e58e3
+p_ext_3000_shared_watershed	6	20	and	〜て	4a1f5e58e3
+p_ext_3000_shared_watershed	6	p:curr_idm_pre2_all_at_once:21,22,23	all at once	いっぺんに	4a1f5e58e3
 p_ext_3000_shared_watershed	7	3	behaves	ふるまう	e6abce194c
 p_ext_3000_shared_watershed	7	4	far	はるかに	e6abce194c
 p_ext_3000_shared_watershed	7	5	less	より少なく	e6abce194c
@@ -4014,14 +3997,13 @@ p_ext_3000_shared_watershed	8	1	adds	もたらす	bba2724eec
 p_ext_3000_shared_watershed	8	5	several	いくつかの	bba2724eec
 p_ext_3000_shared_watershed	8	14	for	〜の間	bba2724eec
 p_ext_3000_shared_watershed	8	15	many	多くの	bba2724eec
-p_ext_3000_shared_watershed	9	7	several	いくつかの	0cb92e64ae
-p_ext_3000_shared_watershed	9	p:jr_idm_and_then:11,12	and then	それから	0cb92e64ae
-p_ext_3000_shared_watershed	9	14	it	それを	0cb92e64ae
-p_ext_3000_shared_watershed	9	16	through	〜を通り抜けて	0cb92e64ae
-p_ext_3000_shared_watershed	10	0	When	〜とき	b1f7704ec0
-p_ext_3000_shared_watershed	10	1	more	もっと	b1f7704ec0
-p_ext_3000_shared_watershed	10	p:curr_idm_3_instead_of:8,9	instead of	〜の代わりに	b1f7704ec0
-p_ext_3000_shared_watershed	10	10	snow	雪	b1f7704ec0
+p_ext_3000_shared_watershed	9	7	several	いくつかの	7b3565439c
+p_ext_3000_shared_watershed	9	p:jr_idm_and_then:11,12	and then	それから	7b3565439c
+p_ext_3000_shared_watershed	9	14	it	それを	7b3565439c
+p_ext_3000_shared_watershed	9	16	through	〜を通り抜けて	7b3565439c
+p_ext_3000_shared_watershed	10	0	When	〜とき	d6666a2b2b
+p_ext_3000_shared_watershed	10	1	more	もっと	d6666a2b2b
+p_ext_3000_shared_watershed	10	p:curr_idm_3_instead_of:8,9	instead of	〜の代わりに	d6666a2b2b
 p_ext_3000_shared_watershed	11	2	between	〜の間に(2つ)	18bccc34b7
 p_ext_3000_shared_watershed	11	3	those	あれら(の)	18bccc34b7
 p_ext_3000_shared_watershed	11	4	two	2つの	18bccc34b7
@@ -4030,28 +4012,25 @@ p_ext_3000_shared_watershed	11	7	far	はるかな	18bccc34b7
 p_ext_3000_shared_watershed	11	p:curr_idm_4_more_than:8,9	more than	〜より多い	18bccc34b7
 p_ext_3000_shared_watershed	11	14	most	ほとんどの	18bccc34b7
 p_ext_3000_shared_watershed	11	p:jr_idm_choose_to_do:16,17	choose to do	〜することに決める	18bccc34b7
-p_ext_3000_shared_watershed	12	6	all	すべて	67aef1ec65
-p_ext_3000_shared_watershed	12	8	into	〜の中へ	67aef1ec65
-p_ext_3000_shared_watershed	12	17	also	〜もまた	67aef1ec65
-p_ext_3000_shared_watershed	13	5	is	〜です	38709fd719
-p_ext_3000_shared_watershed	13	7	partly	一部は	38709fd719
-p_ext_3000_shared_watershed	13	11	what	何	38709fd719
-p_ext_3000_shared_watershed	13	17	along	道すがら	38709fd719
-p_ext_3000_shared_watershed	14	2	near	〜の近くにある	5fe33ad1c0
-p_ext_3000_shared_watershed	14	9	as	〜として	5fe33ad1c0
-p_ext_3000_shared_watershed	14	13	in	〜の中で	5fe33ad1c0
-p_ext_3000_shared_watershed	14	15	much	多くの	5fe33ad1c0
-p_ext_3000_shared_watershed	14	20	can	〜できる	5fe33ad1c0
-p_ext_3000_shared_watershed	14	21	settle	沈殿する	5fe33ad1c0
-p_ext_3000_shared_watershed	15	0	Its	それの	5de2b7e8f0
-p_ext_3000_shared_watershed	15	5	much	ずっと	5de2b7e8f0
-p_ext_3000_shared_watershed	15	6	clearer	より澄んだ	5de2b7e8f0
-p_ext_3000_shared_watershed	15	7	than	〜よりも	5de2b7e8f0
-p_ext_3000_shared_watershed	15	8	it	それ	5de2b7e8f0
-p_ext_3000_shared_watershed	15	9	entered	入った	5de2b7e8f0
-p_ext_3000_shared_watershed	15	10	and	そして	5de2b7e8f0
-p_ext_3000_shared_watershed	15	11	its	それの	5de2b7e8f0
-p_ext_3000_shared_watershed	15	19	can	〜できる	5de2b7e8f0
+p_ext_3000_shared_watershed	12	6	all	すべて	e79f43b24e
+p_ext_3000_shared_watershed	12	8	into	〜の中へ	e79f43b24e
+p_ext_3000_shared_watershed	12	17	also	〜もまた	e79f43b24e
+p_ext_3000_shared_watershed	13	5	is	〜です	806a961b83
+p_ext_3000_shared_watershed	13	7	partly	一部は	806a961b83
+p_ext_3000_shared_watershed	13	11	what	何	806a961b83
+p_ext_3000_shared_watershed	13	17	along	道すがら	806a961b83
+p_ext_3000_shared_watershed	14	2	near	〜の近くにある	81d2bfcd88
+p_ext_3000_shared_watershed	14	9	as	〜として	81d2bfcd88
+p_ext_3000_shared_watershed	14	13	in	〜の中で	81d2bfcd88
+p_ext_3000_shared_watershed	14	15	much	多くの	81d2bfcd88
+p_ext_3000_shared_watershed	14	21	settle	沈殿する	81d2bfcd88
+p_ext_3000_shared_watershed	15	0	Its	それの	7d6a8ef13e
+p_ext_3000_shared_watershed	15	6	clearer	より澄んだ	7d6a8ef13e
+p_ext_3000_shared_watershed	15	7	than	〜よりも	7d6a8ef13e
+p_ext_3000_shared_watershed	15	8	it	それ	7d6a8ef13e
+p_ext_3000_shared_watershed	15	10	and	そして	7d6a8ef13e
+p_ext_3000_shared_watershed	15	11	its	それの	7d6a8ef13e
+p_ext_3000_shared_watershed	15	19	can	〜できる	7d6a8ef13e
 p_ext_3000_shared_watershed	16	7	quite	ごく	002f041fed
 p_ext_3000_shared_watershed	16	9	but	しかし	002f041fed
 p_ext_3000_shared_watershed	16	14	them	それらが	002f041fed
@@ -4060,45 +4039,42 @@ p_ext_3000_shared_watershed	17	8	requires	必要とする	e2da5113ef
 p_ext_3000_shared_watershed	17	13	than	〜よりも	e2da5113ef
 p_ext_3000_shared_watershed	17	14	any	どんな〜も	e2da5113ef
 p_ext_3000_shared_watershed	17	15	single	一つの	e2da5113ef
-p_ext_3000_shared_watershed	18	4	such	そのような	80e97cc9dd
-p_ext_3000_shared_watershed	18	11	approaching	近づいている	80e97cc9dd
-p_ext_3000_shared_watershed	18	12	while	〜するうちに	80e97cc9dd
-p_ext_3000_shared_watershed	18	13	it	それが	80e97cc9dd
-p_ext_3000_shared_watershed	18	14	is	〜です	80e97cc9dd
+p_ext_3000_shared_watershed	18	4	such	そのような	d04ac5c096
+p_ext_3000_shared_watershed	18	11	approaching	近づいている	d04ac5c096
+p_ext_3000_shared_watershed	18	12	while	〜するうちに	d04ac5c096
+p_ext_3000_shared_watershed	18	13	it	それが	d04ac5c096
+p_ext_3000_shared_watershed	18	14	is	〜です	d04ac5c096
 p_ext_3000_shared_watershed	19	3	measuring	測ること	fc9f168d5d
 p_ext_3000_shared_watershed	19	4	only	〜してやっと	fc9f168d5d
 p_ext_3000_shared_watershed	19	5	after	〜の後で	fc9f168d5d
 p_ext_3000_shared_watershed	19	8	must	〜しなければならない	fc9f168d5d
 p_ext_3000_shared_watershed	19	p:curr1900_idm_pre2_a_as_well_as_b:13,14,15	A as well as B	BだけでなくAも	fc9f168d5d
-p_ext_3000_shared_watershed	20	5	any	どんな〜も	b8b4e9dea6
-p_ext_3000_shared_watershed	20	20	year	年	b8b4e9dea6
-p_ext_3000_shared_watershed	20	21	after	〜のあとに	b8b4e9dea6
-p_ext_3000_shared_watershed	20	22	year	年	b8b4e9dea6
-p_ext_3000_shared_watershed	21	3	not	〜ない	2061fcff68
-p_ext_3000_shared_watershed	21	10	because	〜なので	2061fcff68
-p_ext_3000_shared_watershed	21	11	it	それは	2061fcff68
-p_ext_3000_shared_watershed	21	13	also	〜もまた	2061fcff68
-p_ext_3000_shared_watershed	21	16	along	〜に沿って	2061fcff68
-p_ext_3000_shared_watershed	22	3	and	〜と	a6a205357e
-p_ext_3000_shared_watershed	22	5	all	すべて	a6a205357e
-p_ext_3000_shared_watershed	22	11	for	〜のために	a6a205357e
-p_ext_3000_shared_watershed	22	p:curr1900_idm_2_have_a_to_do_with_b:14,16,17,18	have A to do with B	AはBと関係がある	a6a205357e
-p_ext_3000_shared_watershed	22	15	nothing	何も〜ない	a6a205357e
-p_ext_3000_shared_watershed	22	p:curr_idm_4_each_other:19,20	each other	お互いに	a6a205357e
+p_ext_3000_shared_watershed	20	5	any	どんな〜も	9ef70fb0b0
+p_ext_3000_shared_watershed	20	21	after	〜のあとに	9ef70fb0b0
+p_ext_3000_shared_watershed	21	3	not	〜ない	6374b61983
+p_ext_3000_shared_watershed	21	10	because	〜なので	6374b61983
+p_ext_3000_shared_watershed	21	11	it	それは	6374b61983
+p_ext_3000_shared_watershed	21	13	also	〜もまた	6374b61983
+p_ext_3000_shared_watershed	21	16	along	〜に沿って	6374b61983
+p_ext_3000_shared_watershed	22	3	and	〜と	73a9a67fa0
+p_ext_3000_shared_watershed	22	5	all	すべて	73a9a67fa0
+p_ext_3000_shared_watershed	22	11	for	〜のために	73a9a67fa0
+p_ext_3000_shared_watershed	22	p:curr1900_idm_2_have_a_to_do_with_b:14,16,17,18	have A to do with B	AはBと関係がある	73a9a67fa0
+p_ext_3000_shared_watershed	22	15	nothing	何も〜ない	73a9a67fa0
+p_ext_3000_shared_watershed	22	p:curr_idm_4_each_other:19,20	each other	お互いに	73a9a67fa0
 p_ext_3000_shared_watershed	23	8	can	〜することがある	222ea7110a
 p_ext_3000_shared_watershed	23	9	be	〜している	222ea7110a
 p_ext_3000_shared_watershed	23	17	one	1つの	222ea7110a
 p_ext_3000_shared_watershed	23	21	it	それ	222ea7110a
-p_ext_3000_shared_watershed	24	2	perhaps	もしかすると	446d0cb98b
-p_ext_3000_shared_watershed	24	12	genuinely	本当に	446d0cb98b
-p_ext_3000_shared_watershed	25	1	aquatic	水生の	3d1d926a7d
-p_ext_3000_shared_watershed	25	p:curr1900_idm_pre1_be_susceptible_to:5,6	be susceptible to	〜に弱い	3d1d926a7d
-p_ext_3000_shared_watershed	25	7	thermal	熱の	3d1d926a7d
-p_ext_3000_shared_watershed	25	9	because	〜なので	3d1d926a7d
-p_ext_3000_shared_watershed	25	10	they	それらは	3d1d926a7d
-p_ext_3000_shared_watershed	25	12	regulate	調節する	3d1d926a7d
-p_ext_3000_shared_watershed	25	13	their	彼らの	3d1d926a7d
-p_ext_3000_shared_watershed	25	p:body heat:15,16	body heat	体の熱	3d1d926a7d
+p_ext_3000_shared_watershed	24	2	perhaps	もしかすると	a20bcf90db
+p_ext_3000_shared_watershed	25	1	aquatic	水生の	5b5aa86f20
+p_ext_3000_shared_watershed	25	p:curr1900_idm_pre1_be_susceptible_to:5,6	be susceptible to	〜に弱い	5b5aa86f20
+p_ext_3000_shared_watershed	25	7	thermal	熱の	5b5aa86f20
+p_ext_3000_shared_watershed	25	9	because	〜なので	5b5aa86f20
+p_ext_3000_shared_watershed	25	10	they	それらは	5b5aa86f20
+p_ext_3000_shared_watershed	25	12	regulate	調節する	5b5aa86f20
+p_ext_3000_shared_watershed	25	13	their	彼らの	5b5aa86f20
+p_ext_3000_shared_watershed	25	p:body heat:15,16	body heat	体の熱	5b5aa86f20
 p_ext_3000_shared_watershed	26	3	only	たった	9ddf20afaf
 p_ext_3000_shared_watershed	26	4	two	2	9ddf20afaf
 p_ext_3000_shared_watershed	26	6	may	〜かもしれない	9ddf20afaf
@@ -4107,57 +4083,51 @@ p_ext_3000_shared_watershed	26	12	for	〜にとって	9ddf20afaf
 p_ext_3000_shared_watershed	26	15	while	一方で	9ddf20afaf
 p_ext_3000_shared_watershed	26	17	becomes	〜になる	9ddf20afaf
 p_ext_3000_shared_watershed	26	18	more	もっと	9ddf20afaf
-p_ext_3000_shared_watershed	27	p:jr_idm_not_a_but_b:3,7	not A but B	AではなくB	6931a9dbdd
-p_ext_3000_shared_watershed	27	4	simply	ただ	6931a9dbdd
-p_ext_3000_shared_watershed	27	14	very	とても	6931a9dbdd
-p_ext_3000_shared_watershed	28	2	along	〜沿いの	c748863f0d
-p_ext_3000_shared_watershed	28	6	does	する	c748863f0d
-p_ext_3000_shared_watershed	28	7	far	はるかな	c748863f0d
-p_ext_3000_shared_watershed	28	9	useful	役に立つ	c748863f0d
-p_ext_3000_shared_watershed	28	11	than	〜よりも	c748863f0d
-p_ext_3000_shared_watershed	28	12	its	それの	c748863f0d
-p_ext_3000_shared_watershed	28	13	modest	ひかえめな	c748863f0d
-p_ext_3000_shared_watershed	28	15	suggests	思わせる	c748863f0d
+p_ext_3000_shared_watershed	27	p:jr_idm_not_a_but_b:3,7	not A but B	AではなくB	94848057d1
+p_ext_3000_shared_watershed	27	4	simply	ただ	94848057d1
+p_ext_3000_shared_watershed	28	2	along	〜沿いの	bfb9fef8c2
+p_ext_3000_shared_watershed	28	6	does	する	bfb9fef8c2
+p_ext_3000_shared_watershed	28	7	far	はるかな	bfb9fef8c2
+p_ext_3000_shared_watershed	28	11	than	〜よりも	bfb9fef8c2
+p_ext_3000_shared_watershed	28	12	its	それの	bfb9fef8c2
+p_ext_3000_shared_watershed	28	15	suggests	思わせる	bfb9fef8c2
 p_ext_3000_shared_watershed	29	1	hold	つなぎとめる	051fc764c6
 p_ext_3000_shared_watershed	29	p:curr1900_idm_2_in_place:4,5	in place	所定の位置に	051fc764c6
 p_ext_3000_shared_watershed	29	10	and	そして	051fc764c6
 p_ext_3000_shared_watershed	29	11	fallen	落ちた	051fc764c6
-p_ext_3000_shared_watershed	30	2	narrow	狭い	3e7a02f6e9
-p_ext_3000_shared_watershed	30	4	is	〜です	3e7a02f6e9
-p_ext_3000_shared_watershed	30	6	and	〜て	3e7a02f6e9
-p_ext_3000_shared_watershed	30	8	while	一方で	3e7a02f6e9
-p_ext_3000_shared_watershed	30	9	restoring	取り戻すこと	3e7a02f6e9
-p_ext_3000_shared_watershed	30	13	may	〜かもしれない	3e7a02f6e9
-p_ext_3000_shared_watershed	30	15	several	いくつかの	3e7a02f6e9
-p_ext_3000_shared_watershed	31	p:curr_idm_4_between_a_and_b:2,4	between A and B	AとBの間に	17abfde677
-p_ext_3000_shared_watershed	31	7	probably	おそらく	17abfde677
-p_ext_3000_shared_watershed	31	14	all	すべての	17abfde677
+p_ext_3000_shared_watershed	30	2	narrow	狭い	c098e71714
+p_ext_3000_shared_watershed	30	4	is	〜です	c098e71714
+p_ext_3000_shared_watershed	30	6	and	〜て	c098e71714
+p_ext_3000_shared_watershed	30	8	while	一方で	c098e71714
+p_ext_3000_shared_watershed	30	9	restoring	取り戻すこと	c098e71714
+p_ext_3000_shared_watershed	30	13	may	〜かもしれない	c098e71714
+p_ext_3000_shared_watershed	30	15	several	いくつかの	c098e71714
+p_ext_3000_shared_watershed	31	p:curr_idm_4_between_a_and_b:2,4	between A and B	AとBの間に	eac4b534b7
+p_ext_3000_shared_watershed	31	14	all	すべての	eac4b534b7
 p_ext_3000_shared_watershed	32	7	as	〜として	7f93c5c747
 p_ext_3000_shared_watershed	32	9	only	〜してやっと	7f93c5c747
 p_ext_3000_shared_watershed	32	10	after	〜の後で	7f93c5c747
 p_ext_3000_shared_watershed	32	11	they	それらが	7f93c5c747
-p_ext_3000_shared_watershed	33	0	Before	〜の前に	d8fd987a23
-p_ext_3000_shared_watershed	33	3	they	それらは	d8fd987a23
-p_ext_3000_shared_watershed	33	4	simply	ただの	d8fd987a23
-p_ext_3000_shared_watershed	33	p:exam_idm_look_like:5,6	look like	〜のように見える	d8fd987a23
-p_ext_3000_shared_watershed	33	15	nobody	誰も〜ない	d8fd987a23
-p_ext_3000_shared_watershed	33	16	has	ある	d8fd987a23
+p_ext_3000_shared_watershed	33	0	Before	〜の前に	234b2437c9
+p_ext_3000_shared_watershed	33	3	they	それらは	234b2437c9
+p_ext_3000_shared_watershed	33	4	simply	ただの	234b2437c9
+p_ext_3000_shared_watershed	33	p:exam_idm_look_like:5,6	look like	〜のように見える	234b2437c9
+p_ext_3000_shared_watershed	33	15	nobody	誰も〜ない	234b2437c9
+p_ext_3000_shared_watershed	33	16	has	ある	234b2437c9
 p_ext_3000_shared_watershed	34	4	can	〜することがある	a9ed3348ca
 p_ext_3000_shared_watershed	34	p:curr_idm_4_a_few:15,16	a few	少数の	a9ed3348ca
 p_ext_3000_shared_watershed	34	17	short	ほんの	a9ed3348ca
 p_ext_3000_shared_watershed	35	4	far	はるかな	ad1d6ea065
 p_ext_3000_shared_watershed	35	7	any	どんな〜も	ad1d6ea065
 p_ext_3000_shared_watershed	35	17	it	それを	ad1d6ea065
-p_ext_3000_shared_watershed	36	4	and	〜と	bf25d76b77
-p_ext_3000_shared_watershed	36	6	make	させる	bf25d76b77
-p_ext_3000_shared_watershed	36	10	genuinely	本当に	bf25d76b77
-p_ext_3000_shared_watershed	36	11	difficult	にくい	bf25d76b77
-p_ext_3000_shared_watershed	36	14	with	〜で	bf25d76b77
-p_ext_3000_shared_watershed	36	15	any	どんな〜も	bf25d76b77
-p_ext_3000_shared_watershed	37	3	will	〜だろう	6bc4aa2b52
-p_ext_3000_shared_watershed	37	6	an	1つの	6bc4aa2b52
-p_ext_3000_shared_watershed	37	14	is	〜です	6bc4aa2b52
-p_ext_3000_shared_watershed	37	p:syn_not_at_all:15,18,19	not ... at all	全く〜ない	6bc4aa2b52
+p_ext_3000_shared_watershed	36	6	make	させる	e6f3abb770
+p_ext_3000_shared_watershed	36	11	difficult	にくい	e6f3abb770
+p_ext_3000_shared_watershed	36	14	with	〜で	e6f3abb770
+p_ext_3000_shared_watershed	36	15	any	どんな〜も	e6f3abb770
+p_ext_3000_shared_watershed	37	3	will	〜だろう	aee9f7813e
+p_ext_3000_shared_watershed	37	6	an	1つの	aee9f7813e
+p_ext_3000_shared_watershed	37	14	is	〜です	aee9f7813e
+p_ext_3000_shared_watershed	37	p:syn_not_at_all:15,18,19	not ... at all	全く〜ない	aee9f7813e
 p_ext_3000_shared_watershed	38	1	records	記録する	a2e5629231
 p_ext_3000_shared_watershed	38	8	already	すでに	a2e5629231
 p_ext_3000_shared_watershed	38	10	and	そして	a2e5629231
@@ -4167,13 +4137,12 @@ p_ext_3000_shared_watershed	38	15	is	〜です	a2e5629231
 p_ext_3000_shared_watershed	39	3	every	すべての	0049a30d79
 p_ext_3000_shared_watershed	39	6	as	〜として	0049a30d79
 p_ext_3000_shared_watershed	39	8	will	〜だろう	0049a30d79
-p_ext_3000_shared_watershed	40	4	never	決して〜ない	b2b6558635
-p_ext_3000_shared_watershed	40	9	fully	完全に	b2b6558635
-p_ext_3000_shared_watershed	40	11	but	〜だが	b2b6558635
-p_ext_3000_shared_watershed	40	12	rather	むしろ	b2b6558635
-p_ext_3000_shared_watershed	40	16	it	それ	b2b6558635
-p_ext_3000_shared_watershed	40	p:syn_enough_to:19,20	... enough to do	〜するほど十分…	b2b6558635
-p_ext_3000_shared_watershed	40	p:curr_idm_2_act_on:21,22	act on	〜に基づいて行動する	b2b6558635
+p_ext_3000_shared_watershed	40	4	never	決して〜ない	ce810f26af
+p_ext_3000_shared_watershed	40	11	but	〜だが	ce810f26af
+p_ext_3000_shared_watershed	40	12	rather	むしろ	ce810f26af
+p_ext_3000_shared_watershed	40	16	it	それ	ce810f26af
+p_ext_3000_shared_watershed	40	p:syn_enough_to:19,20	... enough to do	〜するほど十分…	ce810f26af
+p_ext_3000_shared_watershed	40	p:curr_idm_2_act_on:21,22	act on	〜に基づいて行動する	ce810f26af
 p_ext_3000_shared_watershed	41	2	more	もっと	8418f445a6
 p_ext_3000_shared_watershed	41	6	most	ほとんどの	8418f445a6
 p_ext_3000_shared_watershed	42	0	That	その	a881d53480
@@ -4181,24 +4150,22 @@ p_ext_3000_shared_watershed	42	4	how	どのように	a881d53480
 p_ext_3000_shared_watershed	42	5	any	どんな〜も	a881d53480
 p_ext_3000_shared_watershed	42	11	in	〜での	a881d53480
 p_ext_3000_shared_watershed	42	p:curr1900_idm_3_have_to:14,15	have to	〜しなければならない	a881d53480
-p_ext_3000_shared_watershed	43	5	that	その	3bdb354043
-p_ext_3000_shared_watershed	43	8	will	〜だろう	3bdb354043
-p_ext_3000_shared_watershed	43	10	more	もっと	3bdb354043
-p_ext_3000_shared_watershed	43	13	any	どんな〜も	3bdb354043
-p_ext_3000_shared_watershed	44	2	the	その	5a3b107b12
-p_ext_3000_shared_watershed	44	p:jr_idm_part_of:3,4	part of	〜の一部	5a3b107b12
-p_ext_3000_shared_watershed	44	10	easiest	最も〜やすい	5a3b107b12
-p_ext_3000_shared_watershed	44	13	and	〜て	5a3b107b12
-p_ext_3000_shared_watershed	44	14	hardest	最も〜にくい	5a3b107b12
-p_ext_3000_shared_watershed	45	p:jr_idm_it_takes_blank_to_do:0,1,4	It takes ~ to do	〜するのに(時間)がかかる	1abda121d0
-p_ext_3000_shared_watershed	45	2	several	いくつかの	1abda121d0
-p_ext_3000_shared_watershed	45	6	up	（積み）上げる	1abda121d0
-p_ext_3000_shared_watershed	45	p:curr_idm_4_a_few:7,8	a few	少数の	1abda121d0
-p_ext_3000_shared_watershed	45	11	good	良い	1abda121d0
-p_ext_3000_shared_watershed	45	12	soil	土	1abda121d0
-p_ext_3000_shared_watershed	45	13	and	そして	1abda121d0
-p_ext_3000_shared_watershed	45	20	them	それらを	1abda121d0
-p_ext_3000_shared_watershed	45	21	again	もう一度	1abda121d0
+p_ext_3000_shared_watershed	43	8	will	〜だろう	4e2316318a
+p_ext_3000_shared_watershed	43	10	more	もっと	4e2316318a
+p_ext_3000_shared_watershed	43	13	any	どんな〜も	4e2316318a
+p_ext_3000_shared_watershed	44	2	the	その	d105c1ff1b
+p_ext_3000_shared_watershed	44	p:jr_idm_part_of:3,4	part of	〜の一部	d105c1ff1b
+p_ext_3000_shared_watershed	44	10	easiest	最も〜やすい	d105c1ff1b
+p_ext_3000_shared_watershed	44	13	and	〜て	d105c1ff1b
+p_ext_3000_shared_watershed	44	14	hardest	最も〜にくい	d105c1ff1b
+p_ext_3000_shared_watershed	45	p:jr_idm_it_takes_blank_to_do:0,1,4	It takes ~ to do	〜するのに(時間)がかかる	9034f9730b
+p_ext_3000_shared_watershed	45	2	several	いくつかの	9034f9730b
+p_ext_3000_shared_watershed	45	6	up	（積み）上げる	9034f9730b
+p_ext_3000_shared_watershed	45	p:curr_idm_4_a_few:7,8	a few	少数の	9034f9730b
+p_ext_3000_shared_watershed	45	11	good	良い	9034f9730b
+p_ext_3000_shared_watershed	45	13	and	そして	9034f9730b
+p_ext_3000_shared_watershed	45	20	them	それらを	9034f9730b
+p_ext_3000_shared_watershed	45	21	again	もう一度	9034f9730b
 p_ext_3000_shared_watershed	46	2	between	〜の間に(2つ)	e29187ab36
 p_ext_3000_shared_watershed	46	3	two	2	e29187ab36
 p_ext_3000_shared_watershed	46	8	at	〜に	e29187ab36
@@ -4208,23 +4175,23 @@ p_ext_3000_shared_watershed	47	11	far	はるかな	dd06c9de70
 p_ext_3000_shared_watershed	47	12	less	より少なく	dd06c9de70
 p_ext_3000_shared_watershed	47	16	they	彼らは	dd06c9de70
 p_ext_3000_shared_watershed	47	p:idm_depend_on:17,18	depend on	〜を頼りにする	dd06c9de70
-p_ext_3000_shared_watershed	48	7	up	（吸い）上げる	224c469fa9
-p_ext_3000_shared_watershed	48	16	it	それが	224c469fa9
-p_ext_3000_shared_watershed	49	1	travels	移動する	7b1f9f99cb
-p_ext_3000_shared_watershed	49	7	into	〜の中へ	7b1f9f99cb
-p_ext_3000_shared_watershed	49	10	then	それから	7b1f9f99cb
-p_ext_3000_shared_watershed	49	11	into	〜の中へ	7b1f9f99cb
-p_ext_3000_shared_watershed	49	16	into	〜の中へ	7b1f9f99cb
-p_ext_3000_shared_watershed	49	19	other	ほかの	7b1f9f99cb
-p_ext_3000_shared_watershed	49	20	people	人々	7b1f9f99cb
+p_ext_3000_shared_watershed	48	7	up	（吸い）上げる	57157c500c
+p_ext_3000_shared_watershed	48	16	it	それが	57157c500c
+p_ext_3000_shared_watershed	49	1	travels	移動する	0a6bc6a8cf
+p_ext_3000_shared_watershed	49	7	into	〜の中へ	0a6bc6a8cf
+p_ext_3000_shared_watershed	49	10	then	それから	0a6bc6a8cf
+p_ext_3000_shared_watershed	49	11	into	〜の中へ	0a6bc6a8cf
+p_ext_3000_shared_watershed	49	16	into	〜の中へ	0a6bc6a8cf
+p_ext_3000_shared_watershed	49	19	other	ほかの	0a6bc6a8cf
+p_ext_3000_shared_watershed	49	20	people	人々	0a6bc6a8cf
 p_ext_3000_shared_watershed	50	9	can	〜することがある	c7a5a38e83
 p_ext_3000_shared_watershed	51	6	it	それは	5079b1c15a
 p_ext_3000_shared_watershed	51	10	on	〜に	5079b1c15a
-p_ext_3000_shared_watershed	52	3	surely	確かに	3fed1dd530
-p_ext_3000_shared_watershed	52	p:curr1900_idm_pre2_and_yet:6,7	and yet	それなのに	3fed1dd530
-p_ext_3000_shared_watershed	52	8	it	それで	3fed1dd530
-p_ext_3000_shared_watershed	52	9	also	〜もまた	3fed1dd530
-p_ext_3000_shared_watershed	52	17	it	それが	3fed1dd530
+p_ext_3000_shared_watershed	52	3	surely	確かに	8eca1682fe
+p_ext_3000_shared_watershed	52	p:curr1900_idm_pre2_and_yet:6,7	and yet	それなのに	8eca1682fe
+p_ext_3000_shared_watershed	52	8	it	それは	8eca1682fe
+p_ext_3000_shared_watershed	52	9	also	〜もまた	8eca1682fe
+p_ext_3000_shared_watershed	52	17	it	それが	8eca1682fe
 p_ext_3000_shared_watershed	53	0	Every	すべての	fcbd8c64c5
 p_ext_3000_shared_watershed	53	8	any	どんな〜も	fcbd8c64c5
 p_ext_3000_shared_watershed	53	11	it	それを	fcbd8c64c5
@@ -4262,21 +4229,21 @@ p_ext_3000_shared_watershed	58	7	but	しかし	be4a87bfa9
 p_ext_3000_shared_watershed	58	8	it	それは	be4a87bfa9
 p_ext_3000_shared_watershed	58	15	stays	〜であり続ける	be4a87bfa9
 p_ext_3000_shared_watershed	58	16	open	開かれた	be4a87bfa9
-p_ext_3000_shared_watershed	59	4	can	〜することがある	7bd42d4461
-p_ext_3000_shared_watershed	59	p:curr1900_idm_pre2_turn_a_into_b:5,9	turn A into B	AをBに変える	7bd42d4461
-p_ext_3000_shared_watershed	59	13	several	いくつかの	7bd42d4461
-p_ext_3000_shared_watershed	60	5	means	意味する	20910ca83c
-p_ext_3000_shared_watershed	60	13	all	全部	20910ca83c
+p_ext_3000_shared_watershed	59	4	can	〜することがある	5797093feb
+p_ext_3000_shared_watershed	59	p:curr1900_idm_pre2_turn_a_into_b:5,9	turn A into B	AをBに変える	5797093feb
+p_ext_3000_shared_watershed	59	13	several	いくつかの	5797093feb
+p_ext_3000_shared_watershed	60	5	means	意味する	96fe8611cf
+p_ext_3000_shared_watershed	60	13	all	全部	96fe8611cf
 p_ext_3000_shared_watershed	61	p:curr_idm_4_between_a_and_b:3,6	between A and B	AとBの間に	5c0c01af89
 p_ext_3000_shared_watershed	61	14	by	〜によって	5c0c01af89
 p_ext_3000_shared_watershed	62	8	can	〜することがある	57aaef947e
 p_ext_3000_shared_watershed	63	p:curr_idm_pre2_separate_a_from_b:0,3	separate A from B	AをBから切り離す	bb3c52716b
-p_ext_3000_shared_watershed	64	0	Every	すべての	025ed73117
-p_ext_3000_shared_watershed	64	13	it	それに	025ed73117
-p_ext_3000_shared_watershed	64	14	in	〜でも	025ed73117
-p_ext_3000_shared_watershed	64	15	any	どんな〜も	025ed73117
-p_ext_3000_shared_watershed	64	16	way	方法	025ed73117
-p_ext_3000_shared_watershed	65	p:curr_idm_5_how_many:4,5	how many	いくつ	394ca7e60f
+p_ext_3000_shared_watershed	64	0	Every	すべての	6004a33483
+p_ext_3000_shared_watershed	64	13	it	それに	6004a33483
+p_ext_3000_shared_watershed	64	14	in	〜でも	6004a33483
+p_ext_3000_shared_watershed	64	15	any	どんな〜も	6004a33483
+p_ext_3000_shared_watershed	64	16	way	方法	6004a33483
+p_ext_3000_shared_watershed	65	p:curr_idm_5_how_many:4,5	how many	いくつ	e2018c5d1d
 p_ext_3000_shared_watershed	66	2	with	〜のある	a9674d1656
 p_ext_3000_shared_watershed	66	3	no	1つも〜ない	a9674d1656
 p_ext_3000_shared_watershed	66	4	such	そのような	a9674d1656
@@ -4290,30 +4257,29 @@ p_ext_3000_shared_watershed	67	5	must	〜しなければならない	40554f7f23
 p_ext_3000_shared_watershed	67	6	also	〜もまた	40554f7f23
 p_ext_3000_shared_watershed	67	p:jr_idm_each_of:10,11	each of	〜のそれぞれ	40554f7f23
 p_ext_3000_shared_watershed	67	12	them	それらの	40554f7f23
-p_ext_3000_shared_watershed	68	4	its	それの	86540b6200
-p_ext_3000_shared_watershed	68	5	own	自らの	86540b6200
-p_ext_3000_shared_watershed	68	6	people	人々	86540b6200
-p_ext_3000_shared_watershed	68	8	will	〜だろう	86540b6200
-p_ext_3000_shared_watershed	68	9	always	いつも	86540b6200
-p_ext_3000_shared_watershed	68	11	less	より少なく	86540b6200
-p_ext_3000_shared_watershed	68	13	than	〜よりも	86540b6200
-p_ext_3000_shared_watershed	68	18	rarely	めったに〜ない	86540b6200
-p_ext_3000_shared_watershed	69	p:jr_idm_connect_to:1,5	connect to	〜を結び付ける	b0b807a6a9
-p_ext_3000_shared_watershed	69	10	along	〜に沿って	b0b807a6a9
-p_ext_3000_shared_watershed	70	p:curr1900_idm_pre2_so_that_blank_can_do:5,6,11	so that ~ can do	〜が…できるように	2d8e4d0ed2
-p_ext_3000_shared_watershed	70	12	become	〜になる	2d8e4d0ed2
-p_ext_3000_shared_watershed	71	9	any	どんな〜も	5f51e38953
-p_ext_3000_shared_watershed	72	2	of	〜の	a1d3573320
-p_ext_3000_shared_watershed	72	3	them	それらの	a1d3573320
-p_ext_3000_shared_watershed	72	10	on	〜の上に	a1d3573320
-p_ext_3000_shared_watershed	72	11	paper	紙	a1d3573320
-p_ext_3000_shared_watershed	72	14	very	とても	a1d3573320
-p_ext_3000_shared_watershed	72	15	little	ほとんど〜ない	a1d3573320
-p_ext_3000_shared_watershed	73	2	does	もたらす	33b8341354
-p_ext_3000_shared_watershed	73	p:curr_idm_4_a_kind_of:3,4,5	a kind of	一種の	33b8341354
-p_ext_3000_shared_watershed	73	8	no	1つも〜ない	33b8341354
-p_ext_3000_shared_watershed	73	10	can	〜できる	33b8341354
-p_ext_3000_shared_watershed	73	11	ever	これまでに	33b8341354
+p_ext_3000_shared_watershed	68	4	its	それの	3a1d563223
+p_ext_3000_shared_watershed	68	5	own	自らの	3a1d563223
+p_ext_3000_shared_watershed	68	6	people	人々	3a1d563223
+p_ext_3000_shared_watershed	68	8	will	〜だろう	3a1d563223
+p_ext_3000_shared_watershed	68	9	always	いつも	3a1d563223
+p_ext_3000_shared_watershed	68	11	less	より少なく	3a1d563223
+p_ext_3000_shared_watershed	68	13	than	〜よりも	3a1d563223
+p_ext_3000_shared_watershed	68	18	rarely	めったに〜ない	3a1d563223
+p_ext_3000_shared_watershed	69	p:jr_idm_connect_to:1,5	connect to	〜を結び付ける	60e6342796
+p_ext_3000_shared_watershed	69	10	along	〜に沿って	60e6342796
+p_ext_3000_shared_watershed	70	p:curr1900_idm_pre2_so_that_blank_can_do:5,6,11	so that ~ can do	〜が…できるように	a02bf9cb76
+p_ext_3000_shared_watershed	71	9	any	どんな〜も	f5dfa792d3
+p_ext_3000_shared_watershed	72	3	them	それらの	9eddfbe3d5
+p_ext_3000_shared_watershed	72	10	on	〜の上に	9eddfbe3d5
+p_ext_3000_shared_watershed	72	11	paper	紙	9eddfbe3d5
+p_ext_3000_shared_watershed	72	13	change	変わる	9eddfbe3d5
+p_ext_3000_shared_watershed	72	14	very	とても	9eddfbe3d5
+p_ext_3000_shared_watershed	72	15	little	ほとんど〜ない	9eddfbe3d5
+p_ext_3000_shared_watershed	73	2	does	もたらす	892fc838b2
+p_ext_3000_shared_watershed	73	p:curr_idm_4_a_kind_of:3,4,5	a kind of	一種の	892fc838b2
+p_ext_3000_shared_watershed	73	8	no	1つも〜ない	892fc838b2
+p_ext_3000_shared_watershed	73	10	can	〜できる	892fc838b2
+p_ext_3000_shared_watershed	73	11	ever	これまでに	892fc838b2
 p_ext_3000_shared_watershed	74	12	after	〜の後で	02d12d9856
 p_ext_3000_shared_watershed	74	15	itself	それ自体	02d12d9856
 p_ext_3000_shared_watershed	75	11	routine	生活	6acb815c5b
@@ -4321,69 +4287,63 @@ p_ext_3000_shared_watershed	75	12	can	〜できる	6acb815c5b
 p_ext_3000_shared_watershed	75	16	if	もし〜なら	6acb815c5b
 p_ext_3000_shared_watershed	75	p:jr_idm_choose_to_do:18,19	choose to do	〜することに決める	6acb815c5b
 p_ext_3000_shared_watershed	75	21	them	それらを	6acb815c5b
-p_ext_3000_shared_watershed	76	p:jr_idm_part_of:4,5	part of	〜の一部	6310d2505d
-p_ext_3000_shared_watershed	76	8	will	〜だろう	6310d2505d
-p_ext_3000_shared_watershed	76	11	what	何	6310d2505d
-p_ext_3000_shared_watershed	76	15	is	〜です	6310d2505d
-p_ext_3000_shared_watershed	76	p:jr_idm_be_going_to_do:16,17	be going to do	〜することになる	6310d2505d
-p_ext_3000_shared_watershed	77	1	quietly	静かに	9eb5f03684
-p_ext_3000_shared_watershed	77	p:curr_idm_5_how_much:3,4	how much	いくら	9eb5f03684
-p_ext_3000_shared_watershed	77	6	any	どんな〜も	9eb5f03684
-p_ext_3000_shared_watershed	77	8	this	この	9eb5f03684
-p_ext_3000_shared_watershed	77	12	is	〜です	9eb5f03684
-p_ext_3000_shared_watershed	77	p:idm_be_able_to:14,15	be able to	〜できる	9eb5f03684
-p_ext_3000_shared_watershed	78	2	two	2	7bca3f2ce8
-p_ext_3000_shared_watershed	78	4	away	離れて	7bca3f2ce8
-p_ext_3000_shared_watershed	78	7	only	〜だけ	7bca3f2ce8
-p_ext_3000_shared_watershed	78	8	for	〜のために	7bca3f2ce8
-p_ext_3000_shared_watershed	78	10	and	そして	7bca3f2ce8
-p_ext_3000_shared_watershed	78	12	never	決して〜ない	7bca3f2ce8
-p_ext_3000_shared_watershed	78	19	them	それらの	7bca3f2ce8
+p_ext_3000_shared_watershed	76	p:jr_idm_part_of:4,5	part of	〜の一部	ac60a9d14b
+p_ext_3000_shared_watershed	76	8	will	〜だろう	ac60a9d14b
+p_ext_3000_shared_watershed	76	11	what	何	ac60a9d14b
+p_ext_3000_shared_watershed	76	15	is	〜です	ac60a9d14b
+p_ext_3000_shared_watershed	76	p:jr_idm_be_going_to_do:16,17	be going to do	〜することになる	ac60a9d14b
+p_ext_3000_shared_watershed	77	p:curr_idm_5_how_much:3,4	how much	いくら	c8cc82bc18
+p_ext_3000_shared_watershed	77	6	any	どんな〜も	c8cc82bc18
+p_ext_3000_shared_watershed	77	8	this	この	c8cc82bc18
+p_ext_3000_shared_watershed	77	12	is	〜です	c8cc82bc18
+p_ext_3000_shared_watershed	77	p:idm_be_able_to:14,15	be able to	〜できる	c8cc82bc18
+p_ext_3000_shared_watershed	78	2	two	2	9daa6f7005
+p_ext_3000_shared_watershed	78	4	away	離れて	9daa6f7005
+p_ext_3000_shared_watershed	78	8	for	〜のために	9daa6f7005
+p_ext_3000_shared_watershed	78	10	and	そして	9daa6f7005
+p_ext_3000_shared_watershed	78	12	never	決して〜ない	9daa6f7005
+p_ext_3000_shared_watershed	78	19	them	それらの	9daa6f7005
 p_ext_3000_shared_watershed	79	6	although	〜だけれども	2a3c684a88
 p_ext_3000_shared_watershed	79	7	it	それは	2a3c684a88
 p_ext_3000_shared_watershed	79	8	can	〜できる	2a3c684a88
 p_ext_3000_shared_watershed	79	p:curr_idm_3_neither_a_nor_b:9,13	neither A nor B	AもBも〜ない	2a3c684a88
-p_ext_3000_shared_watershed	80	p:curr1900_idm_3_have_to:3,4	have to	〜しなければならない	cb3694d2c4
-p_ext_3000_shared_watershed	80	7	by	〜によって	cb3694d2c4
-p_ext_3000_shared_watershed	80	8	better	よりよい	cb3694d2c4
-p_ext_3000_shared_watershed	80	10	by	〜によって	cb3694d2c4
-p_ext_3000_shared_watershed	80	11	more	もっと	cb3694d2c4
-p_ext_3000_shared_watershed	80	14	by	〜によって	cb3694d2c4
-p_ext_3000_shared_watershed	80	18	itself	それ自体	cb3694d2c4
-p_ext_3000_shared_watershed	81	p:curr_idm_4_most_of:0,1	most of	〜の大部分	1ea982ed20
-p_ext_3000_shared_watershed	81	7	to	〜に	1ea982ed20
-p_ext_3000_shared_watershed	81	12	underground	埋められた	1ea982ed20
-p_ext_3000_shared_watershed	81	15	easy	〜しやすい	1ea982ed20
+p_ext_3000_shared_watershed	80	p:curr1900_idm_3_have_to:3,4	have to	〜しなければならない	ddedbbb00a
+p_ext_3000_shared_watershed	80	7	by	〜によって	ddedbbb00a
+p_ext_3000_shared_watershed	80	10	by	〜によって	ddedbbb00a
+p_ext_3000_shared_watershed	80	11	more	もっと	ddedbbb00a
+p_ext_3000_shared_watershed	80	14	by	〜によって	ddedbbb00a
+p_ext_3000_shared_watershed	80	18	itself	それ自体	ddedbbb00a
+p_ext_3000_shared_watershed	81	p:curr_idm_4_most_of:0,1	most of	〜の大部分	1410382dda
+p_ext_3000_shared_watershed	81	12	underground	埋められた	1410382dda
+p_ext_3000_shared_watershed	81	15	easy	〜しやすい	1410382dda
 p_ext_3000_shared_watershed	82	6	may	〜かもしれない	067ddac87a
 p_ext_3000_shared_watershed	82	7	still	まだ	067ddac87a
 p_ext_3000_shared_watershed	82	14	it	それ	067ddac87a
 p_ext_3000_shared_watershed	82	15	is	〜です	067ddac87a
 p_ext_3000_shared_watershed	82	p:jr_idm_close_to:16,17	close to	〜の近くに	067ddac87a
-p_ext_3000_shared_watershed	83	0	Nobody	誰も〜ない	62053c3109
-p_ext_3000_shared_watershed	83	1	can	〜できる	62053c3109
-p_ext_3000_shared_watershed	83	p:curr_idm_pre2_separate_a_from_b:2,5	separate A from B	AをBから分ける	62053c3109
-p_ext_3000_shared_watershed	83	8	alone	〜だけ	62053c3109
-p_ext_3000_shared_watershed	83	9	without	〜なしで	62053c3109
+p_ext_3000_shared_watershed	83	0	Nobody	誰も〜ない	a92d4d5749
+p_ext_3000_shared_watershed	83	1	can	〜できる	a92d4d5749
+p_ext_3000_shared_watershed	83	p:curr_idm_pre2_separate_a_from_b:2,5	separate A from B	AをBから分ける	a92d4d5749
+p_ext_3000_shared_watershed	83	9	without	〜なしで	a92d4d5749
 p_ext_3000_shared_watershed	84	3	for	〜をめぐって	9e4037ebba
 p_ext_3000_shared_watershed	84	13	see	目にする	9e4037ebba
 p_ext_3000_shared_watershed	84	16	admire	感心する	9e4037ebba
-p_ext_3000_shared_watershed	85	p:idm_full_of:2,3	be full of	〜でいっぱいだ	81e844c319
-p_ext_3000_shared_watershed	85	4	small	小さい	81e844c319
-p_ext_3000_shared_watershed	85	14	ever	これまでに	81e844c319
-p_ext_3000_shared_watershed	85	16	into	〜の中へ	81e844c319
-p_ext_3000_shared_watershed	85	17	its	それの	81e844c319
-p_ext_3000_shared_watershed	86	1	some	いくつかの	27fde15e41
-p_ext_3000_shared_watershed	86	5	reaches	到達する	27fde15e41
-p_ext_3000_shared_watershed	86	12	is	〜です	27fde15e41
-p_ext_3000_shared_watershed	86	p:curr_idm_4_more_than:13,14	more than	〜より多い	27fde15e41
-p_ext_3000_shared_watershed	86	15	any	どんな〜も	27fde15e41
-p_ext_3000_shared_watershed	86	18	could	〜できるだろう	27fde15e41
-p_ext_3000_shared_watershed	86	19	save	節約する	27fde15e41
-p_ext_3000_shared_watershed	87	0	Finding	見つけること	2149880683
-p_ext_3000_shared_watershed	87	1	those	あれら(の)	2149880683
-p_ext_3000_shared_watershed	87	6	patient	根気のいる	2149880683
-p_ext_3000_shared_watershed	87	10	no	1つも〜ない	2149880683
-p_ext_3000_shared_watershed	87	14	in	〜に	2149880683
+p_ext_3000_shared_watershed	85	p:idm_full_of:2,3	be full of	〜でいっぱいだ	5c625b095c
+p_ext_3000_shared_watershed	85	14	ever	これまでに	5c625b095c
+p_ext_3000_shared_watershed	85	16	into	〜の中へ	5c625b095c
+p_ext_3000_shared_watershed	85	17	its	それの	5c625b095c
+p_ext_3000_shared_watershed	86	1	some	いくつかの	3bc948b658
+p_ext_3000_shared_watershed	86	5	reaches	到達する	3bc948b658
+p_ext_3000_shared_watershed	86	12	is	〜です	3bc948b658
+p_ext_3000_shared_watershed	86	p:curr_idm_4_more_than:13,14	more than	〜より多い	3bc948b658
+p_ext_3000_shared_watershed	86	15	any	どんな〜も	3bc948b658
+p_ext_3000_shared_watershed	86	18	could	〜できるだろう	3bc948b658
+p_ext_3000_shared_watershed	86	19	save	節約する	3bc948b658
+p_ext_3000_shared_watershed	87	0	Finding	見つけること	75750ec98b
+p_ext_3000_shared_watershed	87	1	those	あれら(の)	75750ec98b
+p_ext_3000_shared_watershed	87	4	quiet	静かな	75750ec98b
+p_ext_3000_shared_watershed	87	6	patient	根気のいる	75750ec98b
+p_ext_3000_shared_watershed	87	10	no	1つも〜ない	75750ec98b
 p_ext_3000_shared_watershed	88	1	is	〜です	350959d779
 p_ext_3000_shared_watershed	88	2	also	〜もまた	350959d779
 p_ext_3000_shared_watershed	88	8	is	〜です	350959d779
@@ -4395,12 +4355,12 @@ p_ext_3000_shared_watershed	89	10	although	〜だけれども	1d79bddb87
 p_ext_3000_shared_watershed	89	11	they	それらは	1d79bddb87
 p_ext_3000_shared_watershed	89	13	rarely	めったに〜ない	1d79bddb87
 p_ext_3000_shared_watershed	89	p:curr1900_idm_pre2_at_all:18,19	at all	少しでも	1d79bddb87
-p_ext_3000_shared_watershed	90	6	straight	まっすぐ	dd6bdf3ee7
-p_ext_3000_shared_watershed	90	p:curr_idm_3_instead_of:11,12	instead of	〜の代わりに	dd6bdf3ee7
-p_ext_3000_shared_watershed	90	13	letting	〜させる	dd6bdf3ee7
-p_ext_3000_shared_watershed	90	14	it	それを	dd6bdf3ee7
-p_ext_3000_shared_watershed	90	16	into	〜の中へ	dd6bdf3ee7
-p_ext_3000_shared_watershed	91	3	therefore	したがって	db3bd4ef78
+p_ext_3000_shared_watershed	90	p:curr_idm_3_instead_of:11,12	instead of	〜の代わりに	222fa8742b
+p_ext_3000_shared_watershed	90	13	letting	〜させる	222fa8742b
+p_ext_3000_shared_watershed	90	14	it	それを	222fa8742b
+p_ext_3000_shared_watershed	90	16	into	〜の中へ	222fa8742b
+p_ext_3000_shared_watershed	91	3	therefore	したがって	b3a28723ba
+p_ext_3000_shared_watershed	91	14	than	〜よりも	b3a28723ba
 p_ext_3000_shared_watershed	92	1	can	〜できる	6803e050e6
 p_ext_3000_shared_watershed	92	2	slow	緩やかにする	6803e050e6
 p_ext_3000_shared_watershed	92	13	cost	（費用が）かかる	6803e050e6
@@ -4422,49 +4382,44 @@ p_ext_3000_shared_watershed	96	4	become	〜になる	f8a3c1c8b3
 p_ext_3000_shared_watershed	96	7	once	いったん〜すると	f8a3c1c8b3
 p_ext_3000_shared_watershed	96	8	that	その	f8a3c1c8b3
 p_ext_3000_shared_watershed	96	14	fully	完全に	f8a3c1c8b3
-p_ext_3000_shared_watershed	97	0	Every	すべての	2e290e63a7
-p_ext_3000_shared_watershed	97	1	single	一つの	2e290e63a7
-p_ext_3000_shared_watershed	97	p:curr_idm_4_one_of:2,3	one of	〜のうちの1つ	2e290e63a7
-p_ext_3000_shared_watershed	97	4	these	これら(の)	2e290e63a7
-p_ext_3000_shared_watershed	97	6	quietly	静かに	2e290e63a7
-p_ext_3000_shared_watershed	97	8	some	いくらかの	2e290e63a7
-p_ext_3000_shared_watershed	97	p:curr_idm_4_between_a_and_b:10,13	between A and B	AとBの間に	2e290e63a7
+p_ext_3000_shared_watershed	97	0	Every	すべての	16d289b805
+p_ext_3000_shared_watershed	97	1	single	一つの	16d289b805
+p_ext_3000_shared_watershed	97	p:curr_idm_4_one_of:2,3	one of	〜のうちの1つ	16d289b805
+p_ext_3000_shared_watershed	97	4	these	これら(の)	16d289b805
+p_ext_3000_shared_watershed	97	8	some	いくらかの	16d289b805
+p_ext_3000_shared_watershed	97	p:curr_idm_4_between_a_and_b:10,13	between A and B	AとBの間に	16d289b805
 p_ext_3000_shared_watershed	98	p:jr_idm_not_really:3,4	not really	それほどでもない	3f045c1a85
 p_ext_3000_shared_watershed	98	6	money	お金	3f045c1a85
 p_ext_3000_shared_watershed	98	7	because	〜なので	3f045c1a85
 p_ext_3000_shared_watershed	98	8	it	それは	3f045c1a85
 p_ext_3000_shared_watershed	98	15	only	〜ばかり	3f045c1a85
-p_ext_3000_shared_watershed	99	7	by	〜によって	82ef6e32fa
-p_ext_3000_shared_watershed	99	p:curr1900_idm_2_happen_to_do:11,12	happen to do	たまたま〜する	82ef6e32fa
-p_ext_3000_shared_watershed	100	p:curr_idm_4_all_of:4,5	all of	〜のすべて	90531b68c5
-p_ext_3000_shared_watershed	100	9	far	はるかな	90531b68c5
-p_ext_3000_shared_watershed	100	13	than	〜よりも	90531b68c5
-p_ext_3000_shared_watershed	100	14	one	1つの	90531b68c5
-p_ext_3000_shared_watershed	100	16	simply	ただ	90531b68c5
-p_ext_3000_shared_watershed	101	p:syn_so_that:4,8	so ... that ~	とても…なので〜	27926b9d85
-p_ext_3000_shared_watershed	101	9	neither	どちらも〜ない	27926b9d85
-p_ext_3000_shared_watershed	101	10	of	〜の	27926b9d85
-p_ext_3000_shared_watershed	101	11	them	それらの	27926b9d85
-p_ext_3000_shared_watershed	101	12	can	〜できる	27926b9d85
-p_ext_3000_shared_watershed	101	p:exc_idm_on_ones_own:15,16,17	on one's own	ひとりで	27926b9d85
-p_ext_3000_shared_watershed	102	0	Moving	動かすこと	8d327bdd93
-p_ext_3000_shared_watershed	102	2	up	上へ	8d327bdd93
-p_ext_3000_shared_watershed	102	9	and	そして	8d327bdd93
-p_ext_3000_shared_watershed	102	10	generating	作ること	8d327bdd93
-p_ext_3000_shared_watershed	102	11	that	その	8d327bdd93
-p_ext_3000_shared_watershed	102	p:curr_idm_2_a_great_deal_of:15,16,17,18	a great deal of	大量の	8d327bdd93
+p_ext_3000_shared_watershed	99	7	by	〜によって	5f12528e4d
+p_ext_3000_shared_watershed	99	p:curr1900_idm_2_happen_to_do:11,12	happen to do	たまたま〜する	5f12528e4d
+p_ext_3000_shared_watershed	100	p:curr_idm_4_all_of:4,5	all of	〜のすべて	810a7ba0bf
+p_ext_3000_shared_watershed	100	9	far	はるかな	810a7ba0bf
+p_ext_3000_shared_watershed	100	13	than	〜よりも	810a7ba0bf
+p_ext_3000_shared_watershed	100	14	one	もの	810a7ba0bf
+p_ext_3000_shared_watershed	100	16	simply	ただ	810a7ba0bf
+p_ext_3000_shared_watershed	101	p:syn_so_that:4,8	so ... that ~	とても…なので〜	499d43dfa5
+p_ext_3000_shared_watershed	101	9	neither	どちらも〜ない	499d43dfa5
+p_ext_3000_shared_watershed	101	10	of	〜の	499d43dfa5
+p_ext_3000_shared_watershed	101	11	them	それらの	499d43dfa5
+p_ext_3000_shared_watershed	101	12	can	〜できる	499d43dfa5
+p_ext_3000_shared_watershed	101	p:exc_idm_on_ones_own:15,16,17	on one's own	ひとりで	499d43dfa5
+p_ext_3000_shared_watershed	102	0	Moving	動かすこと	5f9ae179b4
+p_ext_3000_shared_watershed	102	2	up	上へ	5f9ae179b4
+p_ext_3000_shared_watershed	102	9	and	そして	5f9ae179b4
+p_ext_3000_shared_watershed	102	10	generating	作ること	5f9ae179b4
 p_ext_3000_shared_watershed	103	2	therefore	したがって	f1cecc0ed0
 p_ext_3000_shared_watershed	103	13	for	〜を求める	f1cecc0ed0
-p_ext_3000_shared_watershed	104	1	either	どちらか一方	caacaedd3c
-p_ext_3000_shared_watershed	104	2	of	〜の	caacaedd3c
-p_ext_3000_shared_watershed	104	3	these	これら(の)	caacaedd3c
-p_ext_3000_shared_watershed	104	4	two	2つの	caacaedd3c
-p_ext_3000_shared_watershed	104	5	systems	もの	caacaedd3c
-p_ext_3000_shared_watershed	104	6	without	〜なしで	caacaedd3c
-p_ext_3000_shared_watershed	104	13	nobody	誰も〜ない	caacaedd3c
-p_ext_3000_shared_watershed	104	14	in	（〜の）中の	caacaedd3c
-p_ext_3000_shared_watershed	104	15	charge	責任を負う	caacaedd3c
-p_ext_3000_shared_watershed	104	16	predicted	予測する	caacaedd3c
+p_ext_3000_shared_watershed	104	1	either	どちらか一方	ea484deb39
+p_ext_3000_shared_watershed	104	3	these	これら(の)	ea484deb39
+p_ext_3000_shared_watershed	104	4	two	2つの	ea484deb39
+p_ext_3000_shared_watershed	104	6	without	〜なしで	ea484deb39
+p_ext_3000_shared_watershed	104	13	nobody	誰も〜ない	ea484deb39
+p_ext_3000_shared_watershed	104	14	in	（〜の）中の	ea484deb39
+p_ext_3000_shared_watershed	104	15	charge	責任を負う	ea484deb39
+p_ext_3000_shared_watershed	104	16	predicted	予測する	ea484deb39
 p_ext_3000_shared_watershed	105	8	any	どんな〜も	6b2f054deb
 p_ext_3000_shared_watershed	105	11	also	〜もまた	6b2f054deb
 p_ext_3000_shared_watershed	106	7	and	そして	8282234bd3
@@ -4486,10 +4441,10 @@ p_ext_3000_shared_watershed	108	9	about	〜についての	f7ed94ddc4
 p_ext_3000_shared_watershed	108	10	which	どれ	f7ed94ddc4
 p_ext_3000_shared_watershed	108	12	those	あれら(の)	f7ed94ddc4
 p_ext_3000_shared_watershed	108	14	gets	数えられる	f7ed94ddc4
-p_ext_3000_shared_watershed	109	2	now	今	f761a1af5d
-p_ext_3000_shared_watershed	109	3	do	する	f761a1af5d
-p_ext_3000_shared_watershed	109	p:curr1900_idm_pre2_used_to_do:11,12	used to do	以前はよく〜した	f761a1af5d
-p_ext_3000_shared_watershed	109	13	require	必要とする	f761a1af5d
+p_ext_3000_shared_watershed	109	2	now	今	3fa0369a3b
+p_ext_3000_shared_watershed	109	3	do	する	3fa0369a3b
+p_ext_3000_shared_watershed	109	p:curr1900_idm_pre2_used_to_do:11,12	used to do	以前はよく〜した	3fa0369a3b
+p_ext_3000_shared_watershed	109	13	require	必要とする	3fa0369a3b
 p_ext_3000_shared_watershed	110	4	on	〜で	ec6f16dbdb
 p_ext_3000_shared_watershed	110	8	can	〜できる	ec6f16dbdb
 p_ext_3000_shared_watershed	110	15	would	〜だろう	ec6f16dbdb
@@ -4499,74 +4454,68 @@ p_ext_3000_shared_watershed	111	10	less	より少ない	36a9490c7d
 p_ext_3000_shared_watershed	111	12	than	〜よりも	36a9490c7d
 p_ext_3000_shared_watershed	111	13	one	1つの	36a9490c7d
 p_ext_3000_shared_watershed	111	17	all	すべて	36a9490c7d
-p_ext_3000_shared_watershed	112	0	These	これら(の)	1cf9386a73
-p_ext_3000_shared_watershed	112	4	ones	もの	1cf9386a73
-p_ext_3000_shared_watershed	112	7	together	一緒に	1cf9386a73
-p_ext_3000_shared_watershed	112	8	they	それらは	1cf9386a73
-p_ext_3000_shared_watershed	112	17	could	〜できた	1cf9386a73
+p_ext_3000_shared_watershed	112	0	These	これら(の)	cc68b4d71e
+p_ext_3000_shared_watershed	112	4	ones	もの	cc68b4d71e
+p_ext_3000_shared_watershed	112	7	together	一緒に	cc68b4d71e
+p_ext_3000_shared_watershed	112	8	they	それらは	cc68b4d71e
+p_ext_3000_shared_watershed	112	17	could	〜できた	cc68b4d71e
 p_ext_3000_shared_watershed	113	2	now	今	9a7bf3d4e4
 p_ext_3000_shared_watershed	113	p:curr_idm_4_from_a_to_b:4,8	from A to B	AからBまで	9a7bf3d4e4
 p_ext_3000_shared_watershed	113	12	on	〜の上に	9a7bf3d4e4
-p_ext_3000_shared_watershed	114	2	makes	〜にする	db835639fa
-p_ext_3000_shared_watershed	114	8	and	そして	db835639fa
-p_ext_3000_shared_watershed	114	11	very	まさにその	db835639fa
-p_ext_3000_shared_watershed	114	14	it	それは	db835639fa
-p_ext_3000_shared_watershed	114	15	makes	〜にする	db835639fa
-p_ext_3000_shared_watershed	115	4	can	〜できる	e5c86835dd
-p_ext_3000_shared_watershed	115	5	now	今	e5c86835dd
-p_ext_3000_shared_watershed	115	10	has	ある	e5c86835dd
-p_ext_3000_shared_watershed	115	11	nothing	何も〜ない	e5c86835dd
-p_ext_3000_shared_watershed	115	p:curr1900_idm_pre2_at_all:12,13	at all	少しでも	e5c86835dd
-p_ext_3000_shared_watershed	115	15	wrong	間違った	e5c86835dd
-p_ext_3000_shared_watershed	115	17	it	それに	e5c86835dd
-p_ext_3000_shared_watershed	116	2	belongs	属する	0c4e33abf8
-p_ext_3000_shared_watershed	116	3	inside	中に	0c4e33abf8
-p_ext_3000_shared_watershed	116	p:curr_idm_pre2_rather_than:7,8	rather than	〜ではなく	0c4e33abf8
-p_ext_3000_shared_watershed	116	10	inside	中に	0c4e33abf8
-p_ext_3000_shared_watershed	116	11	some	いくらかの	0c4e33abf8
-p_ext_3000_shared_watershed	116	12	separate	別の	0c4e33abf8
-p_ext_3000_shared_watershed	117	3	becomes	〜になる	5149f9c9d0
-p_ext_3000_shared_watershed	117	4	obsolete	時代遅れの	5149f9c9d0
-p_ext_3000_shared_watershed	117	5	long	長く	5149f9c9d0
-p_ext_3000_shared_watershed	117	6	before	〜の前に	5149f9c9d0
-p_ext_3000_shared_watershed	117	7	it	それが	5149f9c9d0
-p_ext_3000_shared_watershed	117	8	actually	実際に	5149f9c9d0
-p_ext_3000_shared_watershed	117	p:jr_idm_stop_doing:9	stop doing	〜するのをやめる	5149f9c9d0
-p_ext_3000_shared_watershed	117	11	out	外で	5149f9c9d0
-p_ext_3000_shared_watershed	117	12	in	〜で	5149f9c9d0
-p_ext_3000_shared_watershed	118	p:jr_idm_stop_doing:1	stop doing	〜するのをやめる	1cf61db14a
-p_ext_3000_shared_watershed	118	8	it	それが	1cf61db14a
-p_ext_3000_shared_watershed	118	9	retire	引退する	1cf61db14a
-p_ext_3000_shared_watershed	118	10	and	そして	1cf61db14a
-p_ext_3000_shared_watershed	118	17	missing	行方不明の	1cf61db14a
-p_ext_3000_shared_watershed	119	3	nobody	誰も〜ない	566d5ac1fc
-p_ext_3000_shared_watershed	119	4	ever	これまでに	566d5ac1fc
-p_ext_3000_shared_watershed	119	5	fully	完全に	566d5ac1fc
-p_ext_3000_shared_watershed	119	6	described	描写する	566d5ac1fc
-p_ext_3000_shared_watershed	119	7	on	〜に	566d5ac1fc
-p_ext_3000_shared_watershed	119	13	as	〜として	566d5ac1fc
-p_ext_3000_shared_watershed	120	2	how	どのように	ced0e4a5fb
-p_ext_3000_shared_watershed	120	18	running	動いている	ced0e4a5fb
-p_ext_3000_shared_watershed	121	0	Every	すべての	817aa9068a
-p_ext_3000_shared_watershed	121	5	finally	結局	817aa9068a
-p_ext_3000_shared_watershed	121	p:curr1900_idm_2_rest_on:6,7	rest on	〜に基づく	817aa9068a
-p_ext_3000_shared_watershed	121	12	once	かつて	817aa9068a
-p_ext_3000_shared_watershed	121	p:jr_idm_choose_to_do:13,14	choose to do	〜することに決める	817aa9068a
-p_ext_3000_shared_watershed	121	15	make	する	817aa9068a
+p_ext_3000_shared_watershed	114	2	makes	〜にする	8c4bba4aff
+p_ext_3000_shared_watershed	114	5	quick	すばやい	8c4bba4aff
+p_ext_3000_shared_watershed	114	8	and	そして	8c4bba4aff
+p_ext_3000_shared_watershed	114	11	very	まさにその	8c4bba4aff
+p_ext_3000_shared_watershed	114	14	it	それは	8c4bba4aff
+p_ext_3000_shared_watershed	114	15	makes	〜にする	8c4bba4aff
+p_ext_3000_shared_watershed	115	4	can	〜できる	c10a62189e
+p_ext_3000_shared_watershed	115	5	now	今	c10a62189e
+p_ext_3000_shared_watershed	115	10	has	ある	c10a62189e
+p_ext_3000_shared_watershed	115	11	nothing	何も〜ない	c10a62189e
+p_ext_3000_shared_watershed	115	p:curr1900_idm_pre2_at_all:12,13	at all	少しでも	c10a62189e
+p_ext_3000_shared_watershed	115	15	wrong	間違った	c10a62189e
+p_ext_3000_shared_watershed	115	17	it	それに	c10a62189e
+p_ext_3000_shared_watershed	116	2	belongs	属する	c072f6f125
+p_ext_3000_shared_watershed	116	p:curr_idm_pre2_rather_than:7,8	rather than	〜ではなく	c072f6f125
+p_ext_3000_shared_watershed	116	11	some	いくらかの	c072f6f125
+p_ext_3000_shared_watershed	116	12	separate	別の	c072f6f125
+p_ext_3000_shared_watershed	117	3	becomes	〜になる	a805ea0c88
+p_ext_3000_shared_watershed	117	4	obsolete	時代遅れの	a805ea0c88
+p_ext_3000_shared_watershed	117	5	long	長く	a805ea0c88
+p_ext_3000_shared_watershed	117	6	before	〜の前に	a805ea0c88
+p_ext_3000_shared_watershed	117	7	it	それが	a805ea0c88
+p_ext_3000_shared_watershed	117	p:jr_idm_stop_doing:9	stop doing	〜するのをやめる	a805ea0c88
+p_ext_3000_shared_watershed	117	11	out	外で	a805ea0c88
+p_ext_3000_shared_watershed	118	p:jr_idm_stop_doing:1	stop doing	〜するのをやめる	226b5acc8c
+p_ext_3000_shared_watershed	118	9	retire	引退する	226b5acc8c
+p_ext_3000_shared_watershed	118	10	and	そして	226b5acc8c
+p_ext_3000_shared_watershed	118	17	missing	行方不明の	226b5acc8c
+p_ext_3000_shared_watershed	119	3	nobody	誰も〜ない	b86bac17ec
+p_ext_3000_shared_watershed	119	4	ever	これまでに	b86bac17ec
+p_ext_3000_shared_watershed	119	6	described	描写する	b86bac17ec
+p_ext_3000_shared_watershed	119	8	paper	記録	b86bac17ec
+p_ext_3000_shared_watershed	119	13	as	〜として	b86bac17ec
+p_ext_3000_shared_watershed	120	2	how	どのように	b56ab9880a
+p_ext_3000_shared_watershed	120	p:jr_idm_part_of:13,14	part of	〜の一部	b56ab9880a
+p_ext_3000_shared_watershed	120	18	running	動いている	b56ab9880a
+p_ext_3000_shared_watershed	121	0	Every	すべての	9d5d74db0d
+p_ext_3000_shared_watershed	121	5	finally	結局	9d5d74db0d
+p_ext_3000_shared_watershed	121	p:curr1900_idm_2_rest_on:6,7	rest on	〜に基づく	9d5d74db0d
+p_ext_3000_shared_watershed	121	p:jr_idm_choose_to_do:13,14	choose to do	〜することに決める	9d5d74db0d
+p_ext_3000_shared_watershed	121	15	make	する	9d5d74db0d
 p_ext_3000_shared_watershed	122	0	Where	どこで	a246dc1e3a
 p_ext_3000_shared_watershed	122	3	sits	ある	a246dc1e3a
 p_ext_3000_shared_watershed	122	6	it	それ	a246dc1e3a
 p_ext_3000_shared_watershed	122	9	and	そして	a246dc1e3a
 p_ext_3000_shared_watershed	122	11	it	それが	a246dc1e3a
 p_ext_3000_shared_watershed	122	14	help	役立つ	a246dc1e3a
-p_ext_3000_shared_watershed	123	2	is	〜です	7f0be9aade
-p_ext_3000_shared_watershed	123	10	quite	まったく	7f0be9aade
-p_ext_3000_shared_watershed	123	p:jr_idm_as_blank_as_blank:11,13	as ... as ~	〜と同じくらい…	7f0be9aade
-p_ext_3000_shared_watershed	123	12	much	多くの	7f0be9aade
-p_ext_3000_shared_watershed	124	6	produced	生み出す	239e2db1f5
-p_ext_3000_shared_watershed	124	9	that	その	239e2db1f5
-p_ext_3000_shared_watershed	124	14	really	本当に	239e2db1f5
-p_ext_3000_shared_watershed	124	15	matters	重要である	239e2db1f5
+p_ext_3000_shared_watershed	123	2	is	〜です	39b3baa689
+p_ext_3000_shared_watershed	123	10	quite	まったく	39b3baa689
+p_ext_3000_shared_watershed	123	p:jr_idm_as_blank_as_blank:11,13	as ... as ~	〜と同じくらい…	39b3baa689
+p_ext_3000_shared_watershed	123	12	much	多くの	39b3baa689
+p_ext_3000_shared_watershed	124	6	produced	生み出す	2c5c84117a
+p_ext_3000_shared_watershed	124	9	that	その	2c5c84117a
+p_ext_3000_shared_watershed	124	15	matters	重要である	2c5c84117a
 p_ext_3000_shared_watershed	125	2	with	〜のある	f133d48f93
 p_ext_3000_shared_watershed	125	p:curr_idm_pre2_on_average:5,6	on average	平均して	f133d48f93
 p_ext_3000_shared_watershed	125	7	can	〜することがある	f133d48f93
@@ -4587,14 +4536,11 @@ p_ext_3000_shared_watershed	127	11	it	それは	bfbdafe0af
 p_ext_3000_shared_watershed	127	14	only	ただ一つの	bfbdafe0af
 p_ext_3000_shared_watershed	128	12	ever	これまでに	e9010f783f
 p_ext_3000_shared_watershed	128	15	anywhere	どこかに	e9010f783f
-p_ext_3000_shared_watershed	129	8	makes	〜にする	846cae4cb3
-p_ext_3000_shared_watershed	129	9	almost	ほとんど	846cae4cb3
-p_ext_3000_shared_watershed	129	10	any	どんな〜も	846cae4cb3
-p_ext_3000_shared_watershed	129	p:exam_idm_look_like:13,14	look like	〜のように見える	846cae4cb3
-p_ext_3000_shared_watershed	130	4	instead	代わりに	cb33343be1
-p_ext_3000_shared_watershed	130	5	makes	〜にする	cb33343be1
-p_ext_3000_shared_watershed	130	6	exactly	まったく	cb33343be1
-p_ext_3000_shared_watershed	130	p:exam_idm_look_like:11,12	look like	〜のように見える	cb33343be1
+p_ext_3000_shared_watershed	129	8	makes	〜にする	ed9065cbf8
+p_ext_3000_shared_watershed	129	10	any	どんな〜も	ed9065cbf8
+p_ext_3000_shared_watershed	129	p:exam_idm_look_like:13,14	look like	〜のように見える	ed9065cbf8
+p_ext_3000_shared_watershed	130	5	makes	〜にする	ba33286972
+p_ext_3000_shared_watershed	130	p:exam_idm_look_like:11,12	look like	〜のように見える	ba33286972
 p_ext_3000_shared_watershed	131	6	because	〜なので	f166380a6a
 p_ext_3000_shared_watershed	131	10	check	確かめる	f166380a6a
 p_ext_3000_shared_watershed	131	11	any	少しも	f166380a6a
@@ -4605,7 +4551,7 @@ p_ext_3000_shared_watershed	132	4	any	どんな〜も	0295690eca
 p_ext_3000_shared_watershed	132	9	both	両方の	0295690eca
 p_ext_3000_shared_watershed	132	p:curr1900_idm_2_happen_to_do:10,11	happen to do	たまたま〜する	0295690eca
 p_ext_3000_shared_watershed	132	12	rise	上がる	0295690eca
-p_ext_3000_shared_watershed	133	1	requires	必要とする	6289f52d7b
+p_ext_3000_shared_watershed	133	1	requires	必要とする	149c502dc1
 p_ext_3000_shared_watershed	134	7	these	これら(の)	594259cb85
 p_ext_3000_shared_watershed	134	15	with	〜を持って	594259cb85
 p_ext_3000_shared_watershed	134	16	great	たっぷりの	594259cb85
@@ -4614,114 +4560,94 @@ p_ext_3000_shared_watershed	135	p:curr1900_idm_3_have_to:3,4	have to	〜しな�
 p_ext_3000_shared_watershed	135	7	for	〜にとって	d27ac300f7
 p_ext_3000_shared_watershed	135	8	such	そのような	d27ac300f7
 p_ext_3000_shared_watershed	135	17	available	できる	d27ac300f7
-p_ext_3000_shared_watershed	136	1	academic	学術的な	e5fa474501
-p_ext_3000_shared_watershed	136	8	and	そして	e5fa474501
-p_ext_3000_shared_watershed	136	9	only	〜だけ	e5fa474501
-p_ext_3000_shared_watershed	136	10	rarely	めったに〜ない	e5fa474501
-p_ext_3000_shared_watershed	136	11	produce	生産する	e5fa474501
-p_ext_3000_shared_watershed	136	15	of	〜の	e5fa474501
-p_ext_3000_shared_watershed	136	16	it	それ	e5fa474501
+p_ext_3000_shared_watershed	136	1	academic	学術的な	aa71ac24b5
+p_ext_3000_shared_watershed	136	8	and	そして	aa71ac24b5
+p_ext_3000_shared_watershed	136	9	only	〜だけ	aa71ac24b5
+p_ext_3000_shared_watershed	136	10	rarely	めったに〜ない	aa71ac24b5
+p_ext_3000_shared_watershed	136	11	produce	生み出す	aa71ac24b5
+p_ext_3000_shared_watershed	136	15	of	〜の	aa71ac24b5
+p_ext_3000_shared_watershed	136	16	it	それ	aa71ac24b5
 p_ext_3000_shared_watershed	137	10	will	〜だろう	a4f2bd117a
 p_ext_3000_shared_watershed	137	11	each	それぞれの	a4f2bd117a
-p_ext_3000_shared_watershed	138	0	None	1つも〜ない	1a784e3e05
-p_ext_3000_shared_watershed	138	2	them	彼らの	1a784e3e05
-p_ext_3000_shared_watershed	138	3	is	〜です	1a784e3e05
-p_ext_3000_shared_watershed	138	4	simply	単に	1a784e3e05
-p_ext_3000_shared_watershed	138	5	wrong	間違っている	1a784e3e05
-p_ext_3000_shared_watershed	138	6	and	そして	1a784e3e05
-p_ext_3000_shared_watershed	138	7	none	1つも〜ない	1a784e3e05
-p_ext_3000_shared_watershed	138	9	their	彼らの	1a784e3e05
-p_ext_3000_shared_watershed	138	10	separate	別々の	1a784e3e05
-p_ext_3000_shared_watershed	138	11	pictures	姿	1a784e3e05
-p_ext_3000_shared_watershed	138	12	is	〜です	1a784e3e05
-p_ext_3000_shared_watershed	138	p:exc_idm_on_ones_own:14,15,16	on one's own	ひとりで	1a784e3e05
-p_ext_3000_shared_watershed	139	1	across	〜を横切って	7f8a5f47ff
-p_ext_3000_shared_watershed	139	2	several	いくつかの	7f8a5f47ff
-p_ext_3000_shared_watershed	139	7	because	〜なので	7f8a5f47ff
-p_ext_3000_shared_watershed	139	p:curr1900_idm_3_have_to:11,12	have to	〜しなければならない	7f8a5f47ff
-p_ext_3000_shared_watershed	139	15	first	まず	7f8a5f47ff
-p_ext_3000_shared_watershed	140	8	avoids	〜せずに済む	c364d370d8
-p_ext_3000_shared_watershed	140	p:curr1900_idm_3_have_to:9,10	have to	〜しなければならない	c364d370d8
-p_ext_3000_shared_watershed	140	12	about	〜について	c364d370d8
-p_ext_3000_shared_watershed	140	13	basic	基本の	c364d370d8
-p_ext_3000_shared_watershed	140	15	during	〜の間	c364d370d8
-p_ext_3000_shared_watershed	141	5	near	〜に近い	2239ab44e6
-p_ext_3000_shared_watershed	141	6	its	それの	2239ab44e6
-p_ext_3000_shared_watershed	141	11	no	1つも〜ない	2239ab44e6
-p_ext_3000_shared_watershed	141	13	can	〜できる	2239ab44e6
-p_ext_3000_shared_watershed	141	14	ever	これまでに	2239ab44e6
-p_ext_3000_shared_watershed	141	15	fully	完全に	2239ab44e6
-p_ext_3000_shared_watershed	142	0	Anything	何でも	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	2	happens	起こる	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	4	arrives	到着する	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	6	in	（時が）たてば	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	7	time	時間	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	8	and	そして	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	9	nothing	何も〜ない	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	11	happens	起こる	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	13	ever	これまでに	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	15	back	もどって	a1d6a6d3e8
-p_ext_3000_shared_watershed	142	17	again	もう一度	a1d6a6d3e8
+p_ext_3000_shared_watershed	138	0	None	1つも〜ない	d5b5e2b90a
+p_ext_3000_shared_watershed	138	2	them	彼らの	d5b5e2b90a
+p_ext_3000_shared_watershed	138	3	is	〜です	d5b5e2b90a
+p_ext_3000_shared_watershed	138	6	and	そして	d5b5e2b90a
+p_ext_3000_shared_watershed	138	7	none	1つも〜ない	d5b5e2b90a
+p_ext_3000_shared_watershed	138	9	their	彼らの	d5b5e2b90a
+p_ext_3000_shared_watershed	138	11	pictures	姿	d5b5e2b90a
+p_ext_3000_shared_watershed	138	12	is	〜です	d5b5e2b90a
+p_ext_3000_shared_watershed	138	p:exc_idm_on_ones_own:14,15,16	on one's own	ひとりで	d5b5e2b90a
+p_ext_3000_shared_watershed	139	1	across	〜を横切って	f4c4e6e6ba
+p_ext_3000_shared_watershed	139	2	several	いくつかの	f4c4e6e6ba
+p_ext_3000_shared_watershed	139	7	because	〜なので	f4c4e6e6ba
+p_ext_3000_shared_watershed	139	p:curr1900_idm_3_have_to:11,12	have to	〜しなければならない	f4c4e6e6ba
+p_ext_3000_shared_watershed	140	8	avoids	〜せずに済む	ea1ee82a54
+p_ext_3000_shared_watershed	140	p:curr1900_idm_3_have_to:9,10	have to	〜しなければならない	ea1ee82a54
+p_ext_3000_shared_watershed	140	12	about	〜について	ea1ee82a54
+p_ext_3000_shared_watershed	140	13	basic	基本の	ea1ee82a54
+p_ext_3000_shared_watershed	140	15	during	〜の間	ea1ee82a54
+p_ext_3000_shared_watershed	141	6	its	それの	b7b57622e0
+p_ext_3000_shared_watershed	141	7	source	上流	b7b57622e0
+p_ext_3000_shared_watershed	141	11	no	1つも〜ない	b7b57622e0
+p_ext_3000_shared_watershed	141	13	can	〜できる	b7b57622e0
+p_ext_3000_shared_watershed	141	14	ever	これまでに	b7b57622e0
+p_ext_3000_shared_watershed	142	0	Anything	何でも	5d1fd3c645
+p_ext_3000_shared_watershed	142	2	happens	起こる	5d1fd3c645
+p_ext_3000_shared_watershed	142	4	arrives	到着する	5d1fd3c645
+p_ext_3000_shared_watershed	142	6	in	（時が）たてば	5d1fd3c645
+p_ext_3000_shared_watershed	142	7	time	時間	5d1fd3c645
+p_ext_3000_shared_watershed	142	8	and	そして	5d1fd3c645
+p_ext_3000_shared_watershed	142	9	nothing	何も〜ない	5d1fd3c645
+p_ext_3000_shared_watershed	142	11	happens	起こる	5d1fd3c645
+p_ext_3000_shared_watershed	142	13	ever	これまでに	5d1fd3c645
+p_ext_3000_shared_watershed	142	15	back	もどって	5d1fd3c645
+p_ext_3000_shared_watershed	142	17	again	もう一度	5d1fd3c645
 p_ext_3000_shared_watershed	143	0	Every	すべての	63da6bcbfd
 p_ext_3000_shared_watershed	143	11	that	その	63da6bcbfd
 p_ext_3000_shared_watershed	143	12	one	1つの	63da6bcbfd
 p_ext_3000_shared_watershed	143	15	somehow	何らかの方法で	63da6bcbfd
-p_ext_3000_shared_watershed	144	2	ignore	無視する	e0510d5f2f
-p_ext_3000_shared_watershed	144	3	this	この	e0510d5f2f
-p_ext_3000_shared_watershed	144	4	asymmetry	非対称	e0510d5f2f
-p_ext_3000_shared_watershed	144	p:syn_as_soon_as:6,7,8	as soon as ~	〜するとすぐに	e0510d5f2f
-p_ext_3000_shared_watershed	144	14	finally	ついに	e0510d5f2f
-p_ext_3000_shared_watershed	144	15	arrives	到着する	e0510d5f2f
-p_ext_3000_shared_watershed	145	6	near	〜に近い	0272a81004
-p_ext_3000_shared_watershed	145	10	valuable	貴重な	0272a81004
-p_ext_3000_shared_watershed	145	12	it	それを	0272a81004
-p_ext_3000_shared_watershed	145	13	cannot	〜できない	0272a81004
-p_ext_3000_shared_watershed	145	p:exc_idm_on_ones_own:15,16,17	on one's own	ひとりで	0272a81004
-p_ext_3000_shared_watershed	146	10	all	すべて	aa6b823ec8
-p_ext_3000_shared_watershed	146	14	rather	かなり	aa6b823ec8
-p_ext_3000_shared_watershed	146	15	well	よく	aa6b823ec8
-p_ext_3000_shared_watershed	148	2	only	〜だけ	cf47df3d98
-p_ext_3000_shared_watershed	148	3	while	〜のあいだ	cf47df3d98
-p_ext_3000_shared_watershed	148	5	are	〜です	cf47df3d98
-p_ext_3000_shared_watershed	148	7	and	〜て	cf47df3d98
-p_ext_3000_shared_watershed	148	14	they	それらが	cf47df3d98
-p_ext_3000_shared_watershed	148	16	most	最も	cf47df3d98
-p_ext_3000_shared_watershed	149	1	makes	〜にする	cdf99fc4dc
-p_ext_3000_shared_watershed	149	13	is	〜です	cdf99fc4dc
-p_ext_3000_shared_watershed	149	14	perfectly	完全な	cdf99fc4dc
-p_ext_3000_shared_watershed	150	10	leaving	抜けること	90745b9362
-p_ext_3000_shared_watershed	150	11	it	それ	90745b9362
-p_ext_3000_shared_watershed	150	14	any	どんな〜も	90745b9362
-p_ext_3000_shared_watershed	150	17	inside	中に	90745b9362
-p_ext_3000_shared_watershed	150	18	it	それ	90745b9362
-p_ext_3000_shared_watershed	151	4	mainly	主として	9c05829a42
-p_ext_3000_shared_watershed	151	5	because	〜なので	9c05829a42
-p_ext_3000_shared_watershed	151	6	it	それが	9c05829a42
-p_ext_3000_shared_watershed	151	8	any	どんな〜も	9c05829a42
-p_ext_3000_shared_watershed	151	10	about	〜について	9c05829a42
+p_ext_3000_shared_watershed	144	2	ignore	無視する	11b1f06f21
+p_ext_3000_shared_watershed	144	p:syn_as_soon_as:6,7,8	as soon as ~	〜するとすぐに	11b1f06f21
+p_ext_3000_shared_watershed	144	15	arrives	到着する	11b1f06f21
+p_ext_3000_shared_watershed	145	10	valuable	貴重な	06c5dab48b
+p_ext_3000_shared_watershed	145	12	it	それを	06c5dab48b
+p_ext_3000_shared_watershed	145	13	cannot	〜できない	06c5dab48b
+p_ext_3000_shared_watershed	145	p:exc_idm_on_ones_own:15,16,17	on one's own	ひとりで	06c5dab48b
+p_ext_3000_shared_watershed	146	10	all	すべて	c1672ca752
+p_ext_3000_shared_watershed	148	3	while	〜のあいだ	66290afed2
+p_ext_3000_shared_watershed	148	5	are	〜です	66290afed2
+p_ext_3000_shared_watershed	148	7	and	〜て	66290afed2
+p_ext_3000_shared_watershed	148	14	they	それらが	66290afed2
+p_ext_3000_shared_watershed	149	1	makes	〜にする	14a2d91fcc
+p_ext_3000_shared_watershed	149	13	is	〜です	14a2d91fcc
+p_ext_3000_shared_watershed	150	10	leaving	抜けること	8d85b2fd76
+p_ext_3000_shared_watershed	150	11	it	それ	8d85b2fd76
+p_ext_3000_shared_watershed	150	p:curr_idm_pre2_rather_than:12,13	rather than	〜ではなく	8d85b2fd76
+p_ext_3000_shared_watershed	150	14	any	どんな〜も	8d85b2fd76
+p_ext_3000_shared_watershed	150	18	it	それ	8d85b2fd76
+p_ext_3000_shared_watershed	151	5	because	〜なので	c0a12bd52c
+p_ext_3000_shared_watershed	151	6	it	それが	c0a12bd52c
+p_ext_3000_shared_watershed	151	8	any	どんな〜も	c0a12bd52c
+p_ext_3000_shared_watershed	151	10	about	〜について	c0a12bd52c
 p_ext_3000_shared_watershed	152	0	Two	2つの	4fd6ea8646
 p_ext_3000_shared_watershed	152	7	will	〜だろう	4fd6ea8646
 p_ext_3000_shared_watershed	152	p:curr_idm_3_instead_of:11,12	instead of	〜の代わりに	4fd6ea8646
-p_ext_3000_shared_watershed	153	9	how	どのように	10da160f6d
-p_ext_3000_shared_watershed	153	13	actually	実際に	10da160f6d
-p_ext_3000_shared_watershed	154	5	daily	日々の	58b9bf997c
-p_ext_3000_shared_watershed	154	13	any	どんな〜も	58b9bf997c
-p_ext_3000_shared_watershed	154	14	published	公表する	58b9bf997c
-p_ext_3000_shared_watershed	154	17	numbers	数値	58b9bf997c
-p_ext_3000_shared_watershed	155	7	real	本当の	923ecc45a1
-p_ext_3000_shared_watershed	155	12	cannot	〜できない	923ecc45a1
-p_ext_3000_shared_watershed	155	15	later	のちの	923ecc45a1
-p_ext_3000_shared_watershed	156	3	after	〜の後で	57dfed1e9e
-p_ext_3000_shared_watershed	156	6	is	〜です	57dfed1e9e
-p_ext_3000_shared_watershed	156	7	already	すでに	57dfed1e9e
-p_ext_3000_shared_watershed	156	9	is	〜です	57dfed1e9e
-p_ext_3000_shared_watershed	156	13	only	〜だけ	57dfed1e9e
-p_ext_3000_shared_watershed	156	14	and	〜て	57dfed1e9e
-p_ext_3000_shared_watershed	156	15	everyone	みんな	57dfed1e9e
-p_ext_3000_shared_watershed	156	16	understands	理解する	57dfed1e9e
-p_ext_3000_shared_watershed	156	17	it	それを	57dfed1e9e
-p_ext_3000_shared_watershed	156	18	as	〜として	57dfed1e9e
-p_ext_3000_shared_watershed	156	19	one	もの	57dfed1e9e
+p_ext_3000_shared_watershed	153	9	how	どのように	51cbb5141a
+p_ext_3000_shared_watershed	154	p:curr_idm_pre2_rather_than:10,11	rather than	〜ではなく	d47af665c1
+p_ext_3000_shared_watershed	154	13	any	どんな〜も	d47af665c1
+p_ext_3000_shared_watershed	154	14	published	公表する	d47af665c1
+p_ext_3000_shared_watershed	155	7	real	本当の	c16e3eaf71
+p_ext_3000_shared_watershed	155	12	cannot	〜できない	c16e3eaf71
+p_ext_3000_shared_watershed	156	3	after	〜の後で	13b6e50d75
+p_ext_3000_shared_watershed	156	6	is	〜です	13b6e50d75
+p_ext_3000_shared_watershed	156	7	already	すでに	13b6e50d75
+p_ext_3000_shared_watershed	156	9	is	〜です	13b6e50d75
+p_ext_3000_shared_watershed	156	15	everyone	みんな	13b6e50d75
+p_ext_3000_shared_watershed	156	16	understands	理解する	13b6e50d75
+p_ext_3000_shared_watershed	156	17	it	それを	13b6e50d75
+p_ext_3000_shared_watershed	156	18	as	〜として	13b6e50d75
+p_ext_3000_shared_watershed	156	19	one	もの	13b6e50d75
 p_ext_3000_shared_watershed	157	3	works	機能する	e58e2fb3a4
 p_ext_3000_shared_watershed	157	4	only	〜だけ	e58e2fb3a4
 p_ext_3000_shared_watershed	157	8	it	それが	e58e2fb3a4
@@ -4737,20 +4663,18 @@ p_ext_3000_shared_watershed	158	8	costs	（費用が）かかる	917ad25e0f
 p_ext_3000_shared_watershed	158	9	very	とても	917ad25e0f
 p_ext_3000_shared_watershed	158	10	little	少しの	917ad25e0f
 p_ext_3000_shared_watershed	158	p:curr_idm_2_a_great_deal_of:13,14,15,16	a great deal of	大量の	917ad25e0f
-p_ext_3000_shared_watershed	159	1	will	〜だろう	136522e0cf
-p_ext_3000_shared_watershed	159	6	far	はるかな	136522e0cf
-p_ext_3000_shared_watershed	159	7	more	より	136522e0cf
-p_ext_3000_shared_watershed	159	10	they	彼らが	136522e0cf
-p_ext_3000_shared_watershed	159	11	can	〜できる	136522e0cf
-p_ext_3000_shared_watershed	159	12	follow	たどる	136522e0cf
-p_ext_3000_shared_watershed	159	17	it	それ	136522e0cf
-p_ext_3000_shared_watershed	160	6	by	〜によって	027dce743b
-p_ext_3000_shared_watershed	160	11	live	暮らす	027dce743b
-p_ext_3000_shared_watershed	160	12	along	〜に沿って	027dce743b
-p_ext_3000_shared_watershed	160	13	it	それに	027dce743b
-p_ext_3000_shared_watershed	160	14	can	〜できる	027dce743b
-p_ext_3000_shared_watershed	160	15	still	まだ	027dce743b
-p_ext_3000_shared_watershed	160	p:jr_idm_talk_to:16,17	talk to	〜と話す	027dce743b
+p_ext_3000_shared_watershed	159	1	will	〜だろう	fe6e4c9e4d
+p_ext_3000_shared_watershed	159	6	far	はるかな	fe6e4c9e4d
+p_ext_3000_shared_watershed	159	7	more	より	fe6e4c9e4d
+p_ext_3000_shared_watershed	159	10	they	彼らが	fe6e4c9e4d
+p_ext_3000_shared_watershed	159	11	can	〜できる	fe6e4c9e4d
+p_ext_3000_shared_watershed	159	12	follow	たどる	fe6e4c9e4d
+p_ext_3000_shared_watershed	159	17	it	それ	fe6e4c9e4d
+p_ext_3000_shared_watershed	160	6	by	〜によって	01f965a4d8
+p_ext_3000_shared_watershed	160	13	it	それに	01f965a4d8
+p_ext_3000_shared_watershed	160	14	can	〜できる	01f965a4d8
+p_ext_3000_shared_watershed	160	15	still	まだ	01f965a4d8
+p_ext_3000_shared_watershed	160	p:jr_idm_talk_to:16,17	talk to	〜と話す	01f965a4d8
 p_ext_4000_generational_city	1	7	for	〜のための	de46cfc0ec
 p_ext_4000_generational_city	1	14	although	〜だけれども	de46cfc0ec
 p_ext_4000_generational_city	1	15	it	それは	de46cfc0ec
@@ -4767,9 +4691,10 @@ p_ext_4000_generational_city	4	0	Every	すべての	c5f87f84c6
 p_ext_4000_generational_city	4	17	who	だれ	c5f87f84c6
 p_ext_4000_generational_city	4	p:exam_idm_pay_for:18,19	pay for	〜の代金を払う	c5f87f84c6
 p_ext_4000_generational_city	4	20	it	それ	c5f87f84c6
-p_ext_4000_generational_city	6	11	while	一方で	a299beae97
-p_ext_4000_generational_city	6	16	that	その	a299beae97
-p_ext_4000_generational_city	6	20	very	とても	a299beae97
+p_ext_4000_generational_city	6	11	while	一方で	b97514e65d
+p_ext_4000_generational_city	6	16	that	その	b97514e65d
+p_ext_4000_generational_city	6	20	very	とても	b97514e65d
+p_ext_4000_generational_city	6	23	indeed	実に	b97514e65d
 p_ext_4000_generational_city	7	4	single	一つの	232fe3a588
 p_ext_4000_generational_city	7	10	long	長く	232fe3a588
 p_ext_4000_generational_city	7	11	before	〜の前に	232fe3a588
@@ -4788,15 +4713,15 @@ p_ext_4000_generational_city	11	4	those	あれら(の)	f59454b913
 p_ext_4000_generational_city	11	11	and	〜て	f59454b913
 p_ext_4000_generational_city	11	15	only	〜してやっと	f59454b913
 p_ext_4000_generational_city	11	16	after	〜の後で	f59454b913
-p_ext_4000_generational_city	12	0	No	1つも〜ない	710a85ac04
-p_ext_4000_generational_city	12	p:curr1900_idm_3_have_to:2,3	have to	〜しなければならない	710a85ac04
-p_ext_4000_generational_city	12	p:curr1900_idm_pre2_at_all:6,7	at all	少しでも	710a85ac04
-p_ext_4000_generational_city	12	9	that	その	710a85ac04
-p_ext_4000_generational_city	12	13	itself	それ自体	710a85ac04
-p_ext_4000_generational_city	12	15	one	1つの	710a85ac04
-p_ext_4000_generational_city	12	17	after	〜のあとに	710a85ac04
-p_ext_4000_generational_city	12	18	another	もう一つの	710a85ac04
-p_ext_4000_generational_city	12	19	for	〜の間	710a85ac04
+p_ext_4000_generational_city	12	0	No	1つも〜ない	cbfbaa15fc
+p_ext_4000_generational_city	12	p:curr1900_idm_3_have_to:2,3	have to	〜しなければならない	cbfbaa15fc
+p_ext_4000_generational_city	12	p:curr1900_idm_pre2_at_all:6,7	at all	少しでも	cbfbaa15fc
+p_ext_4000_generational_city	12	13	itself	それ自体	cbfbaa15fc
+p_ext_4000_generational_city	12	14	in	〜で	cbfbaa15fc
+p_ext_4000_generational_city	12	15	one	1つの	cbfbaa15fc
+p_ext_4000_generational_city	12	17	after	〜のあとに	cbfbaa15fc
+p_ext_4000_generational_city	12	18	another	もう一つの	cbfbaa15fc
+p_ext_4000_generational_city	12	19	for	〜の間	cbfbaa15fc
 p_ext_4000_generational_city	13	8	much	ずっと	8a5bbc3c71
 p_ext_4000_generational_city	13	12	they	彼らは	8a5bbc3c71
 p_ext_4000_generational_city	13	15	it	それを	8a5bbc3c71
@@ -4826,12 +4751,12 @@ p_ext_4000_generational_city	17	14	any	どんな〜も	62d81e7c03
 p_ext_4000_generational_city	17	18	can	〜することがある	62d81e7c03
 p_ext_4000_generational_city	17	19	ever	これまでに	62d81e7c03
 p_ext_4000_generational_city	17	20	be	〜である	62d81e7c03
-p_ext_4000_generational_city	18	8	all	すべて	9e075078a6
-p_ext_4000_generational_city	18	9	outlast	より長く残る	9e075078a6
-p_ext_4000_generational_city	18	10	by	〜だけ	9e075078a6
-p_ext_4000_generational_city	18	11	many	多くの	9e075078a6
-p_ext_4000_generational_city	18	19	approve	承認する	9e075078a6
-p_ext_4000_generational_city	18	20	them	それらを	9e075078a6
+p_ext_4000_generational_city	18	8	all	すべて	8324178b9c
+p_ext_4000_generational_city	18	9	outlast	より長く残る	8324178b9c
+p_ext_4000_generational_city	18	10	by	〜だけ	8324178b9c
+p_ext_4000_generational_city	18	11	many	多くの	8324178b9c
+p_ext_4000_generational_city	18	19	approve	承認する	8324178b9c
+p_ext_4000_generational_city	18	20	them	それらを	8324178b9c
 p_ext_4000_generational_city	19	4	in	〜の単位で	d150f5f8d4
 p_ext_4000_generational_city	19	10	any	少しも	d150f5f8d4
 p_ext_4000_generational_city	19	12	but	しかし	d150f5f8d4
@@ -4901,16 +4826,15 @@ p_ext_4000_generational_city	32	14	incapable	できない	5ab6b70aca
 p_ext_4000_generational_city	32	15	of	〜の	5ab6b70aca
 p_ext_4000_generational_city	32	16	building	造ること	5ab6b70aca
 p_ext_4000_generational_city	32	p:curr1900_idm_pre2_at_all:18,19	at all	少しでも	5ab6b70aca
-p_ext_4000_generational_city	33	2	far	はるかな	ff4ad3c465
-p_ext_4000_generational_city	33	3	more	より多くの	ff4ad3c465
-p_ext_4000_generational_city	33	11	than	〜よりも	ff4ad3c465
-p_ext_4000_generational_city	33	14	ever	これまでに	ff4ad3c465
+p_ext_4000_generational_city	33	2	far	はるかな	2c9ce45a65
+p_ext_4000_generational_city	33	3	more	より多くの	2c9ce45a65
+p_ext_4000_generational_city	33	11	than	〜よりも	2c9ce45a65
+p_ext_4000_generational_city	33	14	ever	これまでに	2c9ce45a65
 p_ext_4000_generational_city	34	p:curr1900_idm_3_have_to:3,4	have to	〜しなければならない	60e0c43637
 p_ext_4000_generational_city	34	12	will	〜だろう	60e0c43637
 p_ext_4000_generational_city	34	p:jr_idm_stop_doing:16	stop doing	〜するのをやめる	60e0c43637
 p_ext_4000_generational_city	34	17	doing	する	60e0c43637
 p_ext_4000_generational_city	34	18	it	それを	60e0c43637
-p_ext_4000_generational_city	35	2	that	その	6abb01cabb
 p_ext_4000_generational_city	35	11	will	〜だろう	6abb01cabb
 p_ext_4000_generational_city	35	13	every	すべての	6abb01cabb
 p_ext_4000_generational_city	36	2	matters	重要である	34c3a13fb7
@@ -4946,11 +4870,11 @@ p_ext_4000_generational_city	41	14	also	〜もまた	2bd20c8a77
 p_ext_4000_generational_city	41	15	where	〜するところで	2bd20c8a77
 p_ext_4000_generational_city	41	16	most	ほとんどの	2bd20c8a77
 p_ext_4000_generational_city	41	17	public	公共の	2bd20c8a77
-p_ext_4000_generational_city	42	6	or	または	87d6b0de90
-p_ext_4000_generational_city	42	11	only	〜だけ	87d6b0de90
-p_ext_4000_generational_city	42	12	through	〜を通り抜けて	87d6b0de90
-p_ext_4000_generational_city	42	18	one	1人	87d6b0de90
-p_ext_4000_generational_city	42	21	it	それ	87d6b0de90
+p_ext_4000_generational_city	42	6	or	または	483cd46513
+p_ext_4000_generational_city	42	11	only	〜だけ	483cd46513
+p_ext_4000_generational_city	42	12	through	〜を通り抜けて	483cd46513
+p_ext_4000_generational_city	42	18	one	1人	483cd46513
+p_ext_4000_generational_city	42	21	it	それ	483cd46513
 p_ext_4000_generational_city	43	10	no	1つも〜ない	aef0dc542f
 p_ext_4000_generational_city	43	11	average	平均の	aef0dc542f
 p_ext_4000_generational_city	43	13	is	〜です	aef0dc542f
@@ -5021,9 +4945,8 @@ p_ext_4000_generational_city	54	15	and	〜て	626798a4c1
 p_ext_4000_generational_city	54	21	exactly	まったく	626798a4c1
 p_ext_4000_generational_city	55	5	experiences	経験する	1f0c8ce789
 p_ext_4000_generational_city	55	11	for	〜への	1f0c8ce789
-p_ext_4000_generational_city	56	p:idm_depend_on:6,8	depend on	〜にかかっている	253ddeb1e8
-p_ext_4000_generational_city	56	12	well	十分に	253ddeb1e8
-p_ext_4000_generational_city	56	13	before	〜の前に	253ddeb1e8
+p_ext_4000_generational_city	56	p:idm_depend_on:6,8	depend on	〜にかかっている	143954576e
+p_ext_4000_generational_city	56	13	before	〜の前に	143954576e
 p_ext_4000_generational_city	57	2	where	〜するところで	f04ffeda84
 p_ext_4000_generational_city	57	10	they	それらは	f04ffeda84
 p_ext_4000_generational_city	57	17	all	すべて	f04ffeda84
@@ -5036,7 +4959,6 @@ p_ext_4000_generational_city	59	5	it	それが	cf6438b61a
 p_ext_4000_generational_city	59	11	while	〜するうちに	cf6438b61a
 p_ext_4000_generational_city	59	12	they	彼らが	cf6438b61a
 p_ext_4000_generational_city	59	14	have	持つ	cf6438b61a
-p_ext_4000_generational_city	60	12	this	この	2415582b16
 p_ext_4000_generational_city	61	0	Two	2つの	5b81d4504a
 p_ext_4000_generational_city	61	13	can	〜することがある	5b81d4504a
 p_ext_4000_generational_city	61	17	two	2つの	5b81d4504a
@@ -5044,8 +4966,8 @@ p_ext_4000_generational_city	61	18	very	とても	5b81d4504a
 p_ext_4000_generational_city	62	p:curr1900_idm_pre2_lie_in:3,4	lie in	〜にある	d1e58de327
 p_ext_4000_generational_city	62	19	itself	そのもの	d1e58de327
 p_ext_4000_generational_city	62	p:curr1900_idm_pre2_at_all:20,21	at all	少しでも	d1e58de327
-p_ext_4000_generational_city	63	8	for	〜にとって	0104514c67
-p_ext_4000_generational_city	63	18	for	〜にとって	0104514c67
+p_ext_4000_generational_city	63	8	for	〜にとって	b9e8c0dc94
+p_ext_4000_generational_city	63	18	for	〜にとって	b9e8c0dc94
 p_ext_4000_generational_city	64	0	Any	どんな〜も	6652a87061
 p_ext_4000_generational_city	64	6	will	〜だろう	6652a87061
 p_ext_4000_generational_city	64	7	end	結局〜になる	6652a87061
@@ -5055,30 +4977,26 @@ p_ext_4000_generational_city	64	15	as	〜として	6652a87061
 p_ext_4000_generational_city	64	16	being	〜であること	6652a87061
 p_ext_4000_generational_city	65	p:curr_idm_4_between_a_and_b:5,9	between A and B	AとBの間に	3d9a955a57
 p_ext_4000_generational_city	65	15	something	何か	3d9a955a57
-p_ext_4000_generational_city	66	6	all	すべて	15ff1b05af
-p_ext_4000_generational_city	66	10	without	〜なしで	15ff1b05af
-p_ext_4000_generational_city	66	11	ever	これまでに	15ff1b05af
-p_ext_4000_generational_city	66	14	any	少しも	15ff1b05af
-p_ext_4000_generational_city	66	16	official	公表の	15ff1b05af
-p_ext_4000_generational_city	67	0	Two	2つの	fc55077a2b
-p_ext_4000_generational_city	67	5	can	〜することがある	fc55077a2b
-p_ext_4000_generational_city	67	15	personal	個人の	fc55077a2b
-p_ext_4000_generational_city	67	16	freedom	自由	fc55077a2b
+p_ext_4000_generational_city	66	6	all	すべて	5eb2bee268
+p_ext_4000_generational_city	66	10	without	〜なしで	5eb2bee268
+p_ext_4000_generational_city	66	11	ever	これまでに	5eb2bee268
+p_ext_4000_generational_city	66	14	any	どんな〜も	5eb2bee268
+p_ext_4000_generational_city	67	0	Two	2つの	3ea94102ba
+p_ext_4000_generational_city	67	5	can	〜することがある	3ea94102ba
 p_ext_4000_generational_city	68	9	determines	決定する	e5ad5b15b1
 p_ext_4000_generational_city	68	10	how	どのように	e5ad5b15b1
-p_ext_4000_generational_city	69	6	distributes	分配する	1eff7cde16
-p_ext_4000_generational_city	69	9	and	〜て	1eff7cde16
-p_ext_4000_generational_city	69	11	public	公の	1eff7cde16
-p_ext_4000_generational_city	69	14	least	最も少なく	1eff7cde16
-p_ext_4000_generational_city	69	15	often	よく	1eff7cde16
-p_ext_4000_generational_city	70	3	to	〜へ	99060c6bab
-p_ext_4000_generational_city	70	14	exactly	まさに	99060c6bab
-p_ext_4000_generational_city	70	18	any	どんな〜も	99060c6bab
-p_ext_4000_generational_city	70	21	requires	必要とする	99060c6bab
-p_ext_4000_generational_city	71	3	assumes	前提にする	20a93f606a
-p_ext_4000_generational_city	71	p:curr_idm_5_at_home:7,8	at home	家での	20a93f606a
-p_ext_4000_generational_city	71	9	is	〜です	20a93f606a
-p_ext_4000_generational_city	71	11	useless	役立たない	20a93f606a
+p_ext_4000_generational_city	69	6	distributes	分配する	4b870d5ee0
+p_ext_4000_generational_city	69	9	and	〜て	4b870d5ee0
+p_ext_4000_generational_city	69	11	public	公共の	4b870d5ee0
+p_ext_4000_generational_city	69	14	least	最も少なく	4b870d5ee0
+p_ext_4000_generational_city	69	15	often	よく	4b870d5ee0
+p_ext_4000_generational_city	70	3	to	〜へ	3d3e28b7c6
+p_ext_4000_generational_city	70	18	any	どんな〜も	3d3e28b7c6
+p_ext_4000_generational_city	70	21	requires	必要とする	3d3e28b7c6
+p_ext_4000_generational_city	71	3	assumes	前提にする	bc194a1a0f
+p_ext_4000_generational_city	71	p:curr_idm_5_at_home:7,8	at home	家での	bc194a1a0f
+p_ext_4000_generational_city	71	9	is	〜です	bc194a1a0f
+p_ext_4000_generational_city	71	11	useless	役立たない	bc194a1a0f
 p_ext_4000_generational_city	72	12	those	あれら(の)	1f2c1d6de9
 p_ext_4000_generational_city	72	16	all	すべて	1f2c1d6de9
 p_ext_4000_generational_city	72	p:curr_idm_2_in_practice:17,18	in practice	実際に	1f2c1d6de9
@@ -5125,16 +5043,16 @@ p_ext_4000_generational_city	82	10	reduces	減らす	ee3c14d5a2
 p_ext_4000_generational_city	82	11	that	その	ee3c14d5a2
 p_ext_4000_generational_city	82	15	among	〜の間に(3つ以上)	ee3c14d5a2
 p_ext_4000_generational_city	82	17	with	〜を持つ	ee3c14d5a2
-p_ext_4000_generational_city	83	p:curr_idm_3_both_of:0,1	both of	〜の両方	43fd33e074
-p_ext_4000_generational_city	83	2	those	あれら(の)	43fd33e074
-p_ext_4000_generational_city	83	4	are	〜です	43fd33e074
-p_ext_4000_generational_city	83	6	true	真実の	43fd33e074
-p_ext_4000_generational_city	83	8	any	どんな〜も	43fd33e074
-p_ext_4000_generational_city	83	12	only	〜だけ	43fd33e074
-p_ext_4000_generational_city	83	p:curr_idm_4_one_of:13,14	one of	〜のうちの1つ	43fd33e074
-p_ext_4000_generational_city	83	15	them	それらの	43fd33e074
-p_ext_4000_generational_city	83	16	will	〜だろう	43fd33e074
-p_ext_4000_generational_city	83	p:curr_idm_3_sooner_or_later:17,18,19	sooner or later	やがて	43fd33e074
+p_ext_4000_generational_city	83	p:curr_idm_3_both_of:0,1	both of	〜の両方	0c6ef4aa21
+p_ext_4000_generational_city	83	2	those	あれら(の)	0c6ef4aa21
+p_ext_4000_generational_city	83	4	are	〜です	0c6ef4aa21
+p_ext_4000_generational_city	83	6	true	真実の	0c6ef4aa21
+p_ext_4000_generational_city	83	8	any	どんな〜も	0c6ef4aa21
+p_ext_4000_generational_city	83	12	only	〜だけ	0c6ef4aa21
+p_ext_4000_generational_city	83	p:curr_idm_4_one_of:13,14	one of	〜のうちの1つ	0c6ef4aa21
+p_ext_4000_generational_city	83	15	them	それらの	0c6ef4aa21
+p_ext_4000_generational_city	83	16	will	〜だろう	0c6ef4aa21
+p_ext_4000_generational_city	83	p:curr_idm_3_sooner_or_later:17,18,19	sooner or later	やがて	0c6ef4aa21
 p_ext_4000_generational_city	84	0	Pairing	組み合わせること	a2f5d45582
 p_ext_4000_generational_city	84	4	with	〜と	a2f5d45582
 p_ext_4000_generational_city	85	11	the	その	9a76b1e1fc
@@ -5154,12 +5072,11 @@ p_ext_4000_generational_city	87	9	and	〜て	6294e1ac2d
 p_ext_4000_generational_city	87	10	they	それらは	6294e1ac2d
 p_ext_4000_generational_city	87	11	cannot	〜できない	6294e1ac2d
 p_ext_4000_generational_city	87	12	both	両方の	6294e1ac2d
-p_ext_4000_generational_city	88	3	good	よい	231de207ec
-p_ext_4000_generational_city	88	5	new	新しい	231de207ec
-p_ext_4000_generational_city	88	7	and	〜て	231de207ec
-p_ext_4000_generational_city	88	p:curr_idm_pre2_vote_for:14,15	vote for	〜に投票する	231de207ec
-p_ext_4000_generational_city	88	20	now	今	231de207ec
-p_ext_4000_generational_city	88	21	in	（効力が）あって	231de207ec
+p_ext_4000_generational_city	88	3	good	よい	b34ae7e576
+p_ext_4000_generational_city	88	7	and	〜て	b34ae7e576
+p_ext_4000_generational_city	88	p:curr_idm_pre2_vote_for:14,15	vote for	〜に投票する	b34ae7e576
+p_ext_4000_generational_city	88	20	now	今	b34ae7e576
+p_ext_4000_generational_city	88	21	in	（効力が）あって	b34ae7e576
 p_ext_4000_generational_city	89	6	into	〜の中へ	6751a97cbd
 p_ext_4000_generational_city	89	14	normally	ふつう	6751a97cbd
 p_ext_4000_generational_city	90	3	or	あるいは	f5c524ec33
@@ -5176,13 +5093,13 @@ p_ext_4000_generational_city	94	8	for	〜にとって	142d3b86b9
 p_ext_4000_generational_city	94	9	any	どんな〜も	142d3b86b9
 p_ext_4000_generational_city	94	10	single	一つの	142d3b86b9
 p_ext_4000_generational_city	94	15	for	〜にとって	142d3b86b9
-p_ext_4000_generational_city	95	0	When	〜とき	e8164481a9
-p_ext_4000_generational_city	95	4	common	当たり前の	e8164481a9
-p_ext_4000_generational_city	95	7	rare	まれな	e8164481a9
-p_ext_4000_generational_city	95	p:jr_idm_stop_doing:10	stop doing	〜するのをやめる	e8164481a9
-p_ext_4000_generational_city	95	12	properly	うまく	e8164481a9
-p_ext_4000_generational_city	95	13	and	〜て	e8164481a9
-p_ext_4000_generational_city	95	16	very	とても	e8164481a9
+p_ext_4000_generational_city	95	0	When	〜とき	63117238b8
+p_ext_4000_generational_city	95	4	common	当たり前の	63117238b8
+p_ext_4000_generational_city	95	7	rare	まれな	63117238b8
+p_ext_4000_generational_city	95	p:jr_idm_stop_doing:10	stop doing	〜するのをやめる	63117238b8
+p_ext_4000_generational_city	95	12	properly	うまく	63117238b8
+p_ext_4000_generational_city	95	13	and	〜て	63117238b8
+p_ext_4000_generational_city	95	16	very	とても	63117238b8
 p_ext_4000_generational_city	97	1	allocate	配分する	dbeed78008
 p_ext_4000_generational_city	97	3	very	とても	dbeed78008
 p_ext_4000_generational_city	97	16	out	（定めて）出す	dbeed78008
@@ -5214,13 +5131,13 @@ p_ext_4000_generational_city	103	10	own	それ自体の是非で	591f07c49b
 p_ext_4000_generational_city	103	12	would	〜だろう	591f07c49b
 p_ext_4000_generational_city	103	13	be	〜である	591f07c49b
 p_ext_4000_generational_city	103	18	useless	役に立たない	591f07c49b
-p_ext_4000_generational_city	104	0	People	人々	6a1896430d
-p_ext_4000_generational_city	104	2	their	彼らの	6a1896430d
-p_ext_4000_generational_city	104	3	whole	全体の	6a1896430d
-p_ext_4000_generational_city	104	6	what	〜すること	6a1896430d
-p_ext_4000_generational_city	104	7	they	彼らが	6a1896430d
-p_ext_4000_generational_city	104	8	confidently	確かに	6a1896430d
-p_ext_4000_generational_city	104	9	expect	予想する	6a1896430d
+p_ext_4000_generational_city	104	0	People	人々	f303a14c7f
+p_ext_4000_generational_city	104	2	their	彼らの	f303a14c7f
+p_ext_4000_generational_city	104	3	whole	全体の	f303a14c7f
+p_ext_4000_generational_city	104	6	what	〜すること	f303a14c7f
+p_ext_4000_generational_city	104	7	they	彼らが	f303a14c7f
+p_ext_4000_generational_city	104	8	confidently	確かに	f303a14c7f
+p_ext_4000_generational_city	104	9	expect	予想する	f303a14c7f
 p_ext_4000_generational_city	105	2	very	とても	584f8bf1dd
 p_ext_4000_generational_city	105	9	a	1つの	584f8bf1dd
 p_ext_4000_generational_city	106	p:jr_idm_part_of:2,3	part of	〜の一部	6b3371863a
@@ -5246,7 +5163,7 @@ p_ext_4000_generational_city	111	13	anywhere	どこかに	646e15068c
 p_ext_4000_generational_city	111	15	them	それらの	646e15068c
 p_ext_4000_generational_city	112	4	well	十分に	3d21bbb19b
 p_ext_4000_generational_city	112	14	any	どんな〜も	3d21bbb19b
-p_ext_4000_generational_city	113	14	every	すべての	198dcfb038
+p_ext_4000_generational_city	113	14	every	すべての	b259e1b467
 p_ext_4000_generational_city	114	5	nobody	誰も〜ない	897749e22a
 p_ext_4000_generational_city	114	6	is	〜です	897749e22a
 p_ext_4000_generational_city	114	7	actually	実際に	897749e22a
@@ -5255,15 +5172,14 @@ p_ext_4000_generational_city	114	16	and	〜て	897749e22a
 p_ext_4000_generational_city	114	17	none	1つも〜ない	897749e22a
 p_ext_4000_generational_city	114	19	its	それの	897749e22a
 p_ext_4000_generational_city	115	9	it	それ	a23b23d801
-p_ext_4000_generational_city	116	0	Four	4	3094cc1f74
-p_ext_4000_generational_city	116	6	will	〜だろう	3094cc1f74
-p_ext_4000_generational_city	116	8	do	する	3094cc1f74
-p_ext_4000_generational_city	116	9	more	もっと	3094cc1f74
-p_ext_4000_generational_city	116	10	for	〜のために	3094cc1f74
-p_ext_4000_generational_city	116	13	than	〜よりも	3094cc1f74
-p_ext_4000_generational_city	116	14	four	4	3094cc1f74
-p_ext_4000_generational_city	116	15	hundred	100	3094cc1f74
-p_ext_4000_generational_city	116	18	technical	詳細の	3094cc1f74
+p_ext_4000_generational_city	116	0	Four	4	86177f824a
+p_ext_4000_generational_city	116	6	will	〜だろう	86177f824a
+p_ext_4000_generational_city	116	8	do	する	86177f824a
+p_ext_4000_generational_city	116	9	more	もっと	86177f824a
+p_ext_4000_generational_city	116	10	for	〜のために	86177f824a
+p_ext_4000_generational_city	116	13	than	〜よりも	86177f824a
+p_ext_4000_generational_city	116	14	four	4	86177f824a
+p_ext_4000_generational_city	116	15	hundred	100	86177f824a
 p_ext_4000_generational_city	117	2	very	とても	f5337c8cd8
 p_ext_4000_generational_city	117	7	becomes	〜になる	f5337c8cd8
 p_ext_4000_generational_city	117	9	only	〜だけ	f5337c8cd8
@@ -5299,13 +5215,12 @@ p_ext_4000_generational_city	124	4	they	それらが	394fd507db
 p_ext_4000_generational_city	124	5	were	〜だった	394fd507db
 p_ext_4000_generational_city	124	9	that	その	394fd507db
 p_ext_4000_generational_city	124	17	nobody	誰も〜ない	394fd507db
-p_ext_4000_generational_city	125	2	what	何	e4b12396e5
-p_ext_4000_generational_city	125	6	in	〜で	e4b12396e5
-p_ext_4000_generational_city	125	9	far	はるかな	e4b12396e5
-p_ext_4000_generational_city	125	13	any	どんな〜も	e4b12396e5
-p_ext_4000_generational_city	125	16	ever	これまでに	e4b12396e5
-p_ext_4000_generational_city	125	p:curr1900_idm_2_manage_to_do:17,18	manage to do	何とか〜する	e4b12396e5
-p_ext_4000_generational_city	125	19	do	する	e4b12396e5
+p_ext_4000_generational_city	125	2	what	何	cde4607e39
+p_ext_4000_generational_city	125	9	far	はるかな	cde4607e39
+p_ext_4000_generational_city	125	13	any	どんな〜も	cde4607e39
+p_ext_4000_generational_city	125	16	ever	これまでに	cde4607e39
+p_ext_4000_generational_city	125	p:curr1900_idm_2_manage_to_do:17,18	manage to do	何とか〜する	cde4607e39
+p_ext_4000_generational_city	125	19	do	する	cde4607e39
 p_ext_4000_generational_city	126	9	and	そして	38e1c492ad
 p_ext_4000_generational_city	126	10	they	彼らは	38e1c492ad
 p_ext_4000_generational_city	126	p:jr_idm_that_way:17,18	that way	そのように	38e1c492ad
@@ -5315,32 +5230,26 @@ p_ext_4000_generational_city	127	17	else	ほかに	284fee698b
 p_ext_4000_generational_city	129	9	are	〜です	ea23ec113a
 p_ext_4000_generational_city	129	10	also	〜もまた	ea23ec113a
 p_ext_4000_generational_city	129	p:curr1900_idm_pre2_at_all:16,17	at all	少しでも	ea23ec113a
-p_ext_4000_generational_city	130	10	all	すべて	2decfdd9c0
-p_ext_4000_generational_city	130	11	resist	抵抗する	2decfdd9c0
-p_ext_4000_generational_city	130	12	almost	ほとんど	2decfdd9c0
-p_ext_4000_generational_city	130	13	every	すべての	2decfdd9c0
-p_ext_4000_generational_city	130	16	of	〜の	2decfdd9c0
-p_ext_4000_generational_city	131	0	Measuring	測ること	ebb6e95bd9
-p_ext_4000_generational_city	131	p:curr1900_idm_2_happen_to_do:3,4	happen to do	たまたま〜する	ebb6e95bd9
-p_ext_4000_generational_city	131	5	be	〜である	ebb6e95bd9
-p_ext_4000_generational_city	131	6	easy	しやすい	ebb6e95bd9
-p_ext_4000_generational_city	131	8	produces	生む	ebb6e95bd9
-p_ext_4000_generational_city	131	14	almost	ほとんど	ebb6e95bd9
-p_ext_4000_generational_city	131	15	everything	すべてのもの	ebb6e95bd9
-p_ext_4000_generational_city	131	16	else	ほかに	ebb6e95bd9
-p_ext_4000_generational_city	131	18	value	価値	ebb6e95bd9
-p_ext_4000_generational_city	132	0	Stating	明記すること	d15a977893
-p_ext_4000_generational_city	132	8	plain	はっきりした	d15a977893
-p_ext_4000_generational_city	132	9	language	言葉	d15a977893
-p_ext_4000_generational_city	132	14	but	しかし	d15a977893
-p_ext_4000_generational_city	132	15	it	それは	d15a977893
-p_ext_4000_generational_city	132	p:jr_idm_better_than:20,21	better than	〜よりよい	d15a977893
+p_ext_4000_generational_city	130	10	all	すべて	ed9921ef8f
+p_ext_4000_generational_city	130	11	resist	抵抗する	ed9921ef8f
+p_ext_4000_generational_city	130	13	every	すべての	ed9921ef8f
+p_ext_4000_generational_city	131	0	Measuring	測ること	1878b54b5d
+p_ext_4000_generational_city	131	p:curr1900_idm_2_happen_to_do:3,4	happen to do	たまたま〜する	1878b54b5d
+p_ext_4000_generational_city	131	5	be	〜である	1878b54b5d
+p_ext_4000_generational_city	131	6	easy	しやすい	1878b54b5d
+p_ext_4000_generational_city	131	8	produces	生む	1878b54b5d
+p_ext_4000_generational_city	131	15	everything	すべてのもの	1878b54b5d
+p_ext_4000_generational_city	131	16	else	ほかに	1878b54b5d
+p_ext_4000_generational_city	132	0	Stating	明記すること	5e13e5cf75
+p_ext_4000_generational_city	132	8	plain	はっきりした	5e13e5cf75
+p_ext_4000_generational_city	132	14	but	しかし	5e13e5cf75
+p_ext_4000_generational_city	132	15	it	それは	5e13e5cf75
+p_ext_4000_generational_city	132	p:jr_idm_better_than:20,21	better than	〜よりよい	5e13e5cf75
 p_ext_4000_generational_city	133	7	from	〜から	e8b5436e31
 p_ext_4000_generational_city	133	8	children	子どもたち	e8b5436e31
 p_ext_4000_generational_city	133	12	rarely	めったに〜ない	e8b5436e31
 p_ext_4000_generational_city	133	p:curr1900_idm_pre2_at_all:16,17	at all	少しでも	e8b5436e31
-p_ext_4000_generational_city	134	12	for	〜の	1e89dc840f
-p_ext_4000_generational_city	134	13	learning	学ぶこと	1e89dc840f
+p_ext_4000_generational_city	134	13	learning	学ぶこと	2babfe6654
 p_ext_4000_generational_city	135	4	for	〜のために	c266d362a9
 p_ext_4000_generational_city	135	5	eighteen-year-old	18歳の	c266d362a9
 p_ext_4000_generational_city	135	7	will	〜だろう	c266d362a9
@@ -5355,10 +5264,9 @@ p_ext_4000_generational_city	136	10	more	より多くの	9da234d6d8
 p_ext_4000_generational_city	136	12	than	〜よりも	9da234d6d8
 p_ext_4000_generational_city	136	16	ever	これまでに	9da234d6d8
 p_ext_4000_generational_city	136	17	do	する	9da234d6d8
-p_ext_4000_generational_city	137	4	unless	〜でない限り	d55140b61d
-p_ext_4000_generational_city	137	12	correct	正す	d55140b61d
-p_ext_4000_generational_city	137	13	it	それを	d55140b61d
-p_ext_4000_generational_city	137	15	after	〜のあとに	d55140b61d
+p_ext_4000_generational_city	137	4	unless	〜でない限り	d8a3d5c7f9
+p_ext_4000_generational_city	137	13	it	それを	d8a3d5c7f9
+p_ext_4000_generational_city	137	15	after	〜のあとに	d8a3d5c7f9
 p_ext_4000_generational_city	138	4	become	〜になる	43e184feff
 p_ext_4000_generational_city	138	6	and	そして	43e184feff
 p_ext_4000_generational_city	138	10	once	かつて	43e184feff
@@ -5378,12 +5286,12 @@ p_ext_4000_generational_city	142	13	more	より多くの	417e80b38c
 p_ext_4000_generational_city	142	16	any	どんな〜も	417e80b38c
 p_ext_4000_generational_city	142	18	ever	これまでに	417e80b38c
 p_ext_4000_generational_city	142	19	does	説明する	417e80b38c
-p_ext_4000_generational_city	144	0	Moving	前倒しすること	a54b7f2b11
-p_ext_4000_generational_city	144	5	earlier	前に	a54b7f2b11
-p_ext_4000_generational_city	144	8	because	〜なので	a54b7f2b11
-p_ext_4000_generational_city	144	11	then	そうなると	a54b7f2b11
-p_ext_4000_generational_city	144	17	some	いくらかの	a54b7f2b11
-p_ext_4000_generational_city	144	18	other	ほかの	a54b7f2b11
+p_ext_4000_generational_city	144	0	Moving	前倒しすること	7d1f3d6254
+p_ext_4000_generational_city	144	5	earlier	前に	7d1f3d6254
+p_ext_4000_generational_city	144	8	because	〜なので	7d1f3d6254
+p_ext_4000_generational_city	144	11	then	そうなると	7d1f3d6254
+p_ext_4000_generational_city	144	17	some	いくらかの	7d1f3d6254
+p_ext_4000_generational_city	144	18	other	ほかの	7d1f3d6254
 p_ext_4000_generational_city	145	1	is	〜です	fa002464af
 p_ext_4000_generational_city	145	2	very	とても	fa002464af
 p_ext_4000_generational_city	145	4	when	〜とき	fa002464af
@@ -5396,15 +5304,11 @@ p_ext_4000_generational_city	146	0	Nobody	誰も〜ない	79c5c82465
 p_ext_4000_generational_city	146	1	is	〜です	79c5c82465
 p_ext_4000_generational_city	146	2	ever	これまでに	79c5c82465
 p_ext_4000_generational_city	146	p:idm_be_able_to:3,4	be able to	〜できる	79c5c82465
-p_ext_4000_generational_city	147	8	can	〜できる	226e3e4941
-p_ext_4000_generational_city	147	11	and	〜て	226e3e4941
-p_ext_4000_generational_city	147	14	by	〜で	226e3e4941
-p_ext_4000_generational_city	147	15	name	名前を挙げて	226e3e4941
-p_ext_4000_generational_city	148	0	That	その	2df24dca61
-p_ext_4000_generational_city	148	4	explains	説明する	2df24dca61
-p_ext_4000_generational_city	148	p:curr_idm_4_most_of:5,6	most of	〜の大部分	2df24dca61
-p_ext_4000_generational_city	148	p:syn_the_way:11,12	the way S V	〜するやり方	2df24dca61
-p_ext_4000_generational_city	148	13	that	その	2df24dca61
+p_ext_4000_generational_city	147	13	thanked	感謝する	4f6651bdd2
+p_ext_4000_generational_city	148	0	That	その	0c67c64816
+p_ext_4000_generational_city	148	4	explains	説明する	0c67c64816
+p_ext_4000_generational_city	148	p:curr_idm_4_most_of:5,6	most of	〜の大部分	0c67c64816
+p_ext_4000_generational_city	148	p:syn_the_way:11,12	the way S V	〜するやり方	0c67c64816
 p_ext_4000_generational_city	149	6	for	〜にとって	88973cdf01
 p_ext_4000_generational_city	149	10	is	〜です	88973cdf01
 p_ext_4000_generational_city	149	12	invisible	目に見えない	88973cdf01
@@ -5472,10 +5376,8 @@ p_ext_4000_generational_city	160	10	while	一方で	f6cb4d3bd1
 p_ext_4000_generational_city	160	17	can	〜できる	f6cb4d3bd1
 p_ext_4000_generational_city	160	18	only	〜だけ	f6cb4d3bd1
 p_ext_4000_generational_city	160	20	quietly	黙って	f6cb4d3bd1
-p_ext_4000_generational_city	161	0	Every	すべての	0d2a4162c7
-p_ext_4000_generational_city	161	15	on	〜への	0d2a4162c7
-p_ext_4000_generational_city	161	16	it	それ	0d2a4162c7
-p_ext_4000_generational_city	161	18	exactly	正確に	0d2a4162c7
+p_ext_4000_generational_city	161	0	Every	すべての	7803de7479
+p_ext_4000_generational_city	161	18	exactly	正確に	7803de7479
 p_ext_4000_generational_city	162	6	for	〜の間	b527386644
 p_ext_4000_generational_city	162	7	many	多くの	b527386644
 p_ext_4000_generational_city	162	10	becomes	〜になる	b527386644
@@ -5488,11 +5390,10 @@ p_ext_4000_generational_city	163	9	and	〜て	18708c0414
 p_ext_4000_generational_city	163	10	becomes	〜になる	18708c0414
 p_ext_4000_generational_city	163	16	it	それが	18708c0414
 p_ext_4000_generational_city	164	p:curr_idm_4_between_a_and_b:9,13	between A and B	AとBの間に	21bafaefcc
-p_ext_4000_generational_city	165	4	their	彼らの	1c8f2904a1
-p_ext_4000_generational_city	165	6	and	そして	1c8f2904a1
-p_ext_4000_generational_city	165	p:curr_idm_4_most_of:8,9	most of	大半	1c8f2904a1
-p_ext_4000_generational_city	165	13	their	彼らの	1c8f2904a1
-p_ext_4000_generational_city	165	16	instead	代わりに	1c8f2904a1
+p_ext_4000_generational_city	165	4	their	彼らの	3a199252f3
+p_ext_4000_generational_city	165	6	and	そして	3a199252f3
+p_ext_4000_generational_city	165	13	their	彼らの	3a199252f3
+p_ext_4000_generational_city	165	16	instead	代わりに	3a199252f3
 p_ext_4000_generational_city	166	4	everybody	みんな	65be11ce5b
 p_ext_4000_generational_city	166	6	is	〜です	65be11ce5b
 p_ext_4000_generational_city	166	10	its	それの	65be11ce5b
@@ -5540,17 +5441,16 @@ p_ext_4000_generational_city	177	12	rarely	めったに〜ない	ed5031376c
 p_ext_4000_generational_city	178	7	one	1つの	93651d3237
 p_ext_4000_generational_city	178	14	would	〜だろう	93651d3237
 p_ext_4000_generational_city	178	p:curr_idm_3_in_fact:15,16	in fact	実は	93651d3237
-p_ext_4000_generational_city	179	0	Adopting	採用すること	84d6eaccd6
-p_ext_4000_generational_city	179	4	naming	名づける	84d6eaccd6
-p_ext_4000_generational_city	179	7	guarantees	確実に〜になる	84d6eaccd6
-p_ext_4000_generational_city	179	9	nobody	誰も〜ない	84d6eaccd6
-p_ext_4000_generational_city	179	10	will	〜だろう	84d6eaccd6
-p_ext_4000_generational_city	179	11	be	〜である	84d6eaccd6
-p_ext_4000_generational_city	179	p:idm_be_able_to:12,13	be able to	〜できる	84d6eaccd6
-p_ext_4000_generational_city	179	14	evaluate	評価する	84d6eaccd6
-p_ext_4000_generational_city	179	16	properly	きちんと	84d6eaccd6
-p_ext_4000_generational_city	180	7	much	多くの	36030aab98
-p_ext_4000_generational_city	180	16	to	〜にとって	36030aab98
+p_ext_4000_generational_city	179	0	Adopting	採用すること	d425bbede4
+p_ext_4000_generational_city	179	4	naming	名指しする	d425bbede4
+p_ext_4000_generational_city	179	7	guarantees	確実に〜になる	d425bbede4
+p_ext_4000_generational_city	179	9	nobody	誰も〜ない	d425bbede4
+p_ext_4000_generational_city	179	10	will	〜だろう	d425bbede4
+p_ext_4000_generational_city	179	11	be	〜である	d425bbede4
+p_ext_4000_generational_city	179	p:idm_be_able_to:12,13	be able to	〜できる	d425bbede4
+p_ext_4000_generational_city	179	14	evaluate	評価する	d425bbede4
+p_ext_4000_generational_city	180	7	much	群を抜いて	3967818510
+p_ext_4000_generational_city	180	16	to	〜にとって	3967818510
 p_ext_4000_generational_city	181	0	No	1つも〜ない	8204615f8a
 p_ext_4000_generational_city	181	6	completely	完全に	8204615f8a
 p_ext_4000_generational_city	181	8	and	そして	8204615f8a
@@ -5576,11 +5476,11 @@ p_ext_4000_generational_city	185	13	for	〜のための	4694a20ab9
 p_ext_4000_generational_city	185	14	doing	する	4694a20ab9
 p_ext_4000_generational_city	185	15	nothing	何も〜ない	4694a20ab9
 p_ext_4000_generational_city	185	p:curr1900_idm_pre2_at_all:16,17	at all	少しでも	4694a20ab9
-p_ext_4000_generational_city	186	0	Doing	する	1f050d8a5e
-p_ext_4000_generational_city	186	1	nothing	何も〜ない	1f050d8a5e
-p_ext_4000_generational_city	186	3	itself	それ自体	1f050d8a5e
-p_ext_4000_generational_city	186	7	it	それは	1f050d8a5e
-p_ext_4000_generational_city	186	14	all	すべての	1f050d8a5e
+p_ext_4000_generational_city	186	0	Doing	すること	d9208844e4
+p_ext_4000_generational_city	186	1	nothing	何も〜ない	d9208844e4
+p_ext_4000_generational_city	186	3	itself	それ自体	d9208844e4
+p_ext_4000_generational_city	186	7	it	それは	d9208844e4
+p_ext_4000_generational_city	186	14	all	すべての	d9208844e4
 p_ext_4000_generational_city	187	5	on	〜の上に	65280b4974
 p_ext_4000_generational_city	187	6	cannot	〜できない	65280b4974
 p_ext_4000_generational_city	187	7	easily	容易に	65280b4974
@@ -5607,26 +5507,23 @@ p_ext_4000_generational_city	191	p:jr_idm_spend_a_on_b:12,15	spend A on B	AをB�
 p_ext_4000_generational_city	191	13	real	実際の	37f83f78b0
 p_ext_4000_generational_city	191	16	getting	〜させること	37f83f78b0
 p_ext_4000_generational_city	191	17	it	それを	37f83f78b0
-p_ext_4000_generational_city	192	0	That	その	a40e163468
-p_ext_4000_generational_city	192	2	explains	説明する	a40e163468
-p_ext_4000_generational_city	192	3	why	なぜ	a40e163468
-p_ext_4000_generational_city	192	9	almost	ほとんど	a40e163468
-p_ext_4000_generational_city	192	10	every	すべての	a40e163468
-p_ext_4000_generational_city	192	12	public	組織の	a40e163468
+p_ext_4000_generational_city	192	0	That	その	8728547153
+p_ext_4000_generational_city	192	2	explains	説明する	8728547153
+p_ext_4000_generational_city	192	3	why	なぜ	8728547153
+p_ext_4000_generational_city	192	10	every	すべての	8728547153
 p_ext_4000_generational_city	193	2	will	〜だろう	a0ca1ab376
 p_ext_4000_generational_city	193	p:jr_idm_live_in:3,4	live in	〜に住む	a0ca1ab376
 p_ext_4000_generational_city	193	5	this	この	a0ca1ab376
 p_ext_4000_generational_city	193	8	fifty	50の	a0ca1ab376
 p_ext_4000_generational_city	193	10	cannot	〜できない	a0ca1ab376
 p_ext_4000_generational_city	193	13	any	少しも	a0ca1ab376
-p_ext_4000_generational_city	194	0	Any	どんな〜も	104a80b718
-p_ext_4000_generational_city	194	7	actually	実際に	104a80b718
-p_ext_4000_generational_city	194	12	will	〜だろう	104a80b718
-p_ext_4000_generational_city	195	0	Some	いくつかの	c1a23e291f
-p_ext_4000_generational_city	195	2	now	今	c1a23e291f
-p_ext_4000_generational_city	195	7	one	1つの	c1a23e291f
-p_ext_4000_generational_city	195	10	is	〜です	c1a23e291f
-p_ext_4000_generational_city	195	17	every	すべての	c1a23e291f
+p_ext_4000_generational_city	194	0	Any	どんな〜も	c799edce41
+p_ext_4000_generational_city	194	12	will	〜だろう	c799edce41
+p_ext_4000_generational_city	195	0	Some	いくつかの	83d331c762
+p_ext_4000_generational_city	195	2	now	今	83d331c762
+p_ext_4000_generational_city	195	7	one	1つの	83d331c762
+p_ext_4000_generational_city	195	10	is	〜です	83d331c762
+p_ext_4000_generational_city	195	17	every	すべての	83d331c762
 p_ext_4000_generational_city	196	p:curr1900_idm_pre2_far_from:3,4	far from	決して〜でない	25d44c23f7
 p_ext_4000_generational_city	196	8	it	それで	25d44c23f7
 p_ext_4000_generational_city	196	p:jr_idm_better_than:10,11	better than	〜よりよい	25d44c23f7
@@ -5638,9 +5535,9 @@ p_ext_4000_generational_city	197	11	quite	かなり	5ebd6c32bb
 p_ext_4000_generational_city	197	15	from	〜から	5ebd6c32bb
 p_ext_4000_generational_city	197	16	one	1つの	5ebd6c32bb
 p_ext_4000_generational_city	197	18	expects	予想する	5ebd6c32bb
-p_ext_4000_generational_city	198	5	its	それの	c09065cd94
-p_ext_4000_generational_city	198	8	its	それの	c09065cd94
-p_ext_4000_generational_city	198	10	and	そして	c09065cd94
+p_ext_4000_generational_city	198	5	its	それの	70e62799ce
+p_ext_4000_generational_city	198	8	its	それの	70e62799ce
+p_ext_4000_generational_city	198	10	and	そして	70e62799ce
 p_ext_4000_generational_city	199	0	None	1つも〜ない	e4d0311765
 p_ext_4000_generational_city	199	3	guarantees	保証する	e4d0311765
 p_ext_4000_generational_city	199	12	no	1つも〜ない	e4d0311765
@@ -6141,11 +6038,10 @@ br4_helping_home	7	0	Helping	手伝うこと	5c2e30e410
 br4_helping_home	7	p:curr_idm_5_at_home:1,2	at home	家で	5c2e30e410
 br4_helping_home	8	1	is	〜である	b10f6705b9
 br4_helping_home	8	2	also	〜もまた	b10f6705b9
-br4_helping_home	9	0	Some	いくらかの	2c8b1f7066
-br4_helping_home	9	2	also	〜もまた	2c8b1f7066
-br4_helping_home	9	3	cook	料理する	2c8b1f7066
-br4_helping_home	9	5	for	〜のために	2c8b1f7066
-br4_helping_home	9	6	their	彼らの	2c8b1f7066
+br4_helping_home	9	0	Some	いくらかの	189d0cd7c7
+br4_helping_home	9	2	also	〜もまた	189d0cd7c7
+br4_helping_home	9	3	cook	料理する	189d0cd7c7
+br4_helping_home	9	6	their	彼らの	189d0cd7c7
 br4_helping_home	10	2	should	〜すべきだ	b649c7a0c2
 br4_helping_home	10	p:jr_idm_try_to_do:3,4	try to do	〜しようとする	b649c7a0c2
 br4_helping_home	10	5	help	助ける	b649c7a0c2
@@ -6182,9 +6078,10 @@ br4_my_uncle	7	5	and	そして	d1e03cbcc5
 br4_my_uncle	7	8	we	私たちは	d1e03cbcc5
 br4_elephants	1	1	are	〜である	52119256d1
 br4_elephants	2	4	is	〜である	cc30ffa304
-br4_elephants	3	2	their	その	02bd49d0d3
-br4_elephants	3	7	in	〜で	02bd49d0d3
-br4_elephants	3	8	many	多くの	02bd49d0d3
+br4_elephants	3	2	their	その	e7476f4d61
+br4_elephants	3	7	in	〜で	e7476f4d61
+br4_elephants	3	8	many	多くの	e7476f4d61
+br4_elephants	3	9	ways	使い方	e7476f4d61
 br4_elephants	4	0	They	それらは	26d6f94aed
 br4_elephants	4	10	them	それらで	26d6f94aed
 br4_elephants	4	11	and	〜て	26d6f94aed
@@ -6485,11 +6382,12 @@ br3_letter_in_bag	13	0	After	〜の後で	24ec16fe31
 br3_letter_in_bag	13	6	promised	約束した	24ec16fe31
 br3_letter_in_bag	13	p:curr_idm_4_each_other:9,10	each other	お互いに	24ec16fe31
 br3_letter_in_bag	13	p:curr_idm_3_in_the_future:11,12,13	in the future	将来は	24ec16fe31
-br3_letter_in_bag	14	6	is	〜である	13023fe8ca
-br3_letter_in_bag	14	9	can	〜できる	13023fe8ca
-br3_letter_in_bag	14	10	be	〜である	13023fe8ca
-br3_letter_in_bag	14	11	happy	うれしい	13023fe8ca
-br3_letter_in_bag	14	12	about	〜のことで	13023fe8ca
+br3_letter_in_bag	14	6	is	〜である	60d5a4011c
+br3_letter_in_bag	14	9	can	〜できる	60d5a4011c
+br3_letter_in_bag	14	10	be	〜である	60d5a4011c
+br3_letter_in_bag	14	11	happy	うれしい	60d5a4011c
+br3_letter_in_bag	14	12	about	〜のことで	60d5a4011c
+br3_letter_in_bag	14	13	your	あなたの	60d5a4011c
 br3_recycling	1	0	Some	一部の	87b1af2c80
 br3_recycling	1	5	is	〜である	87b1af2c80
 br3_recycling	1	7	much	多く	87b1af2c80
@@ -6816,13 +6714,14 @@ brp2_robots	7	1	some	一部の人	64ab9f6607
 brp2_robots	7	6	will	〜だろう	64ab9f6607
 brp2_robots	7	p:curr_idm_pre2_take_away:7,8	take away	うばう	64ab9f6607
 brp2_robots	7	9	their	彼らの	64ab9f6607
-brp2_robots	8	1	are	〜である	74dc277250
-brp2_robots	8	p:idm_be_good_at:2,3	be good at	〜が得意だ	74dc277250
-brp2_robots	8	8	but	しかし	74dc277250
-brp2_robots	8	9	they	それらは	74dc277250
-brp2_robots	8	10	are	〜である	74dc277250
-brp2_robots	8	11	not	〜ない	74dc277250
-brp2_robots	8	14	understanding	理解すること	74dc277250
+brp2_robots	8	1	are	〜である	006a6fc396
+brp2_robots	8	p:idm_be_good_at:2,3	be good at	〜が得意だ	006a6fc396
+brp2_robots	8	4	repeating	くり返す	006a6fc396
+brp2_robots	8	8	but	しかし	006a6fc396
+brp2_robots	8	9	they	それらは	006a6fc396
+brp2_robots	8	10	are	〜である	006a6fc396
+brp2_robots	8	11	not	〜ない	006a6fc396
+brp2_robots	8	14	understanding	理解すること	006a6fc396
 brp2_robots	9	p:curr_idm_3_in_the_future:0,1,2	in the future	将来は	414cccd228
 brp2_robots	9	9	may	〜かもしれない	414cccd228
 brp2_robots	9	10	be	〜である	414cccd228
@@ -7144,13 +7043,13 @@ brp2_online_classes	2	0	Some	一部の	760c586ac2
 brp2_online_classes	2	5	should	〜すべきだ	760c586ac2
 brp2_online_classes	2	7	them	それらを	760c586ac2
 brp2_online_classes	3	2	have	ある	3d9058c27e
-brp2_online_classes	4	1	can	〜できる	21522f8353
-brp2_online_classes	4	p:curr_idm_4_again_and_again:5,6,7	again and again	何度も何度も	21522f8353
-brp2_online_classes	4	8	and	〜て	21522f8353
-brp2_online_classes	4	9	they	彼らは	21522f8353
-brp2_online_classes	4	10	can	〜できる	21522f8353
-brp2_online_classes	4	11	study	勉強する	21522f8353
-brp2_online_classes	4	13	their	彼らの	21522f8353
+brp2_online_classes	4	1	can	〜できる	d4717df076
+brp2_online_classes	4	p:curr_idm_4_again_and_again:5,6,7	again and again	何度も何度も	d4717df076
+brp2_online_classes	4	8	and	〜て	d4717df076
+brp2_online_classes	4	9	they	彼らは	d4717df076
+brp2_online_classes	4	10	can	〜できる	d4717df076
+brp2_online_classes	4	11	study	勉強する	d4717df076
+brp2_online_classes	4	13	their	彼らの	d4717df076
 brp2_online_classes	5	6	also	〜もまた	3f8fdab282
 brp2_online_classes	5	p:curr_idm_3_save_time:7,8	save time	時間を節約する	3f8fdab282
 brp2_online_classes	6	2	also	〜もまた	ac1433bd81
@@ -7402,11 +7301,11 @@ br2_false_news	11	0	This	この	f6d22eeef5
 br2_false_news	11	10	some	一部の	f6d22eeef5
 br2_false_news	11	14	it	それを	f6d22eeef5
 br2_false_news	11	16	their	その	f6d22eeef5
-br2_false_news	12	10	may	〜かもしれない	54b00b1ae2
-br2_false_news	12	11	be	〜である	54b00b1ae2
-br2_false_news	12	12	just	ちょうど	54b00b1ae2
-br2_false_news	12	p:jr_idm_as_blank_as_blank:13,15	as ... as ~	〜と同じくらい…	54b00b1ae2
-br2_false_news	12	14	important	重要な	54b00b1ae2
+br2_false_news	12	10	may	〜かもしれない	1581372869
+br2_false_news	12	11	be	〜である	1581372869
+br2_false_news	12	12	just	ちょうど	1581372869
+br2_false_news	12	p:jr_idm_as_blank_as_blank:13,15	as ... as ~	〜と同じくらい…	1581372869
+br2_false_news	12	14	important	重要な	1581372869
 br2_false_news	13	2	can	〜することがある	c4a9844cf0
 br2_false_news	13	3	also	〜もまた	c4a9844cf0
 br2_false_news	13	4	cause	引き起こす	c4a9844cf0
@@ -7881,6 +7780,7 @@ lit_en_moby_dick_water_gazers	5	1	is	〜です	edaf205f91
 lit_en_moby_dick_water_gazers	5	2	my	私の	edaf205f91
 lit_en_moby_dick_water_gazers	6	7	upon	〜の上に	eadcc75202
 lit_en_moby_dick_water_gazers	6	8	his	彼の	eadcc75202
+lit_en_moby_dick_water_gazers	6	12	take	〜へ向かう	eadcc75202
 lit_en_moby_dick_water_gazers	7	2	nothing	何も〜ない	373e41fef0
 lit_en_moby_dick_water_gazers	7	3	surprising	驚くべき	373e41fef0
 lit_en_moby_dick_water_gazers	8	0	If	もし〜なら	7fb5bcb188
@@ -8029,7 +7929,7 @@ lit_en_moby_dick_water_gazers	35	14	your	あなたの	340e82e44d
 lit_en_moby_dick_water_gazers	35	p:curr1900_idm_2_happen_to_do:16,17	happen to do	たまたま〜する	340e82e44d
 lit_en_moby_dick_water_gazers	36	0	Yes	はい	672e343c20
 lit_en_moby_dick_water_gazers	36	1	as	〜のように	672e343c20
-lit_en_moby_dick_water_gazers	36	2	every	すべての	672e343c20
+lit_en_moby_dick_water_gazers	36	2	every	どの〜も	672e343c20
 lit_en_moby_dick_water_gazers	36	3	one	人	672e343c20
 lit_en_moby_dick_water_gazers	37	0	But	しかし	71d7089383
 lit_en_moby_dick_water_gazers	37	p:curr1900_idm_4_here_is_blank:1,2	Here is ~ .	ここに〜があります	71d7089383
@@ -8070,6 +7970,7 @@ lit_en_moby_dick_water_gazers	43	13	you	あなたは	1f3cb6e9cc
 lit_en_moby_dick_water_gazers	43	15	knee-deep	ひざまで	1f3cb6e9cc
 lit_en_moby_dick_water_gazers	43	16	among	〜の間に(3つ以上)	1f3cb6e9cc
 lit_en_moby_dick_water_gazers	43	19	is	〜です	1f3cb6e9cc
+lit_en_moby_dick_water_gazers	43	23	wanting	欠けている	1f3cb6e9cc
 lit_en_moby_dick_water_gazers	44	9	travel	旅行する	5bdc5f6d34
 lit_en_moby_dick_water_gazers	44	10	your	あなたの	5bdc5f6d34
 lit_en_moby_dick_water_gazers	45	7	upon	〜すると	411c98fc5f
@@ -8140,7 +8041,7 @@ lit_en_moby_dick_water_gazers	54	42	ever	これまでに	e64ead335f
 lit_en_moby_dick_water_gazers	54	43	go	行く	e64ead335f
 lit_en_moby_dick_water_gazers	55	6	you	あなた	26c36d835e
 lit_en_moby_dick_water_gazers	55	7	must	〜しなければならない	26c36d835e
-lit_en_moby_dick_water_gazers	55	8	needs	必要とする	26c36d835e
+lit_en_moby_dick_water_gazers	55	8	needs	ぜひとも	26c36d835e
 lit_en_moby_dick_water_gazers	55	9	have	持つ	26c36d835e
 lit_en_moby_dick_water_gazers	55	12	and	そして	26c36d835e
 lit_en_moby_dick_water_gazers	55	15	is	〜です	26c36d835e
@@ -8189,7 +8090,9 @@ lit_en_moby_dick_water_gazers	60	27	never	決して〜ない	0d297a94fb
 lit_en_moby_dick_water_gazers	60	28	fancied	好んだ	0d297a94fb
 lit_en_moby_dick_water_gazers	60	29	broiling	あぶり焼きにすること	0d297a94fb
 lit_en_moby_dick_water_gazers	60	31	though	〜だけれども	0d297a94fb
-lit_en_moby_dick_water_gazers	60	32	once	一度	0d297a94fb
+lit_en_moby_dick_water_gazers	60	32	once	いったん〜すると	0d297a94fb
+lit_en_moby_dick_water_gazers	60	35	buttered	バターを塗った	0d297a94fb
+lit_en_moby_dick_water_gazers	60	38	salted	塩をふった	0d297a94fb
 lit_en_moby_dick_water_gazers	60	40	peppered	胡椒を振られた	0d297a94fb
 lit_en_moby_dick_water_gazers	60	42	is	〜です	0d297a94fb
 lit_en_moby_dick_water_gazers	60	p:jr_idm_no_one:43,44	no one	誰も〜ない	0d297a94fb
@@ -8202,6 +8105,7 @@ lit_en_moby_dick_water_gazers	61	19	you	あなたが	e98d6dd7b6
 lit_en_moby_dick_water_gazers	61	24	those	あれら(の)	e98d6dd7b6
 lit_en_moby_dick_water_gazers	62	2	I	私は	183a0b17c6
 lit_en_moby_dick_water_gazers	62	6	I	私は	183a0b17c6
+lit_en_moby_dick_water_gazers	62	12	right	ちょうど	183a0b17c6
 lit_en_moby_dick_water_gazers	62	13	before	〜の前に	183a0b17c6
 lit_en_moby_dick_water_gazers	62	17	down	下へ	183a0b17c6
 lit_en_moby_dick_water_gazers	62	21	aloft	高い所に	183a0b17c6
@@ -8209,7 +8113,6 @@ lit_en_moby_dick_water_gazers	62	22	there	そこに	183a0b17c6
 lit_en_moby_dick_water_gazers	62	23	to	〜に	183a0b17c6
 lit_en_moby_dick_water_gazers	63	4	me	わたしを	9291ebcd22
 lit_en_moby_dick_water_gazers	63	5	about	あちこち	9291ebcd22
-lit_en_moby_dick_water_gazers	63	6	some	いくらかの	9291ebcd22
 lit_en_moby_dick_water_gazers	63	7	and	そして	9291ebcd22
 lit_en_moby_dick_water_gazers	63	8	make	させる	9291ebcd22
 lit_en_moby_dick_water_gazers	63	9	me	わたしを	9291ebcd22
@@ -8317,7 +8220,6 @@ lit_en_moby_dick_water_gazers	77	3	all	すべての	4976d96986
 lit_en_moby_dick_water_gazers	77	p:curr_idm_4_between_a_and_b:9,11	between A and B	AとBの間に	4976d96986
 lit_en_moby_dick_water_gazers	78	4	is	〜です	ce42c60818
 lit_en_moby_dick_water_gazers	78	5	perhaps	もしかすると	ce42c60818
-lit_en_moby_dick_water_gazers	78	10	that	その	ce42c60818
 lit_en_moby_dick_water_gazers	78	17	us	わたしたちに	ce42c60818
 lit_en_moby_dick_water_gazers	79	0	But	しかし	c01356c493
 lit_en_moby_dick_water_gazers	79	3	what	何	c01356c493
@@ -8340,7 +8242,6 @@ lit_en_moby_dick_water_gazers	82	p:curr_idm_3_because_of:9,10	because of	〜の�
 lit_en_moby_dick_water_gazers	82	14	and	そして	362802fd75
 lit_en_moby_dick_water_gazers	83	1	as	〜のように	1d172b8e0a
 lit_en_moby_dick_water_gazers	83	7	are	〜です	1d172b8e0a
-lit_en_moby_dick_water_gazers	83	8	far	はるかな	1d172b8e0a
 lit_en_moby_dick_water_gazers	83	11	than	〜よりも	1d172b8e0a
 lit_en_moby_dick_water_gazers	83	15	that	つまり	1d172b8e0a
 lit_en_moby_dick_water_gazers	83	16	is	〜です	1d172b8e0a
@@ -8385,7 +8286,6 @@ lit_en_moby_dick_water_gazers	86	60	any	どんな〜も	0318b6945b
 lit_en_moby_dick_water_gazers	86	61	one	もの	0318b6945b
 lit_en_moby_dick_water_gazers	86	62	else	ほかに	0318b6945b
 lit_en_moby_dick_water_gazers	87	2	my	私の	808c8c8a24
-lit_en_moby_dick_water_gazers	87	16	that	その	808c8c8a24
 lit_en_moby_dick_water_gazers	88	p:exam_idm_come_in:1,2	come in	はさまれる	88917e598d
 lit_en_moby_dick_water_gazers	88	3	as	〜として	88917e598d
 lit_en_moby_dick_water_gazers	88	11	between	〜の間に(2つ)	88917e598d
@@ -8471,7 +8371,7 @@ lit_en_moby_dick_water_gazers	99	20	they	彼らが	7985cfaa3b
 lit_en_moby_dick_water_gazers	99	21	let	許す	7985cfaa3b
 lit_en_moby_dick_water_gazers	99	22	me	私を	7985cfaa3b
 lit_en_moby_dick_water_gazers	99	25	is	〜です	7985cfaa3b
-lit_en_moby_dick_water_gazers	99	26	but	まさに	7985cfaa3b
+lit_en_moby_dick_water_gazers	99	26	but	ただ〜だけ	7985cfaa3b
 lit_en_moby_dick_water_gazers	99	27	well	よい	7985cfaa3b
 lit_en_moby_dick_water_gazers	99	p:curr1900_idm_pre1_on_blank_terms_with:30,32,33	on ~ terms with	〜な間柄で	7985cfaa3b
 lit_en_moby_dick_water_gazers	99	34	all	すべての	7985cfaa3b
@@ -8496,7 +8396,9 @@ lit_en_pride_prejudice_netherfield	2	1	little	ほとんど〜ない	e7ed892587
 lit_en_pride_prejudice_netherfield	2	5	or	または	e7ed892587
 lit_en_pride_prejudice_netherfield	2	8	such	そのような	e7ed892587
 lit_en_pride_prejudice_netherfield	2	11	may	〜かもしれない	e7ed892587
+lit_en_pride_prejudice_netherfield	2	13	on	〜するとすぐ	e7ed892587
 lit_en_pride_prejudice_netherfield	2	14	his	彼の	e7ed892587
+lit_en_pride_prejudice_netherfield	2	16	entering	入って来ること	e7ed892587
 lit_en_pride_prejudice_netherfield	2	22	so	とても	e7ed892587
 lit_en_pride_prejudice_netherfield	2	25	in	〜の中に	e7ed892587
 lit_en_pride_prejudice_netherfield	2	33	he	彼は	e7ed892587
@@ -8708,6 +8610,7 @@ lit_en_pride_prejudice_netherfield	37	p:jr_idm_be_glad_to_do:8,9	be glad to do	�
 lit_en_pride_prejudice_netherfield	37	12	and	そして	75355d8018
 lit_en_pride_prejudice_netherfield	37	13	I	私は	75355d8018
 lit_en_pride_prejudice_netherfield	37	p:curr_idm_4_a_few:16,17	a few	少数の	75355d8018
+lit_en_pride_prejudice_netherfield	37	18	lines	短い手紙	75355d8018
 lit_en_pride_prejudice_netherfield	37	19	by	〜によって	75355d8018
 lit_en_pride_prejudice_netherfield	37	23	him	彼を	75355d8018
 lit_en_pride_prejudice_netherfield	37	25	my	私の	75355d8018
@@ -8810,7 +8713,7 @@ lit_en_pride_prejudice_netherfield	51	6	us	わたしたちに	6d4c8f7a9b
 lit_en_pride_prejudice_netherfield	51	7	if	もし〜なら	6d4c8f7a9b
 lit_en_pride_prejudice_netherfield	51	8	twenty	20	6d4c8f7a9b
 lit_en_pride_prejudice_netherfield	51	9	such	そのような	6d4c8f7a9b
-lit_en_pride_prejudice_netherfield	51	10	should	（もし）〜なら	6d4c8f7a9b
+lit_en_pride_prejudice_netherfield	51	10	should	仮に〜としても	6d4c8f7a9b
 lit_en_pride_prejudice_netherfield	51	12	since	〜なので	6d4c8f7a9b
 lit_en_pride_prejudice_netherfield	51	13	you	あなたは	6d4c8f7a9b
 lit_en_pride_prejudice_netherfield	51	14	will	〜だろう	6d4c8f7a9b
@@ -8834,7 +8737,7 @@ lit_en_pride_prejudice_netherfield	54	2	was	〜だった	54db53b3a1
 lit_en_pride_prejudice_netherfield	54	3	less	より少なく	54db53b3a1
 lit_en_pride_prejudice_netherfield	54	4	difficult	分かりにくい	54db53b3a1
 lit_en_pride_prejudice_netherfield	55	0	She	彼女は	128abb37dc
-lit_en_pride_prejudice_netherfield	55	7	little	少しの	128abb37dc
+lit_en_pride_prejudice_netherfield	55	7	little	ほとんどない	128abb37dc
 lit_en_pride_prejudice_netherfield	55	9	and	そして	128abb37dc
 lit_en_pride_prejudice_netherfield	56	0	When	〜とき	63bd52ee2e
 lit_en_pride_prejudice_netherfield	56	1	she	彼女は	63bd52ee2e
@@ -8862,6 +8765,7 @@ lit_en_tale_two_cities_times	2	p:syn_so_that:5,11	so ... that ~	とても…な�
 lit_en_tale_two_cities_times	2	7	like	〜に似て	39662bc7df
 lit_en_tale_two_cities_times	2	p:curr_idm_4_some_of:12,13	some of	〜のいくつか	39662bc7df
 lit_en_tale_two_cities_times	2	14	its	それの	39662bc7df
+lit_en_tale_two_cities_times	2	16	authorities	権威ある論者たち	39662bc7df
 lit_en_tale_two_cities_times	2	p:curr_idm_pre2_insist_on:17,18	insist on	〜を強く主張する	39662bc7df
 lit_en_tale_two_cities_times	2	19	its	それの	39662bc7df
 lit_en_tale_two_cities_times	2	22	for	〜として	39662bc7df
@@ -8914,6 +8818,7 @@ lit_en_tale_two_cities_times	9	43	any	どんな〜も	cea59f291c
 lit_en_tale_two_cities_times	10	1	less	より少なく	9c24a68c3a
 lit_en_tale_two_cities_times	10	2	favoured	恵まれた	9c24a68c3a
 lit_en_tale_two_cities_times	10	p:curr_idm_2_as_to:6,7	as to	〜について	9c24a68c3a
+lit_en_tale_two_cities_times	10	8	matters	事がら	9c24a68c3a
 lit_en_tale_two_cities_times	10	10	than	〜よりも	9c24a68c3a
 lit_en_tale_two_cities_times	10	11	her	彼女の	9c24a68c3a
 lit_en_tale_two_cities_times	10	18	rolled	転げ落ちた	9c24a68c3a
@@ -8928,6 +8833,7 @@ lit_en_tale_two_cities_times	11	9	herself	彼女自身	aa4f34c66c
 lit_en_tale_two_cities_times	11	10	besides	〜に加えて	aa4f34c66c
 lit_en_tale_two_cities_times	11	12	such	そのような	aa4f34c66c
 lit_en_tale_two_cities_times	11	15	as	〜のように	aa4f34c66c
+lit_en_tale_two_cities_times	11	16	sentencing	刑を言い渡すこと	aa4f34c66c
 lit_en_tale_two_cities_times	11	21	his	彼の	aa4f34c66c
 lit_en_tale_two_cities_times	11	p:curr_idm_pre2_cut_off:23,24	cut off	切り離す	aa4f34c66c
 lit_en_tale_two_cities_times	11	25	his	彼の	aa4f34c66c
@@ -8948,6 +8854,7 @@ lit_en_tale_two_cities_times	11	p:curr1900_idm_pre2_at_a_distance:59,60,61	at a 
 lit_en_tale_two_cities_times	11	63	some	いくらかの	aa4f34c66c
 lit_en_tale_two_cities_times	11	65	or	または	aa4f34c66c
 lit_en_tale_two_cities_times	12	1	is	〜です	91d213c98a
+lit_en_tale_two_cities_times	12	5	rooted	根を張った	91d213c98a
 lit_en_tale_two_cities_times	12	25	marked	目をつけられた	91d213c98a
 lit_en_tale_two_cities_times	12	26	by	〜によって	91d213c98a
 lit_en_tale_two_cities_times	12	33	and	そして	91d213c98a
@@ -8997,6 +8904,7 @@ lit_en_tale_two_cities_times	18	17	by	〜によって	8bcffaf2ea
 lit_en_tale_two_cities_times	18	18	his	彼の	8bcffaf2ea
 lit_en_tale_two_cities_times	18	21	he	彼は	8bcffaf2ea
 lit_en_tale_two_cities_times	18	24	his	彼の	8bcffaf2ea
+lit_en_tale_two_cities_times	18	25	character	役柄	8bcffaf2ea
 lit_en_tale_two_cities_times	18	30	shot	撃ち抜いた	8bcffaf2ea
 lit_en_tale_two_cities_times	18	31	him	彼を	8bcffaf2ea
 lit_en_tale_two_cities_times	18	32	through	〜を通り抜けて	8bcffaf2ea
@@ -9027,8 +8935,8 @@ lit_en_tale_two_cities_times	21	7	their	彼らの	2d0eabaa08
 lit_en_tale_two_cities_times	21	9	and	そして	2d0eabaa08
 lit_en_tale_two_cities_times	21	17	in	〜に	2d0eabaa08
 lit_en_tale_two_cities_times	21	19	them	彼らの	2d0eabaa08
+lit_en_tale_two_cities_times	21	22	rounds	一度に撃つ分	2d0eabaa08
 lit_en_tale_two_cities_times	22	2	off	切りとって	693ff26dc4
-lit_en_tale_two_cities_times	23	3	St	聖	9d64bc479b
 lit_en_tale_two_cities_times	23	10	and	そして	9d64bc479b
 lit_en_tale_two_cities_times	23	14	on	〜に向けて	9d64bc479b
 lit_en_tale_two_cities_times	23	17	and	そして	9d64bc479b
@@ -9119,9 +9027,11 @@ lit_en_alice_rabbit_hole	2	18	her	彼女に	01a3ec101d
 lit_en_alice_rabbit_hole	2	19	feel	感じる	01a3ec101d
 lit_en_alice_rabbit_hole	2	20	very	とても	01a3ec101d
 lit_en_alice_rabbit_hole	2	23	stupid	ぼんやりした	01a3ec101d
+lit_en_alice_rabbit_hole	2	28	making	作ること	01a3ec101d
 lit_en_alice_rabbit_hole	2	31	would	〜だろう	01a3ec101d
 lit_en_alice_rabbit_hole	2	32	be	〜である	01a3ec101d
 lit_en_alice_rabbit_hole	2	39	and	そして	01a3ec101d
+lit_en_alice_rabbit_hole	2	40	picking	摘むこと	01a3ec101d
 lit_en_alice_rabbit_hole	2	48	with	〜のある	01a3ec101d
 lit_en_alice_rabbit_hole	2	53	by	〜のそばに	01a3ec101d
 lit_en_alice_rabbit_hole	2	54	her	彼女の	01a3ec101d
@@ -9219,6 +9129,7 @@ lit_en_alice_rabbit_hole	11	0	She	彼女は	a389e0cce2
 lit_en_alice_rabbit_hole	11	p:curr_idm_4_one_of:6,7	one of	〜のうちの1つ	a389e0cce2
 lit_en_alice_rabbit_hole	11	10	as	〜するとき	a389e0cce2
 lit_en_alice_rabbit_hole	11	11	she	彼女は	a389e0cce2
+lit_en_alice_rabbit_hole	11	12	passed	通り過ぎた	a389e0cce2
 lit_en_alice_rabbit_hole	11	13	it	それに	a389e0cce2
 lit_en_alice_rabbit_hole	11	18	but	しかし	a389e0cce2
 lit_en_alice_rabbit_hole	11	20	her	彼女の	a389e0cce2
@@ -9244,7 +9155,7 @@ lit_en_alice_rabbit_hole	12	10	this	これ	51c1a767e0
 lit_en_alice_rabbit_hole	12	11	I	私は	51c1a767e0
 lit_en_alice_rabbit_hole	12	12	shall	〜だろう	51c1a767e0
 lit_en_alice_rabbit_hole	12	p:curr_idm_3_think_of:13,15	think of	〜のことを思う	51c1a767e0
-lit_en_alice_rabbit_hole	12	14	nothing	何も〜ない	51c1a767e0
+lit_en_alice_rabbit_hole	12	14	nothing	何でもないこと	51c1a767e0
 lit_en_alice_rabbit_hole	12	16	tumbling	転げ落ちること	51c1a767e0
 lit_en_alice_rabbit_hole	12	17	down	下へ	51c1a767e0
 lit_en_alice_rabbit_hole	13	0	How	どれほど	4a9b58c5c3
@@ -9595,7 +9506,7 @@ lit_en_alice_rabbit_hole	56	8	it	それ	3c2e9996ed
 lit_en_alice_rabbit_hole	56	10	certainly	確かに	3c2e9996ed
 lit_en_alice_rabbit_hole	56	11	was	〜だった	3c2e9996ed
 lit_en_alice_rabbit_hole	56	12	not	〜ない	3c2e9996ed
-lit_en_alice_rabbit_hole	56	14	before	〜の前に	3c2e9996ed
+lit_en_alice_rabbit_hole	56	14	before	以前に	3c2e9996ed
 lit_en_alice_rabbit_hole	56	17	and	そして	3c2e9996ed
 lit_en_alice_rabbit_hole	56	24	was	〜だった	3c2e9996ed
 lit_en_alice_rabbit_hole	56	34	printed	印刷する	3c2e9996ed
@@ -9788,7 +9699,6 @@ lit_en_alice_rabbit_hole	72	46	she	彼女は	5d8edc1e4a
 lit_en_alice_rabbit_hole	72	51	for	というのも	5d8edc1e4a
 lit_en_alice_rabbit_hole	72	p:exc_idm_be_fond_of:57,58	be fond of	〜が好きだ	5d8edc1e4a
 lit_en_alice_rabbit_hole	72	62	two	2つの	5d8edc1e4a
-lit_en_alice_rabbit_hole	72	63	people	人々	5d8edc1e4a
 lit_en_alice_rabbit_hole	73	0	But	しかし	db764fb486
 lit_en_alice_rabbit_hole	73	2	no	1つも〜ない	db764fb486
 lit_en_alice_rabbit_hole	73	12	two	2つの	db764fb486
@@ -9883,12 +9793,12 @@ lit_en_happy_prince_statue	4	p:jr_idm_as_blank_as_blank:2,4	as ... as ~	〜と�
 lit_en_happy_prince_statue	4	p:curr_idm_4_one_of:8,9	one of	〜のうちの1つ	bc984497cd
 lit_en_happy_prince_statue	4	14	wished	〜したがった	bc984497cd
 lit_en_happy_prince_statue	4	19	for	〜についての	bc984497cd
-lit_en_happy_prince_statue	4	20	having	とる	bc984497cd
-lit_en_happy_prince_statue	4	23	only	〜だけ	bc984497cd
+lit_en_happy_prince_statue	4	20	having	持っていること	bc984497cd
 lit_en_happy_prince_statue	4	25	quite	それほど	bc984497cd
-lit_en_happy_prince_statue	4	26	so	とても	bc984497cd
+lit_en_happy_prince_statue	4	26	so	それほど	bc984497cd
 lit_en_happy_prince_statue	4	27	useful	役に立つ	bc984497cd
 lit_en_happy_prince_statue	4	28	he	彼は	bc984497cd
+lit_en_happy_prince_statue	4	29	added	付け加えて言った	bc984497cd
 lit_en_happy_prince_statue	4	30	fearing	心配して	bc984497cd
 lit_en_happy_prince_statue	4	p:curr1900_idm_pre2_lest_blank_should_do:31,33	lest ~ should do	〜しないように	bc984497cd
 lit_en_happy_prince_statue	4	32	people	人々	bc984497cd
@@ -9901,6 +9811,7 @@ lit_en_happy_prince_statue	5	3	be	〜である	5279d2d6eb
 lit_en_happy_prince_statue	5	13	her	彼女の	5279d2d6eb
 lit_en_happy_prince_statue	5	19	for	〜を求めて	5279d2d6eb
 lit_en_happy_prince_statue	6	3	never	決して〜ない	2c31314881
+lit_en_happy_prince_statue	6	4	dreams	夢に見る	2c31314881
 lit_en_happy_prince_statue	6	7	for	〜を求めて	2c31314881
 lit_en_happy_prince_statue	7	0	I	私は	c97ea0671e
 lit_en_happy_prince_statue	7	1	am	〜です	c97ea0671e
@@ -9931,6 +9842,7 @@ lit_en_happy_prince_statue	10	5	our	私たちの	8cdaa4d44a
 lit_en_happy_prince_statue	10	10	and	そして	8cdaa4d44a
 lit_en_happy_prince_statue	10	14	frowned	顔をしかめた	8cdaa4d44a
 lit_en_happy_prince_statue	10	15	and	そして	8cdaa4d44a
+lit_en_happy_prince_statue	10	16	looked	〜に見えた	8cdaa4d44a
 lit_en_happy_prince_statue	10	19	for	というのも	8cdaa4d44a
 lit_en_happy_prince_statue	10	20	he	彼は	8cdaa4d44a
 lit_en_happy_prince_statue	10	26	dreaming	夢を見ること	8cdaa4d44a
@@ -10141,6 +10053,7 @@ lit_en_happy_prince_statue	44	18	were	〜だった	549c2d9f0f
 lit_en_happy_prince_statue	44	19	for	というのも	549c2d9f0f
 lit_en_happy_prince_statue	44	20	I	私は	549c2d9f0f
 lit_en_happy_prince_statue	45	3	I	私は	1e19268e66
+lit_en_happy_prince_statue	45	4	played	遊んだ	1e19268e66
 lit_en_happy_prince_statue	45	6	my	私の	1e19268e66
 lit_en_happy_prince_statue	45	11	and	そして	1e19268e66
 lit_en_happy_prince_statue	45	15	I	私は	1e19268e66
@@ -10148,7 +10061,6 @@ lit_en_happy_prince_statue	46	8	but	しかし	37cc05dc9b
 lit_en_happy_prince_statue	46	9	I	私は	37cc05dc9b
 lit_en_happy_prince_statue	46	10	never	決して〜ない	37cc05dc9b
 lit_en_happy_prince_statue	46	18	everything	すべてのもの	37cc05dc9b
-lit_en_happy_prince_statue	46	19	about	〜について	37cc05dc9b
 lit_en_happy_prince_statue	46	21	was	〜だった	37cc05dc9b
 lit_en_happy_prince_statue	47	0	My	私の	97e907db43
 lit_en_happy_prince_statue	47	7	and	そして	97e907db43
@@ -10156,8 +10068,9 @@ lit_en_happy_prince_statue	47	8	happy	幸せな	97e907db43
 lit_en_happy_prince_statue	47	10	I	私は	97e907db43
 lit_en_happy_prince_statue	47	12	if	もし〜なら	97e907db43
 lit_en_happy_prince_statue	47	14	be	〜である	97e907db43
-lit_en_happy_prince_statue	48	0	So	だから	e33b41f869
+lit_en_happy_prince_statue	48	0	So	そのように	e33b41f869
 lit_en_happy_prince_statue	48	1	I	私は	e33b41f869
+lit_en_happy_prince_statue	48	2	lived	生きた	e33b41f869
 lit_en_happy_prince_statue	48	3	and	そして	e33b41f869
 lit_en_happy_prince_statue	48	5	I	私は	e33b41f869
 lit_en_happy_prince_statue	49	p:curr1900_idm_pre2_now_that:1,2	now that	今や〜なので	c05b70e89c
@@ -10275,7 +10188,7 @@ lit_en_happy_prince_statue	71	9	far	あまりに	a3ee6cd974
 lit_en_happy_prince_statue	71	10	too	〜すぎる	a3ee6cd974
 lit_en_happy_prince_statue	71	11	well	うまく	a3ee6cd974
 lit_en_happy_prince_statue	71	14	and	そして	a3ee6cd974
-lit_en_happy_prince_statue	71	15	besides	〜に加えて	a3ee6cd974
+lit_en_happy_prince_statue	71	15	besides	その上	a3ee6cd974
 lit_en_happy_prince_statue	71	16	I	私は	a3ee6cd974
 lit_en_happy_prince_statue	71	17	come	出である	a3ee6cd974
 lit_en_happy_prince_statue	71	p:idm_famous_for:21,22	be famous for	〜で有名だ	a3ee6cd974
@@ -10332,8 +10245,10 @@ lit_en_happy_prince_statue	80	26	are	〜です	399f235be6
 lit_en_happy_prince_statue	80	27	so	とても	399f235be6
 lit_en_happy_prince_statue	80	28	lazy	怠け者の	399f235be6
 lit_en_happy_prince_statue	81	0	He	彼は	7842f47b5b
+lit_en_happy_prince_statue	81	1	passed	通り過ぎた	7842f47b5b
 lit_en_happy_prince_statue	81	5	and	そして	7842f47b5b
 lit_en_happy_prince_statue	82	0	He	彼は	167d60bfe3
+lit_en_happy_prince_statue	82	1	passed	通り過ぎた	167d60bfe3
 lit_en_happy_prince_statue	82	5	and	そして	167d60bfe3
 lit_en_happy_prince_statue	82	10	bargaining	値段の交渉をして	167d60bfe3
 lit_en_happy_prince_statue	82	p:curr_idm_4_each_other:12,13	each other	お互いに	167d60bfe3
@@ -10495,6 +10410,7 @@ lit_en_happy_prince_statue	114	2	no	1つも〜ない	9eca631f91
 lit_en_happy_prince_statue	114	7	and	そして	9eca631f91
 lit_en_happy_prince_statue	114	8	hunger	空腹	9eca631f91
 lit_en_happy_prince_statue	114	11	him	彼を	9eca631f91
+lit_en_happy_prince_statue	114	12	faint	気が遠くなりそうな	9eca631f91
 lit_en_happy_prince_statue	115	0	I	私は	7296899af2
 lit_en_happy_prince_statue	115	1	will	〜しよう	7296899af2
 lit_en_happy_prince_statue	115	2	wait	いる	7296899af2
@@ -10586,7 +10502,7 @@ lit_en_happy_prince_statue	132	7	came	上がってきた	5ce886e977
 lit_en_happy_prince_statue	133	0	I	私は	d95601d6ed
 lit_en_happy_prince_statue	133	8	but	しかし	d95601d6ed
 lit_en_happy_prince_statue	133	9	nobody	誰も〜ない	d95601d6ed
-lit_en_happy_prince_statue	133	10	minded	気にする	d95601d6ed
+lit_en_happy_prince_statue	133	10	minded	気にかけた	d95601d6ed
 lit_en_happy_prince_statue	133	12	when	〜とき	d95601d6ed
 lit_en_happy_prince_statue	133	15	rose	のぼった	d95601d6ed
 lit_en_happy_prince_statue	133	16	he	彼は	d95601d6ed
@@ -10747,7 +10663,6 @@ lit_en_happy_prince_statue	160	10	is	〜です	42a1d2dbf6
 lit_en_happy_prince_statue	160	p:jr_idm_as_blank_as_blank:11,13	as ... as ~	〜と同じくらい…	42a1d2dbf6
 lit_en_happy_prince_statue	160	15	and	そして	42a1d2dbf6
 lit_en_happy_prince_statue	160	16	worships	あがめる	42a1d2dbf6
-lit_en_happy_prince_statue	161	5	that	その	f85bdd373c
 lit_en_happy_prince_statue	161	10	and	そして	f85bdd373c
 lit_en_happy_prince_statue	161	16	it	それに	f85bdd373c
 lit_en_happy_prince_statue	162	5	sail	わたる	9269930bd5
@@ -10768,7 +10683,7 @@ lit_en_happy_prince_statue	165	10	you	あなた	0958ee30fc
 lit_en_happy_prince_statue	165	12	there	そこに	0958ee30fc
 lit_en_happy_prince_statue	166	0	So	だから	a07cc2af90
 lit_en_happy_prince_statue	166	8	and	そして	a07cc2af90
-lit_en_happy_prince_statue	166	12	making	さわぐ	a07cc2af90
+lit_en_happy_prince_statue	166	12	making	（陽気に）さわぐ	a07cc2af90
 lit_en_happy_prince_statue	166	14	in	〜の中に	a07cc2af90
 lit_en_happy_prince_statue	166	15	their	彼らの	a07cc2af90
 lit_en_happy_prince_statue	166	18	while	一方で	a07cc2af90
@@ -10873,6 +10788,7 @@ lit_en_happy_prince_statue	181	7	to	〜に	d2f5e0230c
 lit_en_happy_prince_statue	182	3	he	彼は	aad1da2e3c
 lit_en_happy_prince_statue	182	p:jr_idm_will_you_blank:5,6	Will you ~ ?	〜してくれませんか	aad1da2e3c
 lit_en_happy_prince_statue	182	p:jr_idm_let_me_blank:7,8	Let me ~ .	私に〜させてください	aad1da2e3c
+lit_en_happy_prince_statue	182	9	kiss	キスをする	aad1da2e3c
 lit_en_happy_prince_statue	183	0	I	私は	5a71faae8c
 lit_en_happy_prince_statue	183	1	am	〜です	5a71faae8c
 lit_en_happy_prince_statue	183	19	too	〜すぎる	5a71faae8c
@@ -11068,6 +10984,7 @@ lit_en_gift_of_magi_opening	19	2	all	すべて	9ae1b9c088
 lit_en_gift_of_magi_opening	19	3	very	とても	9ae1b9c088
 lit_en_gift_of_magi_opening	20	1	finished	やめた	b5fac84891
 lit_en_gift_of_magi_opening	20	2	her	彼女の	b5fac84891
+lit_en_gift_of_magi_opening	20	3	cry	泣くこと	b5fac84891
 lit_en_gift_of_magi_opening	20	4	and	そして	b5fac84891
 lit_en_gift_of_magi_opening	20	p:curr1900_idm_pre1_attend_to:5,6	attend to	〜の手入れをする	b5fac84891
 lit_en_gift_of_magi_opening	20	7	her	彼女の	b5fac84891
@@ -11166,6 +11083,7 @@ lit_en_gift_of_magi_opening	42	19	out	外へ	41c90ba231
 lit_en_gift_of_magi_opening	42	20	his	彼の	41c90ba231
 lit_en_gift_of_magi_opening	42	p:curr1900_idm_pre1_every_time:22,23	every time	〜するたびに	41c90ba231
 lit_en_gift_of_magi_opening	42	24	he	彼は	41c90ba231
+lit_en_gift_of_magi_opening	42	25	passed	通りかかった	41c90ba231
 lit_en_gift_of_magi_opening	42	26	just	ただ	41c90ba231
 lit_en_gift_of_magi_opening	42	29	him	彼が	41c90ba231
 lit_en_gift_of_magi_opening	42	32	his	彼の	41c90ba231
@@ -11211,6 +11129,8 @@ lit_en_gift_of_magi_opening	48	20	down	下へ	ae7aa17ea0
 lit_en_gift_of_magi_opening	49	0	Where	〜するところで	e9a555e234
 lit_en_gift_of_magi_opening	49	1	she	彼女は	e9a555e234
 lit_en_gift_of_magi_opening	49	11	All	すべての	e9a555e234
+lit_en_gift_of_magi_opening	49	12	Kinds	種類	e9a555e234
+lit_en_gift_of_magi_opening	50	1	flight	ひと続きの階段	b9c5b2681a
 lit_en_gift_of_magi_opening	50	2	up	上へ	b9c5b2681a
 lit_en_gift_of_magi_opening	50	4	ran	かけあがった	b9c5b2681a
 lit_en_gift_of_magi_opening	50	5	and	そして	b9c5b2681a
@@ -11310,6 +11230,7 @@ lit_en_gift_of_magi_opening	73	p:curr_idm_pre1_add_to:20,21	add to	〜に加わ�
 lit_en_gift_of_magi_opening	75	3	her	彼女の	93703c600c
 lit_en_gift_of_magi_opening	75	12	made	させた	93703c600c
 lit_en_gift_of_magi_opening	75	13	her	彼女を	93703c600c
+lit_en_gift_of_magi_opening	75	15	wonderfully	驚くほど	93703c600c
 lit_en_gift_of_magi_opening	76	0	She	彼女は	d720025bba
 lit_en_gift_of_magi_opening	76	p:idm_look_at:1,2	look at	〜を見つめる	d720025bba
 lit_en_gift_of_magi_opening	76	3	her	彼女の	d720025bba
@@ -11346,7 +11267,6 @@ lit_en_gift_of_magi_opening	81	1	doubled	二つ折りにした	d6fe2f203b
 lit_en_gift_of_magi_opening	81	5	in	〜の中に	d6fe2f203b
 lit_en_gift_of_magi_opening	81	6	her	彼女の	d6fe2f203b
 lit_en_gift_of_magi_opening	81	8	and	そして	d6fe2f203b
-lit_en_gift_of_magi_opening	81	19	that	その	d6fe2f203b
 lit_en_gift_of_magi_opening	81	20	he	彼は	d6fe2f203b
 lit_en_gift_of_magi_opening	82	0	Then	それから	40c05d4c73
 lit_en_gift_of_magi_opening	82	1	she	彼女は	40c05d4c73
@@ -11394,6 +11314,7 @@ lit_en_gift_of_magi_opening	89	11	in	〜の中に	44c1ef8a3e
 lit_en_gift_of_magi_opening	89	12	them	それらの	44c1ef8a3e
 lit_en_gift_of_magi_opening	89	14	she	彼女は	44c1ef8a3e
 lit_en_gift_of_magi_opening	89	15	could	〜できた	44c1ef8a3e
+lit_en_gift_of_magi_opening	89	17	read	読み取る	44c1ef8a3e
 lit_en_gift_of_magi_opening	89	18	and	そして	44c1ef8a3e
 lit_en_gift_of_magi_opening	89	19	it	それは	44c1ef8a3e
 lit_en_gift_of_magi_opening	89	21	her	彼女を	44c1ef8a3e
@@ -11541,7 +11462,9 @@ lit_en_gift_of_magi_opening	122	12	me	ぼくを	fbf66f1349
 lit_en_gift_of_magi_opening	124	14	to	〜へ	46c20ee382
 lit_en_gift_of_magi_opening	124	19	necessitating	しなければならなくさせる	46c20ee382
 lit_en_gift_of_magi_opening	124	24	all	すべての	46c20ee382
+lit_en_gift_of_magi_opening	125	16	long	長い間	eccbdb1628
 lit_en_gift_of_magi_opening	126	5	with	〜のある	932d3c1d42
+lit_en_gift_of_magi_opening	126	6	jewelled	宝石をちりばめた	932d3c1d42
 lit_en_gift_of_magi_opening	127	0	They	それらは	da5d4d5f98
 lit_en_gift_of_magi_opening	127	1	were	〜だった	da5d4d5f98
 lit_en_gift_of_magi_opening	127	4	she	彼女は	da5d4d5f98
@@ -11849,7 +11772,7 @@ lit_en_ryecroft_spring	47	9	under	〜の下で	94a1f6615b
 lit_en_ryecroft_spring	48	0	Very	とても	86920edeac
 lit_en_ryecroft_spring	48	1	rarely	ごくまれに	86920edeac
 lit_en_ryecroft_spring	48	3	I	私は	86920edeac
-lit_en_ryecroft_spring	48	10	never	決して〜ない	86920edeac
+lit_en_ryecroft_spring	48	10	never	一度も〜ない	86920edeac
 lit_en_ryecroft_spring	48	16	or	または	86920edeac
 lit_en_ryecroft_spring	50	8	one’s	誰かの	df19b4beda
 lit_en_ryecroft_spring	50	9	calling	訪ねてくること	df19b4beda
@@ -11943,7 +11866,6 @@ lit_en_ryecroft_spring	65	4	might	〜かもしれない	e58f6c1944
 lit_en_ryecroft_spring	65	8	forth	外へ	e58f6c1944
 lit_en_ryecroft_spring	65	9	by	〜によって	e58f6c1944
 lit_en_ryecroft_spring	65	12	by	〜によって	e58f6c1944
-lit_en_ryecroft_spring	66	1	all	すべての	c3e98d4abc
 lit_en_ryecroft_spring	66	7	within	〜以内に	c3e98d4abc
 lit_en_ryecroft_spring	66	20	had	帯びた	c3e98d4abc
 lit_en_ryecroft_spring	66	p:curr1900_idm_4_more_and_more:21,22,23	more and more	ますます多くの	c3e98d4abc

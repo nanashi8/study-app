@@ -24,7 +24,7 @@ const RAW = [
   ["cause","動","pre2","引き起こす・原因(名)","The fire caused great damage.","その火事は大きな被害を引き起こした。","ラテン causa(原因・理由)→「原因・引き起こす」。",{"field":"動作・行為"}],
   ["celebrate","動","pre2","祝う","We celebrated her birthday.","私たちは彼女の誕生日を祝った。","ラテン celebrare(盛大に行う)→「祝う」。",{"field":"動作・行為"}],
   ["ceremony","名","pre2","式・儀式","The opening ceremony was grand.","開会式は盛大だった。","ラテン caerimonia(神聖な儀式)→「式・儀式」。",{"field":"一般"}],
-  ["challenge","名","pre2","課題・挑戦","Learning a language is a challenge.","言語学習は挑戦だ。","ラテン calumnia(言いがかり)→挑む→「挑戦」。",{"field":"一般"}],
+  ["challenge","名","pre2","課題・挑戦","Learning a language is a challenge.","言語を学ぶのは、やりがいのある難しい課題だ。","ラテン calumnia(言いがかり)→挑む→「挑戦」。",{"field":"一般"}],
   ["chance","名","pre2","機会・見込み","This is your last chance.","これが最後の機会だ。","ラテン cadere(落ちる)→さいの目→「偶然・機会」。",{"field":"一般"}],
   ["character","名","pre2","性格・登場人物・文字","He has a kind character.","彼は優しい性格だ。","ギリシャ kharakter(刻印)→刻まれた特徴→「性格・文字」。",{"field":"心理"}],
   ["charge","動","pre2","請求する・充電する","They charged me ten dollars.","彼らは私に10ドル請求した。","ラテン carrus(車)→荷を積む・負わせる→「請求・充電」。",{"field":"動作・行為"}],

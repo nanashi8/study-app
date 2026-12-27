@@ -50,7 +50,7 @@ const RAW = [
   ["victory","名","pre2","勝利","They celebrated the victory.","彼らは勝利を祝った。","ラテン vincere(勝つ)→ convince と同系。",{"syn":[{"w":"win","m":"勝ち"},{"w":"triumph","m":"勝利"}],"ant":[{"w":"defeat","m":"敗北"}],"field":"スポーツ"}],
   ["fraction","名","1","分数・一部・わずか","Only a fraction agreed.","ごく一部だけが賛成した。","ラテン frangere(壊す)→ fragile と同系。",{"syn":[{"w":"portion","m":"部分"},{"w":"part","m":"一部"}],"field":"測定"}],
   ["percentage","名","pre2","割合・百分率","A high percentage passed.","高い割合が合格した。","per cent(100につき)→ century と同系。",{"syn":[{"w":"proportion","m":"割合"},{"w":"rate","m":"率"}],"field":"測定"}],
-  ["maximum","名","pre1","最大・最大限の(形)","The maximum speed is 100.","最高速度は100だ。","ラテン maximus(最大の)→ major と同系。",{"ant":[{"w":"minimum","m":"最小"}],"field":"測定"}],
+  ["maximum","名","pre1","最大・最大限の(形)","The maximum speed on this road is 60 kilometers an hour.","この道路の最高速度は時速60キロだ。","ラテン maximus(最大の)→ major と同系。",{"ant":[{"w":"minimum","m":"最小"}],"field":"測定"}],
   ["minimum","名","pre1","最小・最小限の(形)","Keep costs to a minimum.","費用を最小限に抑えて。","ラテン minimus(最小の)→ minor と同系。",{"ant":[{"w":"maximum","m":"最大"}],"field":"測定"}],
   ["quantity","名","pre2","量・分量","Add a small quantity of salt.","少量の塩を加えて。","ラテン quantus(どれだけ)。",{"syn":[{"w":"amount","m":"量"}],"ant":[{"w":"quality","m":"質"}],"field":"測定"}],
   ["proportion","名","1","割合・釣り合い","Mix in equal proportions.","同じ割合で混ぜて。","ラテン pro+portio(分け前)→ portion と同系。",{"syn":[{"w":"ratio","m":"比率"},{"w":"percentage","m":"割合"}],"field":"測定"}],

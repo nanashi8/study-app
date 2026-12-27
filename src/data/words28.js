@@ -25,7 +25,7 @@ const RAW = [
   ['conductor', '名', 'pre1', '導体・指揮者・車掌', 'Copper is a good conductor.', '銅はよい導体だ。', 'ラテン com+ducere(導く)→ duct と同源。', { ant: [{ w: 'insulator', m: '絶縁体' }], field: '科学' }],
   ['catalyst', '名', '1', '触媒・促進要因', 'The event was a catalyst for change.', 'その出来事は変化の促進剤だった。', 'ギリシャ kata+lyein(解く)。', { syn: [{ w: 'trigger', m: '引き金' }], field: '科学' }],
   // 地理
-  ['latitude', '名', '1', '緯度', 'Tokyo lies at 35 degrees latitude.', '東京は緯度35度にある。', 'ラテン latus(広い)。', { ant: [{ w: 'longitude', m: '経度' }], field: '地理' }],
+  ['latitude', '名', '1', '緯度', 'Tokyo lies at about 35 degrees north latitude.', '東京は北緯およそ35度にある。', 'ラテン latus(広い)。', { ant: [{ w: 'longitude', m: '経度' }], field: '地理' }],
   ['equator', '名', 'pre1', '赤道', 'It is hot near the equator.', '赤道付近は暑い。', 'ラテン aequare(等しくする)→ equal と同系。', { field: '地理' }],
   ['hemisphere', '名', '1', '半球', 'Japan is in the northern hemisphere.', '日本は北半球にある。', 'ギリシャ hemi(半)+sphaira(球)→ sphere と同系。', { field: '地理' }],
   ['tropical', '形', 'pre2', '熱帯の', 'They visited a tropical island.', '彼らは熱帯の島を訪れた。', 'ギリシャ tropikos(回帰線の)。', { ant: [{ w: 'polar', m: '極地の' }], field: '地理' }],

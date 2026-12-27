@@ -64,7 +64,7 @@ test('全見出し語 9,501語に戻る基本の語を決めた（まとまり�
   assert.equal(byFamily.length + ROWS.length, ALL.length)
   assert.ok(byFamily.every((id) => !KIND.has(id)))
   const count = (kind) => ROWS.filter((row) => row.kind === kind).length
-  assert.deepEqual([count('self'), count('form'), count('origin'), count('synonym')], [2171, 1657, 383, 2881])
+  assert.deepEqual([count('self'), count('form'), count('origin'), count('synonym')], [2171, 1657, 381, 2883])
 })
 
 test('台帳の誤りを見つける（決めていない語・級の逆転・語源の束の食い違い・輪）', () => {

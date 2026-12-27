@@ -191,7 +191,7 @@ export default Object.freeze([
       'This slow procedure protects the innocent': 'the ＋ 形容詞 で「〜な人々」。the innocent は「無実の人々」。',
     },
   }),
-  st('[S Punishment] [V is] [M sometimes] [V defended] [M {前| as a deterrent}], [接 but] [S a penalty] [V deters] [O nobody] [M {副詞節:条件| [接 if] [S the rule itself] [V is] [C unknown]}].', {
+  st('[S Punishment] [V is] [M sometimes] [V defended] [C {前| as a deterrent}], [接 but] [S a penalty] [V deters] [O nobody] [M {副詞節:条件| [接 if] [S the rule itself] [V is] [C unknown]}].', {
     chunks: [
       ['Punishment is sometimes defended as a deterrent,', '刑罰は抑止力として擁護されることがあります'],
       ['but a penalty deters nobody', 'けれども罰はだれも思いとどまらせません'],

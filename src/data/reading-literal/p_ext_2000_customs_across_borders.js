@@ -77,7 +77,7 @@ export default [
   "The variety=種類は / that becomes the standard=（それは）標準語になる / usually=たいてい / did so=そうなりました / for political and economic reasons=政治やお金の理由で / rather than for linguistic ones=言語の理由ではなく",
   "Migration=移り住むことは / is often described=よく述べられます / as a single decision,=一つの決心として / though it=もっともそれは / is normally=ふつう / a long sequence=長いつながりです / of smaller ones=もっと小さな決心の",
   "A family=家族は / may send=送り出すかもしれません / one member=一人を / first,=最初に / then a second,=それから二人目を / and only much later=そしてずっとあとになってやっと / consider=考えます / the move=その移動を / permanent=ずっと続くものと",
-  "Remittances, return visits,=仕送りや里帰りや / and unfinished plans=そしてやりかけの計画が / can keep=保ちうる / two distant places=二つの遠い場所を / connected=つながったまま / for several decades=何十年も / at a time=一度に",
+  "Remittances, return visits,=仕送りや里帰りや / and unfinished plans=そしてやりかけの計画が / can keep=保ちうる / two distant places=二つの遠い場所を / connected=つながったまま / for several decades=何十年も / at a time=続けて",
   "Cities=都市は / tend to grow=成長しやすいです / at the outer edges=外のはしで / where new arrivals=（そこでは）新しく来た人が / can still afford=まだ払える / both to live and to work=住むことにも働くことにも",
   "Urbanization=都市になることは / concentrates=集めます / commerce,=商売を / and congestion=そして混雑が / soon=すぐに / follows=たどります / the very routes=まさにその道を / that opportunity first took=（その道を）機会が最初に通った",
   "A suburban district=郊外の地区は / that looks random=（その地区は）でたらめに見える / is often=しばしば / an accurate record=正確な記録です / of who arrived=だれが着いたかの / in which decade=どの十年に",

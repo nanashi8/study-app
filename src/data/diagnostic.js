@@ -140,7 +140,7 @@ export const DIAGNOSTIC_QUESTIONS = [
     skill: 'grammar',
     level: '4',
     prompt: 'We ___ dinner when he called us.',
-    choices: ['have', 'had', 'were having', 'are having'],
+    choices: ['have', 'have had', 'were having', 'are having'],
     answer: 'were having',
   }),
   q({
@@ -432,10 +432,10 @@ export const DIAGNOSTIC_READING_BANK = [
     skill: 'reading',
     level: '3',
     passage:
-      'Sam wanted to use less water. He began taking shorter showers and turning off the tap while brushing his teeth. A month later, the water meter showed a clear decrease.',
+      'Sam wanted to use less water. He began taking shorter showers and turning off the tap while brushing his teeth. A month later, his water bill was much lower.',
     prompt: 'What showed that Sam’s actions worked?',
-    choices: ['His showers became warmer.', 'He bought a new toothbrush.', 'The water meter reading decreased.', 'A month had passed.'],
-    answer: 'The water meter reading decreased.',
+    choices: ['His showers became warmer.', 'He bought a new toothbrush.', 'His water bill went down.', 'A month had passed.'],
+    answer: 'His water bill went down.',
   }),
 
   q({

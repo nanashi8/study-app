@@ -164,7 +164,8 @@ for (const [domain, collection] of [['vocab', KANBUN_VOCAB], ['grammar', KANBUN_
 assert.equal(exampleReturnMarkCount, 766, '用例の返り点の数が監査基準と不一致です')
 assert.equal(markedExampleCount, 349, '返り点付き用例の数が監査基準と不一致です')
 // 2026-12-27：漢語「異」「古」「社稷」と漢文法の抑揚・詠嘆の例文を直し、送り仮名の付く字が1つ減った（1504→1503）。
-assert.equal(exampleOkuriganaCount, 1503, '用例の送り仮名の数が監査基準と不一致です')
+// 同日：漢語「江」の例文を「江流ハ天地ノ外」（江流は天地の外）に直し、もう1つ減った（1503→1502）。
+assert.equal(exampleOkuriganaCount, 1502, '用例の送り仮名の数が監査基準と不一致です')
 
 // 句法の「形」も訓読文と同じ記号で返り点を書く。普通の漢字「二・一・レ」で書くと本文と見分けられず、
 // 「A見レV於B」のような一二点の付け忘れも読む順を組み立てられないので見逃す。

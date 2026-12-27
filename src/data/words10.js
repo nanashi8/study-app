@@ -7,7 +7,7 @@ const RAW = [
   ["discern","動","1","識別する・見分ける","It was hard to discern the truth.","真実を見分けるのは難しかった。","ラテン dis(分けて)+cernere(ふるい分ける)→「識別する」。",{"field":"動作・行為"}],
   ["disclose","動","1","公表する・暴露する","They refused to disclose the details.","彼らは詳細の公表を拒んだ。","dis(反対)+close(閉じる)→開く→「公表する」。",{"field":"動作・行為"}],
   ["dispute","名","1","論争・紛争","The two countries had a border dispute.","両国は国境紛争を抱えていた。","ラテン dis(別々に)+putare(考える)→意見が割れる→「論争」。",{"field":"一般"}],
-  ["disrupt","動","1","混乱させる・中断させる","The storm disrupted the trains.","嵐は電車を混乱させた。","ラテン dis(バラバラに)+rumpere(破る)→「混乱させる」。rupture と同源。",{"field":"動作・行為"}],
+  ["disrupt","動","1","混乱させる・中断させる","The storm disrupted the trains.","嵐は電車の運行を混乱させた。","ラテン dis(バラバラに)+rumpere(破る)→「混乱させる」。rupture と同源。",{"field":"動作・行為"}],
   ["dubious","形","1","疑わしい・半信半疑の","I am dubious about his claim.","私は彼の主張に半信半疑だ。","ラテン dubius(二つの間で迷う)→「疑わしい」。double と同源。",{"field":"性質・状態"}],
   ["elicit","動","1","（情報・反応を）引き出す","The teacher elicited answers from the class.","先生はクラスから答えを引き出した。","ラテン e(外へ)+lacere(誘う)→誘い出す→「引き出す」。",{"field":"動作・行為"}],
   ["eminent","形","1","著名な","She is an eminent scientist.","彼女は著名な科学者だ。","ラテン e(外へ)+minere(突き出る)→抜きん出た→「著名な」。",{"field":"性質・状態"}],
