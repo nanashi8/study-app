@@ -10,7 +10,7 @@
   "sessions": [
     "2a9b3093-e145-4ecb-9e0f-a7ac024d2f71"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "grammar-university",
@@ -57,7 +57,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "変更した全ファイルと全教材監査の全工程",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "変更した145ファイルを、全教材監査の全工程（不合格0件）に通して main に push し（0c4923ed）、GitHub Pages への公開の成功を確かめた。"
     }
   ]
 }
