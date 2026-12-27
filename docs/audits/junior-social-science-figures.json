@@ -40302,7 +40302,7 @@
     },
     "phy-08-q11": {
       "decision": "none",
-      "sha256": "9927bb87028c59140df3222a68f512b7c18d39fb4a4321270e53a3f47dd5243d"
+      "sha256": "1addb7cb25dbd2916ee94ec13d3fd51f17ab944d98159d9bf8b27d7058c320d8"
     },
     "phy-08-q12": {
       "decision": "figure",
@@ -42226,7 +42226,7 @@
     },
     "phy-31-q19": {
       "decision": "figure",
-      "sha256": "db57d070abae8fa1b4d2e32d34bb399f6c54408a1f75ecdc677827965c7783c7"
+      "sha256": "7e74b39a346c57ecb4dc1e3377b916e0999e18a658343a00afa0b5d99dd7a101"
     },
     "phy-31-q20": {
       "decision": "figure",

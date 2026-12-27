@@ -1682,7 +1682,7 @@ export const ETYMOLOGY_CLEAR_WORD_NOTES = Object.freeze({
   'copper': clear('ラテン語 cuprum「キプロス島の金属」から。キプロス島が銅の産地だったことによる→「銅」。', '4088fc72a68e64a9'),
   'copy': clear('ラテン語 cōpia「豊富」から。写しを作って数を増やす→「複製・複製する・まねる」。', '5f93864da4c28b63'),
   'coral': clear('ギリシャ語 korallion「サンゴ」から、ラテン語を経た語。「サンゴ」、その色→「サンゴ色」。', 'bdd00f10c59c1528'),
-  'cord': clear('ギリシャ語 chordē「腸・楽器の弦」から、ラテン語 chorda を経た語。弦のような細いひも→「ひも・コード」。chord（和音）と同じ語源。', '96e923057ddf197b'),
+  'cord': clear('ギリシャ語 chordē「腸・楽器の弦」から、ラテン語 chorda を経た語。弦のような細いひも→「ひも・コード」。「和音」の chord は、accord「一致」を短くした別の語。', 'd35b065c2ca67127'),
   'cordial': clear('ラテン語 cor「心」→「心からの」。courage と同じ語源。', 'fd140ea48e88fca9'),
   'core': clear('古フランス語 coeur「心」（ラテン語 cor「心臓」から）から来たとされる。果物や物事の真ん中→「芯・核心」。', 'ae7ae2e6f6fe3d36'),
   'cork': clear('スペイン語 alcorque「コルク底の靴」から、オランダ語 kurk を経た語とされる。コルクガシの樹皮→「コルク・栓」。', '294f673e33f7549c'),

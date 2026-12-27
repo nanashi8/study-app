@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-27T07:53:15.976Z",
+  "auditedAt": "2026-12-27T09:52:52.986Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 46952,
     "storedAndGeneratedQuestionPathCount": 28412,
     "storedAndGeneratedChoicePathCount": 111666,
-    "overallContentSha256": "5acdc81aced6d3e4451fa4a3fdbbebd9c831c2e4b32a18cea43c18a52fbd8659"
+    "overallContentSha256": "46dc8e0e5416c165e33b42425cdbcd38cf7869c34bb0cfcb653e6dcecc3107ff"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "e33adbcfeb56cd4708379dff0da180556aebf5c1dd1b5679db73936045fd5226",
+    "sha256": "cbd316f9612bb1f577e3f0e2fcb910254df1764b7a5b5d5e47383d450cf4566e",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -338,6 +338,7 @@
       "tests/exam-reading-not-published.test.mjs",
       "tests/exam-reference-screens.test.mjs",
       "tests/example-learned-sense.test.mjs",
+      "tests/explanation-reread.test.mjs",
       "tests/explanation-words.test.mjs",
       "tests/extended-reading.test.mjs",
       "tests/external-source-history.test.mjs",
@@ -1521,7 +1522,7 @@
       "quizItemCount": 3174,
       "learningIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
       "quizIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
-      "contentSha256": "d69b6a5c227779eff7af3f0b6c2478c24b86cd208479cad2fc63d7cfca1e70c7",
+      "contentSha256": "56ec1cc61fe229deb964ede4a55afd98741a3e94dcbe039db1bacb962bee38f7",
       "auditGateIds": [
         "inventory",
         "coreData",
