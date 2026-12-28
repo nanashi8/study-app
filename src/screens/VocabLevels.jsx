@@ -14,6 +14,7 @@ import { ScreenHeader } from '../components/AppShell.jsx'
 import { Chip, IconButton } from '../components/ui.jsx'
 import { LearningEntryCard } from '../components/LearningEntryCard.jsx'
 import { WordBookStudySheet } from '../components/WordListSheet.jsx'
+import { wordBooksFromState } from '../lib/wordBooks.js'
 import {
   ChooserTile,
   ChooserTiles,
@@ -93,8 +94,9 @@ export function VocabLevelsScreen() {
   const spellingSrs = useStore((s) => s.spellingSrs)
   const wordBookSets = useStore((s) => s.learningNotebook.sets)
   const [wordBookSheetOpen, setWordBookSheetOpen] = useState(false)
-  // 単語帳の冊数（マイ単語もほかの単語帳と同じ1冊として数える）。
-  const wordBookCount = wordBookSets.length
+  // 英単語が入った単語帳の冊数（マイ単語もほかの単語帳と同じ1冊として数える）。0冊なら入口を出さない。
+  const wordBookCount = wordBooksFromState({ learningNotebook: { sets: wordBookSets } })
+    .filter((book) => book.ids.length).length
   const weak = weakFoundationLevel(srs)
   const prog = overallProgress(srs)
   // 復習の行は各コンテンツと同じ部品（ReviewTodayRow）。単語は覚え具合から数えた復習予定を渡す。
@@ -110,7 +112,7 @@ export function VocabLevelsScreen() {
     <div className="pb-6">
       <ScreenHeader
         title="単語"
-        subtitle="英検級・10分野・語源・単語帳から選ぶ"
+        subtitle={wordBookCount > 0 ? '英検級・10分野・語源・単語帳から選ぶ' : '英検級・10分野・語源から選ぶ'}
         right={
           <IconButton onClick={() => navigate('vocabSearch')} aria-label="英和辞書">
             <Search size={22} />
@@ -157,18 +159,20 @@ export function VocabLevelsScreen() {
           >
             全{ETYMOLOGY_SUMMARY.cards.toLocaleString('ja-JP')}枚
           </ChooserTile>
-          {/* 単語帳を選び、その冊で暗記・テストを始める。 */}
-          <ChooserTile
-            onClick={() => setWordBookSheetOpen(true)}
-            aria-haspopup="dialog"
-            data-vocab-word-books-shortcut
-            aria-label={`単語帳を選んで学ぶ。${wordBookCount}冊`}
-            icon={<Cards size={19} />}
-            iconClassName="bg-sky-100 text-sky-600"
-            label="単語帳"
-          >
-            {wordBookCount}冊
-          </ChooserTile>
+          {/* 単語帳を選び、その冊で暗記・テストを始める。英単語が入った単語帳があるときだけ出す。 */}
+          {wordBookCount > 0 && (
+            <ChooserTile
+              onClick={() => setWordBookSheetOpen(true)}
+              aria-haspopup="dialog"
+              data-vocab-word-books-shortcut
+              aria-label={`単語帳を選んで学ぶ。${wordBookCount}冊`}
+              icon={<Cards size={19} />}
+              iconClassName="bg-sky-100 text-sky-600"
+              label="単語帳"
+            >
+              {wordBookCount}冊
+            </ChooserTile>
+          )}
         </ChooserTiles>
         <WordBookStudySheet
           open={wordBookSheetOpen}

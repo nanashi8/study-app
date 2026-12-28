@@ -1,6 +1,7 @@
 import { Children, cloneElement, isValidElement, lazy, Suspense, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { importWithRetry } from '../lib/appRecovery.js'
+import { countNotebookSetsWithDomain } from '../lib/learningNotebook.js'
 
 // 単語帳の窓は全教材の単語帳を引き当てるので（英単語の辞書などを使う）、押して開いたときに読む。
 // 各アプリのホームが静的に読むと、漢文・数学のホームでも英単語の辞書を読んでいた（2026-12-17）。
@@ -85,9 +86,23 @@ export function ReviewTodayRow({ state, due = 0, nextInDays = Infinity, unit = '
   )
 }
 
-/** 級・分野のほかの選び方の入口を、同じ大きさ・同じ形でそろえて並べる。1つだけなら横長の1行にする。 */
+/**
+ * 級・分野のほかの選び方の入口を、同じ大きさ・同じ形でそろえて並べる。1つだけなら横長の1行にする。
+ * 単語帳の入口は、その教材の項目が入った単語帳があるときだけ並べる（2026-12-28）。
+ */
 export function ChooserTiles({ children, className = '', ...props }) {
-  const tiles = Children.toArray(children).filter(isValidElement)
+  const sets = useStore((state) => state.learningNotebook.sets)
+  // 単語帳の窓を開いている間は、窓の中で最後の項目を外しても、窓ごと消えないように入口を残す。
+  const [openDomain, setOpenDomain] = useState(null)
+  const tiles = Children.toArray(children)
+    .filter(isValidElement)
+    .filter((tile) => tile.type !== WordBookTile
+      || openDomain === tile.props.domain
+      || countNotebookSetsWithDomain(sets, tile.props.domain) > 0)
+    .map((tile) => (tile.type === WordBookTile
+      ? cloneElement(tile, { onOpenChange: (open) => setOpenDomain(open ? tile.props.domain : null) })
+      : tile))
+  if (!tiles.length) return null
   // 4枚は1段に収まらないので、2枚ずつ2段に並べる。
   const columns = tiles.length === 3 ? 'grid-cols-3' : tiles.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
   return (
@@ -130,19 +145,20 @@ export function ChooserTile({ icon, iconClassName, label, children, wide = false
 
 /**
  * 単語帳の入口。押すと、その教材（domain）を冊ごとに暗記・テストする単語帳の窓を開く。
- * どのコンテンツでも同じ冊を並べるので、数は単語帳の冊数で示す。
+ * 数は、その教材の項目が入った単語帳の冊数。0冊のときは ChooserTiles が入口ごと出さない。
  */
-export function WordBookTile({ domain, returnTo, ...props }) {
+export function WordBookTile({ domain, returnTo, onOpenChange, ...props }) {
   const [open, setOpen] = useState(false)
   // 一度開いたら置いたままにして、閉じる動きを残す。
   const [opened, setOpened] = useState(false)
-  const count = useStore((state) => state.learningNotebook.sets.length)
+  const count = useStore((state) => countNotebookSetsWithDomain(state.learningNotebook.sets, domain))
   return (
     <>
       <ChooserTile
         onClick={() => {
           setOpened(true)
           setOpen(true)
+          onOpenChange?.(true)
         }}
         aria-haspopup="dialog"
         aria-label={`単語帳を選んで学ぶ。${count}冊`}
@@ -158,7 +174,10 @@ export function WordBookTile({ domain, returnTo, ...props }) {
         <Suspense fallback={null}>
           <WordBookStudySheet
             open={open}
-            onClose={() => setOpen(false)}
+            onClose={() => {
+              setOpen(false)
+              onOpenChange?.(false)
+            }}
             domain={domain}
             returnTo={returnTo}
           />

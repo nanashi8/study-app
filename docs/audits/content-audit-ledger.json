@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-28T01:16:30.862Z",
+  "auditedAt": "2026-12-28T02:22:53.361Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "6a76a2e9484b260169224728d113acb160c9394fc8d8f0c7ff121592db57da09",
+    "sha256": "bf1261d5483b7c9a7ba403c2dfef7bda403bbaf0f0f54dc0efd23bd77256eb2d",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -713,6 +713,7 @@
       "tests/waei-dictionary-browser.test.mjs",
       "tests/waei-dictionary.test.mjs",
       "tests/word-book-remove.test.mjs",
+      "tests/word-book-tile-content.test.mjs",
       "tests/word-books.test.mjs",
       "tests/word-forms-review.test.mjs",
       "tests/word-forms.test.mjs",

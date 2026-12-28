@@ -542,6 +542,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-28、中学総合の表示名と、選択肢の長さ・正誤の組み合わせの偏りの直しで +2（requests/2026-12-28-subject-junior-combined.json）。
     + 2
+    // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
+    + 1
   )
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
@@ -713,6 +715,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-27、共通テストの形の長文4本（物語・複数の文書・下書きの直し・意見の読み比べ）を足した（requests/2026-12-27-university-exam-gaps.json）。
     + 1
     // 2026-12-28、中学総合の表示名と、選択肢の長さ・正誤の組み合わせの偏りの直しで +1（requests/2026-12-28-subject-junior-combined.json）。
+    + 1
+    // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
     + 1
   )
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
@@ -1351,6 +1355,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2725
     // 2026-12-28、中学総合の表示名と、選択肢の長さ・正誤の組み合わせの偏りの直しで +647（requests/2026-12-28-subject-junior-combined.json）。
     + 647
+    // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
+    + 1
   )
   assert.equal(result.issues.length, 0)
 })

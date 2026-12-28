@@ -608,6 +608,13 @@ export function updateNotebookSet(notebook, setId, patch = {}, timestamp = Date.
   }
 }
 
+/** 教材 domain の項目が1つでも入っている単語帳の冊数。項目が引き当てられるかまでは見ない（教材のデータを読まない）。 */
+export function countNotebookSetsWithDomain(sets, domain) {
+  const prefix = `${domain}:`
+  return (Array.isArray(sets) ? sets : []).filter((set) =>
+    Array.isArray(set?.refs) && set.refs.some((ref) => typeof ref === 'string' && ref.startsWith(prefix))).length
+}
+
 /** 単語帳の並びで、1冊を1つ上（up）か1つ下（down）へ動かす。並びはどの画面でも同じ順に使う。 */
 export function moveNotebookSet(notebook, setId, direction) {
   const current = normalizeLearningNotebook(notebook)
