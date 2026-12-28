@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-28-phrase-second-occurrence",
+  "title": "長文の②語句の段で、同じ熟語が1文に2回あるとき、2つ目にも曲線と熟語の意味を出す。前の依頼で変えた94文の下線の意味を全部読み直す",
+  "asked": [
+    "再開しなさい。（2026-12-28。直前の質問「同じ熟語が1文に2回ある24文の、2つ目の当たりも足しますか？」と、94文のうち下線の意味を1文まるごと読み直したのは7文だけという報告への返事）"
+  ],
+  "sessions": [
+    "b9eef3ee-90ff-4192-9915-41c8ae5d5059"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "second-occurrence-linked",
+      "text": "同じ熟語が1文に2回以上あるとき、2つ目からも曲線でつながり、和訳に合う熟語の意味が出る。つながないものは1件ずつ理由を書く",
+      "population": "長文・基礎長文・名作の、判断の台帳で keep の熟語の当たり全件（1,986件）の文で、同じ熟語の語句がもう1回以上出る所の全部",
+      "check": "node --test tests/reading-phrase-second-occurrence.test.mjs",
+      "status": "done",
+      "progress": "熟語の当たり 1,986件の文を全部調べ、同じ熟語の見出しの語がもう1回そろう所は 26か所（前の報告の24文は語句の文字の一致で数えたもの）。22か所をつなぎ、4か所は別の働きの語なので台帳 scripts/data/reading-phrase-repeat-review.tsv に理由を書いて外した（allowed to die・to decide・to see の不定詞3か所、have always had to respond to の1か所）。2つ目の意味は1つ目とそろえた"
+    },
+    {
+      "id": "reread-94-sentences",
+      "text": "requests/2026-12-16-phrase-arc-be-and-gloss-translation.json で熟語の語を変えた文の下線の意味を、英文・和訳と並べて1文まるごと読み直し、合わない意味を直す",
+      "population": "その依頼で読み直しの記録を押し直した94文の下線の意味の全部と、この依頼で変える文",
+      "check": "node --test tests/explanation-reread.test.mjs",
+      "status": "done",
+      "progress": "94文の下線の意味を、英文・和訳と並べて全部読んだ。2つ目をつないだ文も同じように全部読んだ。合わない意味を約60か所直した（locked「鍵を掛ける」→「鍵がかかった」、least「最も少ない」→「最も〜ない」、be absent from「〜を欠席する」→「〜にいない」、jar「つぼ」→「びん」など）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

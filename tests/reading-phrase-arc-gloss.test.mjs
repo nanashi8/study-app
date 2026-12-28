@@ -96,12 +96,14 @@ test('熟語の全件で、どの語を押しても、最初から最後の語�
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
   // 2026-12-28、熟語の当たりの取り違え6件を外した（「そこの」の there・kinds of・Thank you for・compare with・am going to Egypt の2件。
   // requests/2026-12-16-phrase-arc-be-and-gloss-translation.json）。
-  assert.equal(phrases, 1881 + 52 + 749 - 2 - 3 + 110 - 6)
+  // 2026-12-28、1文に2回ある熟語の2つ目22か所を熟語の当たりに足した（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(phrases, 1881 + 52 + 749 - 2 - 3 + 110 - 6 + 22)
   // 2026-12-15：間に語が入る熟語 362件。同じ日、have a cold の a などを熟語の語に入れて、間が埋まった熟語が減り 335件
   // （requests/2026-12-15-phrase-arc-article-gap.json）。
   // 2026-12-15、ライクロフトの私記で間に語が入る熟語10件（regard it as・ask him to・owe a letter to など）。
   // 2026-12-17、間に語が入る熟語の取り違え2件（at a high school の at school・Each region of の each of）を外した。
   // 2026-12-28、熟語の語に入れた be 動詞と熟語の間に副詞・not が入るもの（was not good at・are also sensitive to など）で +23（同じ依頼）。
-  assert.equal(gapped, 335 + 10 - 2 + 13 + 23)
+  // 2026-12-28、そのうち間に語が入る2か所（are not good at・from one flower to）（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(gapped, 335 + 10 - 2 + 13 + 23 + 2)
   assert.ok(taps > 3000, `押した語 ${taps}`)
 })

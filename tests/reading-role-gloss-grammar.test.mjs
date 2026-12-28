@@ -20,7 +20,8 @@ test('訳を持つまとまりは全件、人が和訳と照らして読んだ�
   // 2026-12-17、2語以上で1つの名詞になる語の並び（中学校・初夏など）を熟語の表に入れ、冠詞のまとまりが名詞のまとまりまで伸びた10行を
   // 新しい語の番号に移し、新しくできた the early summer（初夏）の1行を足した（requests/2026-12-17-compound-noun-gloss.json）。
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
-  assert.equal(rows.length, 5610 + 1 - 30 + 152)
+  // 2026-12-28、熟語の語になったまとまり4行を外し、there is・there were の2行を足した（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(rows.length, 5610 + 1 - 30 + 152 - 2)
 })
 
 // 印と訳の形：完了・受け身・進行・否定・疑問・仮定の完了の印なら、その形が訳に出ていること。

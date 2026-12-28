@@ -205,7 +205,10 @@ test('熟語は全2,753文の照合の当たりを全件、台帳で判断した
   assert.equal(hits, review.length)
   const keep = review.filter((line) => line.endsWith('\tkeep')).length
   const taps = Object.values(m.READING_PHRASE_TAPS).flatMap((byNumber) => Object.values(byNumber).flat())
-  assert.equal(taps.filter(([phraseId]) => phraseId).length, keep)
+  // 同じ熟語が1文に2回ある所の2つ目は、別の台帳で keep にした行だけ足す（requests/2026-12-28-phrase-second-occurrence.json）。
+  const repeats = read('scripts/data/reading-phrase-repeat-review.tsv').split('\n')
+    .filter((line) => line && !line.startsWith('#') && /\tkeep(?::|\t|$)/.test(line)).length
+  assert.equal(taps.filter(([phraseId]) => phraseId).length, keep + repeats)
   // 熟語の id のない当たりは、a.m.・p.m. の略語（READING_SPAN_EXTRA）と、2語以上で1つの名詞になる語の並びの台帳の全行
   // （英作文の問題文を含む。requests/2026-12-17-compound-noun-gloss.json）。
   const compounds = read('scripts/data/reading-compound-nouns.tsv').split('\n').filter((line) => line && !line.startsWith('#')).length

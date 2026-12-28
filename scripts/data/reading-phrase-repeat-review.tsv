@@ -1,0 +1,28 @@
+# 同じ熟語の見出しの語が、1つの文にもう1回そろう所を1件ずつ読んで決めた台帳（requests/2026-12-28-phrase-second-occurrence.json）。
+# 列：id、文の番号、熟語の id、候補の語の番号（文の頭から0）、判断（keep＝つなぐ／keep:語の番号＝be 動詞を足してつなぐ／drop＝別の語）、drop の理由
+br3_river_clean_up	13	curr_idm_4_more_than	12,13	keep
+brp2_bees	1	curr_idm_3_think_of	8,9	keep
+brp2_bees	3	curr_idm_4_from_a_to_b	16,19	keep
+brp2_robots	8	idm_be_good_at	12,13	keep:10,12,13
+lit_en_alice_rabbit_hole	5	exam_idm_take_out	47,48	keep
+lit_en_alice_rabbit_hole	11	curr_idm_4_one_of	46,47	keep
+lit_en_gift_of_magi_opening	99	jr_idm_what_a_blank	6,7	keep
+lit_en_gift_of_magi_opening	124	jr_idm_and_then	7,8	keep
+lit_en_happy_prince_statue	52	curr1900_idm_5_far_away	10,11	keep
+lit_en_happy_prince_statue	197	curr1900_idm_2_be_to_do	13	drop	allowed to die の to die は不定詞だけで、be to の be がない
+lit_en_happy_prince_statue	200	curr_idm_pre2_no_longer	8,9	keep
+lit_en_happy_prince_statue	201	curr1900_idm_2_be_to_do	17	drop	to decide は「決めるために」の不定詞で、be to の be がない
+lit_en_moby_dick_water_gazers	4	curr1900_idm_pre1_find_oneself	21,22	keep
+lit_en_moby_dick_water_gazers	54	jr_idm_begin_to_do	24,25	keep
+lit_en_moby_dick_water_gazers	59	idm_take_care_of	15,16,17	keep
+lit_en_moby_dick_water_gazers	60	syn_there_is	41,42	keep
+lit_en_pride_prejudice_netherfield	10	curr1900_idm_2_be_to_do	36	drop	to see は「見るために」の不定詞で、be to の be がない
+lit_en_pride_prejudice_netherfield	10	curr1900_idm_2_be_to_do	68	keep:67,68
+lit_en_tale_two_cities_times	3	syn_there_is	20,21	keep
+p_ext_1000_civic_decisions	49	syn_enough_to	11,12	keep
+p_ext_3000_shared_watershed	4	curr1900_idm_2_fall_on	17,18	keep
+p_ext_3000_shared_watershed	38	curr_idm_5_how_much	11,12	keep
+p_ext_4000_generational_city	25	curr_idm_pre2_respond_to	10,11	keep
+p_ext_4000_generational_city	121	curr_idm_pre2_pass_on	16,17	keep
+p_pre1_resilient_cities	1	curr1900_idm_3_have_to	1,6	drop	have … to は、had to の had を助ける完了の have と respond to の to で、別の語
+p_pre2plus_clothing_second_life	9	jr_idm_need_to_do	9,10	keep

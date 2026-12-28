@@ -22,6 +22,7 @@ const root = new URL('..', import.meta.url).pathname
 const reviewPath = `${root}scripts/data/reading-phrase-tap-review.tsv`
 const compoundPath = `${root}scripts/data/reading-compound-nouns.tsv`
 export const HEAD_REVIEW_PATH = `${root}scripts/data/reading-phrase-head-review.tsv`
+export const REPEAT_REVIEW_PATH = `${root}scripts/data/reading-phrase-repeat-review.tsv`
 
 // 英作文の問題文の文（画面と同じく、印つきの英文から印の記号を外したもの）。
 const DISPLAY_MARK = /\[\[([^|\]]*)\|([^\]]+)\]\]/gu
@@ -208,10 +209,46 @@ function matchInSpan(heads, span) {
   return matched
 }
 
+/**
+ * 同じ熟語が1文にもう1回出る所の台帳（requests/2026-12-28-phrase-second-occurrence.json）。
+ * 行：id ⇥ 文の番号 ⇥ 熟語の id ⇥ 語の番号の並び（候補） ⇥ 判断 ⇥ 理由。判断は keep（つなぐ）・keep:語の番号の並び（be 動詞などを足してつなぐ）・drop（理由が要る）。
+ */
+export function readRepeatReview(path = REPEAT_REVIEW_PATH) {
+  const review = new Map()
+  for (const line of readFileSync(path, 'utf8').split('\n')) {
+    if (!line || line.startsWith('#')) continue
+    const [id, number, phraseId, indices, decision, reason] = line.split('\t')
+    review.set(`${id}\t${number}\t${phraseId}\t${indices}`, { decision, reason: reason ?? '' })
+  }
+  return review
+}
+
+/** 1つ目の当たり（taken）のほかに、見出しの語が順にそろう所。頭の be は、離れていたりなかったりするので除いて探す。語の間は7語まで。 */
+export function repeatCandidates(phrase, words, taken) {
+  const all = headWords(phrase)
+  const heads = all[0]?.word === 'be' ? all.slice(1) : all
+  const used = new Set(taken)
+  const out = []
+  for (let start = 0; heads.length && start < words.length; start += 1) {
+    if (used.has(start) || partHit(words[start], heads[0].forms) < 0) continue
+    const hit = [start]
+    for (const { forms } of heads.slice(1)) {
+      let found = -1
+      for (let at = hit.at(-1) + 1; at < words.length && at <= hit.at(-1) + 7 && found < 0; at += 1) if (!used.has(at) && partHit(words[at], forms) >= 0) found = at
+      if (found < 0) break
+      hit.push(found)
+    }
+    if (hit.length === heads.length) out.push(hit)
+  }
+  return out
+}
+
 export function buildPhraseTaps() {
   const sentences = englishReadingSentences()
   const review = readHeadReview()
   const reviewUsed = new Set()
+  const repeats = readRepeatReview()
+  const repeatsUsed = new Set()
   const taps = {}
   const problems = []
   for (const line of readFileSync(reviewPath, 'utf8').split('\n')) {
@@ -305,7 +342,24 @@ export function buildPhraseTaps() {
     }
     const indices = [...new Set(linked.values())].sort((a, b) => a - b)
     ;((taps[id] ??= {})[number] ??= []).push([phraseId, phrase.phrase, phrase.meaning, indices])
+    // 同じ熟語が同じ文にもう1回出る所も、1件ずつ読んだ台帳の判断でつなぐ。
+    for (const candidate of repeatCandidates(phrase.phrase, words, indices)) {
+      const key = `${id}\t${number}\t${phraseId}\t${candidate.join(',')}`
+      const decided = repeats.get(key)
+      if (!decided) {
+        problems.push(`${key.replace(/\t/g, ' ')}：同じ熟語の語がもう1回そろう（scripts/data/reading-phrase-repeat-review.tsv に keep か drop と理由を書く）｜${sentence}`)
+        continue
+      }
+      repeatsUsed.add(key)
+      const keep = decided.decision.match(/^keep(?::([\d,]+))?$/)
+      if (keep) {
+        const own = keep[1] ? keep[1].split(',').map(Number) : candidate
+        if (!candidate.every((at) => own.includes(at)) || own.some((at) => indices.includes(at) || !words[at])) problems.push(`${key.replace(/\t/g, ' ')}：keep の語の番号が候補と合わない`)
+        taps[id][number].push([phraseId, phrase.phrase, phrase.meaning, own])
+      } else if (decided.decision !== 'drop' || !decided.reason.trim()) problems.push(`${key.replace(/\t/g, ' ')}：判断は keep か、drop と理由`)
+    }
   }
+  for (const key of repeats.keys()) if (!repeatsUsed.has(key)) problems.push(`${key.replace(/\t/g, ' ')}：もう1回出る熟語の台帳の行が、今の候補にない`)
   for (const key of review.keys()) if (!reviewUsed.has(key)) problems.push(`${key.replace(/\t/g, ' ')}：見出しの語の台帳の行が、今の熟語の当たりの抜けにない（つながったか、当たりがなくなった。行を消す）`)
   // a.m.・p.m. のように、2語で1つの略語になるもの（熟語の id はないので、熟語の印は出ない）。
   for (const [id, number, indices, phrase, meaning] of READING_SPAN_EXTRA) {

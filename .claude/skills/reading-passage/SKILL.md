@@ -18,7 +18,7 @@ description: 英語の長文（級別・時事・分野・語彙強化・基礎�
 | 段 | すること |
 | --- | --- |
 | ①準備 | 語彙・読み方・読解ルール。級別は `vocab`、基礎長文は `lessons`・`phrases`（仕様書1章・2章） |
-| ②語句 | 文脈で決まる語義を src/data/passage-sense-glosses.js に、熟語の当たりを scripts/data/reading-phrase-tap-review.tsv で判断して `node scripts/reading-phrase-taps.mjs`。「見出しの語 … が本文の語につながっていない」と出たら、文を読んで scripts/data/reading-phrase-head-review.tsv に、本文にない理由（none）か、つなぐ語の番号（link:番号）を書く（was afraid of の was など、すぐ前の be 動詞は道具がつなぐ） |
+| ②語句 | 文脈で決まる語義を src/data/passage-sense-glosses.js に、熟語の当たりを scripts/data/reading-phrase-tap-review.tsv で判断して `node scripts/reading-phrase-taps.mjs`。「見出しの語 … が本文の語につながっていない」と出たら、文を読んで scripts/data/reading-phrase-head-review.tsv に、本文にない理由（none）か、つなぐ語の番号（link:番号）を書く（was afraid of の was など、すぐ前の be 動詞は道具がつなぐ）。「同じ熟語の語がもう1回そろう」と出たら、scripts/data/reading-phrase-repeat-review.tsv に keep か drop と理由を書く |
 | ③直訳 | src/data/reading-literal/ に1文ずつ。語句をつなぐと本文と一語も違わない |
 | ④文型 | 構造台帳を1文ずつ手で書く（仕様書3章〜4.5章：括弧・M の名前・並列 `{並列|…}`）。キーポイントを載せるかを scripts/data/reading-keypoint-review.tsv に全文判断 |
 | ⑤和訳 | 文ごとの `ja` と段落解説 |

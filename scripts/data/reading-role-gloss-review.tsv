@@ -681,7 +681,7 @@ lit_en_alice_rabbit_hole	5	6,7	a watch	不冠	時計	ac826b75d0
 lit_en_alice_rabbit_hole	5	37,38	a rabbit	不冠	ウサギ	ac826b75d0
 lit_en_alice_rabbit_hole	5	41,42	a waistcoat-pocket	不冠	チョッキのポケット	ac826b75d0
 lit_en_alice_rabbit_hole	5	44,45	a watch	不冠	時計	ac826b75d0
-lit_en_alice_rabbit_hole	5	46,47	to take	不形	取り出すための	ac826b75d0
+lit_en_alice_rabbit_hole	5	46,47,48	to take out	不形	取り出すための	ac826b75d0
 lit_en_alice_rabbit_hole	6	7,8	the field	定冠	野原	742f8c68e7
 lit_en_alice_rabbit_hole	6	17,18	to see	不副	見るのに	742f8c68e7
 lit_en_alice_rabbit_hole	6	22,23,24	a large rabbit-hole	不冠	大きなウサギ穴	742f8c68e7
@@ -1034,7 +1034,6 @@ lit_en_gift_of_magi_opening	93	4,5,6	don't look at	否	〜を見ない	d448bcf70
 lit_en_gift_of_magi_opening	94	11,12	have lived	仮完	過ごした（だろう）	6e89ef4e95
 lit_en_gift_of_magi_opening	94	18,19	a present	不冠	贈り物	6e89ef4e95
 lit_en_gift_of_magi_opening	99	1,2	don't know	否	知らない	ff8ff941bb
-lit_en_gift_of_magi_opening	99	7,8	a beautiful	不冠	きれいですてきな贈り物	ff8ff941bb	7,8,9,10
 lit_en_gift_of_magi_opening	99	11,12	i've got	現完	（もう）用意した	ff8ff941bb
 lit_en_gift_of_magi_opening	100	0,1,2	you've cut off	現完	切ってしまったのか	edc39b0815
 lit_en_gift_of_magi_opening	100	11,12,13,14	had not arrived at	否過完	（まだ）〜にたどり着いていなかった	edc39b0815
@@ -1684,7 +1683,6 @@ lit_en_moby_dick_water_gazers	53	2,3	the image	定冠	姿	133d54e202
 lit_en_moby_dick_water_gazers	53	5,6,7	the ungraspable phantom	定冠	つかめないまぼろし	133d54e202
 lit_en_moby_dick_water_gazers	53	13,14	the key	定冠	鍵	133d54e202
 lit_en_moby_dick_water_gazers	54	21,22	the eyes	定冠	目	e64ead335f
-lit_en_moby_dick_water_gazers	54	25,26	to be	不名	〜であること	e64ead335f
 lit_en_moby_dick_water_gazers	54	33,34,35	do not mean	否	〜するつもりはない	e64ead335f
 lit_en_moby_dick_water_gazers	54	36,37	to have	不名	（〜を）…させること	e64ead335f
 lit_en_moby_dick_water_gazers	54	47,48	a passenger	不冠	乗客	e64ead335f
@@ -1846,7 +1844,6 @@ lit_en_pride_prejudice_netherfield	10	32,33	a chaise	不冠	四頭立ての馬�
 lit_en_pride_prejudice_netherfield	10	36,37	to see	不副	見るために	37a5e2527f
 lit_en_pride_prejudice_netherfield	10	38,39	the place	定冠	場所	37a5e2527f
 lit_en_pride_prejudice_netherfield	10	41,44	was delighted	受	大喜びした	37a5e2527f
-lit_en_pride_prejudice_netherfield	10	68,69	to be	不補	〜にいることになっている	37a5e2527f
 lit_en_pride_prejudice_netherfield	10	71,72	the house	定冠	家	37a5e2527f
 lit_en_pride_prejudice_netherfield	10	74,75	the end	定冠	終わり	37a5e2527f
 lit_en_pride_prejudice_netherfield	14	4,5	to be	不副	確かに	c17a1a10ab
@@ -3249,7 +3246,7 @@ p_ext_1000_civic_decisions	47	4,5,6	a single enterprise	不冠	一つの事業	5
 p_ext_1000_civic_decisions	48	0,1	a budget	不冠	予算	4cb3640a8c
 p_ext_1000_civic_decisions	48	5,6,7	the second outcome	定冠	二つ目の結果	4cb3640a8c
 p_ext_1000_civic_decisions	49	0,1,2	a good decision	不冠	よい決定	2a8772f76e
-p_ext_1000_civic_decisions	49	12,13,14	to be revised	不副受	見直されるほど	2a8772f76e
+p_ext_1000_civic_decisions	49	13,14	be revised	受	見直される	2a8772f76e
 p_ext_1000_civic_decisions	49	16,17	the evidence	定冠	証拠	2a8772f76e
 p_ext_1000_civic_decisions	50	4,5	a failure	不冠	失敗	47962726e5
 p_ext_1000_civic_decisions	50	7,8,9	the surest way	定冠	いちばん確かな方法	47962726e5
@@ -4973,7 +4970,6 @@ p_pre2plus_clothing_second_life	7	2,3	the clothes	定冠	衣服	eafc20a152
 p_pre2plus_clothing_second_life	8	1,2,3	the repair table	定冠	修理テーブル	ff71b35cf1
 p_pre2plus_clothing_second_life	9	0,1	a repair	不冠	修理	c26cea5e97
 p_pre2plus_clothing_second_life	9	2,3,4,5	did not need to	否	〜する必要はなかった	c26cea5e97
-p_pre2plus_clothing_second_life	9	10,11	to make	不名	〜にすること	c26cea5e97
 p_pre2plus_clothing_second_life	9	12,13	the item	定冠	品	c26cea5e97
 p_pre2plus_clothing_second_life	10	4,5	be worn	受	着られる	0c5baf2052
 p_pre2plus_clothing_second_life	10	6,7,9	were not counted	否受	数えられなかった	0c5baf2052
@@ -5738,3 +5734,5 @@ p_pre2plus_homework_views	26	2,3,4	has decided to	現完	〜することに決�
 p_pre2_green_umbrella	14	1,2,3,4	had never thought about	否過完	（それまでに）一度も〜について考えたことがなかった	2a3ef74984
 p_pre2_green_umbrella	15	1,2,4	had thought about	過完	（それまで）〜について考えていた	bf59f2cd4d
 p_pre2_green_umbrella	19	0,1	the owner	定冠	主人	b08e1f815e
+lit_en_moby_dick_water_gazers	60	41,42	there is	誘	〜がいる	0d297a94fb
+lit_en_tale_two_cities_times	3	20,21	there were	誘	〜がいた	a23875ee56

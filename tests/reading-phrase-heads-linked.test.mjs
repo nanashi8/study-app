@@ -93,11 +93,14 @@ test('熟語の当たりの全件で、見出しの語は1つずつ熟語の語�
   // 母集団：熟語の当たり 2,781件（見出しのある熟語 1,986件・2語以上で1つの名詞など 795件）。
   // 2026-12-28：取り違えの当たり6件を外した（「そこの」の there を there is に・kinds of を kind of に・Thank you for を Thanks for に・
   // what will compare with it を compared with に・am going to Egypt の2件を be going to do に当てていた）。
-  assert.equal(entries.length, 2781)
-  assert.equal(withHeading, 1986)
+  // 2026-12-28、1文に2回ある熟語の2つ目22か所を熟語の当たりに足した（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(entries.length, 2781 + 22)
+  // 2026-12-28、同じ22か所（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(withHeading, 1986 + 22)
   assert.equal(compound, 795)
   // 見出しの語 4,348個のうち、熟語の語に入っているもの 4,301個、入っていないもの 47個（全部に理由）。
-  assert.equal(heads, 4348)
+  // 2026-12-28、同じ22か所の見出しの語。全部つながる（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(heads, 4348 + 46)
   const kinds = {}
   for (const { reason } of exceptions) kinds[reason.split('：')[0]] = (kinds[reason.split('：')[0]] ?? 0) + 1
   assert.deepEqual(kinds, { 'a なし': 22, 'be なし': 23, ほかのまとまり: 2 })
@@ -150,8 +153,10 @@ test('見出しが be で始まる熟語は、本文の be 動詞の変化形が
   const beHeaded = entries.filter((entry) => entry.phraseId && headWords(entry.phrase)[0]?.word === 'be')
   const linked = beHeaded.filter((entry) => wordParts(entry.words[Math.min(...entry.indices)]).some((part) => BE.has(part)))
   const excepted = beHeaded.filter((entry) => review.get(`${entry.id}\t${entry.number}\t${entry.phraseId}\tbe`)?.decision === 'none')
-  assert.equal(beHeaded.length, 105)
-  assert.equal(linked.length, 82)
+  // 2026-12-28、are not good at と are to be の2か所（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(beHeaded.length, 105 + 2)
+  // 2026-12-28、同じ2か所（requests/2026-12-28-phrase-second-occurrence.json）。
+  assert.equal(linked.length, 82 + 2)
   assert.equal(excepted.length, 23)
   assert.equal(linked.length + excepted.length, beHeaded.length)
   for (const entry of linked) assert.ok(!excepted.includes(entry), `${entry.id}#${entry.number} ${entry.phrase}：つながっているのに例外の行がある`)

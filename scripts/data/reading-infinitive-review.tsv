@@ -2,7 +2,6 @@
 # 用法：src/data/reading-infinitive-usages.js の鍵（noun・adjective・purpose・complement・idiom・beTo など）、不定詞でない to は「-」。訳を書けば和訳から探した訳の代わりに出す。
 # 長文・作品の id	文の番号	語の番号	to	用法	訳
 lit_en_moby_dick_water_gazers	60	51	to	idiom	言わないまでも
-lit_en_pride_prejudice_netherfield	10	68	to	beTo	来る
 lit_en_pride_prejudice_netherfield	14	4	to	idiom	もちろん
 lit_en_pride_prejudice_netherfield	28	9	to	-	
 lit_en_tale_two_cities_times	9	27	to	idiom	奇妙な話だが
@@ -71,7 +70,6 @@ lit_en_moby_dick_water_gazers	4	78	to		海へ出ること
 lit_en_moby_dick_water_gazers	16	28	to		眺めよう
 lit_en_moby_dick_water_gazers	38	2	to		かいてみせること
 lit_en_moby_dick_water_gazers	46	20	to		海へ出ること
-lit_en_moby_dick_water_gazers	54	25	to		気になりすぎるようになること
 lit_en_moby_dick_water_gazers	54	36	to		そう思われること
 lit_en_moby_dick_water_gazers	59	9	to		面倒を見ること
 lit_en_moby_dick_water_gazers	80	19	to		根だと
