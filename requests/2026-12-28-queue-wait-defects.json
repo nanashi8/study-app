@@ -11,7 +11,7 @@
   "sessions": [
     "af2d81df-bd53-4f4b-b3ac-aee8b3b867a7"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "runs-inspected",
@@ -26,86 +26,78 @@
       "text": "部分的な変更の公開で、全監査（全テストの流し直し）になっていないかを確かめる。なっている経路があれば全部直す",
       "population": "公開の道具が流す全部の段（テスト・check:content・ビルド・台帳）と、控えを捨てて流し直す全部の条件（道具の版・依存・日付・範囲の申告）",
       "check": "node --test tests/test-scope.test.mjs",
-      "status": "waiting",
-      "progress": "全監査にはなっていない（依頼台帳だけ 554本中15本・道具 555本中29〜30本・データ 134〜494本）。控えを捨てる条件4つ（道具の版・依存・1日・範囲の申告）のうち、記録の流し直しの理由で「1日たった」は19本・2回、道具の版によるものは理由の欄に出ていない。範囲の申告の漏れが2本（ocr-pipeline・page-memory）あり、直した。流れ直しのほとんど（延べ3,570本）は src のファイルを読むテストで、決まりどおり",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "全監査にはなっていない（依頼台帳だけ 554本中15本・道具 29〜30本・教材のデータ 134〜494本）。範囲の申告の漏れ2本を直し、申告のないテストは流したその場で落とす"
     },
     {
       "id": "defects-fixed",
       "text": "見つけた不具合を全部直し、同じことがもう起きないようにテストで止める",
       "population": "runs-inspected と partial-change-scope で見つけた不具合の全部",
       "check": "node --test tests/test-lock-queue.test.mjs",
-      "status": "waiting",
-      "progress": "見つけた不具合3件を全部直した：(1) sw_vers を機械を見るだけのコマンドに入れ、申告のないテストは道具が流したその場で落とす (2) 機械全体の順番を待つのは、流す重いテストの見込みの合計が10分をこえる実行だけ。確認のテスト・main の確かめも同じ (3) 重いテストの組の時間切れから、並んでいた時間を引かない。道具のテスト14本・137件のうち、試す場所に origin がないための1件を除いて全部通った",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "見つけた不具合6件を全部直した（found の不具合1〜6）"
     },
     {
       "id": "small-change-time",
       "text": "小さな変更の公開にかかる時間を、直す前と直したあとで実測して報告する（待ちと実際に流す時間を分ける）",
       "population": "直す前は記録に残る全部の公開、直したあとはこの依頼の公開の実行",
       "check": "node --test tests/queue-wait-defects.test.mjs",
-      "status": "waiting",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "依頼台帳だけの変更のテストの段：直す前 1,384秒（順番待ち1,309秒・重いテスト1本）→ 直したあと 123秒（順番待ち0秒・重いテスト0本）"
     },
     {
       "id": "big-test-size",
       "text": "「大きい画面テスト（7,000MB）」の大きさが正しいかを、動いている実物で確かめて答える",
       "population": "ふつうの重いテストと並んでメモリの枠に入らない大きいテスト4本（見込み 8,000・7,000・6,900・6,100MB）",
       "check": "node --test tests/queue-wait-defects.test.mjs",
-      "status": "waiting",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "大きいテスト4本の見込みは実測の表と一致。動いている1本をプロセスごとに3回測り、ページ4枚×約0.8〜0.9GB と開発サーバー約1.1GB で約4.7GB（山は5.5GB）"
     },
     {
       "id": "open-requests-inspected",
       "text": "開いている依頼の全部について、終わらない理由を1件ずつ確かめる（台帳・確認コマンド・持ち主のセッションが動いているか・公開されているか）",
       "population": "手元の作業ツリーか公開版のどちらかで開いている依頼の全部（12件。この依頼を含む）",
       "check": "node --test tests/open-requests.test.mjs",
-      "status": "waiting",
-      "progress": "開いていた12件の全部を確かめた：閉じ忘れ2・利用者の返事待ち5・中断2（持ち主が動いていない9件）と、動いている3件。台帳356件のうち、閉じてあるのは350件（公開版）",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "開いていた12件の全部を確かめた：閉じ忘れ2・利用者の返事待ち5・中断2（持ち主が動いていない9件）と、動いている3件。台帳356件のうち、閉じてあるのは350件（公開版）"
     },
     {
       "id": "open-requests-tool",
       "text": "止まっている依頼（条件が全部済みなのに閉じていない・利用者の返事待ち・中断・動きなし）を道具が見分けて知らせ、中断を利用者の判断待ちにしないで済む状態を用意する",
       "population": "条件の状態の全部と、止まり方の全部",
       "check": "node --test tests/open-requests.test.mjs",
-      "status": "waiting",
-      "progress": "scripts/check-requests.mjs に、止まり方の見分け（閉じ忘れ・利用者の返事待ち・中断・動きなし）、発言ごとの知らせへの表示、一覧（--stuck）、中断の状態（paused・handover）、条件が全部済みの依頼を閉じさせる Stop の判定、使用量の上限を needs-user に書いたら台帳の誤りにする検査を入れた",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "scripts/check-requests.mjs に、止まり方の見分け（閉じ忘れ・利用者の返事待ち・中断・動きなし）、発言ごとの知らせへの表示、一覧（--stuck）、中断の状態（paused・handover）、条件が全部済みの依頼を閉じさせる Stop の判定、使用量の上限を needs-user に書いたら台帳の誤りにする検査を入れた"
     },
     {
       "id": "open-requests-skill",
       "text": "止まっている依頼を片づける手順（見分け方・引き継ぎ方・閉じ方・質問のまとめ方）をスキルにする",
       "population": "止まり方の全部",
       "check": "node --test tests/project-skills.test.mjs",
-      "status": "waiting",
-      "progress": ".claude/skills/open-requests/SKILL.md を足し、依頼台帳のスキルに中断と閉じ方の決まりを足した",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": ".claude/skills/open-requests/SKILL.md を足し、依頼台帳のスキルに中断と閉じ方の決まりを足した"
     },
     {
       "id": "open-requests-resolved",
       "text": "持ち主が動いていない依頼を1件ずつ、閉じる・中断に直す・利用者に質問をまとめて聞く、のどれかにする",
       "population": "持ち主のセッションが1日より前から動いていない依頼の全部（9件）",
       "check": "node --test tests/open-requests.test.mjs",
-      "status": "waiting",
-      "progress": "9件：閉じた5件（高校の共通テスト・写真の読み取り・中学の社会・理科・語法のまとめ）、台帳を消した1件（ドット絵）、新しいセッションで再開した2件（英和辞書の基本語・熟語の曲線）、利用者にあらためて聞いた1件（発音の試作）",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "9件：閉じた5件（高校の共通テスト・写真の読み取り・中学の社会・理科・語法のまとめ）、台帳を消した1件（ドット絵）、新しいセッションで再開した2件（英和辞書の基本語・熟語の曲線）、利用者にあらためて聞いた1件（発音の試作）"
     },
     {
       "id": "retry-queue-order",
       "text": "やり直しになった公開が、重いテストの順番の列で、あとから始まった公開の後ろに並び直さない（公開を始めた時刻で並ぶ。いま順番を持っている処理は追い出さない）。先に push する番は、やり直しの監査が終わるまで切れない",
       "population": "公開の道具のやり直しの全部（2回目からの監査）と、順番の列の並び方",
       "check": "node --test tests/test-lock-queue.test.mjs tests/ship-slots.test.mjs",
-      "status": "waiting",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done"
     },
     {
       "id": "working-tree-synced",
       "text": "手元の作業ツリーのうち、公開版より古いだけのファイルを全部公開版にそろえ、公開が通るたびに道具がそろえ続ける。手元だけの変更・手元で消したファイルには触らない",
       "population": "手元の作業ツリーで公開版と違う・無いファイルの全部（1,537件）",
       "check": "node --test tests/sync-working-tree.test.mjs",
-      "status": "waiting",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ",
+      "status": "done",
       "progress": "1,537件の全部を分けた：そろえた 1,413（古いだけ 1,049・公開版で足された 364）、触らなかった 59（手元だけの変更 54・公開版で消えたのに手元に残っているファイル 5）、公開版と同じ中身だった 65（index が古くて違うと出ていただけ）"
     },
     {
@@ -113,8 +105,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えた全部のファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "直しとテストは書き終えた。残りの直しを全部まとめた公開が通るのを待つ"
+      "status": "done",
+      "progress": "54272b2d で公開（公開の処理は成功）。1回目の分は e65f32c4"
     }
   ],
   "found": [
@@ -245,6 +237,30 @@
       },
       "shipToolDate": "2026-12-17",
       "log": "そろえる前の一覧と、そろえた結果は ~/.cache/study-app-sync-logs/ に残した。書き換えたファイルの前の中身は、どれも git の履歴にある版（そうと確かめたものだけを書き換えた）"
+    },
+    "after": {
+      "how": "2026-12-28 19:35、公開版 54272b2d の clone で、この依頼台帳だけを書き換えて node scripts/run-tests.mjs を流した（ほかのセッションの重いテストの組が同時に動いていて、軽いテストの枠待ちが88秒あった）。監査のほかの段（check:content・ビルドなど約60秒）と clone・push・公開の処理は含まない",
+      "shipped": "54272b2d0904abfbc7410f09699c2fd8bb132689",
+      "ledgerOnlyRun": {
+        "ran": 16,
+        "of": 564,
+        "seconds": 123,
+        "lockWaitSeconds": 0,
+        "heavyRan": []
+      },
+      "sameLedgerShipTwice": {
+        "what": "ほかのセッションの、台帳1つだけの公開。1回目は直す前の道具、やり直しは直したあとの道具",
+        "before": {
+          "ran": 15,
+          "seconds": 1664,
+          "lockWaitSeconds": 1518
+        },
+        "after": {
+          "ran": 15,
+          "seconds": 210,
+          "lockWaitSeconds": 0
+        }
+      }
     }
   },
   "openRequests": {
