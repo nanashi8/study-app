@@ -39,3 +39,12 @@
 | junior-social-material-sets-screen | 67秒 | 24秒 | 9秒 |
 
 図の2本は、要点の図（1,683枚、どれも別の図）を1枚ずつ描くのが時間の大半で、描かないと分からないので残した。
+
+## 国語の縦書き（2026-12-28、requests/2026-12-28-kokugo-vertical-app.json）
+
+| 確かめること | 確かめ方 |
+| --- | --- |
+| どの画面が縦書きか | App.jsx の全画面を開いて、上部メニューの場所を見る（kokugo-vertical-app） |
+| 縦書きの訓読文の字・送り仮名・返り点 | 横書きと同じかを、画面を使わず全部の文で比べる（kanbun-mark-rendering） |
+| 字の切れ・重なり | 描かないと分からず、ブラウザごとにちがうので、全3,462項目を Chromium と WebKit で開く（kokugo-vertical-fit-chromium 約90秒・-webkit 約115秒） |
+| 操作 | 代表の画面で1回ずつ（kokugo-vertical-app） |

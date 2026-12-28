@@ -59,6 +59,9 @@ async function newPage(width) {
       .find((name) => new URL(name).pathname === '/src/store/useStore.js')
     const { useStore } = await import(moduleUrl)
     window.__widthTest = useStore
+    // 現代文は左へ続く縦書き（requests/2026-12-28-kokugo-vertical-app.json）。測った箱を「行の向き＝左右、傍線を引く字の右＝下」に
+    // 置きかえて、横書きと同じ基準で確かめる。
+    window.__turn = (r) => ({ left: r.top, right: r.bottom, top: r.left, bottom: r.right, width: r.height, height: r.width })
   })
   return page
 }
@@ -66,10 +69,10 @@ async function newPage(width) {
 // 本文の欄の幅と、段落ごとの行の右端の空きを測る。
 const measure = (selector) => {
   const box = document.querySelector(selector)
-  const frame = document.querySelector('.study-app-content').getBoundingClientRect()
-  const boxRect = box.getBoundingClientRect()
+  const frame = __turn(document.querySelector('.study-app-content').getBoundingClientRect())
+  const boxRect = __turn(box.getBoundingClientRect())
   const paragraphs = [...box.querySelectorAll('[data-reading-paragraph]')].map((paragraph) => {
-    const rect = paragraph.getBoundingClientRect()
+    const rect = __turn(paragraph.getBoundingClientRect())
     const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight)
     const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT)
     const lines = new Map()
@@ -81,7 +84,7 @@ const measure = (selector) => {
       range.selectNodeContents(node)
       // つなぎの語の記号の字（requests/2026-12-11-gendai-discourse-marks.json）は、図形が覆う左右の余白までを字の場所として測る
       const marked = node.parentElement.closest('[data-dm-group]')
-      for (const piece of marked ? marked.getClientRects() : range.getClientRects()) {
+      for (const piece of [...(marked ?? range).getClientRects()].map(__turn)) {
         if (!piece.width) continue
         // 上付きの記号（傍線部の ア など）は行の中で上にずれるので、断片の中央が何行目の高さに入るかで行を決める。
         const key = Math.floor(((piece.top + piece.bottom) / 2 - rect.top) / lineHeight)
@@ -90,15 +93,15 @@ const measure = (selector) => {
     }
     // 例示の文の大きい括弧（字ではない絵）も行の中の場所として測る
     for (const paren of paragraph.querySelectorAll('[data-gendai-example-paren]')) {
-      for (const piece of paren.getClientRects()) {
+      for (const piece of [...paren.getClientRects()].map(__turn)) {
         const key = Math.floor(((piece.top + piece.bottom) / 2 - rect.top) / lineHeight)
         lines.set(key, Math.max(lines.get(key) ?? 0, piece.right))
       }
     }
-    const rights = [...lines.entries()].sort((a, b) => a[0] - b[0]).map(([, right]) => right)
+    const rights = [...lines.entries()].sort((a, b) => b[0] - a[0]).map(([, right]) => right)
     return { width: rect.width, gaps: rights.slice(0, -1).map((right) => Math.round(rect.right - right)) }
   })
-  const numbers = [...box.querySelectorAll('[data-sentence-number]')].map((element) => element.getBoundingClientRect())
+  const numbers = [...box.querySelectorAll('[data-sentence-number]')].map((element) => __turn(element.getBoundingClientRect()))
   return {
     frame: { left: frame.left, right: frame.right, width: frame.width },
     box: { left: boxRect.left, right: boxRect.right },

@@ -1,3 +1,5 @@
+import { placeScroll, scrollPlaceOf } from './verticalText.js'
+
 // 画面のスクロールは AppShell の main（.study-app-content）1つが全画面を通して受け持つ。
 // そのままだと、別の画面へ移ると前の画面の位置が残り、画面いっぱいの画面（本文・暗記など）を
 // 通ると0に戻る。そこで履歴の1件ごとに「離れたときの位置」を持たせ、戻ったら同じ位置に、
@@ -81,7 +83,7 @@ export function captureScreenPlace() {
   }
   const areas = {}
   for (const area of scrollArea.querySelectorAll('[data-return-scroll]')) {
-    areas[area.getAttribute('data-return-scroll')] = Math.round(area.scrollTop)
+    areas[area.getAttribute('data-return-scroll')] = Math.round(scrollPlaceOf(area))
   }
   if (Object.keys(areas).length) place.areas = areas
   return place
@@ -105,7 +107,7 @@ export function applyRequestedScreenPlace(scrollArea) {
   for (const [name, top] of Object.entries(place.areas ?? {})) {
     const area = [...scrollArea.querySelectorAll('[data-return-scroll]')]
       .find((candidate) => candidate.getAttribute('data-return-scroll') === name)
-    if (area) area.scrollTop = top
+    if (area) placeScroll(area, top)
   }
   const row = place.row && sameRows(scrollArea, place.row.id)[place.row.nth]
   if (!row) {

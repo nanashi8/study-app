@@ -34,6 +34,8 @@ import {
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 function shuffle(items) {
   const result = [...items]
@@ -201,45 +203,47 @@ export function KotenInterpretationQuizScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={index}
-        total={deck.length}
-        onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
-        onNext={next}
-        nextDisabled={!answered}
-        showAutoAdvance
-        autoAdvanceSignal={isCorrect ? autoAdvanceSignal : null}
-        itemLabel="短文"
-        progressColor="#d97706"
-        progressControl={(
-          <SessionCounter
-            index={index}
-            total={deck.length}
-            max={poolSize}
-            className="h-11"
-            reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, index, buildDeck(params.ids, size + deck.length, params.preserveOrder), size)
-                carried.carry(next.answeredItems)
-                receipts.clear()
-                setDeck(next.deck)
-                setRun((current) => current + 1)
-                clearSelections()
-                setIndex(0)
-              } else {
-                setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, buildDeck(params.ids, size, params.preserveOrder), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          <WordBookToggle domain="kotenInterpretation" itemId={item.id} itemLabel={item.text} />
-        )}
-      />
+      <RailSlot>
+        <QuestionSessionControls
+          index={index}
+          total={deck.length}
+          onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
+          onNext={next}
+          nextDisabled={!answered}
+          showAutoAdvance
+          autoAdvanceSignal={isCorrect ? autoAdvanceSignal : null}
+          itemLabel="短文"
+          progressColor="#d97706"
+          progressControl={(
+            <SessionCounter
+              index={index}
+              total={deck.length}
+              max={poolSize}
+              className="h-11"
+              reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, index, buildDeck(params.ids, size + deck.length, params.preserveOrder), size)
+                  carried.carry(next.answeredItems)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  setRun((current) => current + 1)
+                  clearSelections()
+                  setIndex(0)
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, buildDeck(params.ids, size, params.preserveOrder), size))
+                }
+              }}
+            />
+          )}
+          trailingActions={(
+            <WordBookToggle domain="kotenInterpretation" itemId={item.id} itemLabel={item.text} />
+          )}
+        />
+      </RailSlot>
 
-      <div className="flex-1 overflow-y-auto px-4 pb-5">
+      <VerticalScroll resetKey={index}>
         <div className="rounded-[2rem] bg-gradient-to-br from-amber-50 to-orange-50 p-5 shadow-card">
           <div className="flex flex-wrap items-center gap-2">
             <Chip color={focus.color}>{focus.emoji} {focus.label}</Chip>
@@ -387,13 +391,15 @@ export function KotenInterpretationQuizScreen() {
             </div>
           </div>
         )}
-      </div>
+      </VerticalScroll>
 
-      <div className="shrink-0 border-t border-amber-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button full size="lg" disabled={!answered} onClick={next}>
-          {index + 1 >= deck.length ? '結果を見る' : '次の短文へ'} <ArrowRight size={18} />
-        </Button>
-      </div>
+      <FootSlot>
+        <div className="shrink-0 border-t border-amber-100 bg-white/90 p-4 pb-4 backdrop-blur">
+          <Button full size="lg" disabled={!answered} onClick={next}>
+            {index + 1 >= deck.length ? '結果を見る' : '次の短文へ'} <ArrowRight size={18} />
+          </Button>
+        </div>
+      </FootSlot>
     </div>
   )
 }

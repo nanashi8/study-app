@@ -1,6 +1,6 @@
 // 現代文の本文の記号・括弧・波線の出し入れを、画面下部の枠の「記号」の欄から押す（依頼台帳 requests/2026-12-11-gendai-marks-dock.json）。
 // 記号を付けた国語の本文は現代文の全28本（古文・漢文には付けていない）。全28本を 375px で開き、次を確かめる。
-//   置き場所 … 出し入れの 記号・括弧・波線・全て は下部の枠の「記号」の欄にあり、本文の画面の中には置かない。凡例は本文の上に残す。
+//   置き場所 … 出し入れの 記号・括弧・波線・全て は下部の枠の「記号」の欄にあり、本文の画面の中には置かない。凡例は本文の前（縦書きなので右）に残す。
 //   出し入れ … 1つずつ押すと、その印だけが見えなくなり（記号の図形・例示の括弧・波線の絵）、もう一度押すと戻る。「全て」でまとめて切り替わる。
 //   動かない … どの切り替えでも本文の字の位置は動かない。
 //   出る間   … 本文の画面を離れると「記号」の欄は消える。見え方はアプリを開いている間、ほかの本文を開いても同じ。
@@ -52,6 +52,9 @@ before(async () => {
       .find((name) => new URL(name).pathname === '/src/store/useStore.js')
     const { useStore } = await import(moduleUrl)
     window.__marksDockTest = useStore
+    // 現代文は左へ続く縦書き（requests/2026-12-28-kokugo-vertical-app.json）。測った箱を「行の向き＝左右、傍線を引く字の右＝下」に
+    // 置きかえて、横書きと同じ基準で確かめる。
+    window.__turn = (r) => ({ left: r.top, right: r.bottom, top: r.left, bottom: r.right, width: r.height, height: r.width })
   })
 })
 
@@ -75,14 +78,15 @@ async function openPassage(passageId) {
 // 本文の字の位置・印の見え方・ボタンの置き場所を測る。
 const measure = () => {
   const box = document.querySelector('[data-gendai-passage-text]')
-  const origin = box.getBoundingClientRect()
+  const origin = __turn(box.getBoundingClientRect())
   const positions = []
   const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (node.parentElement.closest('[data-dm-overlay], [data-sentence-number]')) continue
+    // 縦書きの数字の部品（data-vertical-piece）に字を移した、空の文字は測らない。
+    if (!node.data || node.parentElement.closest('[data-dm-overlay], [data-sentence-number]')) continue
     const range = document.createRange()
     range.selectNodeContents(node)
-    const r = range.getBoundingClientRect()
+    const r = __turn(range.getBoundingClientRect())
     positions.push(`${Math.round(r.left - origin.left)},${Math.round(r.top - origin.top)}`)
   }
   const visibleShapes = [...box.querySelectorAll('[data-dm-overlay] svg')].filter((svg) => getComputedStyle(svg).visibility !== 'hidden').length
@@ -91,7 +95,7 @@ const measure = () => {
   // 評論文のキーセンテンスの赤の背景（2026-12-13 requests/2026-12-13-key-sentence-red.json）
   const visibleKeys = [...box.querySelectorAll('[data-gendai-key]')].filter((node) => getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)').length
   // 論理の印の下線と札（2026-12-18 requests/2026-12-18-gendai-reading-structure.json）
-  const visibleLogic = [...box.querySelectorAll('.gd-logic')].filter((node) => getComputedStyle(node).borderBottomColor !== 'rgba(0, 0, 0, 0)').length
+  const visibleLogic = [...box.querySelectorAll('.gd-logic')].filter((node) => getComputedStyle(node).borderLeftColor !== 'rgba(0, 0, 0, 0)').length
     + [...box.querySelectorAll('[data-gendai-marked-text] [data-gendai-logic-badge]')].filter((node) => getComputedStyle(node).visibility !== 'hidden').length
   const dock = document.querySelector('[data-gendai-marks-slot] [data-gendai-marks-dock]')
   const toggles = Object.fromEntries([...(dock?.querySelectorAll('[data-gendai-dm-toggle]') ?? [])]
@@ -99,7 +103,7 @@ const measure = () => {
   const contentToggles = [...document.querySelectorAll('[data-gendai-dm-toggle]')].filter((button) => !button.closest('[data-gendai-marks-slot]')).length
   const legendAbovePassage = (() => {
     const legend = document.querySelector('[data-gendai-dm-legend]')
-    return Boolean(legend) && legend.getBoundingClientRect().bottom <= origin.top
+    return Boolean(legend) && legend.getBoundingClientRect().left >= box.getBoundingClientRect().right - 1
   })()
   return { positions, visibleShapes, visibleParens, visibleWaves, visibleKeys, visibleLogic, toggles, contentToggles, legendAbovePassage, all: { shapes: box.querySelectorAll('[data-dm-overlay] svg').length, parens: box.querySelectorAll('[data-gendai-example-paren]').length, waves: box.querySelectorAll('.gd-wavy').length, keys: box.querySelectorAll('[data-gendai-key]').length, logic: box.querySelectorAll('.gd-logic').length + box.querySelectorAll('[data-gendai-marked-text] [data-gendai-logic-badge]').length } }
 }

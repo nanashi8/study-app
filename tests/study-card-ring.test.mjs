@@ -177,7 +177,7 @@ test('共通部品が輪の枚数を数え、番号での頭打ちを持たな�
   const controls = read('src/components/CardStudyControls.jsx')
   assert.match(controls, /ringIndexAfter, ringPosition, ringRemaining/)
   assert.match(controls, /const turnTo = \(direction\) => ringIndexAfter\(index, total, answered, direction\)/)
-  assert.match(controls, /data-card-swipe-remaining=\{remaining\}/)
+  assert.match(controls, /'data-card-swipe-remaining': remaining/)
   assert.match(controls, /export function LastAnsweredReturn/)
   assert.match(controls, /直前の1枚を選び直す/)
 

@@ -1,0 +1,53 @@
+{
+  "id": "2026-12-28-kokugo-vertical-app",
+  "title": "国語の縦書き（現代文・古文・漢文の読む画面）をアプリに入れる",
+  "asked": [
+    "アプリに実装しなさい。上部メニューが右側に変わるのは縦書きのコンテンツ、現代文・古文・漢文だけにしなさい。"
+  ],
+  "sessions": [
+    "a3046d7c-d498-4d26-85a5-89ad3613616b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "vertical-screens",
+      "text": "現代文・古文・漢文の読む画面を、左へ続く縦書きにし、上部メニューを右の列、下部メニューとボタンの段を幅いっぱいで下に置く",
+      "population": "試作で縦にすると決めた画面のうち現代文・古文・漢文の全11画面（gendaiLesson・kotenStudy・kotenQuiz・kotenWordDetail・kotenInterpretationQuiz・kotenGrammarStudy・kotenGrammarQuiz・kanbunStudy・kanbunQuiz・kanbunKundokuQuiz・kanbunReadingQuiz）",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "11画面中11画面。375×740・375×600・320×568・768×1024 の4つの大きさ×Chromium・WebKit で、上部メニューは右の列、下部メニューとボタンの段は幅いっぱい、列の中の操作の切れ0"
+    },
+    {
+      "id": "others-stay",
+      "text": "そのほかの画面は、上部メニューを今までどおり上に置く（縦書きの11画面でも、終わったあとの横書きの結果の画面は上に戻す）",
+      "population": "App.jsx に登録された全画面のうち縦書きの11画面のほか全部",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "App.jsx に登録された縦書きの11画面のほか全部と、縦書きの画面の結果の画面で、上部メニューは上のまま（Chromium・WebKit）"
+    },
+    {
+      "id": "text-fits",
+      "text": "縦書きで字が切れず、重ならない",
+      "population": "縦書きの11画面が出す全項目：現代文28本×4段、古文の短文解釈96問、漢文の読解60問・返り点の全題、古典単語・古典文法・漢文の暗記とテストの全項目",
+      "check": "node --test tests/kokugo-vertical-fit-chromium.test.mjs && node --test tests/kokugo-vertical-fit-webkit.test.mjs",
+      "status": "done",
+      "progress": "3,462項目中3,462項目（現代文28本×4段、古典単語612語の暗記・テスト・詳細、短文解釈96問、古典文法130項目の暗記・テスト、漢文519項目の暗記・テスト、返り点60題、読解60問）を、答える前と答えたあとで開き、切れ0・重なり0（Chromium・WebKit）"
+    },
+    {
+      "id": "operations",
+      "text": "縦書きでも操作が効く：横に送る、払って前後へ、段の切り替え、抜き出しの入力、答え合わせで位置が動かない、戻ったときの位置、戻るは〉・次へは←",
+      "population": "縦書きの11画面の操作の全種類×Chromium・WebKit",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "横に送る・払って前後へ・段の切り替え・抜き出しの入力・答え合わせで位置が動かない・戻ったときの位置・戻るは〉・次へは← を Chromium と WebKit で確かめた。指（タッチ）の動きは Chromium だけ。iPhone の実機では確かめていない"
+    },
+    {
+      "id": "published",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone の全教材監査と push・公開の処理（scripts/ship-from-clone.sh を裏で実行中）"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { Bookmark, BookmarkFilled, Cards } from './Icons.jsx'
 import { Sheet } from './Sheet.jsx'
 import { Button, cx } from './ui.jsx'
 import { useHorizontalSwipe } from './useHorizontalSwipe.js'
+import { VerticalScroll } from './VerticalScroll.jsx'
 
 // 残り1枚になったカードで引いたときの重さ。それより先へはめくれないことを指に伝える。
 const EDGE_DRAG_RESISTANCE = 0.3
@@ -26,14 +27,16 @@ export function CardSwipeRegion({
   // いま出しているカードの項目の id。一覧から開いた暗記で、一覧へ戻るときにこの行を画面に出す（lib/catalogStudy.js）。
   itemId,
   className = '',
+  // 縦書きの画面（古文・漢文）。横の動きは本文を送るのに使い、はしまで来てから払うとめくれる。
+  vertical = false,
   children,
 }) {
   const regionRef = useRef(null)
   const trackRef = useRef(null)
 
   useEffect(() => {
-    regionRef.current?.scrollTo({ top: 0, behavior: 'auto' })
-  }, [index])
+    if (!vertical) regionRef.current?.scrollTo({ top: 0, behavior: 'auto' })
+  }, [index, vertical])
 
   // 指に合わせてカードを横へずらす。動かすたびに描画し直さないよう、style を直接書き換える。
   const placeTrack = (offset, transition = '') => {
@@ -47,7 +50,7 @@ export function CardSwipeRegion({
 
   useHorizontalSwipe(regionRef, {
     onDrag: (offset) => {
-      const direction = offset > 0 ? 'previous' : 'next'
+      const direction = (offset > 0) === vertical ? 'next' : 'previous'
       const atEdge = offset !== 0 && turnTo(direction) === index
       placeTrack(atEdge ? offset * EDGE_DRAG_RESISTANCE : offset)
     },
@@ -66,21 +69,23 @@ export function CardSwipeRegion({
   const remaining = ringRemaining(total, answered)
   const place = ringPosition(index, total, answered)
 
+  const region = {
+    role: 'region',
+    'aria-label': `学習カード。残り${remaining}枚の${place}枚目。${vertical ? '右に払って次、左に払って前' : '右にスワイプで前、左にスワイプで次'}へ移動`,
+    'data-card-swipe-region': true,
+    'data-card-swipe-index': index + 1,
+    'data-card-swipe-total': total,
+    'data-card-swipe-remaining': remaining,
+    'data-card-swipe-item': itemId ?? undefined,
+  }
+  const track = <div ref={trackRef} data-card-swipe-track>{children}</div>
+
+  if (vertical) {
+    return <VerticalScroll {...region} areaRef={regionRef} resetKey={index} className={className}>{track}</VerticalScroll>
+  }
   return (
-    <div
-      ref={regionRef}
-      role="region"
-      aria-label={`学習カード。残り${remaining}枚の${place}枚目。右にスワイプで前、左にスワイプで次へ移動`}
-      data-card-swipe-region
-      data-card-swipe-index={index + 1}
-      data-card-swipe-total={total}
-      data-card-swipe-remaining={remaining}
-      data-card-swipe-item={itemId ?? undefined}
-      className={cx('touch-pan-y overflow-x-hidden', className)}
-    >
-      <div ref={trackRef} data-card-swipe-track>
-        {children}
-      </div>
+    <div ref={regionRef} {...region} className={cx('touch-pan-y overflow-x-hidden', className)}>
+      {track}
     </div>
   )
 }

@@ -39,6 +39,8 @@ import {
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 const ALL_QUESTIONS = 9999 // 在庫数を数えるための十分大きな上限
 
@@ -250,55 +252,57 @@ export function KotenGrammarQuizScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={index}
-        total={deck.length}
-        onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
-        onNext={next}
-        nextDisabled={!answered}
-        showAutoAdvance
-        autoAdvanceSignal={correctPick ? autoAdvanceSignal : null}
-        progressColor="#d97706"
-        progressControl={(
-          <SessionCounter
-            index={index}
-            total={deck.length}
-            max={poolSize}
-            className="h-11"
-            reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, index, pickQuestions(params.ids, size + deck.length), size)
-                carried.carry(next.answeredItems)
-                receipts.clear()
-                setDeck(next.deck)
-                clearSelections()
-                setIndex(0)
-              } else {
-                setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, pickQuestions(params.ids, size), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          // 関わる文法事項の名前は答えの手掛かりになるので、答えるまでは押せない。
-          <CardSaveToggle
-            saved={allSaved}
-            onToggle={relatedBook.press}
-            disabled={!answered || !relatedRefs.length}
-            label="単語帳"
-            savedLabel={wordBookSlotLabel({ itemLabel: 'この問題の文法事項', bookTitle: relatedBook.bookTitle, inBook: true })}
-            unsavedLabel={answered
-              ? wordBookSlotLabel({ itemLabel: 'この問題の文法事項', bookTitle: relatedBook.bookTitle, inBook: false })
-              : '答えたあとで、この問題の文法事項を単語帳に入れられます'}
-            data-word-book-related="kotenGrammar"
-            className="disabled:opacity-40"
-          />
-        )}
-      />
+      <RailSlot>
+        <QuestionSessionControls
+          index={index}
+          total={deck.length}
+          onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
+          onNext={next}
+          nextDisabled={!answered}
+          showAutoAdvance
+          autoAdvanceSignal={correctPick ? autoAdvanceSignal : null}
+          progressColor="#d97706"
+          progressControl={(
+            <SessionCounter
+              index={index}
+              total={deck.length}
+              max={poolSize}
+              className="h-11"
+              reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, index, pickQuestions(params.ids, size + deck.length), size)
+                  carried.carry(next.answeredItems)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  clearSelections()
+                  setIndex(0)
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, pickQuestions(params.ids, size), size))
+                }
+              }}
+            />
+          )}
+          trailingActions={(
+            // 関わる文法事項の名前は答えの手掛かりになるので、答えるまでは押せない。
+            <CardSaveToggle
+              saved={allSaved}
+              onToggle={relatedBook.press}
+              disabled={!answered || !relatedRefs.length}
+              label="単語帳"
+              savedLabel={wordBookSlotLabel({ itemLabel: 'この問題の文法事項', bookTitle: relatedBook.bookTitle, inBook: true })}
+              unsavedLabel={answered
+                ? wordBookSlotLabel({ itemLabel: 'この問題の文法事項', bookTitle: relatedBook.bookTitle, inBook: false })
+                : '答えたあとで、この問題の文法事項を単語帳に入れられます'}
+              data-word-book-related="kotenGrammar"
+              className="disabled:opacity-40"
+            />
+          )}
+        />
+      </RailSlot>
 
-      <div className="flex-1 overflow-y-auto px-4 pb-4">
+      <VerticalScroll resetKey={index}>
         <section className="mt-3 rounded-[2rem] bg-white p-5 shadow-card">
           <div className="flex flex-wrap gap-2">
             {level && <Chip color={level.color}>{level.label}</Chip>}
@@ -423,13 +427,15 @@ export function KotenGrammarQuizScreen() {
             </div>
           </section>
         )}
-      </div>
+      </VerticalScroll>
 
-      <div className="shrink-0 border-t border-amber-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button full size="lg" disabled={!answered} onClick={next}>
-          {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />
-        </Button>
-      </div>
+      <FootSlot>
+        <div className="shrink-0 border-t border-amber-100 bg-white/90 p-4 pb-4 backdrop-blur">
+          <Button full size="lg" disabled={!answered} onClick={next}>
+            {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />
+          </Button>
+        </div>
+      </FootSlot>
     </div>
   )
 }

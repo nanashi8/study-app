@@ -1,4 +1,5 @@
 import { Fragment, createElement } from 'react'
+import { useVerticalText } from '../lib/verticalText.js'
 import { parseKanbunMarkedText, returnMarkLabel, returnMarkMeta } from '../lib/kanbun-marks.js'
 
 function classes(...values) {
@@ -70,6 +71,62 @@ function unitLabel(unit) {
   return parts.length ? `${reading}に${parts.join('・')}` : reading
 }
 
+// 縦書きの訓読文：1字ごとの升に、右＝送り仮名、左下＝返り点、左＝再読文字の二度目の読みを組む（src/vertical.css の vt-kanbun-）。
+// 句読点は前の字と離さず、列の頭に来ないようにする。
+function verticalUnits(units) {
+  const cells = []
+  units.forEach((unit, index) => {
+    if (unit.type === 'punctuation') {
+      const mark = createElement('span', { key: `p-${index}`, 'data-kanbun-punctuation': unit.character }, unit.character)
+      if (cells.length) cells.at(-1).push(mark)
+      else cells.push([mark])
+      return
+    }
+    const labels = unit.marks.map(returnMarkLabel)
+    const hasReMark = unit.marks.includes(RE_MARK)
+    // 送り仮名・二度目の読みが次の字の横まで伸びて重ならないよう、長い仮名の分だけ1字の升を高くする。
+    const height = Math.max(1.06, 0.4 + unit.okurigana.length * 0.55, unit.secondReading.length * 0.55 + labels.length * 0.55 + 0.1)
+    cells.push([createElement(
+      'span',
+      {
+        key: `c-${index}`,
+        role: 'group',
+        'aria-label': unitLabel(unit),
+        'data-kanbun-character-unit': unit.character,
+        'data-kanbun-return-mark-count': unit.marks.length,
+        className: classes('vt-kanbun-u', unit.linked && 'vt-kanbun-link'),
+        style: { minHeight: `${height.toFixed(2)}em` },
+      },
+      createElement(
+        'span',
+        { className: 'vt-kanbun-l' },
+        unit.secondReading ? createElement('span', { 'aria-hidden': 'true', 'data-kanbun-second-reading': unit.secondReading, className: 'vt-kanbun-2' }, unit.secondReading) : null,
+        labels.length
+          ? createElement(
+              'span',
+              {
+                'aria-hidden': 'true',
+                'data-kanbun-return-marks': labels.join(''),
+                'data-kanbun-return-mark-place': hasReMark ? 'between' : 'below',
+                className: classes('vt-kanbun-m', hasReMark && 'vt-kanbun-re'),
+              },
+              ...returnMarkContent(unit.marks).map((mark, order) => createElement('span', { key: order, className: 'block' }, mark)),
+            )
+          : null,
+      ),
+      createElement('span', { className: 'vt-kanbun-c', 'data-kanbun-base-character': unit.character }, unit.character),
+      createElement('span', { 'aria-hidden': 'true', 'data-kanbun-okurigana': unit.okurigana || undefined, className: 'vt-kanbun-o' }, unit.okurigana),
+      unit.linked ? createElement('span', { 'aria-hidden': 'true', 'data-kanbun-linking-mark': '', className: 'vt-kanbun-line' }) : null,
+    )])
+  })
+  return cells.map((cell, index) => createElement(
+    Fragment,
+    { key: index },
+    index > 0 ? createElement('wbr') : null,
+    createElement('span', { className: 'vt-kanbun-g' }, ...cell),
+  ))
+}
+
 export function KanbunMarkedText({
   marked = '',
   className = '',
@@ -80,9 +137,10 @@ export function KanbunMarkedText({
   // ボタンの中など、段落の要素（figure・div）を置けない所では span で組む。
   inline = false,
 }) {
+  const vertical = useVerticalText()
   const scale = SIZES[size] ?? SIZES.md
   const parsed = parseKanbunMarkedText(marked)
-  const units = parsed.units.map((unit, index) => {
+  const units = vertical ? null : parsed.units.map((unit, index) => {
     if (unit.type === 'punctuation') {
       return createElement(
         'span',
@@ -179,7 +237,7 @@ export function KanbunMarkedText({
   })
 
   const legend = [
-    '字の右は送り仮名、字の下は返り点です。',
+    vertical ? '字の右は送り仮名、左下は返り点です。' : '字の右は送り仮名、字の下は返り点です。',
     parsed.secondReadingCount ? '青い仮名は再読文字の二度目の読みです。' : '',
     parsed.units.some((unit) => unit.linked) ? '字と字の間の線は竪点で、二字を続けて読みます。' : '',
   ].join('')
@@ -187,7 +245,7 @@ export function KanbunMarkedText({
   return createElement(
     inline ? 'span' : 'figure',
     {
-      className: classes('m-0', inline && 'block', className),
+      className: classes('m-0', inline && !vertical && 'block', className),
       'data-kanbun-marked-text': parsed.source,
       'data-kanbun-mark-status': parsed.errors.length ? 'incomplete' : 'complete',
       'data-kanbun-return-mark-total': parsed.returnMarkCount,
@@ -199,12 +257,11 @@ export function KanbunMarkedText({
         lang: 'ja',
         role: 'text',
         'aria-label': `訓読文：${parsed.source}`,
-        className: classes(
-          'flex flex-wrap items-start gap-x-0.5 gap-y-2',
-          align === 'start' ? 'justify-start' : 'justify-center',
-        ),
+        className: vertical
+          ? classes('vt-kanbun', inverse && 'vt-kanbun-inverse')
+          : classes('flex flex-wrap items-start gap-x-0.5 gap-y-2', align === 'start' ? 'justify-start' : 'justify-center'),
       },
-      ...units,
+      ...(units ?? verticalUnits(parsed.units)),
     ),
     showLegend
       ? createElement(

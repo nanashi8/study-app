@@ -1,4 +1,5 @@
-import { MARK_SHAPES } from '../lib/discourseMarkDraw.js'
+import { MARK_SHAPES, TURN_SHAPE } from '../lib/discourseMarkDraw.js'
+import { useVerticalText } from '../lib/verticalText.js'
 import { cx } from './ui.jsx'
 import { markTextParts } from '../lib/markTextParts.js'
 
@@ -14,6 +15,10 @@ function Word({ word }) {
 
 /** つなぎの語の図形（▷◁・▷・◁・⬜︎・◯・◇）を語に重ねた1まとまり。 */
 function ShapeFigure({ kind, word }) {
+  const vertical = useVerticalText()
+  const shapes = (MARK_SHAPES[kind] ?? []).map(([Tag, attributes], index) => (
+    <Tag key={index} {...attributes} vectorEffect="non-scaling-stroke" />
+  ))
   // 図形の高さ（1.5文字）を自分の箱で取り、前後の行に重ならないようにする（行の高さが図形のぶんだけ広がる）。
   return (
     <span className="relative mx-1 my-0.5 inline-flex h-[1.5em] items-center px-[0.3em] align-middle" data-mark-figure={kind}>
@@ -22,13 +27,11 @@ function ShapeFigure({ kind, word }) {
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         className="dm-shape"
-        style={{ left: 0, top: 0, width: '100%', height: '1.5em' }}
+        style={{ left: 0, top: 0, width: vertical ? '1.5em' : '100%', height: vertical ? '100%' : '1.5em' }}
         aria-hidden="true"
         data-dm-shape={kind}
       >
-        {(MARK_SHAPES[kind] ?? []).map(([Tag, attributes], index) => (
-          <Tag key={index} {...attributes} vectorEffect="non-scaling-stroke" />
-        ))}
+        {vertical ? <g transform={TURN_SHAPE}>{shapes}</g> : shapes}
       </svg>
     </span>
   )

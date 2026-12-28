@@ -1,0 +1,87 @@
+{
+  "id": "2026-12-28-kokugo-vertical-prototype",
+  "title": "国語のコンテンツを縦書きに直せるかを、実際の部品とデータで試作して確かめる（アプリの画面は変えない）",
+  "asked": [
+    "国語のコンテンツを縦書きに直せるか試作しなさい。",
+    "左へ続く形にしなさい。上部メニューは右側に表示しなさい。下部メニューはこれまで通り下部に表示しなさい。\n上記の内容で試作しなさい。",
+    "右側に写した上部メニューは、下部メニューを優先表示しなさい。",
+    "右側メニューの戻るは〉の向きにしなさい。",
+    "国語の読解の問題も縦書きに直したものを試作しなさい。",
+    "次の問題への矢印は←になります。"
+  ],
+  "sessions": [
+    "a3046d7c-d498-4d26-85a5-89ad3613616b"
+  ],
+  "status": "done",
+  "criteria": [
+    {
+      "id": "all-screens-sorted",
+      "text": "国語アプリの全画面について、縦書きにできる所・横書きのまま残す所と理由を試作のページに載せる",
+      "population": "src/App.jsx に登録された国語アプリの画面（kokugo・gendai・koten・kanbun で始まる画面）の全部",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "31画面中31画面を仕分け（縦13・横のまま18の案）"
+    },
+    {
+      "id": "prototype-all-kinds",
+      "text": "現代文（本文・マークつきの構造・問題）、古文（短文解釈・単語・活用表）、漢文（訓読文・書き下し文・句法）、語彙（漢字・四字熟語・ことわざ・抽象語句）を、アプリの部品とデータで縦書きにし、横書きと切り替えて比べられる",
+      "population": "国語アプリの教材の種類の全部（現代文・古文・漢文・語彙）",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "4種類中4種類（現代文3本×4段、古文の短文解釈・単語カード、漢文の読解・返り点、語彙5分野）、答えたあと・開いたあとを含めて29画面"
+    },
+    {
+      "id": "all-texts-measured",
+      "text": "本文の全件を縦書きで組み、375px の幅で欄からのはみ出し・字の重なり・図形のずれがあるかをブラウザで測って、結果を試作のページに載せる",
+      "population": "現代文の全28本・1,419文、古文の短文解釈の全96問、漢文の読解の全12編と返り点の全60題、語彙の例文の全6,600件",
+      "check": "node --test tests/kokugo-vertical-fit-chromium.test.mjs",
+      "status": "done",
+      "progress": "現代文28本×4段・古文96問・漢文162文（読解102文と返り点60題）・語彙6,600件を Chromium と WebKit で測り、上下に切れた字0・重なった字0。古文単語の用例・古典文法と漢文句法の例文は測っていない"
+    },
+    {
+      "id": "left-flow-right-menu",
+      "text": "縦書きの本文は左へ続く形（横送り）だけにし、アプリの上部メニュー（上部バーと画面の見出し）を右側に縦に、下部メニュー（画面下部の枠）は今のまま下部に出す",
+      "population": "試作の全画面（現代文の本文・構造・問題、古文、漢文、語彙）",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "29画面中29画面が左へ続く形・右の列の上部メニュー・下の下部メニュー"
+    },
+    {
+      "id": "bottom-menu-first",
+      "text": "下部メニュー（下の枠と、その上の「まだ・覚えた」「結果を見る」などのボタンの段）を優先して画面の幅いっぱいに出し、右の上部メニューの列はその上で止める。低い画面でも右の列の操作が全部見える",
+      "population": "試作の全140画面（カードなど13・現代文28本×4段・古文3段階・漢文12本）×高さ740px・667px×2つのブラウザ",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "back-arrow-right",
+      "text": "縦書きのとき、右側メニューの「戻る」の矢印を〉の向きにする（今の横書きに戻したときは〈のまま）",
+      "population": "試作の全140画面の「戻る」",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "reading-questions-all",
+      "text": "国語の読解の問題を縦書きで解けるようにする。選択肢・わからない・抜き出しのどれを答えても答え合わせと解説が縦書きで出て、答え合わせの違い・字の切れ・字の重なりが0",
+      "population": "読解の問題の全287問（現代文の④問題28本131問・古文の短文解釈96問・漢文の読解12本60問）×全部の答え（計1,620状態）×2つのブラウザ",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "next-arrow-left",
+      "text": "縦書きのとき、次へ進む矢印（次の問題へ・次の短文へ・次の本文へ・右の列の「次へ」など）を←の向きにし、「前へ」は反対の→の向きにする（今の横書きに戻したときは元のまま）",
+      "population": "試作の全140画面の、次へ・前へ進む矢印",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "apply-to-app",
+      "text": "試作の形をアプリの国語の画面に入れるかを決める",
+      "population": "縦にする案の13画面と、横のままの案の18画面",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "利用者の答え「アプリに実装しなさい。上部メニューが右側に変わるのは縦書きのコンテンツ、現代文・古文・漢文だけにしなさい。」。実装は requests/2026-12-28-kokugo-vertical-app.json で進める。"
+    }
+  ],
+  "closedNote": "試作（docs/kokugo-vertical-prototype.html と作る道具・測る道具・テスト）は、アプリに実装したので消した。確かめる内容は、アプリの画面を直接測る tests/kokugo-vertical-app.test.mjs と tests/kokugo-vertical-fit-*.test.mjs が受け継いだ。国語の語彙は、利用者の決定で縦書きにしない。"
+}

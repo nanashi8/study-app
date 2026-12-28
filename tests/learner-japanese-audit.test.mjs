@@ -280,6 +280,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 4
     // 2026-12-27、漢文の読解12編60問の画面・部品・本文と、竪点の表示（requests/2026-12-27-university-exam-gaps.json）。
     + 3
+    // 2026-12-28、国語の縦書きの部品（src/lib/verticalText.js・src/components/VerticalScroll.jsx・VerticalPage.jsx）で（requests/2026-12-28-kokugo-vertical-app.json）。
+    + 3
   )
   // 2026-10-14、リスニングの本文の話者名に人物（女性・男性・男の子・女の子）を添える台帳（src/data/listening-speaker-roles.js）と
   // 話者名の部品が増え、学習者画面の日本語が 18417 から 18421 に、ソース全体が 834 から 835 ファイル・237212 から 237223 になった
@@ -549,6 +551,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 20
     // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
     + 1
+    // 2026-12-28、国語の縦書きの、払う向き・抜き出しを書く欄の文で（requests/2026-12-28-kokugo-vertical-app.json）。
+    + 6
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 1
    + 1)
@@ -729,6 +733,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 17
     // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
     + 1
+    // 2026-12-28、国語の縦書きの、払う向き・抜き出しを書く欄の文で（requests/2026-12-28-kokugo-vertical-app.json）。
+    + 6
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 1
    + 1)
@@ -978,6 +984,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 8
     // 2026-12-28、中学総合の表示名と、選択肢の長さ・正誤の組み合わせの偏りの直しで +2（requests/2026-12-28-subject-junior-combined.json）。
     + 2
+    // 2026-12-28、国語の縦書きの部品3つで（requests/2026-12-28-kokugo-vertical-app.json）。
+    + 3
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 1
     // 2026-12-28、英和辞書の抜けの i〜l の見出し語のファイル（src/data/words147.js・words148.js）で +2（requests/2026-12-18-dictionary-basic-word-gaps.json）。
@@ -1390,6 +1398,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-28、長文②の下線の意味1,599件を直して、意味の表（reading-context-glosses.js）と印の表（reading-role-labels.js）の行が増えた分と、
     // 国語の語彙の説明の型の書き直し（requests/2026-12-28-reread-leftovers.json）。
     + 400
+    // 2026-12-28、国語の縦書きの文で（requests/2026-12-28-kokugo-vertical-app.json）。
+    + 7
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 2141
     // 2026-12-28、英和辞書の抜けの i〜l：見出し語130語（意味・例文の和訳・語の成り立ち）、ほかの意味15件、変化形・ほかの品詞の形・つづり注意・

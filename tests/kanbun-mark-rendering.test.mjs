@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import { KANBUN_KUNDOKU_EXERCISES } from '../src/data/kanbun-kundoku.js'
@@ -15,6 +16,7 @@ import {
   kanbunTapOrder,
   parseKanbunMarkedText,
 } from '../src/lib/kanbun-marks.js'
+import { VerticalTextContext } from '../src/lib/verticalText.js'
 
 const EXAMPLES = [...KANBUN_VOCAB, ...KANBUN_GRAMMAR]
 const LITERATURE_SCENES = literatureByKind('kanbun').flatMap((work) =>
@@ -128,7 +130,7 @@ test('竪点の付いた二字の熟語は、一字目へ返ってから二字�
     assert.equal(kanbunKakikudashiMatch(marked, kakikudashi).ok, true, marked)
     assert.deepEqual(kanbunNotationIssues(marked), [], marked)
     assert.equal(kanbunPlainText(marked).includes('㆐'), false)
-    const html = renderToStaticMarkup(KanbunMarkedText({ marked }))
+    const html = renderToStaticMarkup(createElement(KanbunMarkedText, { marked }))
     assert.match(html, /data-kanbun-linking-mark/)
     assert.match(html, /二字を続けて読みます/)
   }
@@ -226,7 +228,7 @@ test('返り点ドリルの正解のタップ順は、訓読文の読む順と�
 })
 
 test('訓読文の表示は親字と送り仮名・返り点を同じDOM単位に入れ、支援技術にも読みと点名を渡す', () => {
-  const html = renderToStaticMarkup(KanbunMarkedText({
+  const html = renderToStaticMarkup(createElement(KanbunMarkedText, {
     marked: '使ム㆓人ヲシテ読マ㆒㆑書ヲ。',
     inverse: true,
   }))
@@ -243,10 +245,28 @@ test('訓読文の表示は親字と送り仮名・返り点を同じDOM単位�
   assert.match(html, /字の右は送り仮名、字の下は返り点です。/)
   assert.doesNotMatch(html, /再読文字/)
 
-  const reread = renderToStaticMarkup(KanbunMarkedText({ marked: '未ダ〈ズ〉㆑見㆓其ノ人ヲ㆒。' }))
+  const reread = renderToStaticMarkup(createElement(KanbunMarkedText, { marked: '未ダ〈ズ〉㆑見㆓其ノ人ヲ㆒。' }))
   assert.match(reread, /data-kanbun-second-reading="ズ"/)
   assert.match(reread, /aria-label="未ダに二度目の読みズ・レ点"/)
   assert.match(reread, /青い仮名は再読文字の二度目の読みです。/)
+})
+
+test('縦書きの訓読文は、全部の文で横書きと同じ字・送り仮名・返り点・二度目の読み・竪点を同じ順に出す', () => {
+  const draw = (marked, vertical) => renderToStaticMarkup(createElement(VerticalTextContext.Provider, { value: vertical }, createElement(KanbunMarkedText, { marked })))
+  // 字の順・字ごとの読み上げの名前・記号の属性（竪点をふくむ）を、字ごとにまとめて比べる。
+  const parts = (html) => html.split('data-kanbun-character-unit=').slice(1).map((unit, index) => [
+    html.split(' data-kanbun-character-unit=')[index].match(/aria-label="([^"]*)"[^<>]*$/)?.[1],
+    ...['base-character', 'okurigana', 'return-marks', 'return-mark-place', 'second-reading', 'linking-mark', 'punctuation', 're-mark-shape'].map((name) => (
+      [...unit.matchAll(new RegExp(`data-kanbun-${name}="([^"]*)"`, 'g'))].map((match) => match[1]).join())),
+  ])
+  let characters = 0
+  for (const { marked } of ALL_KUNDOKU_TEXTS) {
+    const vertical = parts(draw(marked, true))
+    assert.deepEqual(vertical, parts(draw(marked, false)), marked)
+    characters += vertical.length
+  }
+  assert.equal(characters, 2848)
+  assert.match(draw('使ム㆓人ヲシテ読マ㆒㆑書ヲ。', true), /字の右は送り仮名、左下は返り点です。/)
 })
 
 test('句法の「形」は返り点を記号で添えて出し、本文の「二」「一」と混ぜない', () => {

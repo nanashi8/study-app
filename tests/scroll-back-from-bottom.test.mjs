@@ -19,6 +19,7 @@ import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import { chromium } from 'playwright'
+import { VERTICAL_SCREENS } from './kokugo-vertical-items.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 // iPhone の Safari でツールバーが出ているときのページの高さ（html・body の 100%）と、ツールバーが縮んだときの差。
@@ -47,7 +48,8 @@ const SMALL_ONLY_SCREENS = ['kokugoHome']
 // 2026-12-11、国語の語彙のホームを足したが、5分野の入口がそろって小さい画面で縦に動く欄ができたので外した（requests/2026-12-11-kokugo-vocab-quiz.json）。
 // 2026-12-12、国語アプリのホームに国語辞書の入口（「調べる」の節）を足し、小さい画面で縦に動く欄ができたので外した（SMALL_ONLY_SCREENS へ）
 // （requests/2026-12-12-kokugo-dictionary.json）。
-const FITS_SCREENS = []
+// 2026-12-28、国語の縦書きの11画面は、本文を横（左）へ送る形になり、縦に動く欄がなくなった（requests/2026-12-28-kokugo-vertical-app.json）。
+const FITS_SCREENS = [...VERTICAL_SCREENS]
 // 全画面を確かめるときに同時に動かす画面の数。
 const PHONES = 4
 

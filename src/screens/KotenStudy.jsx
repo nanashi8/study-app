@@ -47,6 +47,7 @@ import {
 } from '../components/Icons.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
 
 // 渡された id 配列から学習デッキを作る。一覧で選んだ順（preserveOrder）でなければ、
 // いまの記録から全教材共通の出題順に並べる（「もう一度」のたびに並べ直す）。
@@ -255,53 +256,55 @@ export function KotenStudyScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={i}
-        total={deck.length}
-        onPrevious={() => turnRing('previous')}
-        onNext={() => turnRing('next')}
-        previousDisabled={!canTurnRing(i, deck.length, recordedAnswers, 'previous')}
-        nextDisabled={!canTurnRing(i, deck.length, recordedAnswers, 'next')}
-        progress={ringProgress(deck.length, recordedAnswers)}
-        statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(i, deck.length, recordedAnswers)}枚目`}
-        itemLabel="カード"
-        progressColor="#f59e0b"
-        progressControl={(
-          <SessionCounter
-            index={i}
-            total={deck.length}
-            remaining={ringRemaining(deck.length, recordedAnswers)}
-            position={ringPosition(i, deck.length, recordedAnswers)}
-            max={poolSize}
-            label="語"
-            className="h-11 w-full min-w-0 px-0 text-center text-xs no-underline"
-            reached={Math.max(i, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えたカードの記録と結果は残したまま、まだ答えていないカードを1枚目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, i, buildKotenDeck(params.ids, seed + 1, 0, params.preserveOrder), size)
-                receipts.clear()
-                setDeck(next.deck)
-                clearRecordedAnswers()
-                setLastAnswered(null)
-                moveToCard(0, {})
-              } else {
-                setDeck((current) => growDeck(current, Math.max(i, answeredIndexes.at(-1) ?? 0) + 1, buildKotenDeck(params.ids, seed + 1, size, params.preserveOrder), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          <>
-            <RevealAnswersToggle
-              label="意味"
-              toolbar
-              onChange={(on) => setFlipped(on)}
+      <RailSlot>
+        <QuestionSessionControls
+          index={i}
+          total={deck.length}
+          onPrevious={() => turnRing('previous')}
+          onNext={() => turnRing('next')}
+          previousDisabled={!canTurnRing(i, deck.length, recordedAnswers, 'previous')}
+          nextDisabled={!canTurnRing(i, deck.length, recordedAnswers, 'next')}
+          progress={ringProgress(deck.length, recordedAnswers)}
+          statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(i, deck.length, recordedAnswers)}枚目`}
+          itemLabel="カード"
+          progressColor="#f59e0b"
+          progressControl={(
+            <SessionCounter
+              index={i}
+              total={deck.length}
+              remaining={ringRemaining(deck.length, recordedAnswers)}
+              position={ringPosition(i, deck.length, recordedAnswers)}
+              max={poolSize}
+              label="語"
+              className="h-11 w-full min-w-0 px-0 text-center text-xs no-underline"
+              reached={Math.max(i, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えたカードの記録と結果は残したまま、まだ答えていないカードを1枚目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, i, buildKotenDeck(params.ids, seed + 1, 0, params.preserveOrder), size)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  clearRecordedAnswers()
+                  setLastAnswered(null)
+                  moveToCard(0, {})
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(i, answeredIndexes.at(-1) ?? 0) + 1, buildKotenDeck(params.ids, seed + 1, size, params.preserveOrder), size))
+                }
+              }}
             />
-            <WordBookToggle domain="kotenVocab" itemId={word.id} itemLabel={word.word} />
-          </>
-        )}
-      />
+          )}
+          trailingActions={(
+            <>
+              <RevealAnswersToggle
+                label="意味"
+                toolbar
+                onChange={(on) => setFlipped(on)}
+              />
+              <WordBookToggle domain="kotenVocab" itemId={word.id} itemLabel={word.word} />
+            </>
+          )}
+        />
+      </RailSlot>
 
       {/* カード */}
       <CardSwipeRegion
@@ -310,7 +313,7 @@ export function KotenStudyScreen() {
         total={deck.length}
         answered={recordedAnswers}
         onIndexChange={moveToCard}
-        className="flex-1 overflow-y-auto px-4 pb-4"
+        vertical
       >
         <div
           key={word.id}
@@ -383,29 +386,31 @@ export function KotenStudyScreen() {
 
       {/* フッター操作。意味を開いたかに関わらず「まだ／覚えた」だけを置く。
           意味の出し入れは、上の目のボタンとカードのタップが受け持つ。 */}
-      <CardStudyFooter className="border-amber-100">
-        {recordedAnswer === null && lastAnswered !== null && (
-          <LastAnsweredReturn onOpen={() => moveToCard(lastAnswered)} />
-        )}
-        {recordedAnswer !== null && reselectable ? (
-          // 答えたあと戻ってきたカード。いまの答えを示したまま、もう一方を押すと選び直せる。
-          <StudyAnswerReselect remembered={recordedAnswer} onAnswer={answer} />
-        ) : recordedAnswer !== null ? (
-          <Button full size="lg" variant={recordedAnswer ? 'success' : 'danger'} disabled>
-            {recordedAnswer ? '覚えた' : 'まだ'}（回答済み）
-          </Button>
-        ) : (
-          // 意味を見ずに思い出せた日は、開かないまま答えて次のカードへ進める。
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="danger" size="lg" onClick={() => answer(false)}>
-              まだ🤔
+      <FootSlot>
+        <CardStudyFooter className="border-amber-100">
+          {recordedAnswer === null && lastAnswered !== null && (
+            <LastAnsweredReturn onOpen={() => moveToCard(lastAnswered)} />
+          )}
+          {recordedAnswer !== null && reselectable ? (
+            // 答えたあと戻ってきたカード。いまの答えを示したまま、もう一方を押すと選び直せる。
+            <StudyAnswerReselect remembered={recordedAnswer} onAnswer={answer} />
+          ) : recordedAnswer !== null ? (
+            <Button full size="lg" variant={recordedAnswer ? 'success' : 'danger'} disabled>
+              {recordedAnswer ? '覚えた' : 'まだ'}（回答済み）
             </Button>
-            <Button variant="success" size="lg" onClick={() => answer(true)}>
-              覚えた👍
-            </Button>
-          </div>
-        )}
-      </CardStudyFooter>
+          ) : (
+            // 意味を見ずに思い出せた日は、開かないまま答えて次のカードへ進める。
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="danger" size="lg" onClick={() => answer(false)}>
+                まだ🤔
+              </Button>
+              <Button variant="success" size="lg" onClick={() => answer(true)}>
+                覚えた👍
+              </Button>
+            </div>
+          )}
+        </CardStudyFooter>
+      </FootSlot>
     </div>
   )
 }

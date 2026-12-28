@@ -5374,6 +5374,14 @@ button { -webkit-tap-highlight-color: transparent; }
 /* 通常コンテンツ、全高画面の操作フッター、読み上げパネルをまとめて
    ホームバー・Safari下部UIより上へ置く。AppShellのflex末尾で受け持つため、
    各画面に同じ大きな余白を重ねない。 */
+/* 上部メニューと本文の入れ物。ふだんは箱を作らず、上から順に並ぶ。縦書きの画面だけ、右の列と左の本文に分ける（src/vertical.css）。 */
+.study-app-middle,
+.study-app-body,
+.study-app-rail,
+.study-app-rail-slot,
+.study-app-foot-slot {
+  display: contents;
+}
 .study-app-bottom-clearance {
   height: var(--app-bottom-clearance);
 }

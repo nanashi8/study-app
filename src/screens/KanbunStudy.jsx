@@ -50,6 +50,7 @@ import {
 } from '../components/Icons.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
 
 function AnswerDetails({ domain, item }) {
   return (
@@ -302,53 +303,55 @@ export function KanbunStudyScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={index}
-        total={deck.length}
-        onPrevious={() => turnRing('previous')}
-        onNext={() => turnRing('next')}
-        previousDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'previous')}
-        nextDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'next')}
-        progress={ringProgress(deck.length, recordedAnswers)}
-        statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(index, deck.length, recordedAnswers)}枚目`}
-        itemLabel="カード"
-        progressColor="#be123c"
-        progressControl={(
-          <SessionCounter
-            index={index}
-            total={deck.length}
-            remaining={ringRemaining(deck.length, recordedAnswers)}
-            position={ringPosition(index, deck.length, recordedAnswers)}
-            max={poolSize}
-            label="項目"
-            className="h-11 w-full min-w-0 px-0 text-center text-xs no-underline"
-            reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えたカードの記録と結果は残したまま、まだ答えていないカードを1枚目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, index, buildFor(params.ids, 0), size)
-                receipts.clear()
-                setDeck(next.deck)
-                clearRecordedAnswers()
-                setLastAnswered(null)
-                moveToCard(0, {})
-              } else {
-                setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, buildFor(params.ids, size), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          <>
-            <RevealAnswersToggle
-              label="答え"
-              toolbar
-              onChange={(on) => setRevealed(on)}
+      <RailSlot>
+        <QuestionSessionControls
+          index={index}
+          total={deck.length}
+          onPrevious={() => turnRing('previous')}
+          onNext={() => turnRing('next')}
+          previousDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'previous')}
+          nextDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'next')}
+          progress={ringProgress(deck.length, recordedAnswers)}
+          statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(index, deck.length, recordedAnswers)}枚目`}
+          itemLabel="カード"
+          progressColor="#be123c"
+          progressControl={(
+            <SessionCounter
+              index={index}
+              total={deck.length}
+              remaining={ringRemaining(deck.length, recordedAnswers)}
+              position={ringPosition(index, deck.length, recordedAnswers)}
+              max={poolSize}
+              label="項目"
+              className="h-11 w-full min-w-0 px-0 text-center text-xs no-underline"
+              reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えたカードの記録と結果は残したまま、まだ答えていないカードを1枚目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, index, buildFor(params.ids, 0), size)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  clearRecordedAnswers()
+                  setLastAnswered(null)
+                  moveToCard(0, {})
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, buildFor(params.ids, size), size))
+                }
+              }}
             />
-            <WordBookToggle domain={kanbunNotebookDomain(domain)} itemId={item.id} itemLabel={item.title} />
-          </>
-        )}
-      />
+          )}
+          trailingActions={(
+            <>
+              <RevealAnswersToggle
+                label="答え"
+                toolbar
+                onChange={(on) => setRevealed(on)}
+              />
+              <WordBookToggle domain={kanbunNotebookDomain(domain)} itemId={item.id} itemLabel={item.title} />
+            </>
+          )}
+        />
+      </RailSlot>
 
       <CardSwipeRegion
         index={index}
@@ -356,7 +359,7 @@ export function KanbunStudyScreen() {
         total={deck.length}
         answered={recordedAnswers}
         onIndexChange={moveToCard}
-        className="flex-1 overflow-y-auto px-4 pb-4 pt-3"
+        vertical
       >
         <article
           key={item.id}
@@ -392,25 +395,27 @@ export function KanbunStudyScreen() {
 
       {/* フッター操作。答えを開いたかに関わらず「まだ／覚えた」だけを置く。
           答えの出し入れは、上の目のボタンとカードのタップが受け持つ。 */}
-      <CardStudyFooter className="border-rose-100">
-        {recordedAnswer === null && lastAnswered !== null && (
-          <LastAnsweredReturn onOpen={() => moveToCard(lastAnswered)} />
-        )}
-        {recordedAnswer !== null && reselectable ? (
-          // 答えたあと戻ってきたカード。いまの答えを示したまま、もう一方を押すと選び直せる。
-          <StudyAnswerReselect remembered={recordedAnswer} onAnswer={answer} />
-        ) : recordedAnswer !== null ? (
-          <Button full size="lg" variant={recordedAnswer ? 'success' : 'danger'} disabled>
-            {recordedAnswer ? '覚えた' : 'まだ'}（回答済み）
-          </Button>
-        ) : (
-          // 答えを見ずに思い出せた日は、開かないまま答えて次のカードへ進める。
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="danger" size="lg" onClick={() => answer(false)}>まだ 🤔</Button>
-            <Button variant="success" size="lg" onClick={() => answer(true)}>覚えた 👍</Button>
-          </div>
-        )}
-      </CardStudyFooter>
+      <FootSlot>
+        <CardStudyFooter className="border-rose-100">
+          {recordedAnswer === null && lastAnswered !== null && (
+            <LastAnsweredReturn onOpen={() => moveToCard(lastAnswered)} />
+          )}
+          {recordedAnswer !== null && reselectable ? (
+            // 答えたあと戻ってきたカード。いまの答えを示したまま、もう一方を押すと選び直せる。
+            <StudyAnswerReselect remembered={recordedAnswer} onAnswer={answer} />
+          ) : recordedAnswer !== null ? (
+            <Button full size="lg" variant={recordedAnswer ? 'success' : 'danger'} disabled>
+              {recordedAnswer ? '覚えた' : 'まだ'}（回答済み）
+            </Button>
+          ) : (
+            // 答えを見ずに思い出せた日は、開かないまま答えて次のカードへ進める。
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="danger" size="lg" onClick={() => answer(false)}>まだ 🤔</Button>
+              <Button variant="success" size="lg" onClick={() => answer(true)}>覚えた 👍</Button>
+            </div>
+          )}
+        </CardStudyFooter>
+      </FootSlot>
     </div>
   )
 }

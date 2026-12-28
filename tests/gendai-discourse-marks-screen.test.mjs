@@ -55,6 +55,9 @@ before(async () => {
       .find((name) => new URL(name).pathname === '/src/store/useStore.js')
     const { useStore } = await import(moduleUrl)
     window.__dmTest = useStore
+    // 現代文は左へ続く縦書き（requests/2026-12-28-kokugo-vertical-app.json）。測った箱を「行の向き＝左右、傍線を引く字の右＝下」に
+    // 置きかえて、横書きと同じ基準で確かめる。
+    window.__turn = (r) => ({ left: r.top, right: r.bottom, top: r.left, bottom: r.right, width: r.height, height: r.width })
   })
 })
 
@@ -78,23 +81,23 @@ async function openPassage(passageId) {
 // 本文の欄の中の、図形・記号の語・波線・字の位置を測る。
 const measure = () => {
   const box = document.querySelector('[data-gendai-passage-text]')
-  const origin = box.getBoundingClientRect()
+  const origin = __turn(box.getBoundingClientRect())
   const rect = (r) => ({ left: r.left - origin.left, right: r.right - origin.left, top: r.top - origin.top, bottom: r.bottom - origin.top })
   const shapes = [...box.querySelectorAll('[data-dm-overlay] .dm-shape')].map((svg) => ({
     kind: svg.getAttribute('data-dm-shape'),
-    ...rect(svg.getBoundingClientRect()),
+    ...rect(__turn(svg.getBoundingClientRect())),
     hidden: getComputedStyle(svg).visibility === 'hidden',
   }))
   const groups = [...box.querySelectorAll('[data-gendai-dm]')].map((node) => ({
     kind: node.getAttribute('data-gendai-dm'),
     text: node.textContent,
-    rects: [...node.getClientRects()].map(rect),
+    rects: [...node.getClientRects()].map(__turn).map(rect),
   }))
   const lineHeight = parseFloat(getComputedStyle(box.querySelector('[data-reading-paragraph]')).lineHeight)
   const fontSize = parseFloat(getComputedStyle(box.querySelector('[data-reading-paragraph]')).fontSize)
   const wavy = [...box.querySelectorAll('.gd-wavy')].map((node) => ({
     image: getComputedStyle(node).backgroundImage,
-    heights: [...node.getClientRects()].map((r) => r.height),
+    heights: [...node.getClientRects()].map(__turn).map((r) => r.height),
   }))
   const parens = [...box.querySelectorAll('[data-gendai-example-paren]')].map((node) => ({
     side: node.getAttribute('data-gendai-example-paren'),
@@ -107,7 +110,7 @@ const measure = () => {
       if (node.parentElement.closest('[data-sentence-number]')) continue
       const range = document.createRange()
       range.selectNodeContents(node)
-      for (const r of range.getClientRects()) chars.push([Math.round(r.left - origin.left), Math.round(r.top - origin.top)])
+      for (const r of [...range.getClientRects()].map(__turn)) chars.push([Math.round(r.left - origin.left), Math.round(r.top - origin.top)])
     }
   }
   return { width: origin.width, height: origin.height, shapes, groups, wavy, parens, lineHeight, fontSize, chars, scrollWidth: document.documentElement.scrollWidth }

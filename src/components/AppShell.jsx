@@ -13,6 +13,13 @@ import {
   requestedCatalogScroll,
   requestScrollPlace,
 } from '../lib/catalogMemory.js'
+import {
+  placeScroll,
+  scrollPlaceOf,
+  setVerticalFootSlot,
+  setVerticalRailSlot,
+  setVerticalSurface,
+} from '../lib/verticalText.js'
 import { IconButton, cx } from './ui.jsx'
 import { ChevronLeft, Menu, SpeakerMuted, SpeakerWave } from './Icons.jsx'
 import { SOUND_KINDS, getSoundSettings, loadSpeechMute, setAllSoundOff, subscribeSpeechMute, toggleSoundOff } from '../lib/speechMute.js'
@@ -94,8 +101,8 @@ export function AppShell({ children, showGlobalMenu = true }) {
           reached = false
           continue
         }
-        if (Math.abs(element.scrollTop - top) > 1) element.scrollTop = top
-        if (Math.abs(element.scrollTop - top) > 1) reached = false
+        if (Math.abs(scrollPlaceOf(element) - top) > 1) placeScroll(element, top)
+        if (Math.abs(scrollPlaceOf(element) - top) > 1) reached = false
       }
       const now = Date.now()
       // 画面そのもの（App.jsx の ScreenLoader）や一覧（NormalLearningRecordListLoader.jsx）を読んでいる間は待ち、
@@ -123,7 +130,7 @@ export function AppShell({ children, showGlobalMenu = true }) {
     const readPlace = () => {
       const areas = {}
       for (const area of scrollArea.querySelectorAll('[data-return-scroll]')) {
-        areas[area.getAttribute('data-return-scroll')] = area.scrollTop
+        areas[area.getAttribute('data-return-scroll')] = scrollPlaceOf(area)
       }
       return { top: scrollArea.scrollTop, areas }
     }
@@ -180,56 +187,65 @@ export function AppShell({ children, showGlobalMenu = true }) {
 
   return (
     <div className="study-app-viewport flex w-full justify-center bg-brand-50">
-      <div className="study-app-surface relative flex w-full max-w-md flex-col overflow-hidden bg-paper shadow-lg sm:rounded-none">
-        {showGlobalMenu && (
-          <div
-            className="study-app-global-menu-bar relative z-[60] shrink-0 border-b border-slate-200/80 bg-white px-3 pb-2 pt-[calc(var(--app-safe-top)+0.5rem)]"
-            data-global-menu-bar
-          >
-            <div className="flex min-h-11 items-center gap-2">
-              <button
-                type="button"
-                onClick={goBack}
-                disabled={!canGoBack || menuOpen}
-                aria-label="戻る"
-                data-global-back-button
-                className="inline-flex h-11 shrink-0 items-center gap-0.5 rounded-full px-2.5 text-sm font-extrabold text-brand-700 active:bg-brand-50 disabled:text-ink/25 disabled:active:bg-transparent"
+      <div ref={setVerticalSurface} className="study-app-surface relative flex w-full max-w-md flex-col overflow-hidden bg-paper shadow-lg sm:rounded-none">
+        {/* 縦書きの画面では、上部メニューが右の列（rail）、本文がその左になる（src/vertical.css）。ふだんは今までどおり上から並ぶ。 */}
+        <div className="study-app-middle">
+          <div className="study-app-rail">
+            {showGlobalMenu && (
+              <div
+                className="study-app-global-menu-bar relative z-[60] shrink-0 border-b border-slate-200/80 bg-white px-3 pb-2 pt-[calc(var(--app-safe-top)+0.5rem)]"
+                data-global-menu-bar
               >
-                <ChevronLeft size={19} /> 戻る
-              </button>
-              <button
-                type="button"
-                onClick={goHomeFromBar}
-                disabled={menuOpen || screen === 'portal'}
-                aria-label={atHome ? (upperIsPortal ? 'スタディアプリの入口へ' : `${upper.label}のホームへ`) : `${home.label}のホームへ`}
-                data-global-home-button
-                className="min-w-0 flex-1 truncate rounded-full px-2 py-1 text-center text-xs font-extrabold tracking-wide text-brand-700 active:bg-brand-50 disabled:text-ink/45 disabled:active:bg-transparent"
-              >
-                {homeLabel}
-              </button>
-              <SpeechMuteButton disabled={menuOpen} />
-              <button
-                type="button"
-                onClick={() => openSpeechSettings()}
-                disabled={menuOpen}
-                aria-label="メニューを開く"
-                aria-expanded={menuOpen}
-                data-global-menu-button
-                className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full px-2.5 text-sm font-extrabold text-brand-700 active:bg-brand-50 disabled:text-brand-300 disabled:active:bg-transparent"
-              >
-                <Menu size={18} /> メニュー
-              </button>
-            </div>
+                <div className="flex min-h-11 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={goBack}
+                    disabled={!canGoBack || menuOpen}
+                    aria-label="戻る"
+                    data-global-back-button
+                    className="inline-flex h-11 shrink-0 items-center gap-0.5 rounded-full px-2.5 text-sm font-extrabold text-brand-700 active:bg-brand-50 disabled:text-ink/25 disabled:active:bg-transparent"
+                  >
+                    <ChevronLeft size={19} /> 戻る
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goHomeFromBar}
+                    disabled={menuOpen || screen === 'portal'}
+                    aria-label={atHome ? (upperIsPortal ? 'スタディアプリの入口へ' : `${upper.label}のホームへ`) : `${home.label}のホームへ`}
+                    data-global-home-button
+                    className="min-w-0 flex-1 truncate rounded-full px-2 py-1 text-center text-xs font-extrabold tracking-wide text-brand-700 active:bg-brand-50 disabled:text-ink/45 disabled:active:bg-transparent"
+                  >
+                    {homeLabel}
+                  </button>
+                  <SpeechMuteButton disabled={menuOpen} />
+                  <button
+                    type="button"
+                    onClick={() => openSpeechSettings()}
+                    disabled={menuOpen}
+                    aria-label="メニューを開く"
+                    aria-expanded={menuOpen}
+                    data-global-menu-button
+                    className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full px-2.5 text-sm font-extrabold text-brand-700 active:bg-brand-50 disabled:text-brand-300 disabled:active:bg-transparent"
+                  >
+                    <Menu size={18} /> メニュー
+                  </button>
+                </div>
+              </div>
+            )}
+            <div ref={setVerticalRailSlot} className="study-app-rail-slot" />
           </div>
-        )}
-        {/* 学習の記録を端末に保存できなかったときだけ出る（保存できたら消える）。 */}
-        <SaveFailureNotice />
-        <main
-          ref={scrollAreaRef}
-          className="study-app-content no-scrollbar flex-1 overflow-y-auto overflow-x-hidden overscroll-contain"
-        >
-          {children}
-        </main>
+          <div className="study-app-body">
+            {/* 学習の記録を端末に保存できなかったときだけ出る（保存できたら消える）。 */}
+            <SaveFailureNotice />
+            <main
+              ref={scrollAreaRef}
+              className="study-app-content no-scrollbar flex-1 overflow-y-auto overflow-x-hidden overscroll-contain"
+            >
+              {children}
+            </main>
+          </div>
+        </div>
+        <div ref={setVerticalFootSlot} className="study-app-foot-slot" />
         <GlobalSpeechConsole />
         <div
           className="study-app-bottom-clearance shrink-0"

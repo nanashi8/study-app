@@ -18,6 +18,8 @@ import {
 } from '../components/KotenWordExtras.jsx'
 import { summarizeSrsItems } from '../lib/contentProgress.js'
 import { Book, Lightbulb } from '../components/Icons.jsx'
+import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 // 古典単語の辞書ページ。英単語の辞書ページと同じく、1語の意味・用例・活用・仲間と使い分け・
 // 時代背景を1枚にまとめ、仲間の語へそのまま移れる。
@@ -48,8 +50,8 @@ export function KotenWordDetailScreen() {
 
   return (
     <div className="flex h-full flex-col" data-koten-word-detail={word.id}>
-      <div className="min-h-0 flex-1 overflow-y-auto pb-4" data-return-scroll="koten-word-detail">
-        <ScreenHeader title={word.word} color="#f59e0b" />
+      <RailSlot><ScreenHeader title={word.word} color="#f59e0b" /></RailSlot>
+      <VerticalScroll data-return-scroll="koten-word-detail">
         <div className="space-y-4 px-4 pt-3">
           <Card className="p-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -90,14 +92,16 @@ export function KotenWordDetailScreen() {
             <KotenWordGroups word={word} onOpenWord={openWord} onStudyGroup={studyGroup} />
           </Card>
         </div>
-      </div>
+      </VerticalScroll>
 
-      <div className="shrink-0 space-y-2 border-t border-amber-100 bg-white/95 p-4 backdrop-blur">
-        <Button full onClick={() => navigate('kotenStudy', { ids: [word.id], title: word.word })}>
-          <Book size={18} /> {'この語を暗記'}
-        </Button>
-        <WordBookButton domain="kotenVocab" itemId={word.id} itemLabel={word.word} className="text-amber-700 ring-1 ring-amber-200" />
-      </div>
+      <FootSlot>
+        <div className="shrink-0 space-y-2 border-t border-amber-100 bg-white/95 p-4 backdrop-blur">
+          <Button full onClick={() => navigate('kotenStudy', { ids: [word.id], title: word.word })}>
+            <Book size={18} /> {'この語を暗記'}
+          </Button>
+          <WordBookButton domain="kotenVocab" itemId={word.id} itemLabel={word.word} className="text-amber-700 ring-1 ring-amber-200" />
+        </div>
+      </FootSlot>
     </div>
   )
 }

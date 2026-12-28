@@ -25,7 +25,10 @@ import { Button, Chip, IconButton, cx } from '../components/ui.jsx'
 import { ArrowRight, ChevronDown, ChevronUp, Close, Lightbulb, Refresh } from '../components/Icons.jsx'
 import { getGendaiDiagram } from '../data/gendai/diagrams.js'
 import { GENDAI_MARK_LEGEND, gendaiDiscourseMarks, splitWithDiscourseMarks } from '../data/gendai/discourse-marks.js'
-import { drawDiscourseMarks } from '../lib/discourseMarkDraw.js'
+import { TURN_SHAPE, drawDiscourseMarks, placeVerticalLabels } from '../lib/discourseMarkDraw.js'
+import { scrollToStart, useVerticalText } from '../lib/verticalText.js'
+import { RailSlot } from '../components/VerticalPage.jsx'
+import { Sheet } from '../components/Sheet.jsx'
 import { MarkText } from '../components/MarkFigure.jsx'
 import { ParaphraseTrail } from '../components/ParaphraseTrail.jsx'
 import { registerGendaiMarks } from '../lib/studyDock.js'
@@ -227,10 +230,11 @@ function SentenceText({ passage, index, checked, onWord = null }) {
 
 // 例示（「たとえば」）の文を文頭から文末まで囲む大きい括弧（英語の長文の for example の文と同じ形）。
 function ExampleParen({ side }) {
+  const vertical = useVerticalText()
   return (
     <span className="gd-big" aria-hidden="true" data-gendai-example-paren={side}>
-      <svg viewBox="0 0 10 100" preserveAspectRatio="none">
-        <path d={side === 'open' ? 'M9,1 C1,25 1,75 9,99' : 'M1,1 C9,25 9,75 1,99'} vectorEffect="non-scaling-stroke" />
+      <svg viewBox={vertical ? '0 0 100 10' : '0 0 10 100'} preserveAspectRatio="none">
+        <path transform={vertical ? TURN_SHAPE : undefined} d={side === 'open' ? 'M9,1 C1,25 1,75 9,99' : 'M1,1 C9,25 9,75 1,99'} vectorEffect="non-scaling-stroke" />
       </svg>
     </span>
   )
@@ -285,27 +289,51 @@ function DiscourseMarkLegend() {
 }
 
 // 抜き出しの問題：本文の言葉をそのまま打ちこみ、「答える」を押すとその問題を答え合わせする。
-// 答え合わせの後は、正しい抜き出しを見せる。
+// 答え合わせの後は、正しい抜き出しを見せる。縦書きの本文の中に打つ欄を置くと、iPhone と同じ系統のブラウザで本文が先頭へ
+// 戻るので、縦の欄は押すところにし、下から開くシートの横書きの欄で打つ（requests/2026-12-28-kokugo-vertical-app.json）。
 function ExtractAnswer({ lesson, questionId, answer, typed: draft, checked, onType, onChoose }) {
+  const [writing, setWriting] = useState(false)
   const unknown = answer === UNKNOWN_CHOICE_ID
   const typed = checked ? (unknown ? '' : (answer ?? '')) : (draft ?? '')
-  const ready = typed.replace(/[\s\u3000]/gu, '').length > 0
+  const length = [...typed.replace(/[\s\u3000]/gu, '')].length
+  const ready = length > 0
+  const label = `本文から抜き出して書く（${lesson.length}字）`
+  const count = `${length}字`
   return (
     <div className="mt-3 space-y-2">
-      <label className="block">
-        <span className="text-[11px] font-extrabold text-ink/50">{`本文から抜き出して書く（${lesson.length}字）`}</span>
-        <input
-          type="text"
-          value={typed}
+      <div>
+        <span className="block text-[11px] font-extrabold text-ink/50">{label}</span>
+        <button
+          type="button"
           disabled={checked}
-          onChange={(event) => onType(event.target.value)}
-          className="mt-1 w-full rounded-xl border-2 border-brand-100 bg-white px-3 py-2.5 text-base font-bold text-ink focus:border-brand-400 focus:outline-none disabled:bg-paper"
-          data-gendai-extract-input={questionId}
-          autoComplete="off"
-          spellCheck={false}
-        />
-        <span className="mt-1 block text-right text-[11px] font-bold text-ink/40" data-gendai-extract-count>{`${[...typed.replace(/[\s\u3000]/gu, '')].length}字`}</span>
-      </label>
+          onClick={() => setWriting(true)}
+          aria-haspopup="dialog"
+          aria-label={ready ? `${label}：${typed}` : label}
+          className={cx('mt-1 w-full rounded-xl border-2 border-brand-100 bg-white px-3 py-2.5 text-base font-bold disabled:bg-paper', ready ? 'text-ink' : 'text-ink/40')}
+          data-gendai-extract-open={questionId}
+        >
+          {typed || (checked ? '' : '押して書く')}
+        </button>
+        <span className="mt-1 block text-right text-[11px] font-bold text-ink/40" data-gendai-extract-count>{count}</span>
+      </div>
+      <Sheet open={writing && !checked} onClose={() => setWriting(false)} title={label}>
+        <form className="space-y-2" onSubmit={(event) => { event.preventDefault(); setWriting(false) }}>
+          <p className="text-sm font-bold leading-relaxed text-ink/75">{lesson.question}</p>
+          <input
+            type="text"
+            value={typed}
+            onChange={(event) => onType(event.target.value)}
+            className="w-full rounded-xl border-2 border-brand-100 bg-white px-3 py-2.5 text-base font-bold text-ink focus:border-brand-400 focus:outline-none"
+            aria-label={label}
+            data-gendai-extract-input={questionId}
+            autoFocus
+            autoComplete="off"
+            spellCheck={false}
+          />
+          <p className="text-right text-[11px] font-bold text-ink/40">{count}</p>
+          <Button full type="submit" data-gendai-extract-done>決める</Button>
+        </form>
+      </Sheet>
       {!checked && (
         <Button full disabled={!ready} onClick={() => onChoose(typed)} data-gendai-extract-submit={questionId}>
           答える
@@ -352,7 +380,7 @@ function RuleQuestion({ passage, lesson, index, answer, typed, onType, onChoose,
   const toggle = () => {
     const closing = open
     onToggle()
-    if (closing) requestAnimationFrame(() => boxRef.current?.scrollIntoView({ block: 'start' }))
+    if (closing) requestAnimationFrame(() => scrollToStart(boxRef.current))
   }
   const rule = GENDAI_RULES_BY_ID[lesson.rule]
   const phase = getGendaiRulePhase(rule.phase)
@@ -585,7 +613,10 @@ function GendaiLesson({ passageId }) {
   useLayoutEffect(() => {
     const box = passageBoxRef.current
     if (!box) return undefined
-    const draw = () => drawDiscourseMarks(box)
+    const draw = () => {
+      placeVerticalLabels(box)
+      drawDiscourseMarks(box)
+    }
     draw()
     if (typeof ResizeObserver === 'undefined') return undefined
     const observer = new ResizeObserver(draw)
@@ -640,7 +671,7 @@ function GendaiLesson({ passageId }) {
   const goToNextQuestion = () => {
     const next = lessons.find((lesson) => answers[gendaiLessonKey(lesson)] == null)
     const target = next ? document.querySelector(`[data-gendai-question="${gendaiQuestionId(passage, next)}"]`) : null
-    ;(target ?? questionsRef.current)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrollToStart(target ?? questionsRef.current, { smooth: true })
   }
 
   const retry = () => {
@@ -648,7 +679,7 @@ function GendaiLesson({ passageId }) {
     setAnswers({})
     setTyped({})
     setClosed({})
-    questionsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrollToStart(questionsRef.current, { smooth: true })
   }
 
   // 段落の並び。②本文は書きこみなし、③構造はマークを書きこんだ本文（段落のまとまりごとに呼ぶ）。
@@ -719,7 +750,7 @@ function GendaiLesson({ passageId }) {
   const structureView = (
     <section className="space-y-2 pt-1" data-gendai-step-structure>
       <p className="px-1 text-xs font-bold text-ink/45">
-        {'文の左上の小さな数字は、図と解説で使う文の番号です。点線の語は、押すと意味が出ます。'}
+        {'文の右上の小さな数字は、図と解説で使う文の番号です。点線の語は、押すと意味が出ます。'}
       </p>
       <DiscourseMarkLegend />
       {dockedMarkTools}
@@ -803,26 +834,28 @@ function GendaiLesson({ passageId }) {
 
   return (
     <div className="flex h-full flex-col" data-gendai-lesson={passage.id}>
-      <header
-        className="flex items-center gap-1 px-2 py-2.5"
-        style={{ background: `linear-gradient(to bottom, ${GENDAI_COLOR}22, transparent)` }}
-      >
-        <IconButton onClick={back} aria-label="閉じる">
-          <Close size={22} />
-        </IconButton>
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-base font-extrabold text-ink">{passage.title}</h1>
-          <p className="truncate text-xs font-bold text-ink/50">{passage.subkind}</p>
-          <ExamReference name={GENDAI_TRACKS[passage.track].reference} className="" />
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate('gendaiRules', { course: passage.course })}
-          className="flex shrink-0 items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1.5 text-[11px] font-extrabold text-sky-700"
+      <RailSlot>
+        <header
+          className="flex items-center gap-1 px-2 py-2.5"
+          style={{ background: `linear-gradient(to bottom, ${GENDAI_COLOR}22, transparent)` }}
         >
-          <Lightbulb size={13} /> ルール
-        </button>
-      </header>
+          <IconButton onClick={back} aria-label="閉じる">
+            <Close size={22} />
+          </IconButton>
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate font-display text-base font-extrabold text-ink">{passage.title}</h1>
+            <p className="truncate text-xs font-bold text-ink/50">{passage.subkind}</p>
+            <ExamReference name={GENDAI_TRACKS[passage.track].reference} className="" />
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('gendaiRules', { course: passage.course })}
+            className="flex shrink-0 items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1.5 text-[11px] font-extrabold text-sky-700"
+          >
+            <Lightbulb size={13} /> ルール
+          </button>
+        </header>
+      </RailSlot>
 
       <ReadingSteps
         step={step}
@@ -831,6 +864,7 @@ function GendaiLesson({ passageId }) {
         stepLabels={GENDAI_STEP_LABELS}
         discourseTools={false}
         scrollKey="gendaiLesson"
+        vertical
         prep={prepView}
         renderText={(view) => (view === 'svoc' ? structureView : passageView)}
         check={questionsView}

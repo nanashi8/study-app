@@ -5,6 +5,7 @@ import {
   moveSwipeGesture,
   swipeGestureOffset,
 } from '../lib/cardSwipe.js'
+import { verticalEdges } from '../lib/verticalText.js'
 
 // 文字の入力や選択はそのまま使えるよう、ここに置いた指はスワイプにしない。
 const TEXT_ENTRY_TARGETS = 'input, select, textarea, [contenteditable="true"]'
@@ -22,6 +23,9 @@ const claimedEvents = new WeakSet()
  *
  * onDrag(offset) … 横に動かしている間、置いた位置からの横の移動量（px）
  * onEnd(direction) … 横に動かした指を離したとき。'next'（左へ）・'previous'（右へ）・null（短い・戻した）
+ *
+ * 縦書きの欄（VerticalScroll）の中では、横の動きは本文を送るのに使う。読み終わり（左はし）まで来てから、さらに右へ払うと
+ * 'next'、読み始め（右はし）で左へ払うと 'previous'。続きが左にあるので、向きは横書きと逆になる。
  */
 export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
   const handlersRef = useRef({ onDrag, onEnd })
@@ -36,12 +40,13 @@ export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
     let suppressClickUntil = 0
 
     const end = (point) => {
-      const { gesture } = active
+      const { gesture, area, scrolling } = active
       active = null
       const direction = point ? finishSwipeGesture(gesture, point) : null
-      if (gesture?.axis !== 'x') return
+      if (scrolling || gesture?.axis !== 'x') return
       suppressClickUntil = Date.now() + CLICK_SUPPRESS_MS
-      handlersRef.current.onEnd?.(direction)
+      const turned = area && direction ? (direction === 'next' ? 'previous' : 'next') : direction
+      handlersRef.current.onEnd?.(turned)
     }
 
     const begin = (event, source, id, point) => {
@@ -49,13 +54,21 @@ export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
       claimedEvents.add(event)
       // 前の操作の終わりが届かなかった（押した要素が消えた・領域の外で離した）ときは、ここで閉じる。
       if (active) end(null)
-      active = { source, id, gesture: beginSwipeGesture(point) }
+      const area = element.closest('[data-vertical-scroll]')
+      active = { source, id, gesture: beginSwipeGesture(point), area, edges: area && verticalEdges(area), scrolling: false }
     }
 
     // 横と決まっていれば、指に合わせて動かして true を返す。
     const move = (point) => {
-      if (moveSwipeGesture(active.gesture, point) !== 'x') return false
-      handlersRef.current.onDrag?.(swipeGestureOffset(active.gesture))
+      const settled = active.gesture?.axis
+      if (moveSwipeGesture(active.gesture, point) !== 'x' || active.scrolling) return false
+      const offset = swipeGestureOffset(active.gesture)
+      // 縦書き：指を置いたときに、その向きへまだ送れたなら、本文を送る動きにする。
+      if (!settled && active.edges && !(offset > 0 ? active.edges.end : active.edges.start)) {
+        active.scrolling = true
+        return false
+      }
+      handlersRef.current.onDrag?.(offset)
       return true
     }
 

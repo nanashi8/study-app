@@ -128,7 +128,7 @@ test('問題数を変える画面はすべて、減らしても答えた分の�
   assert.equal(screens.length, 31)
   for (const path of screens) {
     const source = read(path)
-    const handler = /onResize=\{\(size, \{ restart \}\) => \{[\s\S]*?\n {8,12}\}\}/.exec(source)?.[0]
+    const handler = /onResize=\{\(size, \{ restart \}\) => \{[\s\S]*?\n {8,14}\}\}/.exec(source)?.[0]
     assert.ok(handler, `${path} の onResize が (size, { restart }) を受け取っていない`)
     assert.match(handler, /if \(restart\)/, `${path} が restart で分岐していない`)
     assert.match(handler, /restartSessionCount\(deck, answeredIndexes, /, `${path} が答えた問題を残して数え直していない`)

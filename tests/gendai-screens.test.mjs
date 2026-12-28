@@ -245,7 +245,8 @@ async function checkCollapse(passage, lesson, index) {
   const box = page.locator(`[data-gendai-question="${questionId}"]`)
   const explanation = page.locator(`[data-gendai-explanation="${questionId}"]`)
   const toggle = (where) => box.locator(`[data-gendai-explanation-toggle="${questionId}"][data-gendai-explanation-toggle-where="${where}"]`)
-  const openHeight = (await box.boundingBox()).height
+  // 縦書きなので、問題は左へ並び、開いた解説の分だけ横に伸びる（requests/2026-12-28-kokugo-vertical-app.json）。
+  const openWidth = (await box.boundingBox()).width
   const closeWith = async (where) => {
     await toggle(where).click()
     await settle()
@@ -255,21 +256,21 @@ async function checkCollapse(passage, lesson, index) {
     assert.ok((await box.innerText()).includes(lesson.question), `${questionId}: 閉じたら問題文が消えた`)
     if (lesson.type === 'extract') assert.equal(await box.locator('[data-gendai-extract-answer]').count(), 1, `${questionId}: 閉じても本文の答えは残る`)
     else assert.equal(await box.locator('button[aria-pressed]').count(), lesson.choices.length + 1, `${questionId}: 閉じても選択肢は残る`)
-    const closedHeight = (await box.boundingBox()).height
-    assert.ok(closedHeight < openHeight, `${questionId}: 閉じても縮まない（${openHeight}→${closedHeight}）`)
+    const closedWidth = (await box.boundingBox()).width
+    assert.ok(closedWidth < openWidth, `${questionId}: 閉じても縮まない（${openWidth}→${closedWidth}）`)
     // 問題の頭へ送られ、次の問題の頭が見える。
     const top = await box.evaluate((element) => {
       const scroller = element.closest('[data-return-scroll]')
-      return element.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+      return scroller.getBoundingClientRect().right - element.getBoundingClientRect().right
     })
     assert.ok(top >= -2 && top <= 40, `${questionId}: 閉じたあと問題の頭へ送られない（${Math.round(top)}px）`)
     const next = passage.lessons[index + 1]
-    if (next && closedHeight < HEIGHT - 300) {
+    if (next && closedWidth < 240) {
       const nextTop = await page.locator(`[data-gendai-question="${gendaiQuestionId(passage, next)}"]`).evaluate((element) => {
         const scroller = element.closest('[data-return-scroll]').getBoundingClientRect()
-        return { top: element.getBoundingClientRect().top, bottom: scroller.bottom }
+        return { right: element.getBoundingClientRect().right, left: scroller.left }
       })
-      assert.ok(nextTop.top < nextTop.bottom, `${questionId}: 閉じても次の問題が見えない`)
+      assert.ok(nextTop.right > nextTop.left, `${questionId}: 閉じても次の問題が見えない`)
     }
   }
   await closeWith('top')
@@ -330,10 +331,15 @@ test('全28本で、本文・本文の前の説明・文章の見出し・資料
       // 答える前は、その問題の解説は出ていない。
       assert.equal(await page.locator(`[data-gendai-explanation="${questionId}"]`).count(), 0, `${questionId}: 答える前に解説が出ている`)
       if (lesson.type === 'extract') {
-        const input = box.locator(`[data-gendai-extract-input="${questionId}"]`)
-        assert.equal(await input.count(), 1, `${questionId}: 抜き出しの入力欄`)
+        const writer = box.locator(`[data-gendai-extract-open="${questionId}"]`)
+        assert.equal(await writer.count(), 1, `${questionId}: 抜き出しの入力欄`)
         if (index <= 1) {
-          await input.fill(index === 0 ? lesson.answerText : lesson.answerText.slice(1))
+          const answer = index === 0 ? lesson.answerText : lesson.answerText.slice(1)
+          // 縦の欄を押すと下から欄が開き、そこで打って「決める」と、縦の欄に映る。
+          await writer.click()
+          await page.locator(`[data-gendai-extract-input="${questionId}"]`).fill(answer)
+          await page.locator('[data-gendai-extract-done]').click()
+          assert.equal((await writer.textContent()).trim(), answer, `${questionId}: 打った字が縦の欄に映らない`)
           // 打っただけでは答え合わせしない。「答える」を押すと答え合わせする。
           assert.equal(await page.locator(`[data-gendai-explanation="${questionId}"]`).count(), 0, `${questionId}: 打っただけで解説が出ている`)
           await box.locator(`[data-gendai-extract-submit="${questionId}"]`).click()

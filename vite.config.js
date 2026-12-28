@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { verticalUtilities } from './scripts/vertical-utilities.mjs'
 import { ocrServedFiles } from './scripts/ocr-models.mjs'
 import { OCR_SERVED_FILES } from './src/lib/ocrModels.js'
 
@@ -50,7 +51,7 @@ function appVersion() {
 // GitHub Pages path (https://<user>.github.io/<repo>/) without extra config.
 export default defineConfig(({ command }) => ({
   base: './',
-  plugins: [react(), tailwindcss(), ocrModels(), appVersion()],
+  plugins: [react(), tailwindcss(), verticalUtilities(), ocrModels(), appVersion()],
   // 開発サーバーでは 'dev'（確かめない）。
   define: { __APP_VERSION__: JSON.stringify(command === 'build' ? APP_VERSION : 'dev') },
   resolve: {

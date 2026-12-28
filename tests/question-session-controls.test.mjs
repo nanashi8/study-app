@@ -110,8 +110,9 @@ test('暗記・テストの全22画面は上部を1本のバーにまとめ、�
   assert.equal(screens.length, 22) // 2026-12-27、漢文の読解（KanbunReadingQuiz.jsx）で1つ増えた（requests/2026-12-27-university-exam-gaps.json）。
   for (const path of screens) {
     const source = read(path)
+    // 国語の縦書きの画面は、同じバーを右の列（RailSlot）に出す（requests/2026-12-28-kokugo-vertical-app.json）。
     // バーは画面の先頭。上に「×」や「2/10」だけの行を戻さない。
-    assert.match(source, /flex-col[^\n]*>\s*<QuestionSessionControls/, `${path}: 共通バーの上に別の行がある`)
+    assert.match(source, /flex-col[^\n]*>\s*(?:<RailSlot>\s*)?<QuestionSessionControls/, `${path}: 共通バーの上に別の行がある`)
     assert.equal((source.match(/<QuestionSessionControls/g) ?? []).length, 1, `${path}: バーが1本でない`)
     assert.equal((source.match(/<SessionCounter/g) ?? []).length, 1, `${path}: 数字進捗が1つでない`)
     assert.match(source, /progressControl=\{\(\s*<SessionCounter/, `${path}: 数字進捗がバーの中にない`)
@@ -178,7 +179,7 @@ test('全6暗記カードが前後移動・数字進捗・意味・保存を1本
     // バーは画面の先頭。上に別のヘッダー行を戻さない。
     assert.match(
       study,
-      /<div className="flex h-full flex-col">\s*<QuestionSessionControls/,
+      /<div className="flex h-full flex-col">\s*(?:<RailSlot>\s*)?<QuestionSessionControls/,
       `${path}: 共通バーの上に別のヘッダー行がある`,
     )
     assert.doesNotMatch(study, /leadingAction=/, `${path}: 上部の戻ると重なる「×」がバーに残っている`)

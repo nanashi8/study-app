@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-28T12:50:18.549Z",
+  "auditedAt": "2026-12-28T15:01:58.591Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 47781,
     "storedAndGeneratedQuestionPathCount": 28412,
     "storedAndGeneratedChoicePathCount": 111666,
-    "overallContentSha256": "bf5c68fbdf32729c3b0113bc816128e6c577ce1000c0e203794479d8e1841c18"
+    "overallContentSha256": "b5c5df5da23b016d73622da6cfc183f1bb3a5a78af084bfb4b1e58ba700f452f"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "ba0fdd9d1fbe83f0560f527d1f70aa0d2807f65e60a181a0afe6722939519a2f",
+    "sha256": "3920a32a9ea490e32e66ac1dd1290803ae2164ee0637b3ea7b881bcf2cb5cc2b",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -450,6 +450,9 @@
       "tests/kokugo-dictionary-browser.test.mjs",
       "tests/kokugo-dictionary-reading.test.mjs",
       "tests/kokugo-dictionary.test.mjs",
+      "tests/kokugo-vertical-app.test.mjs",
+      "tests/kokugo-vertical-fit-chromium.test.mjs",
+      "tests/kokugo-vertical-fit-webkit.test.mjs",
       "tests/kokugo-vocab-abstract.test.mjs",
       "tests/kokugo-vocab-data.test.mjs",
       "tests/kokugo-vocab-furigana.test.mjs",
@@ -1031,7 +1034,7 @@
       "quizItemCount": 360,
       "learningIdOrderSha256": "92432a12754de9ff6f59befec73b8dbf10c7344d19b8e2e27f4830cd6b0dc9a8",
       "quizIdOrderSha256": "2f978131e57fa03174599cdd60dbf758f0fc2276925c8122e079085612e46414",
-      "contentSha256": "29f64845a2a0116fb3bb403835168a2b5b387de8064bf009499970d41a7fdd90",
+      "contentSha256": "653acdc837ca11de4bd1b18c68f221674b832b67c2a76f1b22287f2442f68b00",
       "auditGateIds": [
         "inventory",
         "coreData",

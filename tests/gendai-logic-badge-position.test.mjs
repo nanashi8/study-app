@@ -57,6 +57,9 @@ async function newPage(width) {
       .find((name) => new URL(name).pathname === '/src/store/useStore.js')
     const { useStore } = await import(moduleUrl)
     window.__badgeTest = useStore
+    // 現代文は左へ続く縦書き（requests/2026-12-28-kokugo-vertical-app.json）。測った箱を「行の向き＝左右、傍線を引く字の右＝下」に
+    // 置きかえて、横書きと同じ基準で確かめる。
+    window.__turn = (r) => ({ left: r.top, right: r.bottom, top: r.left, bottom: r.right, width: r.height, height: r.width })
   })
   return page
 }
@@ -66,16 +69,23 @@ async function newPage(width) {
 const measure = () => {
   const box = document.querySelector('[data-gendai-passage-text]')
   const overlap = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5
+  // 字の箱には行の余白が入る。字の形の大きさ（字の大きさの正方形）で重なりを見る。
+  const glyph = (node, rect) => {
+    const middle = (rect.top + rect.bottom) / 2
+    const half = Math.min(rect.height, parseFloat(getComputedStyle(node.parentElement).fontSize)) / 2
+    return { ...rect, top: middle - half, bottom: middle + half }
+  }
   const chars = []
   const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    // React の字を1字ずつ分けた部品（data-vertical-piece）は中の字をそのまま測る。
     if (node.parentElement.closest('[data-gendai-logic-badge]')) continue
     for (let at = 0; at < node.length; at += 1) {
       if (!node.data[at].trim()) continue
       const range = document.createRange()
       range.setStart(node, at)
       range.setEnd(node, at + 1)
-      for (const rect of range.getClientRects()) if (rect.width) chars.push({ rect, char: node.data[at] })
+      for (const rect of [...range.getClientRects()].map(__turn)) if (rect.width) chars.push({ rect: glyph(node, rect), char: node.data[at] })
     }
   }
   const badges = [...box.querySelectorAll('.gd-logic-badges')].map((group) => {
@@ -89,18 +99,18 @@ const measure = () => {
         const at = node.data.search(/\S/u)
         range.setStart(node, at)
         range.setEnd(node, at + 1)
-        return range.getClientRects()[0]
+        return glyph(node, __turn([...range.getClientRects()].filter((rect) => rect.width && rect.height).at(-1)))
       }
       return null
     })()
-    return { rect: group.getBoundingClientRect(), first, label: group.textContent }
+    return { rect: __turn(group.getBoundingClientRect()), first, label: group.textContent }
   })
   const problems = []
   for (const [index, badge] of badges.entries()) {
     const where = `札${index + 1}「${badge.label}」`
     if (!badge.first) problems.push(`${where}: 語句の字がない`)
     else {
-      if (badge.rect.top < badge.first.bottom) problems.push(`${where}: 語句の字の下にない`)
+      if (badge.rect.bottom > badge.first.top || badge.first.top - badge.rect.bottom > 16) problems.push(`${where}: 語句の字のすぐ左にない（${Math.round(badge.first.top - badge.rect.bottom)}px）`)
       if (Math.abs(badge.rect.left - badge.first.left) > 3) problems.push(`${where}: 語句の頭から ${Math.round(badge.rect.left - badge.first.left)}px ずれる`)
     }
     const hit = chars.find(({ rect }) => overlap(rect, badge.rect))

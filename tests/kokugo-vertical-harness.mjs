@@ -1,0 +1,242 @@
+// 国語の縦書きの画面（現代文・古文・漢文の読む画面）を開いて測る道具（tests/kokugo-vertical-app.test.mjs が使う）。
+// 開発サーバーを空いた口で立て、外への通信（本番の Firebase・フォント）は止める。
+import net from 'node:net'
+import { fileURLToPath } from 'node:url'
+import { createServer } from 'vite'
+
+const freePort = () => new Promise((resolve, reject) => {
+  const server = net.createServer()
+  server.on('error', reject)
+  server.listen(0, '127.0.0.1', () => {
+    const { port } = server.address()
+    server.close(() => resolve(port))
+  })
+})
+
+export async function startVerticalServer() {
+  const port = await freePort()
+  const vite = await createServer({
+    root: fileURLToPath(new URL('..', import.meta.url)),
+    logLevel: 'silent',
+    cacheDir: 'node_modules/.vite-kokugo-vertical',
+    optimizeDeps: { entries: ['index.html', 'src/**/*.{js,jsx}'] },
+    server: { port, host: '127.0.0.1', strictPort: true, hmr: false, watch: null },
+  })
+  await vite.listen()
+  return { base: `http://127.0.0.1:${port}/`, close: () => vite.close() }
+}
+
+// ページの中で使う道具（window.__vt）。
+const pageTools = (store) => {
+  const frame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  const until = async (ready, what) => {
+    const limit = performance.now() + 20_000
+    while (!ready()) {
+      if (performance.now() > limit) throw new Error(`待っても出ない：${what}`)
+      await new Promise((done) => setTimeout(done, 8))
+    }
+  }
+  const area = () => document.querySelector('[data-vertical-scroll]')
+  const open = async (screen, params = {}) => {
+    // 同じ画面へ続けて移ると前のカードが残るので、いちど別の画面へ移る。
+    store.getState().navigate('kokugoHome')
+    await until(() => document.querySelector('[data-kokugo-home-menu]'), 'kokugoHome')
+    store.getState().navigate(screen, params)
+    await until(() => store.getState().screen === screen && !document.querySelector('[data-kokugo-home-menu]') && !document.querySelector('[data-screen-loading]') && document.querySelector('.study-app-content').innerText.trim(), screen)
+    await frame()
+  }
+  // 字の箱（1字ずつ）を集め、欄の上下に切れた字と、ほかの字に3px以上かかった字を数える。
+  const inspect = () => {
+    const box = document.querySelector('.vt-text')
+    const bounds = area().getBoundingClientRect()
+    const outside = []
+    const overlap = []
+    const rects = []
+    const range = document.createRange()
+    const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' })
+    const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const node = walker.currentNode
+      const parent = node.parentElement
+      if (!node.data.trim() || !parent.getClientRects().length || parent.closest('rp,.sr-only,[data-sentence-number]')) continue
+      const size = parseFloat(getComputedStyle(parent).fontSize)
+      const parts = parent.closest('.vt-tcy') ? [node.data] : [...segmenter.segment(node.data)].map((x) => x.segment)
+      let at = 0
+      for (const part of parts) {
+        range.setStart(node, at)
+        at += part.length
+        range.setEnd(node, at)
+        if (!part.trim()) continue
+        const r = range.getBoundingClientRect()
+        if (!r.width || !r.height) continue
+        // 行の高さではなく字の大きさの箱にする。
+        const [cx, cy, w, h] = [(r.left + r.right) / 2, (r.top + r.bottom) / 2, Math.min(r.width, size), Math.min(r.height, size)]
+        rects.push({ l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2, c: part, p: parent })
+      }
+    }
+    const where = (r) => `${r.c}「${(r.p.closest('p,button,li,div') ?? r.p).textContent.slice(0, 24)}」`
+    const grid = new Map()
+    for (const r of rects) {
+      if (r.t < bounds.top - 1 || r.b > bounds.bottom + 1) outside.push(where(r))
+      const hit = new Set()
+      for (let x = Math.floor(r.l / 24); x <= Math.floor(r.r / 24); x += 1) {
+        for (let y = Math.floor(r.t / 24); y <= Math.floor(r.b / 24); y += 1) {
+          const key = `${x},${y}`
+          for (const o of grid.get(key) ?? []) if (Math.min(o.r, r.r) - Math.max(o.l, r.l) >= 3 && Math.min(o.b, r.b) - Math.max(o.t, r.t) >= 3) hit.add(o)
+          if (!grid.has(key)) grid.set(key, [])
+          grid.get(key).push(r)
+        }
+      }
+      for (const o of hit) overlap.push(`${where(o)}×${where(r)}`)
+    }
+    return { chars: rects.length, outside, overlap }
+  }
+  // 枠の並び：上部メニューが右の列か上か、下部メニューとボタンの段が幅いっぱいか、列の中の操作が切れていないか。
+  const layout = () => {
+    const rect = (selector) => document.querySelector(selector)?.getBoundingClientRect()
+    const surface = rect('.study-app-surface')
+    const bar = rect('[data-global-menu-bar]')
+    const dock = rect('[data-study-dock]')
+    const footNode = document.querySelector('.study-app-foot-slot')?.firstElementChild
+    const foot = footNode?.getBoundingClientRect()
+    const rail = document.querySelector('.study-app-rail')
+    const slot = document.querySelector('.study-app-rail-slot')
+    const problems = []
+    const vertical = document.querySelector('.study-app-surface').hasAttribute('data-vertical')
+    const right = bar.left > surface.right - 60 && bar.height > bar.width
+    if (vertical !== right) problems.push('縦書きの印と上部メニューの場所が合わない')
+    if (!right && (Math.abs(bar.width - surface.width) > 1 || Math.abs(bar.top - surface.top) > 1)) problems.push('上部メニューが上の幅いっぱいにない')
+    if (right) {
+      const r = rail.getBoundingClientRect()
+      for (const [name, x] of [['下部メニュー', dock], ['ボタンの段', foot]]) if (x && Math.abs(x.width - surface.width) > 1) problems.push(`${name}が幅いっぱいでない`)
+      const below = foot ?? dock
+      if (below && r.bottom > below.top + 1) problems.push('右の列が下の段に重なる')
+      if (dock && dock.bottom > surface.bottom + 1) problems.push('下部メニューが画面の外')
+      if (slot.scrollHeight > slot.clientHeight + 1) problems.push(`右の列が切れる（${slot.scrollHeight - slot.clientHeight}px）`)
+      if (slot.scrollWidth > slot.clientWidth + 1) problems.push('右の列が横にはみ出す')
+      const flipped = (svg) => new DOMMatrix(getComputedStyle(svg).transform).a === -1
+      if (!flipped(document.querySelector('[data-global-back-button] svg'))) problems.push('戻るが〉でない')
+      for (const path of document.querySelectorAll('.study-app-foot-slot path, .vt-text path, [data-question-next] path, [data-question-previous] path')) {
+        if (!['m13 6 6 6-6 6', 'm9 5 7 7-7 7', 'm15 5-7 7 7 7'].includes(path.getAttribute('d')) || path.closest('.rotate-90')) continue
+        if (!flipped(path.closest('svg'))) problems.push(`進む矢印の向き：${path.closest('button')?.textContent}`)
+      }
+    }
+    return { vertical: right, problems }
+  }
+  const text = () => document.querySelector('.vt-text')
+  // 開いたあとの操作。どれも、画面の操作で答えが出た状態（中身がいちばん多い状態）にする。
+  const acts = {
+    flip: async () => {
+      const before = text().textContent.length
+      text().querySelector('[data-card-swipe-track] .animate-pop-in').click()
+      await until(() => text().textContent.length !== before, 'めくったカード')
+    },
+    answer: async () => {
+      text().querySelector('button.border-2:not(:disabled)').click()
+      await until(() => !text().querySelector('button.border-2:not(:disabled)'), '答え合わせ')
+    },
+    order: async () => {
+      for (;;) {
+        const next = text().querySelector('.grid button.border-2')
+        if (!next) break
+        const left = text().querySelectorAll('.grid button.border-2').length
+        next.click()
+        await until(() => text().querySelectorAll('.grid button.border-2').length !== left, '押した漢字')
+      }
+      document.querySelector('.study-app-foot-slot button').click()
+      await until(() => text().textContent.includes('書き下し文'), '答え合わせ')
+    },
+    all: async () => {
+      for (const box of text().querySelectorAll('fieldset')) {
+        const pick = box.querySelector('[data-gendai-extract-open]') ? [...box.querySelectorAll('button')].at(-1) : box.querySelector('button.border-2')
+        const before = box.textContent.length
+        pick.click()
+        await until(() => box.textContent.length !== before, '答え合わせ')
+      }
+    },
+  }
+  // 項目を順に開き、開いたとき（と答えたあと）の並び・切れ・重なりを集める。
+  const sweep = async (items) => {
+    const problems = []
+    let states = 0
+    let chars = 0
+    const check = (label) => {
+      const { outside, overlap, chars: count } = inspect()
+      const { vertical, problems: wrong } = layout()
+      states += 1
+      chars += count
+      if (!vertical) wrong.push('縦書きでない')
+      if (!count) wrong.push('字がない')
+      if (outside.length) wrong.push(`切れ ${outside.length}：${outside.slice(0, 2).join(' ／ ')}`)
+      if (overlap.length) wrong.push(`重なり ${overlap.length}：${overlap.slice(0, 2).join(' ／ ')}`)
+      if (wrong.length) problems.push(`${label}：${wrong.join('、')}`)
+    }
+    for (const { label, screen, params, act } of items) {
+      try {
+        await open(screen, params)
+        check(label)
+        if (act) {
+          await acts[act]()
+          await frame()
+          check(`${label}（答えたあと）`)
+        }
+      } catch (error) {
+        problems.push(`${label}：${error.message}`)
+      }
+    }
+    return { problems, states, chars }
+  }
+  return { store, frame, until, area, text, open, inspect, layout, acts, sweep }
+}
+
+export async function openVerticalPage(browser, base, { width = 375, height = 740, touch = false } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch })
+  await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', (error) => errors.push(String(error)))
+  await page.goto(base, { timeout: 60_000 })
+  await page.waitForSelector('.study-app-content', { timeout: 60_000 })
+  // めくる・出てくる動きの途中を測らない。
+  await page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important }' })
+  await page.evaluate(async (tools) => {
+    const url = performance.getEntriesByType('resource').map((entry) => entry.name).find((name) => new URL(name).pathname === '/src/store/useStore.js')
+    const { useStore } = await import(url)
+    // 正解で自動で次へ進むと答え合わせの中身を読めないので、確かめる間は止める。
+    useStore.getState().setContentSetting(null, 'autoAdvanceCorrect', false)
+    window.__vt = (0, eval)(`(${tools})`)(useStore)
+  }, pageTools.toString())
+  return { page, errors, close: () => context.close() }
+}
+
+/** 縦書きの11画面が出す全項目を開き（答えられるものは答えたあとも）、切れ・重なり・枠の並びの違いを集める。 */
+export async function sweepVerticalItems(browserType, items, { pages = 3, chunk = 15 } = {}) {
+  const server = await startVerticalServer()
+  let browser
+  try {
+    browser = await browserType.launch()
+    const chunks = []
+    for (let at = 0; at < items.length; at += chunk) chunks.push(items.slice(at, at + chunk).map(({ label, screen, params, act }) => ({ label, screen, params, act })))
+    const result = { states: 0, chars: 0, problems: [] }
+    const work = async () => {
+      const { page, errors, close } = await openVerticalPage(browser, server.base)
+      for (let next = chunks.shift(); next; next = chunks.shift()) {
+        const part = await page.evaluate((list) => window.__vt.sweep(list), next)
+        result.states += part.states
+        result.chars += part.chars
+        result.problems.push(...part.problems)
+      }
+      result.problems.push(...errors)
+      await close()
+    }
+    // 1枚目が開発サーバーの読み込みを済ませてから、残りのページを足す。
+    await Promise.all(Array.from({ length: pages }, async (_, index) => {
+      if (index) await new Promise((done) => setTimeout(done, 1500 * index))
+      await work()
+    }))
+    return result
+  } finally {
+    await browser?.close()
+    await server.close()
+  }
+}

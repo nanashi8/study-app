@@ -36,6 +36,8 @@ import {
 } from '../components/Icons.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 const ALL_QUESTIONS = 9999 // 在庫数を数えるための十分大きな上限
 
@@ -264,43 +266,45 @@ export function KanbunQuizScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={index}
-        total={deck.length}
-        onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
-        onNext={next}
-        nextDisabled={!answered}
-        showAutoAdvance
-        autoAdvanceSignal={correctPick ? autoAdvanceSignal : null}
-        progressColor="#be123c"
-        progressControl={(
-          <SessionCounter
-            index={index}
-            total={deck.length}
-            max={poolSize}
-            className="h-11"
-            reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, index, pickQuestions(params.ids, size + deck.length), size)
-                carried.carry(next.answeredItems)
-                receipts.clear()
-                setDeck(next.deck)
-                clearSelections()
-                setIndex(0)
-              } else {
-                setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, pickQuestions(params.ids, size), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          <WordBookToggle domain={kanbunNotebookDomain(domain)} itemId={item.id} itemLabel={item.title} />
-        )}
-      />
+      <RailSlot>
+        <QuestionSessionControls
+          index={index}
+          total={deck.length}
+          onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
+          onNext={next}
+          nextDisabled={!answered}
+          showAutoAdvance
+          autoAdvanceSignal={correctPick ? autoAdvanceSignal : null}
+          progressColor="#be123c"
+          progressControl={(
+            <SessionCounter
+              index={index}
+              total={deck.length}
+              max={poolSize}
+              className="h-11"
+              reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, index, pickQuestions(params.ids, size + deck.length), size)
+                  carried.carry(next.answeredItems)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  clearSelections()
+                  setIndex(0)
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, pickQuestions(params.ids, size), size))
+                }
+              }}
+            />
+          )}
+          trailingActions={(
+            <WordBookToggle domain={kanbunNotebookDomain(domain)} itemId={item.id} itemLabel={item.title} />
+          )}
+        />
+      </RailSlot>
 
-      <div className="flex-1 overflow-y-auto px-4 pb-4">
+      <VerticalScroll resetKey={index}>
         <section className="mt-3 rounded-[2rem] bg-white p-5 shadow-card">
           <div className="flex flex-wrap gap-2">
             <Chip color={level?.color}>{level?.label}</Chip>
@@ -387,13 +391,15 @@ export function KanbunQuizScreen() {
             />
           </section>
         )}
-      </div>
+      </VerticalScroll>
 
-      <div className="shrink-0 border-t border-rose-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button full size="lg" disabled={!answered} onClick={next}>
-          {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'}
-        </Button>
-      </div>
+      <FootSlot>
+        <div className="shrink-0 border-t border-rose-100 bg-white/90 p-4 pb-4 backdrop-blur">
+          <Button full size="lg" disabled={!answered} onClick={next}>
+            {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'}
+          </Button>
+        </div>
+      </FootSlot>
     </div>
   )
 }

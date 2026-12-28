@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { registerReadingSteps } from '../lib/studyDock.js'
 import { useStudyDock } from './WordBookSlot.jsx'
 import { useHorizontalSwipe } from './useHorizontalSwipe.js'
+import { VerticalScroll } from './VerticalScroll.jsx'
+import { placeScroll, scrollPlaceOf } from '../lib/verticalText.js'
 import { cx } from './ui.jsx'
 
 // 英語の長文を読む画面の6段（受験長文・ロングリーディング・基礎長文・名作の英語で共通。2026-12-07）。
@@ -199,9 +201,11 @@ export function ReadingGlossClearTool() {
 // 見えている本文の一番上の文（②〜⑤を切り替えても同じ文から読み続けるため）。
 function topSentence(scroller) {
   if (!scroller) return null
-  const top = scroller.getBoundingClientRect().top
+  const vertical = scroller.hasAttribute('data-vertical-scroll')
+  const { top, right } = scroller.getBoundingClientRect()
   for (const node of scroller.querySelectorAll('[data-reading-sentence]')) {
-    if (node.getBoundingClientRect().bottom > top + 8) return node.getAttribute('data-reading-sentence')
+    const rect = node.getBoundingClientRect()
+    if (vertical ? rect.left < right - 8 : rect.bottom > top + 8) return node.getAttribute('data-reading-sentence')
   }
   return null
 }
@@ -215,8 +219,9 @@ function topSentence(scroller) {
  * scrollKey … 戻ったときの位置を残す欄の名前（data-return-scroll）
  * scrollRef … 欄の要素を画面へ渡す（読み上げ中の文へ送るときなど）
  */
+// vertical … 左へ続く縦書きの欄にする（現代文）。
 // stepLabels … 段の名前の差しかえ（readingStepsOf）。discourseTools … ④文型で英語の目印の出し入れを出すか（現代文は自分の欄を使う）。
-export function ReadingSteps({ step, onStepChange, prep, check, renderText, tools = null, toolsFor = null, scrollKey, scrollRef, className, stepIds = STEP_IDS, stepLabels = null, discourseTools = true }) {
+export function ReadingSteps({ step, onStepChange, prep, check, renderText, tools = null, toolsFor = null, scrollKey, scrollRef, className, stepIds = STEP_IDS, stepLabels = null, discourseTools = true, vertical = false }) {
   const steps = readingStepsOf(stepIds, stepLabels)
   const innerScrollRef = useRef(null)
   const regionRef = useRef(null)
@@ -250,11 +255,13 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
     anchorRef.current = null
     const node = anchor ? scroller.querySelector(`[data-reading-sentence="${anchor}"]`) : null
     if (node) {
-      scroller.scrollTop += node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8
+      const rect = node.getBoundingClientRect()
+      const area = scroller.getBoundingClientRect()
+      placeScroll(scroller, scrollPlaceOf(scroller) + (vertical ? area.right - rect.right : rect.top - area.top) - 8)
     } else {
-      scroller.scrollTop = 0
+      placeScroll(scroller, 0)
     }
-  }, [step])
+  }, [step, vertical])
 
   // 指に合わせて本文を横へずらす。動かすたびに本文（数千の語）を描き直すと、指の動き1回に
   // 30〜170ms（CPU 4倍減速）かかって指に付いてこなかった（2026-12-16 requests/2026-12-16-swipe-performance.json）。
@@ -292,20 +299,24 @@ export function ReadingSteps({ step, onStepChange, prep, check, renderText, tool
     ? createPortal(bar, readingStepsSlot)
     : (typeof window === 'undefined' ? <div className="shrink-0 border-t border-brand-100">{bar}</div> : null)
 
+  const region = (
+    <div
+      ref={regionRef}
+      className={cx(
+        'min-h-full touch-pan-y transition-transform duration-150',
+        ...(discourseTools ? DISCOURSE_MARK_TOGGLES.filter((item) => !marks[item.id]).map((item) => item.hideClass) : []),
+      )}
+      data-reading-swipe-region
+    >
+      {step === 'prep' ? prep : step === 'check' ? check : renderText(step)}
+    </div>
+  )
+
   return (
     <div className={cx('flex min-h-0 flex-1 flex-col', className)} data-reading-steps={step}>
-      <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1" data-return-scroll={scrollKey}>
-        <div
-          ref={regionRef}
-          className={cx(
-            'min-h-full touch-pan-y transition-transform duration-150',
-            ...(discourseTools ? DISCOURSE_MARK_TOGGLES.filter((item) => !marks[item.id]).map((item) => item.hideClass) : []),
-          )}
-          data-reading-swipe-region
-        >
-          {step === 'prep' ? prep : step === 'check' ? check : renderText(step)}
-        </div>
-      </div>
+      {vertical
+        ? <VerticalScroll areaRef={setScroller} data-return-scroll={scrollKey}>{region}</VerticalScroll>
+        : <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-1" data-return-scroll={scrollKey}>{region}</div>}
       {dockedBar}
     </div>
   )

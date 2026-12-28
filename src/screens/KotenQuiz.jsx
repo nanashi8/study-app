@@ -33,6 +33,8 @@ import {
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 function shuffle(arr) {
   const a = [...arr]
@@ -187,43 +189,45 @@ export function KotenQuizScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={i}
-        total={deck.length}
-        onPrevious={() => setI((current) => Math.max(0, current - 1))}
-        onNext={next}
-        nextDisabled={!answered}
-        showAutoAdvance
-        autoAdvanceSignal={isCorrectPick ? autoAdvanceSignal : null}
-        progressColor="#f59e0b"
-        progressControl={(
-          <SessionCounter
-            index={i}
-            total={deck.length}
-            max={poolSize}
-            className="h-11"
-            reached={Math.max(i, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, i, buildQuizDeck(params.ids, seed + 1, size + deck.length), size)
-                carried.carry(next.answeredItems)
-                receipts.clear()
-                setDeck(next.deck)
-                clearSelections()
-                setI(0)
-              } else {
-                setDeck((current) => growDeck(current, Math.max(i, answeredIndexes.at(-1) ?? 0) + 1, buildQuizDeck(params.ids, seed + 1, size), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          <WordBookToggle domain="kotenVocab" itemId={word.id} itemLabel={word.word} />
-        )}
-      />
+      <RailSlot>
+        <QuestionSessionControls
+          index={i}
+          total={deck.length}
+          onPrevious={() => setI((current) => Math.max(0, current - 1))}
+          onNext={next}
+          nextDisabled={!answered}
+          showAutoAdvance
+          autoAdvanceSignal={isCorrectPick ? autoAdvanceSignal : null}
+          progressColor="#f59e0b"
+          progressControl={(
+            <SessionCounter
+              index={i}
+              total={deck.length}
+              max={poolSize}
+              className="h-11"
+              reached={Math.max(i, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, i, buildQuizDeck(params.ids, seed + 1, size + deck.length), size)
+                  carried.carry(next.answeredItems)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  clearSelections()
+                  setI(0)
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(i, answeredIndexes.at(-1) ?? 0) + 1, buildQuizDeck(params.ids, seed + 1, size), size))
+                }
+              }}
+            />
+          )}
+          trailingActions={(
+            <WordBookToggle domain="kotenVocab" itemId={word.id} itemLabel={word.word} />
+          )}
+        />
+      </RailSlot>
 
-      <div className="flex-1 overflow-y-auto px-4 pb-4">
+      <VerticalScroll resetKey={i}>
         {/* 出題語 */}
         <div className="mt-2 flex flex-col items-center rounded-[2rem] bg-white p-6 text-center shadow-card">
           <span className="self-start rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-extrabold text-amber-700">
@@ -312,13 +316,15 @@ export function KotenQuizScreen() {
             </div>
           </div>
         )}
-      </div>
+      </VerticalScroll>
 
-      <div className="shrink-0 border-t border-amber-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button full size="lg" disabled={!answered} onClick={next}>
-          {i + 1 >= deck.length ? '結果を見る' : '次へ'} <ArrowRight size={18} />
-        </Button>
-      </div>
+      <FootSlot>
+        <div className="shrink-0 border-t border-amber-100 bg-white/90 p-4 pb-4 backdrop-blur">
+          <Button full size="lg" disabled={!answered} onClick={next}>
+            {i + 1 >= deck.length ? '結果を見る' : '次へ'} <ArrowRight size={18} />
+          </Button>
+        </div>
+      </FootSlot>
     </div>
   )
 }

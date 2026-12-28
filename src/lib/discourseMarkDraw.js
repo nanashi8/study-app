@@ -12,12 +12,19 @@ export const MARK_SHAPES = Object.freeze({
   question: [['polygon', { points: '50,0 100,50 50,100 0,50' }]],
 })
 
+// 横書きの図形（右へ読む）を、縦書き（下へ読む）の向きに変える：横と縦を入れかえる。
+export const TURN_SHAPE = 'matrix(0 1 1 0 0 0)'
+
 // 図形を、まとまりの語（data-dm-group）の場所に重ねて描く。行をまたぐまとまりは行ごとに描く。
 export function drawDiscourseMarks(box) {
   const overlay = box.querySelector(':scope > [data-dm-overlay]')
   if (!overlay) return
   overlay.replaceChildren()
+  // 縦書き（現代文）では列ごとにまとめ、図形を読む向き（下）へ90度回す。
+  const vertical = getComputedStyle(box).writingMode.startsWith('vertical')
   const origin = box.getBoundingClientRect()
+  const start = vertical ? origin.top : origin.left
+  const side = vertical ? origin.left : origin.top
   const groups = new Map()
   for (const node of box.querySelectorAll('[data-dm-group]')) {
     const key = node.getAttribute('data-dm-group')
@@ -29,13 +36,15 @@ export function drawDiscourseMarks(box) {
     const rows = []
     for (const node of nodes) {
       const rect = node.getBoundingClientRect()
-      const middle = rect.top + rect.height / 2
-      const row = rows.find((item) => Math.abs(item.middle - middle) < rect.height / 2)
+      const [left, right, middle, thick] = vertical
+        ? [rect.top, rect.bottom, rect.left + rect.width / 2, rect.width]
+        : [rect.left, rect.right, rect.top + rect.height / 2, rect.height]
+      const row = rows.find((item) => Math.abs(item.middle - middle) < thick / 2)
       if (row) {
-        row.left = Math.min(row.left, rect.left)
-        row.right = Math.max(row.right, rect.right)
+        row.left = Math.min(row.left, left)
+        row.right = Math.max(row.right, right)
       } else {
-        rows.push({ left: rect.left, right: rect.right, middle, size: parseFloat(getComputedStyle(node).fontSize) || 15 })
+        rows.push({ left, right, middle, size: parseFloat(getComputedStyle(node).fontSize) || 15 })
       }
     }
     for (const row of rows) {
@@ -44,19 +53,62 @@ export function drawDiscourseMarks(box) {
       svg.setAttribute('preserveAspectRatio', 'none')
       svg.setAttribute('class', 'dm-shape')
       svg.setAttribute('data-dm-shape', kind)
-      Object.assign(svg.style, {
-        left: `${row.left - origin.left}px`,
-        top: `${row.middle - origin.top - row.size * 0.75}px`,
-        width: `${row.right - row.left}px`,
-        height: `${row.size * 1.5}px`,
-      })
+      const along = [`${row.left - start}px`, `${row.right - row.left}px`]
+      const across = [`${row.middle - side - row.size * 0.75}px`, `${row.size * 1.5}px`]
+      const [[left, width], [top, height]] = vertical ? [across, along] : [along, across]
+      Object.assign(svg.style, { left, top, width, height })
+      const shapes = vertical ? svg.appendChild(document.createElementNS(SVG_NS, 'g')) : svg
+      if (vertical) shapes.setAttribute('transform', TURN_SHAPE)
       for (const [tag, attributes] of MARK_SHAPES[kind] ?? []) {
         const shape = document.createElementNS(SVG_NS, tag)
         for (const [name, value] of Object.entries(attributes)) shape.setAttribute(name, `${value}`)
         shape.setAttribute('vector-effect', 'non-scaling-stroke')
-        svg.append(shape)
+        shapes.append(shape)
       }
       overlay.append(svg)
     }
+  }
+}
+
+// 縦書きの本文の札の場所。論理のマークの札は語句の頭の字の左、文の番号は書き出しの字の右上に置く。
+// 幅のない目印を基準にした CSS の位置は、縦書きではブラウザごとにずれるので、頭の字の場所を測って動かす。
+const NOT_TEXT = '[data-gendai-logic-badge],[data-sentence-number],.gd-big'
+function firstCharacter(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, (node) => (
+    node.parentElement.closest(NOT_TEXT) || !node.data.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  ))
+  const node = walker.nextNode()
+  if (!node) return null
+  const range = document.createRange()
+  range.setStart(node, 0)
+  range.setEnd(node, 1)
+  // 列の頭の字は、前の列の終わりの空の箱も返ることがある（WebKit）。字のある最後の箱を使う。
+  return [...range.getClientRects()].filter((rect) => rect.width && rect.height).at(-1) ?? null
+}
+
+export function placeVerticalLabels(box) {
+  if (!getComputedStyle(box).writingMode.startsWith('vertical')) return
+  const bottom = box.getBoundingClientRect().bottom
+  const move = (node, root, target) => {
+    node.style.transform = ''
+    const head = firstCharacter(root)
+    if (!head) return
+    const now = node.getBoundingClientRect()
+    const [x, y] = target((head.left + head.right) / 2, parseFloat(getComputedStyle(root).fontSize), head, now)
+    node.style.transform = `translate(${x - now.left}px, ${y - now.top}px)`
+  }
+  for (const node of box.querySelectorAll('.gd-logic-badges')) {
+    move(node, node.closest('.gd-logic'), (middle, size, head, now) => [middle - size / 2 - 8 - now.width, Math.min(head.top, bottom - now.height - 2)])
+  }
+  const badges = [...box.querySelectorAll('.gd-logic-badges')].map((node) => node.getBoundingClientRect())
+  for (const node of box.querySelectorAll('[data-sentence-number]')) {
+    move(node, node.parentElement, (middle, size, head, now) => {
+      const x = middle + size / 2 + 4
+      const hits = (y) => badges.find((badge) => badge.left < x + now.width && x < badge.right && badge.top < y + now.height + 2 && y < badge.bottom + 2)
+      // 右どなりの列の札と同じ高さになる番号は、札のすぐ下へ逃がす。
+      let y = head.top - 5
+      for (let badge = hits(y); badge; badge = hits(y)) y = badge.bottom + 3
+      return [x, y]
+    })
   }
 }

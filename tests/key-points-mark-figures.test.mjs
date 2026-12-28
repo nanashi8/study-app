@@ -23,7 +23,7 @@ const GLYPH = /[▷◁⬜◯]/u
 
 test('④文型と同じ形と線で描く（形は MARK_SHAPES、線は .dm-shape・.dm-ref-line・.dm-wavy-line・.dm-key-band・.dm-paren）', () => {
   const figure = read('src/components/MarkFigure.jsx')
-  assert.match(figure, /import \{ MARK_SHAPES \} from '\.\.\/lib\/discourseMarkDraw\.js'/)
+  assert.match(figure, /import \{ MARK_SHAPES, TURN_SHAPE \} from '\.\.\/lib\/discourseMarkDraw\.js'/)
   for (const name of ['dm-shape', 'dm-ref-line', 'dm-wavy-line', 'dm-key-band', 'dm-paren']) assert.ok(figure.includes(name), name)
   // ④文型の部品の形と同じ（④の部品に書かれた形の点を照らす）。
   const nested = read('src/components/NestedRoleSentence.jsx')
@@ -35,7 +35,8 @@ test('④文型と同じ形と線で描く（形は MARK_SHAPES、線は .dm-sha
   }
   // 図形は横が語＋左右 .3em、縦1.5文字（④と同じ大きさ）。
   assert.match(figure, /px-\[0\.3em\]/)
-  assert.match(figure, /height: '1\.5em'/)
+  // 縦書き（国語）では、縦が語・横1.5文字に入れかわる（requests/2026-12-28-kokugo-vertical-app.json）。
+  assert.match(figure, /width: vertical \? '1\.5em' : '100%', height: vertical \? '100%' : '1\.5em'/)
 })
 
 test('文の中の記号の文字は、すべて図形に置きかわる（要点のページに出る説明の文の全部）', () => {
