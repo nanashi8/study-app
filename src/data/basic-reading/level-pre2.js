@@ -552,7 +552,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
           ['In Kyoto, local people can never get on buses.', '「京都では地元の人は決してバスに乗れない」。本文は sometimes cannot なので、never は言いすぎです。'],
           ['All residents in popular places complain about tourists.', '「人気の場所の住民は全員、観光客に不満を言う」。本文は Some residents なので、All は言いすぎです。'],
           ['Some local people sometimes cannot use buses because of visitors.', '「地元の人が観光客のせいでバスを使えないことがある」。第4文と同じ強さで言っています。'],
-          ['Less famous places are always more beautiful than crowded, popular ones.', '「有名でない場所はいつも人気の場所より美しい」。本文は often just as beautiful（同じくらい美しいことが多い）で、言いすぎです。'],
+          ['Less famous places are always more beautiful than crowded, popular ones.', '「有名でない場所は、いつも、こみ合った人気の場所より美しい」。本文は often just as beautiful（同じくらい美しいことが多い）で、言いすぎです。'],
         ],
         answer: 2,
       },

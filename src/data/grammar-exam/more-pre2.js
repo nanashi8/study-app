@@ -704,11 +704,11 @@ r@cr-4 He is good at math, and he is also good at music.
 - どちらも得意でないとなり、内容が反対になる / 両方得意だという同じ内容になる / どちらか1つとなり、両方という内容に合わない / 数学は得意でないとなり、内容がちがう
 
 d@sk-4 A: Was it Ken or Yuta that broke the window? / B: ___ It was the wind.
-> Both of them did it well. / Either of them did that. / *Neither of them did. / One of them did.
+> Both of them did it together. / Either of them did that. / *Neither of them did. / One of them did.
 = A: 窓を割ったのはケンとユウタのどっち？ B: どちらでもないよ。風のせいだよ。
 ~ 2人とも否定する Neither of them
 ! It was the wind. と言っているので、2人とも割っていません。Neither of them did. で「どちらもしていない」です。
-- 2人とも割ったとなり、風のせいという話に合わない / どちらかが割ったとなり、風のせいという話に合わない / 2人とも割っていないとなり、うしろの文に合う / 1人が割ったとなり、風のせいという話に合わない
+- 2人でいっしょに割ったとなり、風のせいという話に合わない / どちらかが割ったとなり、風のせいという話に合わない / 2人とも割っていないとなり、うしろの文に合う / 1人が割ったとなり、風のせいという話に合わない
 
 o@sk-3 Either [you or I have to tell him] the news.
 = あなたか私のどちらかが、彼にその知らせを伝えなければなりません。

@@ -502,7 +502,7 @@ export const BASIC_READING_LEVEL_5 = Object.freeze([
         how: '本文の Many students（多くの生徒）や Some of my friends（友達の中には〜もいる）が、選択肢で All（全員）や never（決して〜ない）に強められていないかを比べます。本文と同じ強さで言っているのは Some of the writer\'s friends の選択肢です。',
         question: '本文の内容に合うものはどれですか。',
         choices: [
-          ['All the students in the writer\'s class like summer best of all.', '「筆者のクラスの生徒は全員夏が好きだ」。本文は Many students（多くの生徒）なので、All は言いすぎです。'],
+          ['All the students in the writer\'s class like summer best of all.', '「筆者のクラスの生徒は、全員、夏がいちばん好きだ」。本文は Many students（多くの生徒）なので、All は言いすぎです。'],
           ['Some of the writer\'s friends think winter is too cold.', '「筆者の友達の中には、冬は寒すぎると考える人もいる」。第8文と同じ強さで言っています。'],
           ['The writer never feels cold in winter.', '「筆者は冬に決して寒さを感じない」。本文に never の内容はなく、筆者もセーターや手ぶくろの話をしています。'],
           ['The writer always swims in the sea in winter.', '「筆者は冬にいつも海で泳ぐ」。海で泳ぐのは夏が好きな生徒の話で、always も言いすぎです。'],

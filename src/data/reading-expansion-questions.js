@@ -13,7 +13,7 @@ export const EXPANDED_READING_QUESTIONS = Object.freeze({
       q: 'What should everyone bring to the field trip?',
       choices: ['A hat, a notebook, and some water.', 'A lunch box and indoor shoes.', 'A camera and a return train ticket.', 'A map and a blue bag.'],
       answer: 'A hat, a notebook, and some water.',
-      explain: '設問の bring（持ってくる）を本文で探すと、第3文に Everyone brings a hat, a notebook, ◯{and} some water. とあります。◯ は「付け足し」の印で、and の前後に同じ形のもの（a hat・a notebook・some water）が並びます。三つとも答えに入れます。',
+      explain: '設問の bring（持ってくる）を本文で探すと、第3文に Everyone brings a hat, a notebook, ◯{and} some water. とあります。◯ は「付け足し」のマークで、and の前後に同じ形のもの（a hat・a notebook・some water）が並びます。三つとも答えに入れます。',
       paraphrase: [[["設","What should everyone bring"],[3,"Everyone brings a hat, a notebook, and some water"],["選","A hat, a notebook, and some water"]]],
     },
     {

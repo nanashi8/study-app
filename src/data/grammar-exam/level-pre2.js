@@ -1485,7 +1485,7 @@ r@cr-4 Few people know the truth about the accident.
 = その事故の真実を知っている人はほとんどいません。
 ~ few は「ほとんどない」という否定
 ! a のない few は「ほとんどいない」という否定の意味です。almost no one と言いかえられます。
-- 何人かは知っていることになり、否定の意味がない / ほとんどだれも知らないので同じ内容になる / 「少しはいる」となり、few とは向きがちがう / ほとんどの人が知っていることになり、反対になる
+- 何人かは知っていることになり、否定の意味がない / ほとんどだれも知らないので同じ内容になる / かなり多くの人が知っていることになり、反対になる / ほとんどの人が知っていることになり、反対になる
 
 d@tk-4 A: Is there any milk left? / B: Yes, ___ Is that enough for you?
 > there is little. / there are only a few. / *there is a little. / there isn’t any.

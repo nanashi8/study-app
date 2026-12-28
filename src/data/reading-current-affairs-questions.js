@@ -228,7 +228,7 @@ export const CURRENT_AFFAIRS_READING_QUESTIONS = Object.freeze({
         'New railway lines and cheaper private cars.',
       ],
       answer: 'Falling passenger numbers and drivers close to retirement.',
-      explain: '第1段落にはマークが三つあります。第2文の ▷◁{Yet}（しかし）の後ろが一つ目の問題（乗客がずっと減っている）。第3文の ▷◁{but} の後ろがその結果（今はバス1台もうめられない）。第4文の ◯{further}（さらに）が二つ目の問題（運転手の多くが定年に近い）を足します。◯ は「もう一つある」の印なので、▷◁ の後ろと ◯ の後ろの二つを合わせて答えます。',
+      explain: '第1段落にはマークが三つあります。第2文の ▷◁{Yet}（しかし）の後ろが一つ目の問題（乗客がずっと減っている）。第3文の ▷◁{but} の後ろがその結果（今はバス1台もうめられない）。第4文の ◯{further}（さらに）が二つ目の問題（運転手の多くが定年に近い）を足します。◯ は「もう一つある」のマークなので、▷◁ の後ろと ◯ の後ろの二つを合わせて答えます。',
       paraphrase: [[[2,"the number of passengers has decreased steadily"],["選","Falling passenger numbers"]],[[4,"many drivers are close to retirement age"],["選","drivers close to retirement"]]],
     },
     {

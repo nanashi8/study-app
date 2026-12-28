@@ -30,7 +30,7 @@ const RAW_READING_QUESTIONS = {
         'Next to the teacher’s desk.',
       ],
       answer: 'Near the classroom door.',
-      explain: '第7文の頭の ▷{Then} は「それから」の印で、▷ の後ろに次の出来事が来ます。第5文でノートが見つからず、第6文でケンがいっしょに探し、▷ の後ろで Ken sees the notebook near the classroom door（ケンは教室のドアの近くでノートを見つける）。設問の find（見つける）は、本文では sees（見る）と言い換えられています。',
+      explain: '第7文の頭の ▷{Then} は「それから」のマークで、▷ の後ろに次の出来事が来ます。第5文でノートが見つからず、第6文でケンがいっしょに探し、▷ の後ろで Ken sees the notebook near the classroom door（ケンは教室のドアの近くでノートを見つける）。設問の find（見つける）は、本文では sees（見る）と言い換えられています。',
       paraphrase: [[["設","find"],[7,"sees"]],[[7,"near the classroom door"],["選","Near the classroom door"]]],
     },
     {

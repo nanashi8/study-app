@@ -935,10 +935,10 @@ r@ue8-2 Tom can play the guitar. Bob can play it, too. => Bob can play the guita
 
 d@ke8-2 A: How long will you stay in Kyoto? / B: ___
 > By train. / Since last Wednesday. / Until yesterday. / *Until next Friday.
-= A: 京都にはどのくらいい在しますか。 B: 次の金曜日までです。
+= A: 京都にはどのくらいいますか。 B: 次の金曜日までです。
 ~ How long の質問に until で答える
 ! これからいる期間をたずねています。「次の金曜日までずっと」と終わりの時を until で答えられます。
-- 行き方の答えで、How の質問に合う / 「先週から」の意味で、これからの話に合わない / 「昨日まで」の意味で、これからの話に合わない / いる期間の終わりを答えていて合う
+- 行き方の答えで、How の質問に合う / 「先週の水曜日から」の意味で、これからの話に合わない / 「昨日まで」の意味で、これからの話に合わない / いる期間の終わりを答えていて合う
 
 f@na8-2 He left the room without ___ a word. (say)
 > say / said / to say / *saying

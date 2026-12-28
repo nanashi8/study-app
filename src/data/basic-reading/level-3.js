@@ -610,7 +610,7 @@ export const BASIC_READING_LEVEL_3 = Object.freeze([
         question: '第8文で、a banana を後ろから説明している語句はどれですか。',
         choices: [
           ['eaten on the way to school', '過去分詞 eaten から始まり、「学校へ行く途中で食べられる」とどんなバナナかを説明しています。'],
-          ['is always better than nothing', '文の動詞の部分で、名詞の説明ではありません。'],
+          ['is better than nothing', '文の動詞の部分で、名詞の説明ではありません。'],
           ['Even', 'Even は「〜でさえ」と a banana の前から強めている語です。'],
           ['than nothing', '比べる相手を表す部分で、a banana の説明ではありません。'],
         ],

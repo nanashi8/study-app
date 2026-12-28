@@ -36,7 +36,7 @@ s@ai-5 I pushed the door hard, but it {won’t} open.
 = ドアを強く押しましたが、どうしても開きません。
 ~ 「どうしても〜しない」の won’t を見分ける
 ! 下線の won’t は、物が思うように動かず「どうしても〜しない」ことを表します。エンジンがかからない文が同じ使い方です。
-- 明日の天気を予想する won’t / 「どうしても〜しない」を表す won’t で、同じ使い方 / 「〜しないつもりだ」と約束する won’t / 5月まで30歳にならないという先のことの won’t
+- 明日の天気を予想する won’t / 「どうしても〜しない」を表す won’t で、同じ使い方 / 「〜しないつもりだ」と約束する won’t / 5月の終わりまで30歳にならないという先のことの won’t
 
 # subjunctive|仮定法応用
 c@kd-2 If the sun ___ to disappear, what would happen to us?
@@ -115,7 +115,7 @@ c@kd-2 The officer asked me ___ I had ever been to Africa.
 - 伝える文につなぐ語で、質問の内容には使えない / 「何」にあたる欠けた語がうしろにない / 「〜かどうか」と質問の内容をつないでいる / 「どちら」にあたる欠けた語がうしろにない
 
 r@cr-4 “I will call you tomorrow,” she said to me.
-> She told me that I would call her on the next day. / She asked me to call her the next day. / She said that she had called me the day before. / *She told me that she would call me the next day.
+> She told me that I would call her back the next day. / She asked me to call her the next day. / She said that she had called me the day before. / *She told me that she would call me the next day.
 = 「明日あなたに電話します」と彼女は私に言いました。
 ~ 人の代名詞・時の語・will を合わせて直す
 ! 話した彼女が主語なので she would call me となり、tomorrow は the next day に変わります。
