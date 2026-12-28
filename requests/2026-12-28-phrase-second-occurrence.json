@@ -7,7 +7,7 @@
   "sessions": [
     "b9eef3ee-90ff-4192-9915-41c8ae5d5059"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "second-occurrence-linked",
@@ -28,9 +28,10 @@
     {
       "id": "ship",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
-      "population": "この依頼で変えたファイル全部",
+      "population": "この依頼で変えたファイル全部（25ファイル）",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "2026-12-28、検証用の clone で全教材監査を通し（テスト565ファイル、check:content・ビルドも通った）、main へ push した（42e205c7）。公開の処理（Deploy to GitHub Pages）は成功。1回目の監査は、熟語の当たりの総数を決めたテスト（tests/reading-layered-views.test.mjs）に2つ目の22か所が入っておらず落ちたので、2つ目の台帳の keep の行も数えるように直した。公開版の基礎長文 Robots Around Us の8文目で、2つ目の good を押すと are・good・at に下線と曲線2本が出て、意味が「〜が得意だ」になることを、ブラウザで開いて確かめた"
     }
   ]
 }
