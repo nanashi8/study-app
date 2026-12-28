@@ -28,6 +28,7 @@ import {
   testMemoryMb, tickets, treeMb,
 } from '../scripts/test-cache/memory.mjs'
 import { stallWatcher } from '../scripts/test-cache/deadline.mjs'
+import { TOOL_FILES } from '../scripts/checks/tool-health.mjs'
 import { PAGE_COUNT } from './parallel-pages.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
@@ -774,4 +775,13 @@ test('2026-12-28 の実測：追い越しと、大きいテストを先に流す
   const { heavy } = testGroups()
   assert.equal(after.overEstimate.length, after.perTest.overEstimate)
   for (const [file, mb] of after.overEstimate) assert.ok(testMemoryMb(file, read(file), heavy.includes(file)) >= mb, `${file} の見込みが実測 ${mb}MB より小さい`)
+  // 公開した道具の版（main に入ったコミット）を記録してある。
+  assert.match(ledger.measured.shipped, /^[0-9a-f]{8,40}$/)
+})
+
+test('メモリの枠の道具は、公開の道具の「道具の版」に入っている（枠の道具を直したら、直す前の版の不具合の知らせを出さない）', () => {
+  // 2026-12-28、枠の道具（memory.mjs）を直して公開が通ったあとも、直す前の失敗が「今の道具の版の不具合」として
+  // 全セッションに出続けた。道具の版に memory.mjs が入っていなかった。
+  assert.ok(TOOL_FILES.includes('scripts/test-cache/memory.mjs'))
+  assert.ok(TOOL_FILES.includes('scripts/run-tests.mjs'))
 })

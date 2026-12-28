@@ -29,12 +29,15 @@ export const SHIP_RUNS = () => process.env.STUDY_APP_SHIP_RUNS ?? join(homedir()
 // 知らせに使う期間。これより古い記録は出さない。
 export const WINDOW_MS = 12 * 60 * 60 * 1000
 
-// 道具の版：公開の道具・全教材監査・テストの道具・順番・時間切れ。版が変われば（道具を直せば）前の版の不具合は出さない。
+// 道具の版：公開の道具・全教材監査・テストの道具・順番・メモリの枠・時間切れ。版が変われば（道具を直せば）前の版の不具合は出さない。
+// 2026-12-28：メモリの枠（memory.mjs）が入っていなかった。枠の道具を直して公開が通ったあとも、直す前の失敗が
+// 「今の道具の版の不具合」として全セッションに出続けた。
 export const TOOL_FILES = [
   'scripts/ship-from-clone.sh',
   'scripts/record-content-audit.mjs',
   'scripts/run-tests.mjs',
   'scripts/test-cache/lock.mjs',
+  'scripts/test-cache/memory.mjs',
   'scripts/test-cache/deadline.mjs',
   'scripts/checks/tool-health.mjs',
   'scripts/checks/ship-slots.mjs',
