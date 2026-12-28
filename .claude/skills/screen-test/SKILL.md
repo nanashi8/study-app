@@ -17,6 +17,7 @@ description: ブラウザ（Playwright）で画面を開くテストを書く・
 
 ## ページを並べる
 
+- テストの道具（`scripts/run-tests.mjs`）で流す画面テストでは、アプリの起動後の先読み（`src/lib/catalogWarmup.js`）が止まっている（`VITE_SKIP_CATALOG_WARMUP=1`）。開く画面に関係ないデータを読まないので、そのデータが変わっても流れ直さない。先読みが済んでいることを当てにした待ち方を書かない（画面は要るデータを自分で読む）。先読みそのものを確かめるテストは、開発サーバーを起こす前に `delete process.env.VITE_SKIP_CATALOG_WARMUP`。
 - 互いに関係のないループは `tests/parallel-pages.mjs` の `pagePool()` で、コンテキストを分けたページ（既定3枚）に分ける。テストの中の関数は `page` を使ったまま書き換えなくてよい。
 - ブラウザと開発サーバーを起こす所を tests/ の部品（`tests/subject-screen-harness.mjs` など）にまとめてよい。部品を読み込むテストは、本体に印の語がなくても重いテストに入り、機械全体の順番とメモリの枠（`scripts/test-cache/memory.mjs`）の中で流れる。新しく足した重いテストは、実測の表（`scripts/test-cache/memory-measured.json`）に入るまで 3,000MB（ページを並べるテストは 7,000MB）と見込む。それより使うテスト（ページを4枚以上開く・1枚が 2GB をこえる）は、全部流す監査の間に測って表に入れる（測り方はスキル watch-audit）。
 - ページ1枚が500〜800MB を使う。4枚以上にしない。

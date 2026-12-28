@@ -21,6 +21,8 @@ export const LIGHT_CONCURRENCY = 8
 // 2026-12-27：ここの本数（軽い8本・重い4レーン）は、同時に起こすテストの数の上限。メモリが足りるかは本数では決めず、
 // テストが実際に流れるときに取る機械全体のメモリの枠（scripts/test-cache/memory.mjs）で決める。枠が足りないレーンは並んで待つ。
 export const HEAVY_CONCURRENCY = 4
+// 画面テストの開発サーバーへ渡す印（vite は VITE_ で始まる環境変数をアプリへ渡す）。
+export const SKIP_WARMUP_ENV = 'VITE_SKIP_CATALOG_WARMUP'
 
 export function testGroups(root = ROOT) {
   const files = readdirSync(join(root, 'tests')).filter((name) => name.endsWith('.test.mjs')).sort().map((name) => `tests/${name}`)
@@ -157,6 +159,9 @@ async function main() {
     AUDIT_TEST_USE_CACHE: full ? '0' : '1',
     AUDIT_TEST_HIT_LOG: hitLog,
     AUDIT_TEST_MISS_LOG: missLog,
+    // 画面テストの開発サーバーでは、アプリの起動後の先読み（src/lib/catalogWarmup.js）を止める（src/main.jsx）。
+    // 先読みがあると、どの画面テストも開く画面に関係ない教材のデータまで読み、その1つが変わるたびに流れ直す。
+    [SKIP_WARMUP_ENV]: '1',
   }
   // 列に並ぶ時刻（やり直しの公開の印）は、順番を取るこの道具だけが使う。テストの子には渡さない
   // （道具のテストが使い捨ての列で並び順を確かめるときに、全部が同じ時刻で並んでしまう）。

@@ -118,6 +118,9 @@ let browser
 let page
 
 before(async () => {
+  // このテストは起動後の先読みそのものを確かめる。テストの道具が画面テストに渡す「先読みしない」の印（scripts/run-tests.mjs の
+  // SKIP_WARMUP_ENV）を、開発サーバーを起こす前に外す。
+  delete process.env.VITE_SKIP_CATALOG_WARMUP
   const port = await new Promise((resolve, reject) => {
     const server = net.createServer()
     server.on('error', reject)

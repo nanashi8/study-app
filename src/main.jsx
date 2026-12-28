@@ -56,7 +56,11 @@ try {
   setTimeout(() => {
     keepRecordsOnDevice()
     // 続けて「一覧を確認」の部品とデータも、手のあいたときに小分けで読む（最初の一覧を待たせない）。
-    loadDeferredData().catch(() => {}).then(() => warmCatalog())
+    // 画面テスト（開発サーバー）では先読みしない。どの画面テストも、開く画面に関係ない教材のデータ約410ファイル（社会・理科・会話・
+    // 数学など）を読み、その1つが変わるたびに全部の画面テストが流れ直していた（2026-12-28、requests/2026-12-28-remaining-slowness.json）。
+    // 公開版のビルドでは DEV が false なので、この枝は消えて必ず先読みする。
+    const skipWarmup = import.meta.env.DEV && import.meta.env.VITE_SKIP_CATALOG_WARMUP === '1'
+    loadDeferredData().catch(() => {}).then(() => (skipWarmup ? null : warmCatalog()))
   }, 0)
 } catch (error) {
   console.error('アプリを起動できませんでした', error)
