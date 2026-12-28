@@ -37,3 +37,11 @@ test('測った結果を依頼台帳に残し、決まりに書く', () => {
   assert.ok(ledger.measured.lockSimulation.length >= 3)
   assert.match(read('CLAUDE.md'), /VITE_SKIP_CATALOG_WARMUP/)
 })
+
+test('やり直しになった公開は、先に push する番を持つ公開の push を待ってから監査を始める', () => {
+  const source = read('scripts/ship-from-clone.sh')
+  const retry = source.slice(source.indexOf('node "$SLOTS" --priority $$'), source.indexOf('audit\n  commit'))
+  // 番をもらう → 先の番の push を待つ → origin の最新に写し直す、の順（待つ前に写し直すと、先の公開の中身が入らない）。
+  assert.ok(retry.indexOf('--push-turn $$') > 0 && retry.indexOf('--push-turn $$') < retry.indexOf('refresh'), '先の番の push を待つのが、写し直しより後になっている')
+  assert.match(read('CLAUDE.md'), /先の番の実行が push するまで監査を始めない/)
+})

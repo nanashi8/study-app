@@ -137,7 +137,8 @@ test('公開の道具は、clone を作る前に並び、終わったら札を�
   assert.ok(enterAt < source.indexOf('\nATTEMPTS='), '並ぶ前にやり直しの輪へ入る')
   assert.match(source, /trap '[^']*node "\$SLOTS" --leave \$\$[^']*' EXIT/)
   // やり直しの道は1つ（else の枝）で、番を持ってから写し直す。
-  assert.match(source, /else\n\s+#[^\n]*\n\s+node "\$SLOTS" --priority \$\$\n\s+refresh\n\s+fi/)
+  // やり直しの監査は、先に push する番を持つ公開の push を待ってから始める（先の push で必ずやり直しになる監査を流さない）。
+  assert.match(source, /else\n\s+#[^\n]*\n\s+node "\$SLOTS" --priority \$\$\n(?:\s+#[^\n]*\n)+\s+node "\$SLOTS" --push-turn \$\$\n\s+refresh\n\s+fi/)
   // push は1か所で、その輪の先頭で番を待つ。
   assert.equal(source.match(/git push /g)?.length, 1)
   assert.match(source, /for try in 1 2 3 4 5; do\n\s+#[^\n]*\n\s+node "\$SLOTS" --push-turn \$\$\n\s+git fetch -q origin main/)
