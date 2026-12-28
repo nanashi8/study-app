@@ -252,7 +252,7 @@ test('重いテストの組は、合計の時間がそろうレーンに分け�
   assert.ok(Math.max(...split.map(total)) < 35, 'いちばん長いレーンも、重いテストの組の時間切れ（35分）より短い')
   assert.deepEqual(lanes(['tests/only.test.mjs'], () => null, 3), [['tests/only.test.mjs']], 'ファイルより多いレーンは作らない')
   const source = readFileSync('scripts/run-tests.mjs', 'utf8')
-  assert.match(source, /runFiles\(group, `重いテストの組（レーン\$\{index \+ 1\}）`, laneFiles, 1, env\)/, 'レーンの中は1本ずつ流す')
+  assert.match(source, /runFiles\(group, `重いテストの組（レーン\$\{index \+ 1\}）`, laneFiles, 1, env, timeoutMs\)/, 'レーンの中は1本ずつ流す')
 })
 
 test('--full は控えがあっても全部を流す', () => {

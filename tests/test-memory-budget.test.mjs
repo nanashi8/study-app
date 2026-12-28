@@ -7,18 +7,24 @@
 //   heavy-tests-all-under-lock：ブラウザ・開発サーバー・ビルドを使うテストは、部品経由のものも全件が重いテストの組に入る。
 //   parallel-fits-memory：実際に流すテストは、使う見込みのメモリの分だけ機械全体の枠を取り、足りなければ並んで待つ。
 //   measured-after-fix：直した道具で流した全教材監査の実測が、枠に収まっている。
+// 2026-12-28 利用者「直せるなら直しなさい」（依頼台帳 requests/2026-12-28-memory-pool-overtake.json）。枠を並んだ順に厳密に
+// 渡していて、先頭の大きいテストが空くのを待つ間、空きに入る後ろのテストも待っていた（全部流す監査1回で、10秒以上の枠待ちが
+// 65〜71回・合計 3,375〜3,797秒）。
+//   overtake-when-fits：先に並んだテストが入らない間、空きに入る後ろのテストは待たずに流れる。
+//   head-not-starved：追い越されるのは並んでから60秒まで。60秒待ったテストより後ろは、空きがあっても追い越さない。
+//   big-tests-first：ふつうの重いテスト（3,000MB）と並んで枠に入らない大きいテストは、重い組の最初に1本ずつ流し、レーンの途中に挟まない。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { HEAVY_CONCURRENCY, LIGHT_CONCURRENCY, testGroups } from '../scripts/run-tests.mjs'
+import { bigFirst, GROUP_TIMEOUT_MS, HEAVY_CONCURRENCY, heavyMemoryMb, LIGHT_CONCURRENCY, testGroups } from '../scripts/run-tests.mjs'
 import { HEAVY_TEST, isHeavyTest } from '../scripts/test-cache/lock.mjs'
 import {
-  capacityMb, fromMeasured, HEAVY_MB, holders, LIGHT_MB, MAX_WAIT_MS, MEASURED_FILE, MEASURED_MARGIN, measuredMb, measuredTable,
-  MEMORY_HELD_ENV, memoryReport, memoryWaitingPids, MIN_SAMPLES, PAGE_MB, pageCount, parseTop, RESERVED_MB, STALE_MS, TEST_MB,
+  capacityMb, fromMeasured, grantable, HEAVY_MB, holders, LIGHT_MB, MAX_WAIT_MS, MEASURED_FILE, MEASURED_MARGIN, measuredMb, measuredTable,
+  MEMORY_HELD_ENV, memoryReport, memoryWaitingPids, MIN_SAMPLES, OVERTAKE_MS, PAGE_MB, pageCount, parseTop, RESERVED_MB, STALE_MS, TEST_MB,
   testMemoryMb, tickets, treeMb,
 } from '../scripts/test-cache/memory.mjs'
 import { stallWatcher } from '../scripts/test-cache/deadline.mjs'
@@ -299,24 +305,108 @@ test('枠：同時に持つ見込みの合計は枠をこえず、足りなけ�
   }
 })
 
-test('枠：並んだ順に渡す（待っている重いテストを、あとから来た軽いテストが追い越さない）', async () => {
+test('枠の渡し方：入らないテストは60秒まで追い越され、60秒待ったテストより後ろは空きがあっても待つ', () => {
+  const now = 1_000_000_000
+  const capacity = 9084
+  // [見込み MB, 並んでからの秒] の並び（並んだ順）。
+  const line = (...items) => items.map(([mb, waited]) => ({ mb, at: now - waited * 1000 }))
+  const take = (list, used, limit) => grantable(list, used, used ? 1 : 0, capacity, now, limit)
+  assert.equal(OVERTAKE_MS, 60_000)
+  // 先頭の大きいテスト（7,700MB）は入らない。後ろの2本は空き（6,084MB）に入るので、待たずに流れる。
+  assert.deepEqual(take(line([7700, 10], [2000, 5], [3000, 1]), 3000), [1, 2])
+  // 追い越せても、空きに入らない分は流れない（3本目の 3,000MB を足すと 12,000MB）。
+  assert.deepEqual(take(line([7700, 10], [3000, 5], [3000, 3], [3000, 1]), 3000), [1, 2])
+  // 先頭が入るなら、後ろはその分を残して数える（入る先頭を、後ろが先に取って入らなくしない）。
+  assert.deepEqual(take(line([4000, 1], [3000, 1]), 3000), [0])
+  // 60秒待っても入らないテストがいたら、その後ろは空きがあっても追い越さない。59秒までは追い越す。
+  assert.deepEqual(take(line([7700, 60], [700, 1]), 3000), [])
+  assert.deepEqual(take(line([7700, 59], [700, 1]), 3000), [1])
+  // 止めるのは「60秒待って、いま入らない」テスト。その前の入るテストには渡し、60秒待ったテストも入るなら流れて後ろが続く。
+  assert.deepEqual(take(line([2000, 90], [7700, 70], [700, 1]), 3000), [0])
+  assert.deepEqual(take(line([2000, 90], [700, 1]), 3000), [0, 1])
+  // 枠が空いたら、60秒待った大きいテストが流れる（後ろは、残りに入らなければ待つ）。
+  assert.deepEqual(take(line([7700, 300], [700, 1]), 1300), [0])
+  // だれも持っていなければ、枠より大きいテストも流す（その後ろは入らないので待つ）。
+  assert.deepEqual(take(line([12000, 1], [700, 1]), 0), [0])
+  // 上限は変えられる（道具は STUDY_APP_TEST_MEMORY_OVERTAKE_MS で渡す）。
+  assert.deepEqual(take(line([7700, 10], [700, 1]), 3000, 5000), [])
+  // どんな並びでも：渡す見込みの合計は枠をこえない・入るテストは並んだ順に取りこぼさない・60秒待って入らないテストの後ろには渡さない。
+  let seed = 20261228
+  const random = (max) => ((seed = (seed * 1103515245 + 12345) % 2147483648) % max)
+  const sizes = [700, 900, 2000, 2400, 3000, 3500, 5400, 6100, 7000, 7700]
+  for (let round = 0; round < 2000; round += 1) {
+    const used = [0, 700, 3000, 5400, 7700, 9000][random(6)]
+    const list = line(...Array.from({ length: 1 + random(7) }, () => [sizes[random(sizes.length)], random(120)])).sort((a, b) => a.at - b.at)
+    const granted = take(list, used)
+    let sum = used
+    let stopped = false
+    for (const [index, ticket] of list.entries()) {
+      const fits = sum + ticket.mb <= capacity || (used === 0 && sum === 0)
+      assert.equal(granted.includes(index), fits && !stopped, `回 ${round}・${index}番目（使っている ${used}MB・${JSON.stringify(list.map((item) => [item.mb, (now - item.at) / 1000]))}）`)
+      if (fits && !stopped) sum += ticket.mb
+      else if (now - ticket.at >= OVERTAKE_MS) stopped = true
+    }
+    assert.ok(sum <= capacity || (used === 0 && granted.length === 1), `回 ${round}：渡した合計 ${sum}MB`)
+  }
+})
+
+test('枠：先に並んだ重いテストが入らない間、空きに入る軽いテストは待たずに流れる（合計は枠をこえない）', async () => {
   const box = sandbox(1000)
   try {
-    const first = start(box, 'first', 700, 700)
+    const first = start(box, 'first', 700, 3000)
     await until(() => events(box).some((item) => item.name === 'first'), 'first が枠を取る')
-    // 重いテスト（600MB）は入らないので並ぶ。そのあとの軽いテスト（200MB）は、空きに入るが追い越さない。
+    // 重いテスト（600MB）は入らないので並ぶ。そのあとの軽いテスト（200MB）は空きに入るので、重いテストを待たずに流れる。
     const big = start(box, 'big', 600, 100)
     await until(() => tickets(box.dir).some((ticket) => ticket.label === 'big'), 'big が並ぶ')
     const small = start(box, 'small', 200, 100)
-    await until(() => tickets(box.dir).some((ticket) => ticket.label === 'small'), 'small が並ぶ')
-    assert.deepEqual(tickets(box.dir).map((ticket) => ticket.label), ['big', 'small'])
-    // 並んでいる処理の pid が、固まりの見張りに渡る（並んでいるだけのテストを止めない）。
-    assert.deepEqual([...memoryWaitingPids(box.dir)].sort(), [big.child.pid, small.child.pid].sort())
-    assert.equal(holders(box.dir).reduce((sum, holder) => sum + holder.mb, 0), 700)
     for (const run of [first, big, small]) assert.deepEqual(await run.done, { code: 0, signal: null })
-    const started = events(box).filter((item) => item.event === 'start').map((item) => item.name)
-    assert.deepEqual(started, ['first', 'big', 'small'])
-    assert.equal(peak(events(box), { first: 700, big: 600, small: 200 }), 800)
+    const list = events(box)
+    const at = (name, event) => list.find((item) => item.name === name && item.event === event).at
+    assert.deepEqual(list.filter((item) => item.event === 'start').map((item) => item.name), ['first', 'small', 'big'])
+    assert.ok(at('small', 'end') < at('first', 'end'), 'small は、first が持っている間に流れ終わる')
+    assert.ok(at('big', 'start') >= at('first', 'end'), 'big は、first が手放してから流れる')
+    // 追い越したことを記録に残す（監査の記録から数えられる）。
+    assert.match(list.find((item) => item.name === 'small').said.join('\n'), /⏩ メモリの枠：入らない 1件（先頭は big・600MB）より先に流す（small・200MB）/)
+    assert.equal(peak(list, { first: 700, big: 600, small: 200 }), 900)
+    assert.deepEqual(holders(box.dir), [])
+    assert.deepEqual(tickets(box.dir), [])
+  } finally {
+    rmSync(box.root, { recursive: true, force: true })
+  }
+})
+
+test('枠：決めた時間を待った重いテストは、もう追い越されない（軽いテストに追い越され続けて流れないことがない）', async () => {
+  const box = sandbox(1000)
+  // 追い越しの上限を 1.5秒にして確かめる（道具の上限は60秒）。
+  const limit = { STUDY_APP_TEST_MEMORY_OVERTAKE_MS: '1500' }
+  try {
+    const first = start(box, 'first', 700, 7000, limit)
+    await until(() => events(box).some((item) => item.name === 'first'), 'first が枠を取る')
+    const big = start(box, 'big', 600, 300, limit)
+    await until(() => tickets(box.dir).some((ticket) => ticket.label === 'big'), 'big が並ぶ')
+    // 上限の前に来た軽いテストは、追い越して流れる。
+    const early = start(box, 'early', 200, 100, limit)
+    assert.deepEqual(await early.done, { code: 0, signal: null })
+    const bigAt = tickets(box.dir).find((ticket) => ticket.label === 'big').at
+    await until(() => Date.now() - bigAt >= 1700, 'big が上限より長く待つ')
+    // 上限のあとに来た軽いテストは、空き（300MB）に入る大きさでも追い越さない。
+    const late = start(box, 'late', 200, 100, limit)
+    await until(() => tickets(box.dir).some((ticket) => ticket.label === 'late'), 'late が並ぶ')
+    await sleep(500)
+    assert.deepEqual(tickets(box.dir).map((ticket) => ticket.label), ['big', 'late'], 'late が、上限より長く待った big を追い越した')
+    assert.equal(holders(box.dir).reduce((sum, holder) => sum + holder.mb, 0), 700)
+    // 並んでいる処理の pid が、固まりの見張りに渡る（並んでいるだけのテストを止めない）。
+    assert.deepEqual([...memoryWaitingPids(box.dir)].sort(), [big.child.pid, late.child.pid].sort())
+    // 見張り用の表示で、もう追い越されないテストが分かる（道具の上限の60秒がたった時刻で見る）。
+    assert.match(memoryReport(box.dir, Date.now() + OVERTAKE_MS).join('\n'), /並んでいる（1番目）：pid \d+・600MB・big・.*・もう追い越されない/)
+    assert.doesNotMatch(memoryReport(box.dir, bigAt + 1000).join('\n'), /もう追い越されない/)
+    for (const run of [first, big, late]) assert.deepEqual(await run.done, { code: 0, signal: null })
+    const list = events(box)
+    const at = (name, event) => list.find((item) => item.name === name && item.event === event).at
+    assert.ok(at('early', 'end') < at('first', 'end'), 'early は、first が持っている間に流れ終わる')
+    assert.ok(at('big', 'start') >= at('first', 'end'), 'big は、first が手放してから流れる')
+    assert.ok(at('late', 'start') >= at('first', 'end'), 'late は、first が持っている間は流れない')
+    assert.ok(peak(list, { first: 700, big: 600, early: 200, late: 200 }) <= 1000)
   } finally {
     rmSync(box.root, { recursive: true, force: true })
   }
@@ -348,6 +438,47 @@ test('枠：消えた持ち主の札は取り上げ、だれも持っていな�
   }
 })
 
+test('枠：持っている処理の子・孫は、目印の環境変数がなくても、枠が混んでいて待たない（道具のテストの中の小さな監査）', async () => {
+  const box = sandbox(1000)
+  try {
+    // 枠を 900MB 取り、目印の環境変数を消して子を起こす親（道具のテストが、使い捨てのフォルダで監査を流すときと同じ形）。
+    // 子は孫を起こし、孫が 400MB を取りに行く（空きは 100MB）。
+    writeFileSync(join(box.root, 'parent.mjs'), `
+import { spawn } from 'node:child_process'
+import { appendFileSync } from 'node:fs'
+import { acquireMemory } from ${JSON.stringify(MEMORY)}
+const [worker, log] = process.argv.slice(2)
+const release = acquireMemory('parent', 900, { log: () => {} })
+appendFileSync(log, JSON.stringify({ name: 'parent', event: 'start', at: Date.now() }) + '\\n')
+const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => key !== ${JSON.stringify(MEMORY_HELD_ENV)}))
+const child = spawn(process.execPath, ['-e', 'require("node:child_process").spawnSync(process.execPath, process.argv.slice(1), { stdio: "inherit", timeout: 30000 })', worker, 'grandchild', '400', '10', log], { env, stdio: 'ignore' })
+child.on('exit', () => {
+  appendFileSync(log, JSON.stringify({ name: 'parent', event: 'end', at: Date.now() }) + '\\n')
+  release()
+})
+`)
+    const child = spawn(process.execPath, [join(box.root, 'parent.mjs'), join(box.root, 'worker.mjs'), box.log], { env: box.env, stdio: 'ignore' })
+    const timer = setTimeout(() => child.kill('SIGKILL'), 60_000)
+    const code = await new Promise((finish) => child.on('exit', finish))
+    clearTimeout(timer)
+    assert.equal(code, 0)
+    const list = events(box)
+    const at = (name, event) => list.find((item) => item.name === name && item.event === event)?.at
+    assert.ok(at('grandchild', 'end'), '孫が流れていない')
+    // 孫は、親が持っている間に流れ終わる（待っていたら、親が手放すまで流れない）。待ちの行も出さない。
+    assert.ok(at('grandchild', 'end') <= at('parent', 'end'))
+    assert.deepEqual(list.find((item) => item.name === 'grandchild').said, [])
+    assert.deepEqual(holders(box.dir), [])
+    assert.deepEqual(tickets(box.dir), [])
+    // 親でも祖先でもない処理は、枠が混んでいれば待つ（上の「先に並んだ重いテストが入らない間…」のテストの big）。
+    // 道具のテストが流す小さな監査は、順番のフォルダだけを分けて、枠は機械全体のものを使う。その形でも待たないことを、ここで守る。
+    assert.match(read('tests/audit-hang-guard.test.mjs'), /STUDY_APP_\)\/\.test\(key\)/)
+    assert.doesNotMatch(read('tests/audit-hang-guard.test.mjs'), /STUDY_APP_TEST_MEMORY_DIR/)
+  } finally {
+    rmSync(box.root, { recursive: true, force: true })
+  }
+})
+
 test('枠：決めた時間を待っても空かなければ、待つのをやめて流す（枠の数えまちがいで監査が止まり続けない）', async () => {
   const box = sandbox(1000)
   try {
@@ -370,6 +501,7 @@ test('枠：決めた時間を待っても空かなければ、待つのをや�
 
 test('実際に流すテストは枠を取ってから流れ、控えで済むテストは枠を待たない', async () => {
   const box = sandbox(1000)
+  let other
   try {
     mkdirSync(join(box.root, 'tests'))
     writeFileSync(join(box.root, 'package-lock.json'), '{}')
@@ -392,10 +524,12 @@ test('実際に流すテストは枠を取ってから流れ、控えで済む�
         finish(code)
       }))
     }
-    // ほかのテスト（生きている処理＝このテスト）が、枠を全部持っている形にする。
+    // ほかのセッションのテスト（生きている別の処理）が、枠を全部持っている形にする。このテスト自身の pid は使わない
+    // （流すテストはこのテストの子なので、親が枠を持っていると「持っている処理の子」として待たない）。
+    other = spawn('sleep', ['120'], { stdio: 'ignore' })
     mkdirSync(join(box.dir, 'holders'), { recursive: true })
     const held = join(box.dir, 'holders', 'other.json')
-    writeFileSync(held, JSON.stringify({ pid: process.pid, mb: 1000, label: 'ほかのセッションの重いテスト', cwd: box.root, at: Date.now() }))
+    writeFileSync(held, JSON.stringify({ pid: other.pid, mb: 1000, label: 'ほかのセッションの重いテスト', cwd: box.root, at: Date.now() }))
     // 控えがないので流す → 枠が空くまで並んで待つ。
     const first = run()
     await until(() => tickets(box.dir).length === 1, 'テストが枠を待って並ぶ')
@@ -408,11 +542,12 @@ test('実際に流すテストは枠を取ってから流れ、控えで済む�
     assert.equal(await first, 0)
     assert.deepEqual(holders(box.dir), [])
     // 2回目は控えで済む。枠がいっぱいでも待たずに終わる。
-    writeFileSync(held, JSON.stringify({ pid: process.pid, mb: 1000, label: 'ほかのセッションの重いテスト', cwd: box.root, at: Date.now() }))
+    writeFileSync(held, JSON.stringify({ pid: other.pid, mb: 1000, label: 'ほかのセッションの重いテスト', cwd: box.root, at: Date.now() }))
     assert.equal(await run(), 0)
     assert.equal(readFileSync(join(box.root, 'hits'), 'utf8').trim(), 'tests/light.test.mjs')
     assert.deepEqual(tickets(box.dir), [])
   } finally {
+    other?.kill('SIGKILL')
     rmSync(box.root, { recursive: true, force: true })
   }
 })
@@ -429,6 +564,123 @@ test('枠を待って並んでいるテストは、固まりの見張りが止�
   assert.deepEqual(watch(table, 10, 0), [])
   // CPU が動かないまま時間がたつ：並んでいる 11 は止めず、並んでいない 12 だけを止める。
   assert.deepEqual(watch(table, 10, 5000).map((found) => found.name), ['tests/stuck.test.mjs'])
+})
+
+// ───────── 大きいテストを先に流す ─────────
+
+test('ふつうの重いテストと並んで枠に入らない大きいテストは組の最初に1本ずつ流し、残りをレーンに分ける（どの重いテストも、どちらか1つに入る）', () => {
+  // 枠 9,084MB：表にない重いテスト（3,000MB）と並んで入らないのは、6,084MB より大きいテスト。
+  const mb = { 'tests/a.test.mjs': 7700, 'tests/b.test.mjs': 6085, 'tests/c.test.mjs': 6084, 'tests/d.test.mjs': 4700, 'tests/e.test.mjs': 700 }
+  const all = Object.keys(mb)
+  assert.equal(HEAVY_MB, 3000)
+  assert.deepEqual(bigFirst(all, (file) => mb[file], 9084), { big: all.slice(0, 2), rest: all.slice(2) })
+  // 枠の半分（4,542MB）を少しこえるだけのテストは、ほかの重いテストと並んで流れるので、レーンに入れる（上の 4,700MB）。
+  // 枠の大きい機械では、先に流す分は空になり、全部がレーンに入る。
+  assert.deepEqual(bigFirst(all, (file) => mb[file], 25000), { big: [], rest: all })
+  // 今の重いテスト全部を、16GB の機械の枠で分ける。
+  const { heavy } = testGroups()
+  const capacity = capacityMb(16 * 1024 * 1024 * 1024)
+  const { big, rest } = bigFirst(heavy, (file) => heavyMemoryMb(file), capacity)
+  assert.deepEqual([...big, ...rest].sort(), heavy, '重いテストは、先に流す分かレーンのどちらか1つに入る')
+  // 分けるときの見込みは、テストが枠を取るときの見込みと同じ。
+  for (const file of heavy) assert.equal(heavyMemoryMb(file), testMemoryMb(file, read(file), true), file)
+  // 先に流す分は、ふつうの重いテストと並んで入らない（どの2本も同時には入らない）。レーンに入る分は、ふつうの重いテストと並んで入る。
+  for (const file of big) assert.ok(heavyMemoryMb(file) + HEAVY_MB > capacity && heavyMemoryMb(file) > capacity / 2, file)
+  for (const file of rest) assert.ok(heavyMemoryMb(file) + HEAVY_MB <= capacity, file)
+  // 道具：先に流す分を1本ずつ流してから、残りをレーンで流す。時間切れ（35分）は合わせて数える。
+  const source = read('scripts/run-tests.mjs')
+  assert.match(source, /const deadline = Date\.now\(\) \+ groupTimeoutMs\(group\)/)
+  assert.match(source, /const \{ big, rest \} = bigFirst\(files, \(file\) => heavyMemoryMb\(file\), capacityMb\(\)\)/)
+  const first = source.indexOf("await runFiles(group, '重いテストの組（大きいテスト）', big, 1, env)")
+  const lanes = source.indexOf('runLanes(group, rest, concurrency, env, left)')
+  assert.ok(first > 0 && lanes > first, '先に流す分のあとに、残りをレーンで流す')
+  assert.match(source, /const left = deadline - Date\.now\(\)\n[^\n]*\n\s+if \(left <= 0\) return first \|\| 124/)
+  assert.ok(GROUP_TIMEOUT_MS.light + GROUP_TIMEOUT_MS.heavy < 60 * 60 * 1000, '軽い組と重い組の時間切れの合計が、テストの段の60分より短い')
+})
+
+// 使い捨てのフォルダに道具を写して、作ったテストを本当に流す。
+function toolRepo(tests, measured) {
+  const dir = mkdtempSync(join(tmpdir(), 'study-app-big-first-'))
+  for (const path of ['tests', 'scripts/test-cache', 'out']) mkdirSync(join(dir, path), { recursive: true })
+  copyFileSync(join(ROOT, 'scripts/run-tests.mjs'), join(dir, 'scripts/run-tests.mjs'))
+  for (const name of readdirSync(join(ROOT, 'scripts/test-cache'))) copyFileSync(join(ROOT, 'scripts/test-cache', name), join(dir, 'scripts/test-cache', name))
+  writeFileSync(join(dir, 'scripts/test-cache/memory-measured.json'), JSON.stringify(measured))
+  for (const [name, body] of Object.entries(tests)) writeFileSync(join(dir, 'tests', name), body)
+  writeFileSync(join(dir, 'package-lock.json'), '{}')
+  return dir
+}
+function runTool(dir, extraEnv = {}) {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(NODE_OPTIONS$|NODE_TEST_|AUDIT_TEST_|STUDY_APP_)/.test(key)))
+  Object.assign(env, {
+    AUDIT_TEST_CACHE_DIR: join(dir, 'out/cache'),
+    STUDY_APP_TEST_LOCK_DIR: join(dir, 'out/lock'),
+    STUDY_APP_TEST_MEMORY_DIR: join(dir, 'out/memory'),
+    STUDY_APP_TEST_MEMORY_POLL_MS: '30',
+    RAN_LOG: join(dir, 'out/ran.jsonl'),
+    TMPDIR: `${join(dir, 'out')}/`,
+    ...extraEnv,
+  })
+  rmSync(env.RAN_LOG, { force: true })
+  const child = spawn(process.execPath, ['scripts/run-tests.mjs', '--full'], { cwd: dir, env, stdio: ['ignore', 'pipe', 'pipe'] })
+  let output = ''
+  child.stdout.on('data', (chunk) => (output += chunk))
+  child.stderr.on('data', (chunk) => (output += chunk))
+  const timer = setTimeout(() => child.kill('SIGKILL'), 120_000)
+  return new Promise((finish) => child.on('exit', (code) => {
+    clearTimeout(timer)
+    const ran = existsSync(env.RAN_LOG) ? readFileSync(env.RAN_LOG, 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line)) : []
+    finish({ code, output, ran })
+  }))
+}
+// 始まりと終わりの時刻を記録に書く、重いテストの代わり（本体に重いテストの印の語を持つ）。
+const stamped = (name, heavy) => `${heavy ? `// ${BROWSER_PACKAGE} を使う重いテストの代わり\n` : ''}import test from 'node:test'
+import { appendFileSync } from 'node:fs'
+const say = (event) => appendFileSync(process.env.RAN_LOG, JSON.stringify({ name: '${name}', event, at: Date.now() }) + '\\n')
+test('${name}', async () => {
+  say('start')
+  await new Promise((done) => setTimeout(done, 400))
+  if (process.env.FAIL_TEST === '${name}') throw new Error('わざと落とす')
+  say('end')
+})
+`
+
+test('テストを流す道具：大きいテストは組の最初に1本ずつ流れ、終わってから残りがレーンで並んで流れる。大きいテストが落ちても残りは流れる', async () => {
+  // 枠 8,000MB：表の 5,000MB（見込み 5,500MB）の2本は、ふつうの重いテスト（3,000MB）と並んで入らない。800MB（見込み 900MB）の3本はレーンへ。
+  const names = ['big-a', 'big-b', 'lane-a', 'lane-b', 'lane-c']
+  const dir = toolRepo(
+    { ...Object.fromEntries(names.map((name) => [`${name}.test.mjs`, stamped(name, true)])), 'light.test.mjs': stamped('light', false) },
+    { 'tests/big-a.test.mjs': 5000, 'tests/big-b.test.mjs': 5000, 'tests/lane-a.test.mjs': 800, 'tests/lane-b.test.mjs': 800, 'tests/lane-c.test.mjs': 800 },
+  )
+  try {
+    const passed = await runTool(dir, { STUDY_APP_TEST_MEMORY_MB: '8000' })
+    assert.equal(passed.code, 0, passed.output)
+    assert.match(passed.output, /テスト 6 ファイルのうち 6 ファイルを流した/)
+    const at = (run, name, event) => run.ran.find((item) => item.name === name && item.event === event)?.at
+    for (const name of [...names, 'light']) assert.ok(at(passed, name, 'end'), `${name} が流れていない`)
+    // 軽い組 → 大きいテスト（1本ずつ）→ 残り。
+    assert.ok(at(passed, 'light', 'end') <= at(passed, 'big-a', 'start'))
+    assert.ok(at(passed, 'big-a', 'end') <= at(passed, 'big-b', 'start'), '大きいテストが重なって流れた')
+    const laneStarts = names.slice(2).map((name) => at(passed, name, 'start'))
+    assert.ok(at(passed, 'big-b', 'end') <= Math.min(...laneStarts), '大きいテストが終わる前に、残りが流れ始めた')
+    // 残りの3本は、レーンで並んで流れる（1本 0.4秒。1本ずつなら、最後の始まりは最初の終わりよりあと）。
+    assert.ok(Math.max(...laneStarts) < Math.min(...names.slice(2).map((name) => at(passed, name, 'end'))), '残りが1本ずつ流れた')
+    // 枠が大きい機械（どのテストも、ふつうの重いテストと並んで入る）では、大きいテストもレーンで並んで流れる。
+    const roomy = await runTool(dir, { STUDY_APP_TEST_MEMORY_MB: '64000' })
+    assert.equal(roomy.code, 0, roomy.output)
+    // （5本を4レーンに分けるので、大きい2本が同じレーンに入ることはある。残りが、大きいテストの終わりを待たずに流れ始めることを見る。）
+    const roomyLaneStart = Math.min(...names.slice(2).map((name) => at(roomy, name, 'start')))
+    assert.ok(roomyLaneStart < Math.max(at(roomy, 'big-a', 'end'), at(roomy, 'big-b', 'end')), '枠が大きいのに、大きいテストが終わるまで残りが流れなかった')
+    // 大きいテストが落ちたら失敗で終わるが、残りは流れる（落ちたテストを1回で全部出す）。
+    const failed = await runTool(dir, { STUDY_APP_TEST_MEMORY_MB: '8000', FAIL_TEST: 'big-a' })
+    assert.notEqual(failed.code, 0, failed.output)
+    assert.match(failed.output, /失敗あり/)
+    for (const name of names.slice(1)) assert.ok(at(failed, name, 'end'), `大きいテストが落ちたあと、${name} が流れていない`)
+    // 残りが落ちても失敗で終わる。
+    const laneFailed = await runTool(dir, { STUDY_APP_TEST_MEMORY_MB: '8000', FAIL_TEST: 'lane-b' })
+    assert.notEqual(laneFailed.code, 0, laneFailed.output)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test('origin での流し直し（main の確かめ）も、流すテストの見込みの分だけ枠を取る', () => {
@@ -450,6 +702,16 @@ test('メモリの枠の決まりと見方が、作業の決まりとスキル�
   assert.match(watch, /memory\.mjs --sample/)
   assert.match(watch, /memory\.mjs --table/)
   assert.match(read('.claude/skills/screen-test/SKILL.md'), /scripts\/test-cache\/memory-measured\.json/)
+  // 2026-12-28：枠の渡し方（追い越しは60秒まで）と、大きいテストを先に流すことも書いてある。記録に出る行の形も合わせる。
+  assert.match(rules, /空きに入る後ろのテストが先に流れる/)
+  assert.match(rules, /追い越されるのは並んでから60秒まで/)
+  assert.match(rules, /重い組の最初に1本ずつ流し、レーンの途中に挟まない（`scripts\/run-tests\.mjs` の `bigFirst`/)
+  assert.match(watch, /⏩ メモリの枠：入らない ◯件（先頭は ◯◯）より先に流す/)
+  assert.match(watch, /空きは先に並んだテストの分/)
+  assert.match(watch, /もう追い越されない/)
+  const tool = read('scripts/test-cache/memory.mjs')
+  for (const text of ['⏩ メモリの枠：入らない ${passed.length}件（先頭は ', '・空きは先に並んだテストの分', '・もう追い越されない']) assert.ok(tool.includes(text), text)
+  assert.doesNotMatch(rules + watch, /足りなければ[^。]*並んだ順に待つ/, '並んだ順に厳密に待つ、という前の説明が残っている')
 })
 
 test('2026-12-27 の実測：見込みを実測に合わせたあとの全教材監査は、このセッションのテストの使用量が枠に収まる', () => {
@@ -480,4 +742,36 @@ test('2026-12-27 の実測：見込みを実測に合わせたあとの全教材
   for (const [file, mb] of final.overEstimate) assert.ok(testMemoryMb(file, read(file), heavy.includes(file)) >= mb, `${file} の見込みが実測 ${mb}MB より小さい`)
   // 公開した道具の版（main に入ったコミット）を記録してある。
   assert.match(ledger.measured.shipped, /^[0-9a-f]{8,40}$/)
+})
+
+test('2026-12-28 の実測：追い越しと、大きいテストを先に流す形で全部流した監査は、枠待ちが減り、使用量は枠に収まる', () => {
+  const ledger = JSON.parse(read('requests/2026-12-28-memory-pool-overtake.json'))
+  const { before, halfLine, after } = ledger.measured
+  assert.equal(ledger.measured.capacityMb, capacityMb(16 * 1024 * 1024 * 1024))
+  // 直す前（並んだ順に厳密に渡す）の全部流す監査3回：10秒以上の枠待ちが 65〜71回・合計 3,375〜3,797秒。
+  assert.deepEqual(before.map((run) => [run.waits.count, run.waits.totalSeconds, run.waits.maxSeconds, run.heavySeconds]), [[71, 3797, 408, 1997], [69, 3375, 250, 1847], [65, 3625, 329, 1849]])
+  // 直したあと（最終の形）の全部流す監査：全部のテストを控えなしで流して、失敗がない。
+  for (const run of [halfLine, after]) {
+    assert.ok(run.tests.files >= 555 && run.tests.ran === run.tests.files && run.tests.failed === 0, run.run)
+    // テストの段の間じゅう測り（10秒ごと）、このセッションのテストの使用量（圧縮された分を含む）と、枠に取った見込みが枠以下。
+    assert.ok(run.samples >= 12 && run.seconds >= run.samples * 5, `${run.run}：測った回数 ${run.samples}`)
+    assert.ok(run.peakHeldMb <= ledger.measured.capacityMb && run.peakTestMemoryMb <= ledger.measured.capacityMb, run.run)
+    assert.equal(run.overCapacitySamples, 0, run.run)
+    // 追い越しが働き、待つのをやめて流したテストはない。
+    assert.ok(run.overtakes >= 1 && run.waits.gaveUp === 0, run.run)
+    // 10秒以上の枠待ちの回数・いちばん長い待ち・重い組の時間は、直す前のどの回よりも小さい。
+    assert.ok(run.waits.count < Math.min(...before.map((item) => item.waits.count)), run.run)
+    assert.ok(run.waits.maxSeconds < Math.min(...before.map((item) => item.waits.maxSeconds)), run.run)
+    assert.ok(run.heavySeconds < Math.min(...before.map((item) => item.heavySeconds)), run.run)
+  }
+  // 短縮の大きさを、結果に数字で書いてある（大きくない、ということも）。
+  assert.match(ledger.measured.result, /1,722秒/)
+  assert.match(ledger.measured.result, /約7%短い/)
+  assert.match(ledger.measured.result, /大きくはない/)
+  assert.equal(Math.round((1 - after.heavySeconds / 1848) * 100), 7)
+  // 先に流す線を枠の半分にした形（4回目）で見込みをこえたテストが多く、表を作り直した。最終の形（5回目）で見込みをこえた3本も、表に足してある。
+  assert.ok(halfLine.perTest.overEstimate > after.perTest.overEstimate)
+  const { heavy } = testGroups()
+  assert.equal(after.overEstimate.length, after.perTest.overEstimate)
+  for (const [file, mb] of after.overEstimate) assert.ok(testMemoryMb(file, read(file), heavy.includes(file)) >= mb, `${file} の見込みが実測 ${mb}MB より小さい`)
 })

@@ -4,8 +4,12 @@
 // 4レーン（約11.4GB）と、順番の外でブラウザを開いていたテスト（1本 約2.3GB）、ほかの2セッションの軽いテスト。
 // 本数の固定値（重い4レーン・軽い8本・ページ3枚）は、どれも「1つのセッションだけが流すとき」の数で、山が重なったときの
 // 合計を誰も数えていなかった（2026-11-03 にスワップ 2.5GB、2026-12-08 にスワップ 10GB で、そのたびに本数を1つ変えていた）。
-// ここでは本数ではなく、使う見込みのメモリの合計を機械全体で数える。枠は並んだ順に渡す（大きいテストが小さいテストに
-// 追い越され続けて流れないことがない）。全教材監査・commit と push の前の確認・origin での流し直しが、どれもこの枠を通る。
+// ここでは本数ではなく、使う見込みのメモリの合計を機械全体で数える。全教材監査・commit と push の前の確認・origin での
+// 流し直しが、どれもこの枠を通る。
+// 枠は並んだ順に渡す。ただし、先に並んだテストが入らない間は、空きに入る後ろのテストが先に流れる（追い越し）。追い越されるのは
+// 並んでから60秒までで、60秒待っても入らないテストがいたら、その後ろは空きがあっても待つ（大きいテストが小さいテストに
+// 追い越され続けて流れないことがない）。2026-12-28：前は並んだ順に厳密に渡していて、先頭の大きいテストが空くのを待つ間、
+// 空きに入る後ろのテストも待っていた（全部流す監査で、10秒以上の枠待ちが 65〜71回・合計 3,375〜3,797秒）。
 //   node scripts/test-cache/memory.mjs                    今の枠（使っている量・持っているテスト・並んでいるテスト）を出す
 //   node scripts/test-cache/memory.mjs --sample <記録.tsv>  枠を持っているテストごとの実際の使用量を、10秒ごとに記録へ足す（止めるまで）
 //   node scripts/test-cache/memory.mjs --table <記録.tsv>   記録から、テストごとの実測の最大の表（memory-measured.json の中身）を出す
@@ -84,12 +88,17 @@ export function capacityMb(totalBytes = totalmem()) {
 export const STALE_MS = 60 * 60 * 1000
 // これだけ待っても空かなければ、待つのをやめて流す（枠の数えまちがいで全教材監査が止まり続けないため）。
 export const MAX_WAIT_MS = 20 * 60 * 1000
+// 入らないテストが追い越される時間の上限。これだけ待ったテストより後ろは、空きがあっても追い越さない（枠が空くのを待って、
+// そのテストを流す）。重い145本の時間の控えで重い組を計算で流すと、上限なしでは大きいテストが最後まで流れず（待ちの最長 661秒）
+// 組の時間は短くならない。30〜300秒では組の時間がほぼ同じ（1,670〜1,803秒。並んだ順は 1,782秒）なので、短い方の60秒にした。
+export const OVERTAKE_MS = 60 * 1000
 const envMs = (name, fallback) => {
   const value = Number(process.env[name])
   return Number.isFinite(value) && value > 0 ? value : fallback
 }
 const pollMs = () => envMs('STUDY_APP_TEST_MEMORY_POLL_MS', 1000)
 const maxWaitMs = () => envMs('STUDY_APP_TEST_MEMORY_MAX_WAIT_MS', MAX_WAIT_MS)
+const overtakeMs = () => envMs('STUDY_APP_TEST_MEMORY_OVERTAKE_MS', OVERTAKE_MS)
 
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
 const alive = (pid) => {
@@ -176,8 +185,42 @@ function withGate(dir, fn) {
 
 const minutes = (ms) => `${Math.max(1, Math.round(ms / 60000))}分`
 
+/** この処理の親・祖先の pid（近い順）。ps が使えなければ空。 */
+function ancestorPids() {
+  const result = spawnSync('ps', ['-axo', 'pid=,ppid='], { encoding: 'utf8', timeout: 10_000, maxBuffer: 16 * 1024 * 1024 })
+  if (result.status !== 0 || !result.stdout) return []
+  const parent = new Map()
+  for (const line of result.stdout.split('\n')) {
+    const [pid, ppid] = line.trim().split(/\s+/).map(Number)
+    if (pid > 0 && ppid >= 0) parent.set(pid, ppid)
+  }
+  const chain = []
+  for (let pid = parent.get(process.pid); pid > 1 && !chain.includes(pid); pid = parent.get(pid)) chain.push(pid)
+  return chain
+}
+
 /**
- * メモリの枠を mb だけ取る（並んだ順に、空くまで待つ）。返り値は手放す関数。
+ * 並んでいる札（並んだ順。mb と、並んだ時刻 at）のうち、いま枠を取ってよい札の添字。
+ * 前から順に見て、入る札には渡す（渡した分は、後ろの札を数えるときに使っているものとする。入る先頭を、後ろが先に取って
+ * 入らなくしない）。入らない札は、並んでから limit たつまでは飛ばして後ろを見る（追い越し）。limit たっても入らない札が
+ * いたら、そこで止める（後ろは空きがあっても待つ）。だれも持っていなければ、枠より大きい札も渡す。
+ */
+export function grantable(line, usedMb, heldCount, capacity, now, limit = OVERTAKE_MS) {
+  const granted = []
+  let used = usedMb
+  let count = heldCount
+  for (const [index, ticket] of line.entries()) {
+    if (used + ticket.mb <= capacity || count === 0) {
+      granted.push(index)
+      used += ticket.mb
+      count += 1
+    } else if (now - ticket.at >= limit) break
+  }
+  return granted
+}
+
+/**
+ * メモリの枠を mb だけ取る（空くまで並んで待つ。渡す順は grantable の説明）。返り値は手放す関数。
  * 枠を持っている処理の子なら、待たずに何もしない関数を返す。誰も持っていなければ、枠より大きいテストも流す。
  */
 export function acquireMemory(label, mb, { log = (line) => console.error(line), dir = memoryDir(), capacity = capacityMb() } = {}) {
@@ -196,6 +239,8 @@ export function acquireMemory(label, mb, { log = (line) => console.error(line), 
   putTicket()
   let lastLog = startedAt
   let forced = false
+  let passed = []
+  let nestedChecked = false
   for (;;) {
     const waited = Date.now() - startedAt
     const state = withGate(dir, () => {
@@ -205,29 +250,54 @@ export function acquireMemory(label, mb, { log = (line) => console.error(line), 
       // 自分の札が消えていたら（外から消された）置き直して、次に数えるときに並び直す。
       if (index < 0) putTicket()
       const used = held.reduce((sum, holder) => sum + holder.mb, 0)
-      const fits = index === 0 && (used + mb <= capacity || held.length === 0)
+      // 自分までの札のうち、いま渡してよい札（自分より前の、入る札の分は残して数える）。
+      const takers = index < 0 ? [] : grantable(line.slice(0, index + 1), used, held.length, capacity, Date.now(), overtakeMs())
+      const fits = takers.includes(index)
       const giveUp = waited >= maxWaitMs()
       if (fits || giveUp) {
         mkdirSync(holdersDir(dir), { recursive: true })
         writeFileSync(holderPath, JSON.stringify({ ...entry, at: Date.now() }))
         rmSync(ticketPath, { force: true })
-        return { granted: true, forced: !fits, used, count: held.length }
+        // 追い越した札（自分より前で、いま入らない札）。
+        const passed = fits ? line.slice(0, index).filter((_, position) => !takers.includes(position)) : []
+        return { granted: true, forced: !fits, used, count: held.length, passed }
       }
-      return { granted: false, used, count: held.length, ahead: Math.max(0, index) }
+      // 大きさは入るのに渡されないのは、先に並んだテストの分を残しているとき（入る札の分か、60秒待った札が空くのを待つ分）。
+      return { granted: false, used, count: held.length, ahead: Math.max(0, index), kept: used + mb <= capacity }
     })
     if (state.granted) {
       forced = state.forced
+      passed = state.passed
       break
+    }
+    // 待つことになったら、1回だけ、親・祖先が枠を持っているかを見る。持っている処理の子・孫は、目印の環境変数がなくても
+    // 親の枠の中で動く（親の見込みは、子・孫を合わせた実測で決めている）。道具のテストは、使い捨てのフォルダの小さな監査を
+    // 環境変数を消して流す。2026-12-28、その中のテストが機械全体の枠に並び、ほかのセッションの監査と重なって5秒待ち、
+    // 時間切れを確かめるテスト（tests/audit-hang-guard.test.mjs）が落ちた。
+    if (!nestedChecked) {
+      nestedChecked = true
+      const ancestors = ancestorPids()
+      const nested = ancestors.length > 0 && withGate(dir, () => {
+        const found = holders(dir).some((holder) => ancestors.includes(holder.pid))
+        if (found) rmSync(ticketPath, { force: true })
+        return found
+      })
+      if (nested) {
+        process.env[MEMORY_HELD_ENV] = '1'
+        return () => {}
+      }
     }
     if (Date.now() - lastLog >= 60_000) {
       lastLog = Date.now()
-      log(`⏳ メモリの枠待ち：${state.ahead + 1}番目・${label} に ${mb}MB・いま使っている ${state.used}MB／${capacity}MB（${state.count}件）・待ち ${Math.round(waited / 1000)}秒`)
+      log(`⏳ メモリの枠待ち：${state.ahead + 1}番目・${label} に ${mb}MB・いま使っている ${state.used}MB／${capacity}MB（${state.count}件）・待ち ${Math.round(waited / 1000)}秒${state.kept ? '・空きは先に並んだテストの分' : ''}`)
     }
     sleep(pollMs())
   }
   const waited = Date.now() - startedAt
   if (forced) log(`⚠ メモリの枠が ${minutes(waited)} 待っても空かないので、待つのをやめて流す（${label}・${mb}MB）。今の枠は node scripts/test-cache/memory.mjs`)
   else if (waited >= 10_000) log(`⏳ メモリの枠待ち ${Math.round(waited / 1000)}秒（${label}・${mb}MB）`)
+  // 追い越したことを記録に残す（追い越しが効いているか・だれが追い越されているかを、監査の記録から数えられるように）。
+  if (passed.length) log(`⏩ メモリの枠：入らない ${passed.length}件（先頭は ${passed[0].label}・${passed[0].mb}MB）より先に流す（${label}・${mb}MB）`)
   process.env[MEMORY_HELD_ENV] = '1'
   let released = false
   const release = () => {
@@ -247,10 +317,12 @@ export function memoryReport(dir = memoryDir(), now = Date.now()) {
   const line = tickets(dir)
   const used = held.reduce((sum, holder) => sum + holder.mb, 0)
   const row = (item) => `pid ${item.pid}・${item.mb}MB・${item.label}・${item.cwd}・${minutes(now - item.at)}前から`
+  // 並んでから OVERTAKE_MS たった札は、もう追い越されない（後ろは、この札が流れるまで待つ）。
+  const kept = (item) => (now - item.at >= overtakeMs() ? '・もう追い越されない' : '')
   return [
     `メモリの枠：使っている ${used}MB／${capacityMb()}MB（物理メモリ ${Math.floor(totalmem() / 1048576)}MB から、テストの外に残す ${RESERVED_MB}MB を引いた分）`,
     ...held.map((item) => `持っている：${row(item)}`),
-    ...line.map((item, index) => `並んでいる（${index + 1}番目）：${row(item)}`),
+    ...line.map((item, index) => `並んでいる（${index + 1}番目）：${row(item)}${kept(item)}`),
   ]
 }
 

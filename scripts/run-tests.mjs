@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher, withoutSystemCa } from './test-cache/deadline.mjs'
 import { acquireTestLock, isHeavyTest, LOCK_HELD_ENV } from './test-cache/lock.mjs'
+import { capacityMb, HEAVY_MB, testMemoryMb } from './test-cache/memory.mjs'
 import { currentRecord, envSignature, evaluateRecord, lastDurationMs, missSummary } from './test-cache/store.mjs'
 import { treeStates } from './test-cache/tree.mjs'
 
@@ -56,6 +57,23 @@ export function lanes(files, durationOf, count) {
   return result.map((lane) => lane.files)
 }
 
+/**
+ * 重いテストを、組の最初に1本ずつ流す分（big）と、レーンに分ける分（rest）に分ける。big は、ふつうの重いテスト（表にない
+ * 重いテストの見込み HEAVY_MB＝3,000MB）と並んでメモリの枠に入らないテスト（見込み ＋ 3,000MB ＞ 枠。16GB の機械で 6,084MB
+ * より大きい、ページを並べる画面テスト4本）。流れている間はほかの重いテストがほとんど入らない。レーンの途中に挟まると、
+ * そのたびに先頭で「ほかのレーンのテストが終わって枠が空くまで」待ち、先に終わったレーンは空いたまま待つ（2026-12-28、
+ * 全部流す監査1回で、大きいテストの枠待ちが合計 402〜467秒）。組の最初なら、枠は空いている。
+ * 線を枠の半分（どの2本も同時に流れない）にはしない。半分を少しこえるだけのテスト（4,600〜4,700MB）は、ほかの重いテストと
+ * 並んで流れる。それまで1本ずつ流すと、重い145本の時間の控えでの計算で、並んだ順のまま（1,799秒）より遅い（1,953秒）。
+ * 枠の大きい機械では big は空になり、全部がレーンに入る。実測は依頼台帳 requests/2026-12-28-memory-pool-overtake.json。
+ */
+export function bigFirst(files, mbOf, capacity, room = HEAVY_MB) {
+  const big = files.filter((file) => mbOf(file) + room > capacity)
+  return { big, rest: files.filter((file) => !big.includes(file)) }
+}
+/** 重いテスト1本が使う見込みのメモリ（MB。scripts/test-cache/memory.mjs の testMemoryMb）。 */
+export const heavyMemoryMb = (file, root = ROOT) => testMemoryMb(file, readFileSync(join(root, file), 'utf8'), true)
+
 // 固まったテストを時間切れで失敗にする（scripts/test-cache/deadline.mjs）。
 // テストのファイル1つ：CPU が5分動かない、または30分たっても終わらないなら、そのファイルだけ止めて失敗にする。
 // 組の全体：軽いテスト20分・重いテスト35分（合わせて、全教材監査のテストの段の60分より短い）を過ぎたら、残りをまとめて止める。
@@ -64,12 +82,14 @@ export const FILE_MAX_MS = 30 * 60 * 1000
 export const GROUP_TIMEOUT_MS = { light: 20 * 60 * 1000, heavy: 35 * 60 * 1000 }
 const TEST_FILE = /(?:^|\s)(tests\/[^\s/]+\.test\.mjs)\s*$/
 
-async function runFiles(group, label, files, concurrency, env) {
+const groupTimeoutMs = (group) => envMs('STUDY_APP_TEST_GROUP_TIMEOUT_MS', GROUP_TIMEOUT_MS[group])
+
+async function runFiles(group, label, files, concurrency, env, timeoutMs = groupTimeoutMs(group)) {
   const { status, timedOut, stalled } = await runWithDeadline(process.execPath, ['--test', `--test-concurrency=${concurrency}`, ...files], {
     cwd: ROOT,
     env,
     label,
-    timeoutMs: envMs('STUDY_APP_TEST_GROUP_TIMEOUT_MS', GROUP_TIMEOUT_MS[group]),
+    timeoutMs,
     pollMs: envMs('STUDY_APP_STALL_POLL_MS', undefined),
     watch: stallWatcher({
       // node --test がテストのファイルごとに起こす子（コマンドの最後がテストのファイル）。
@@ -85,10 +105,22 @@ async function runFiles(group, label, files, concurrency, env) {
 async function run(group, files, concurrency, env) {
   if (!files.length) return 0
   if (group === 'light') return runFiles(group, '軽いテストの組', files, concurrency, env)
-  // 重いテストの組は、レーンごとに1本ずつ同時に流す（lanes の説明）。
+  // 重いテストの組の時間切れ（35分）は、先に流す分とレーンを合わせて数える（分けて数えると、テストの段の60分をこえる）。
+  const deadline = Date.now() + groupTimeoutMs(group)
+  const { big, rest } = bigFirst(files, (file) => heavyMemoryMb(file), capacityMb())
+  // ふつうの重いテストと並んで枠に入らない大きいテストを、先に1本ずつ流す（bigFirst の説明）。落ちても、残りは流す（落ちたテストを1回で全部出す）。
+  const first = big.length ? await runFiles(group, '重いテストの組（大きいテスト）', big, 1, env) : 0
+  const left = deadline - Date.now()
+  // 先に流す分だけで時間切れになったら、残りは始めない（始めても、すぐ時間切れで止まる）。
+  if (left <= 0) return first || 124
+  return [first, ...(await runLanes(group, rest, concurrency, env, left))].find((status) => status !== 0) ?? 0
+}
+
+// 残りの重いテストは、レーンごとに1本ずつ同時に流す（lanes の説明）。
+async function runLanes(group, files, concurrency, env, timeoutMs) {
+  if (!files.length) return []
   const split = lanes(files, (file) => lastDurationMs(CACHE_DIR, file), concurrency)
-  const statuses = await Promise.all(split.map((laneFiles, index) => runFiles(group, `重いテストの組（レーン${index + 1}）`, laneFiles, 1, env)))
-  return statuses.find((status) => status !== 0) ?? 0
+  return Promise.all(split.map((laneFiles, index) => runFiles(group, `重いテストの組（レーン${index + 1}）`, laneFiles, 1, env, timeoutMs)))
 }
 
 /** 重いテストのうち、控えで済まずに実際に流すものがあるか（--full なら必ず流す）。 */
