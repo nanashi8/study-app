@@ -34,11 +34,22 @@ test('ほかの意味は143件（word-senses.js の113語126件と、疑問詞�
   const ids = Object.keys(WORD_SENSES)
   // 2026-12-18、英和辞書の抜けを埋めた見出し語のうち、元の語に動詞・名詞などのほかの意味を足した39語（113 → 152 語、126 → 166 件）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h で、ほかの意味を37語39件足した（152 → 189 語、166 → 205 件）。
-  assert.equal(ids.length, 152 + 37)
-  assert.equal(ids.reduce((sum, id) => sum + WORD_SENSES[id].length, 0), 166 + 39)
+  // 2026-12-28、同じ依頼の i〜l で、ほかの意味を15語15件足した（うち light は前からある語。189 → 203 語、205 → 220 件）。
+  // 同じ日、m〜o で18語18件足した（main・man・market・mess・million など）。
+  // 2026-12-28、同じ依頼の p で 221 → 242。
+  // 2026-12-28、同じ依頼の q〜r で 242 → 256。
+  // 2026-12-28、同じ依頼の i〜z で 256 → 293。
+  assert.equal(ids.length, 152 + 37 + 14 + 18 + 21 + 14 + 37)
+  // 2026-12-28、同じ依頼の p で 238 → 259。
+  // 2026-12-28、同じ依頼の q〜r で 259 → 273。
+  // 2026-12-28、同じ依頼の i〜z で 273 → 311。
+  assert.equal(ids.reduce((sum, id) => sum + WORD_SENSES[id].length, 0), 166 + 39 + 15 + 18 + 21 + 14 + 38)
   const wordIds = new Set(ALL_WORDS.map((word) => word.id))
   assert.deepEqual(ids.filter((id) => !wordIds.has(id)), [])
-  assert.equal(SENSES.length, 183 + 39, 'ほかの意味を足したら、ここの数を直す')
+  // 2026-12-28、同じ依頼の p で 255 → 276。
+  // 2026-12-28、同じ依頼の q〜r で 276 → 290。
+  // 2026-12-28、同じ依頼の i〜z で 290 → 328。
+  assert.equal(SENSES.length, 183 + 39 + 15 + 18 + 21 + 14 + 38, 'ほかの意味を足したら、ここの数を直す')
   assert.equal(SENSES.filter(({ sense }) => sense.role).length, 17)
 })
 
@@ -61,8 +72,11 @@ test('ほかの意味143件の訳語の全体と「・」で区切った1つず�
   }
   // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
   // 2026-12-18、ほかの意味を40件足して訳語の検索が 391 → 498（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  // 2026-12-19、d〜h のほかの意味39件で訳語の検索が 498 → 604。
-  assert.equal(queries, 498 + 106)
+  // 2026-12-19、d〜h のほかの意味39件で訳語の検索が 498 → 604。2026-12-28、i〜l の15件で 604 → 633、m〜o の18件で 679。
+  // 2026-12-28、同じ依頼の p で 679 → 728。
+  // 2026-12-28、同じ依頼の q〜r で 728 → 757。
+  // 2026-12-28、同じ依頼の i〜z で 757 → 836。
+  assert.equal(queries, 498 + 106 + 29 + 46 + 49 + 29 + 79)
 })
 
 test('順位：ほかの意味で当たった語は、代表義で当たった語の次、例文などで当たった語より上に並ぶ', () => {
@@ -73,7 +87,8 @@ test('順位：ほかの意味で当たった語は、代表義で当たった�
   const right = hits.findIndex((entry) => entry.word.id === 'right')
   assert.ok(right > 0, 'right が出て、代表義で当たる語がその前にある')
   assert.equal(ranks[right], OTHER_SENSE_RANK)
-  assert.ok(ranks.slice(0, right).every((rank) => rank <= 3), '前は代表義までの一致')
+  // 2026-12-28、p で足した prejudice のほかの意味（権利などを傷つける）も同じ順位で当たる。
+  assert.ok(ranks.slice(0, right).every((rank) => rank <= OTHER_SENSE_RANK), '前は代表義までの一致か、同じくほかの意味の一致')
   assert.ok(ranks.slice(right + 1).some((rank) => rank === 4), '後ろに例文などでしか当たらない語がある')
   assert.equal(matchedOtherSense(hits[right].word, query).meaning, '権利')
 })
@@ -89,12 +104,18 @@ test('ほかの意味の例文（英文と和訳）は、代表義の例文と�
   }
   // 2026-12-18、ほかの意味の例文を40件足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、d〜h のほかの意味の例文39件（英文と和訳）。
-  assert.equal(examples, 366 + 78)
+  // 2026-12-28、i〜l のほかの意味15件の例文（英文と和訳）で +30（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  // 2026-12-28、同じ依頼の p で 510 → 552。
+  // 2026-12-28、同じ依頼の q〜r で 552 → 580。
+  // 2026-12-28、同じ依頼の i〜z で 580 → 656。
+  assert.equal(examples, 366 + 78 + 30 + 36 + 42 + 28 + 76)
 })
 
 test('同じつづりの別の語は、ほかの意味と取り違えて上位に出ない（自分の意味で当たるときだけ上位に出る）', () => {
   // 2026-12-18、同じつづりの別の語 bat_2（コウモリ）・cricket_2（コオロギ）を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(HOMOGRAPH_WORDS.length, 80)
+  // 2026-12-28、同じ依頼の p で 81 → 82。
+  // 2026-12-28、同じ依頼の i〜z で 82 → 84。
+  assert.equal(HOMOGRAPH_WORDS.length, 80 + 1 + 1 + 2) // 2026-12-28、mine_2（鉱山）と pop_2（はじける）
   let checked = 0
   // ほかの意味を持つ語の、同じつづりの別の語。
   for (const { word, sense } of SENSES) {
@@ -154,7 +175,10 @@ test('単語帳の画面のノートの検索でも、辞書の語のほかの�
     }
   }
   // 2026-12-15、deliberate のほかの意味「熟議する・よく話し合って考える」を「よく話し合って考える」1つにして 393 → 391（requests/2026-12-15-hard-meaning-words.json）。
-  // 2026-12-19、d〜h のほかの意味39件で訳語の検索が 498 → 604。
-  assert.equal(queries, 498 + 106)
+  // 2026-12-19、d〜h のほかの意味39件で訳語の検索が 498 → 604。2026-12-28、i〜l の15件で 604 → 633、m〜o の18件で 679。
+  // 2026-12-28、同じ依頼の p で 679 → 728。
+  // 2026-12-28、同じ依頼の q〜r で 728 → 757。
+  // 2026-12-28、同じ依頼の i〜z で 757 → 836。
+  assert.equal(queries, 498 + 106 + 29 + 46 + 49 + 29 + 79)
   assert.ok(searchNotebookItems('vocab', '権利').some((item) => item.id === 'right'))
 })

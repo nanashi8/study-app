@@ -58,13 +58,27 @@ test('全見出し語 9,501語に戻る基本の語を決めた（まとまり�
   assert.deepEqual(baseWordErrors(ROWS), [])
   assert.equal(readFileSync(new URL('../src/data/base-words.js', import.meta.url), 'utf8'), buildBaseWords(ROWS), 'node scripts/base-words.mjs build を流す')
   const byFamily = ALL.filter((id) => lowerLevelFamilyIds(id).length)
-  assert.equal(ALL.length, 9501)
-  assert.equal(byFamily.length, 2409)
-  assert.equal(ROWS.length, 7092)
+  // 2026-12-28、英和辞書の抜けの i〜l の見出し語130語を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。まとまりの下の級の語へ戻る語が +53、
+  // 台帳で決めた語が +77（79語を足し、lab・invasion が下の級に入った laboratory・invade の2行を消した）。
+  // 2026-12-28、同じ依頼の m〜o の見出し語146語を足した。
+  // 2026-12-28、同じ依頼の p で 9,777 → 9,906。
+  // 2026-12-28、同じ依頼の q〜r で 9,906 → 9,983。
+  // 2026-12-28、同じ依頼の i〜z で 9,983 → 10,330。
+  assert.equal(ALL.length, 9501 + 130 + 146 + 129 + 77 + 347)
+  // 2026-12-28、同じ依頼の m〜o で 2,462 → 2,531。
+  // 2026-12-28、同じ依頼の p で 2,531 → 2,590。
+  // 2026-12-28、同じ依頼の q〜r で 2,590 → 2,638。
+  // 2026-12-28、同じ依頼の i〜z で 2,638 → 2,795。
+  assert.equal(byFamily.length, 2409 + 53 + 69 + 59 + 48 + 157)
+  // 2026-12-28、同じ依頼の m〜o で 7,169 → 7,246。
+  // 2026-12-28、同じ依頼の p で 7,246 → 7,316。
+  // 2026-12-28、同じ依頼の q〜r で 7,316 → 7,345。
+  // 2026-12-28、同じ依頼の i〜z で 7,345 → 7,535。
+  assert.equal(ROWS.length, 7092 + 77 + 77 + 70 + 29 + 190)
   assert.equal(byFamily.length + ROWS.length, ALL.length)
   assert.ok(byFamily.every((id) => !KIND.has(id)))
   const count = (kind) => ROWS.filter((row) => row.kind === kind).length
-  assert.deepEqual([count('self'), count('form'), count('origin'), count('synonym')], [2171, 1657, 381, 2883])
+  assert.deepEqual([count('self'), count('form'), count('origin'), count('synonym')], [2171 + 32 + 19 + 23 + 4 + 50, 1657 + 30 + 35 + 18 + 3 + 72, 381 + 8 + 5 + 12 + 7, 2883 + 7 + 18 + 17 + 22 + 61])
 })
 
 test('台帳の誤りを見つける（決めていない語・級の逆転・語源の束の食い違い・輪）', () => {

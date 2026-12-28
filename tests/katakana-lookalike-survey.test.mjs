@@ -9,8 +9,9 @@ test('カタカナで似て見える組を全件決めている（載せるか�
   const gaps = katakanaLookalikeGaps()
   // 2026-12-18、英和辞書の抜けを見出し語にして、カタカナで似て見える組が37組増えた（全部決めた）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼で d〜h の見出し語を足して19組増えた（全部決めた）。
-  assert.equal(gaps.pairs, 575 + 19)
-  assert.equal(gaps.listed, 50)
+  // 2026-12-28、同じ依頼で i〜l の見出し語を足して34組増えた（全部決めた）。intensive が見出し語になり、つづり注意の intend と intensive の組が母集団に入った（載せた組 +1）。
+  assert.equal(gaps.pairs, 575 + 19 + 34 + 2 + 14 + 28 + 20) // m〜o で2組、p で14組、q〜r で28組、s〜z で20組
+  assert.equal(gaps.listed, 50 + 1)
   assert.deepEqual(gaps.undecided, [])
   assert.deepEqual(gaps.stale, [])
   assert.deepEqual(gaps.badCodes, [])

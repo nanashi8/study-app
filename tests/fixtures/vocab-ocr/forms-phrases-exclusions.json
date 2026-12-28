@@ -57,6 +57,7 @@
     "were>was": "be の形のカード（were）を compromise が別の動詞として変化させた形。was は be の形として be の候補に出る",
     "cannot>canned": "cannot（can not）を compromise が別の動詞 cannot として変化させた形。canned は名詞・動詞の can（缶）の形として can_2 の候補に出る",
     "cannot>canning": "cannot（can not）を compromise が別の動詞 cannot として変化させた形。canning は名詞・動詞の can（缶）の形として can_2 の候補に出る",
+    "sicken>sicked": "sicken を compromise が動詞 sick のように変化させた形。正しい過去形 sickened は sicken の候補に出る",
     "cannot>cans": "cannot（can not）を compromise が別の動詞 cannot として変化させた形。cans は名詞・動詞の can（缶）の形として can_2 の候補に出る"
   },
   "phraseExampleExclusions": {

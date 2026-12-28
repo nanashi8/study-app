@@ -27,7 +27,10 @@ const seeded = (seed) => {
 
 test('同じつづりの別の語は、元の語のカードの一枠ではなく独立した見出し語になっている', () => {
   // 2026-12-18、同じつづりの別の語 bat_2（コウモリ）・cricket_2（コオロギ）を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(HOMOGRAPH_WORDS.length, 80)
+  // 2026-12-28、同じ依頼の m〜o で 80 → 81。
+  // 2026-12-28、同じ依頼の p で 81 → 82。
+  // 2026-12-28、同じ依頼の i〜z で 82 → 84。
+  assert.equal(HOMOGRAPH_WORDS.length, 80 + 1 + 1 + 2)
   // ほかの意味の欄には、同じ語の意味の枝分かれだけを置く。
   for (const [id, senses] of Object.entries(WORD_SENSES)) {
     assert.equal(senses.some((sense) => 'separateWord' in sense || 'note' in sense), false, id)

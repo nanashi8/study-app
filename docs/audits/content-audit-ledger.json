@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-28T12:46:42.330Z",
+  "auditedAt": "2026-12-28T12:50:18.549Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -8,11 +8,11 @@
   "scope": {
     "sourceOfTruth": "src/lib/learningContentProgress.js#LEARNING_CONTENTS",
     "categoryCount": 34,
-    "learningItemCount": 46558,
-    "quizItemCount": 46952,
+    "learningItemCount": 47387,
+    "quizItemCount": 47781,
     "storedAndGeneratedQuestionPathCount": 28412,
     "storedAndGeneratedChoicePathCount": 111666,
-    "overallContentSha256": "872b376680abc7a84736737da41a15f52ff7c0e430d4578d103d90955558fc99"
+    "overallContentSha256": "bf5c68fbdf32729c3b0113bc816128e6c577ce1000c0e203794479d8e1841c18"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "29a0472430457e0a17f7d676694b133698eead2d996aa1ff494ad5bf54a27434",
+    "sha256": "ba0fdd9d1fbe83f0560f527d1f70aa0d2807f65e60a181a0afe6722939519a2f",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -764,11 +764,11 @@
       "label": "英単語",
       "learningUnit": "語",
       "quizUnit": "問",
-      "learningItemCount": 9501,
-      "quizItemCount": 9501,
-      "learningIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
-      "quizIdOrderSha256": "4c65b9121dcaf2123af799544506c85977524b7009de129e4336fb20f68c070d",
-      "contentSha256": "15ee68047af3132e1ef364a8644fc2eb9bc0aa74b2280aebb25b7bb0d033b456",
+      "learningItemCount": 10330,
+      "quizItemCount": 10330,
+      "learningIdOrderSha256": "0b82095f581bc423351e3662c2c1fbc563acb75b69c7798e5a4d148b31016df7",
+      "quizIdOrderSha256": "0b82095f581bc423351e3662c2c1fbc563acb75b69c7798e5a4d148b31016df7",
+      "contentSha256": "104fd118b00e711b19a4dc1b3abf1a2bf900745a7a9c60448c18c72a45dac474",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -913,7 +913,7 @@
       "quizItemCount": 46,
       "learningIdOrderSha256": "11ed95ffe400f471691437b246a17d2b5e196be774835a1b07de80a1d0315c3b",
       "quizIdOrderSha256": "11ed95ffe400f471691437b246a17d2b5e196be774835a1b07de80a1d0315c3b",
-      "contentSha256": "aeff82f783d5ab9e44c4741fe8c443814180a325feb4a9c21a7cb7709630ca8b",
+      "contentSha256": "a3813fde13bee60ce1ade620962e09b135b3602ed63ae65c4d9985a1b7b7adb4",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1353,7 +1353,7 @@
       "quizItemCount": 13,
       "learningIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
       "quizIdOrderSha256": "5693f4ebeb0bbffb71f2b795027765f10da05a71bd8b93cb78c2806231e4335f",
-      "contentSha256": "e399ffd52bb6d345adc37b223ba5a5f55192acb3a10116f7ab4a807370acf859",
+      "contentSha256": "9b299e89d47484c3d6b43ce431be741027a3c34f7e99ff8f5dd0d7fa9642fee6",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1667,7 +1667,7 @@
       "choiceCount": 252,
       "generalRationaleCount": 84,
       "choiceSpecificRationaleCount": 252,
-      "questionSetSha256": "7955e9433e658c239ea82f959684573de768e3ba22bf159996445764f8dbf6ae",
+      "questionSetSha256": "7c9082fca29834d45bbffc37d41aeb39b4c4f28422ce0b25d8c1d7761cddb4d5",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1785,12 +1785,12 @@
     "totalWords": 9860,
     "sentenceCount": 528,
     "targetVocabularyCount": 1484,
-    "baselineCoveredVocabulary": 1948,
-    "baselineCoveragePercent": 20.5,
-    "combinedCoveredVocabulary": 3956,
-    "combinedCoveragePercent": 41.64,
-    "coverageGain": 2008,
-    "dictionarySize": 9501,
+    "baselineCoveredVocabulary": 1981,
+    "baselineCoveragePercent": 19.18,
+    "combinedCoveredVocabulary": 4006,
+    "combinedCoveragePercent": 38.78,
+    "coverageGain": 2025,
+    "dictionarySize": 10330,
     "extendedTokenCount": 18920,
     "resolvedExtendedTokenCount": 18920,
     "unresolvedExtendedTokenCount": 0,
@@ -1803,60 +1803,60 @@
     },
     "coverageByLevel": {
       "1": {
-        "total": 1266,
-        "before": 10,
-        "beforePercent": 0.79,
-        "after": 49,
-        "afterPercent": 3.87,
-        "gain": 39
+        "total": 1652,
+        "before": 14,
+        "beforePercent": 0.85,
+        "after": 54,
+        "afterPercent": 3.27,
+        "gain": 40
       },
       "2": {
-        "total": 1990,
-        "before": 290,
-        "beforePercent": 14.57,
-        "after": 843,
-        "afterPercent": 42.36,
-        "gain": 553
+        "total": 2108,
+        "before": 297,
+        "beforePercent": 14.09,
+        "after": 856,
+        "afterPercent": 40.61,
+        "gain": 559
       },
       "3": {
-        "total": 1042,
-        "before": 404,
-        "beforePercent": 38.77,
-        "after": 681,
-        "afterPercent": 65.36,
-        "gain": 277
+        "total": 1133,
+        "before": 408,
+        "beforePercent": 36.01,
+        "after": 689,
+        "afterPercent": 60.81,
+        "gain": 281
       },
       "4": {
-        "total": 722,
-        "before": 367,
-        "beforePercent": 50.83,
-        "after": 583,
-        "afterPercent": 80.75,
+        "total": 745,
+        "before": 369,
+        "beforePercent": 49.53,
+        "after": 585,
+        "afterPercent": 78.52,
         "gain": 216
       },
       "5": {
-        "total": 613,
-        "before": 353,
-        "beforePercent": 57.59,
+        "total": 616,
+        "before": 352,
+        "beforePercent": 57.14,
         "after": 486,
-        "afterPercent": 79.28,
-        "gain": 133
+        "afterPercent": 78.9,
+        "gain": 134
       },
       "pre2": {
-        "total": 1397,
-        "before": 371,
-        "beforePercent": 26.56,
-        "after": 748,
-        "afterPercent": 53.54,
-        "gain": 377
+        "total": 1484,
+        "before": 384,
+        "beforePercent": 25.88,
+        "after": 764,
+        "afterPercent": 51.48,
+        "gain": 380
       },
       "pre1": {
-        "total": 2471,
-        "before": 153,
-        "beforePercent": 6.19,
-        "after": 566,
-        "afterPercent": 22.91,
-        "gain": 413
+        "total": 2592,
+        "before": 157,
+        "beforePercent": 6.06,
+        "after": 572,
+        "afterPercent": 22.07,
+        "gain": 415
       }
     },
     "domains": [
@@ -1865,7 +1865,7 @@
       "環境・科学・医療・政策",
       "社会総合・経済・心理・科学技術"
     ],
-    "contentSha256": "a93449d69972cce049d4ba2e7cb85619b88c271b94fc4fd58816965a8742355f"
+    "contentSha256": "e9097ed95f824080765754f56b51dac2a12e45131787ac16e95aad8a4beb006c"
   },
   "grammarDetail": {
     "sourceQuestionCount": 3450,

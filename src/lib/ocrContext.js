@@ -5,7 +5,7 @@
 // 前後の語の品詞は compromise（英文の品詞を決める道具、MIT）で決め、文法の決まり（a・the・my の後は名詞、主語の後は動詞、
 // have の後は過去分詞、get lost は形容詞…）と組み合わせる。compromise は読み取りを始めたときにだけ読み込む。
 // 正解は tests/fixtures/vocab-ocr/context-labels.json（辞書の全例文に出る 280 か所・手作りの文・決まりを作るのに使わなかった文・
-// アプリの長文に出る所、計 408 か所）。正解の付け方：
+// アプリの長文に出る所、計 417 か所）。正解の付け方：
 //   - 文の中で動詞として働く所（過去形、have＋過去分詞、受け身の be＋過去分詞の found）は原形のカード（I saw → see、has driven → drive）。
 //   - 名詞の前に置く形容詞・get lost・be の後の状態・文頭の分詞（the lost dog、got lost、is bound for、Lost in …）はそのままのカード。
 //   - 名詞のすぐ後に場所が続く過去分詞（a mammoth found in Siberia、a pit hidden under the leaves）はそのままのカード（見つかった・隠れた）。
@@ -113,6 +113,13 @@ const RULES = {
   bit: (c) => nounOrVerb(c, 'bit', 'bite'),
   ground: (c) => nounOrVerb(c, 'ground', 'grind', { selfVerbAfterTo: true }),
   thought: (c) => nounOrVerb(c, 'thought', 'think'),
+  // a flu shot・a penalty shot のように、限定詞＋名詞の後で目的語が続かなければ名詞（注射・シュート）。
+  // The guard shot three men.・The hunter shot at the deer. は shoot の過去形。
+  shot: (c) => {
+    if ((isNounLike(c.prev) || isAdjectiveLike(c.prev)) && c.prev2 && (DETERMINERS.has(c.prev2.text) || c.prev2.possessive)
+      && !c.nextIsObject && !['at', 'down', 'out', 'up'].includes(c.next?.text)) return 'shot'
+    return nounOrVerb(c, 'shot', 'shoot')
+  },
   // a living being、every human being（限定詞＋名詞の後）は名詞。for being late、of being sent は be。
   // ただし後ろに過去分詞が続けば受け身の be（the product being tested）。
   being: (c) => {

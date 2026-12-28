@@ -42,7 +42,7 @@ const RAW = [
   ["tie","動","3","結ぶ・縛る・引き分け(名)","Tie your shoelaces.","靴ひもを結んで。","古英語 tīgan「縛る」。",{"syn":[{"w":"bind","m":"縛る"},{"w":"fasten","m":"留める"}],"ant":[{"w":"untie","m":"ほどく"}],"field":"動作・行為"}],
   ["melt","動","pre2","溶ける・溶かす","The ice melted in the sun.","氷が日光で溶けた。","古英語 meltan「溶ける」。",{"ant":[{"w":"freeze","m":"凍る"}],"field":"動作・行為"}],
   ["freeze","動","pre2","凍る・凍らせる","Water freezes at 0°C.","水は0度で凍る。","古英語 frēosan「凍る」。",{"ant":[{"w":"melt","m":"溶ける"}],"field":"動作・行為"}],
-  ["shine","動","3","輝く・光る","The sun is shining brightly.","太陽が明るく輝いている。","古英語 scīnan「輝く」。",{"syn":[{"w":"glow","m":"光る"},{"w":"sparkle","m":"きらめく"}],"der":[{"w":"shiny","m":"光る"}],"field":"動作・行為"}],
+  ["shine","動","3","輝く・光る","The sun is shining brightly.","太陽が明るく輝いている。","古英語 scīnan「輝く」。",{"syn":[{"w":"glow","m":"光る"},{"w":"sparkle","m":"きらめく"}],"field":"動作・行為"}],
   ["float","動","pre2","浮く・漂う","The boat floated on the lake.","ボートは湖に浮かんだ。","古英語 flotian→ fleet と同系。",{"ant":[{"w":"sink","m":"沈む"}],"field":"動作・行為"}],
   ["sink","動","pre2","沈む・沈める・流し(名)","The ship began to sink.","船は沈み始めた。","古英語 sincan「沈む」。",{"ant":[{"w":"float","m":"浮く"},{"w":"rise","m":"上がる"}],"field":"動作・行為"}],
   ["chase","動","pre2","追いかける","The dog chased the ball.","犬はボールを追いかけた。","古フランス chacier(狩る)→ catch と同源。",{"syn":[{"w":"pursue","m":"追う"},{"w":"follow","m":"追う"}],"field":"動作・行為"}],

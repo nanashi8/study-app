@@ -309,8 +309,10 @@ export function auditExtendedReadings() {
       fail(`${unresolved.passageId}: 辞書未解決語 ${unresolved.surface} / ${unresolved.sentence}`)
     }
   }
-  if (combinedPercent < 40) {
-    fail(`長文本文の語彙カバー率 ${combinedPercent}% が品質基準 40% 未満です`)
+  // 基準は語数で決める：英和辞書が 9,501語だったときの40%＝3,800語。長文に出にくい基本語を辞書に足すと、長文が変わらなくても
+  // 割合だけが下がるため（2026-12-28、requests/2026-12-18-dictionary-basic-word-gaps.json）。割合は報告に出し続ける。
+  if (combinedIds.size < 3800) {
+    fail(`長文本文に出る辞書の語 ${combinedIds.size}語（${combinedPercent}%）が品質基準 3,800語 未満です`)
   }
   if (coverageGain < 1800) {
     fail(`語彙強化長文の純増 ${coverageGain}語 が品質基準 1,800語 未満です`)

@@ -74,9 +74,22 @@ function checkLowerBefore(deck, headId, label) {
 test('下の級の語がある全語の母集団（word-forms.js の4,822語中2,180語・延べ3,117組）', () => {
   // 2026-12-18、英和辞書の抜けを見出し語にして形のまとまりに入れた（4,822 → 4,999 語、組 3,117 → 3,319）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h を形のまとまりに入れた（4,999 → 5,186 語、下の級の語がある語 2,292 → 2,409、組 3,319 → 3,524）。
-  assert.equal(ALL_MEMBERS.length, 4999 + 187)
-  assert.equal(HEADS.length, 2292 + 117)
-  assert.equal(HEADS.reduce((sum, id) => sum + lowerLevelFamilyIds(id).length, 0), 3319 + 205)
+  // 2026-12-28、同じ依頼の i〜l を形のまとまりに入れた（5,186 → 5,279 語、下の級の語がある語 2,409 → 2,462、組 3,524 → 3,629）。
+  // 2026-12-28、同じ依頼の m〜o で 5,279 → 5,380。
+  // 2026-12-28、同じ依頼の p で 5,380 → 5,482。
+  // 2026-12-28、同じ依頼の q〜r で 5,482 → 5,555。
+  // 2026-12-28、同じ依頼の i〜z で 5,555 → 5,792。
+  assert.equal(ALL_MEMBERS.length, 4999 + 187 + 93 + 101 + 102 + 73 + 237)
+  // 2026-12-28、同じ依頼の m〜o で 2,462 → 2,531。
+  // 2026-12-28、同じ依頼の p で 2,531 → 2,590。
+  // 2026-12-28、同じ依頼の q〜r で 2,590 → 2,638。
+  // 2026-12-28、同じ依頼の i〜z で 2,638 → 2,795。
+  assert.equal(HEADS.length, 2292 + 117 + 53 + 69 + 59 + 48 + 157)
+  // 2026-12-28、同じ依頼の m〜o で 3,629 → 3,745。
+  // 2026-12-28、同じ依頼の p で 3,745 → 3,864。
+  // 2026-12-28、同じ依頼の q〜r で 3,864 → 3,964。
+  // 2026-12-28、同じ依頼の i〜z で 3,964 → 4,286。
+  assert.equal(HEADS.reduce((sum, id) => sum + lowerLevelFamilyIds(id).length, 0), 3319 + 205 + 105 + 116 + 119 + 100 + 322)
   assert.deepEqual(lowerLevelFamilyIds('feasibility'), ['feasible'])
   for (const id of HEADS) {
     for (const lowerId of lowerLevelFamilyIds(id)) {
@@ -106,7 +119,11 @@ test('全2,180語を1回まちがえた回で、下の級の語を全部すぐ�
   }
   // 2026-12-18、英和辞書の抜けを見出し語にして、下の級の語がある語が 2,180 → 2,292（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、d〜h で 2,292 → 2,409。
-  assert.equal(checked, 2292 + 117)
+  // 2026-12-28、同じ依頼の m〜o で 2,462 → 2,531。
+  // 2026-12-28、同じ依頼の p で 2,531 → 2,590。
+  // 2026-12-28、同じ依頼の q〜r で 2,590 → 2,638。
+  // 2026-12-28、同じ依頼の i〜z で 2,638 → 2,795。
+  assert.equal(checked, 2292 + 117 + 53 + 69 + 59 + 48 + 157)
 })
 
 test('答えが正解・覚えたの語には付けない', () => {
@@ -195,7 +212,11 @@ test('答え合わせに添える下の級の語の中身（2,180語・延べ3,1
     }
   }
   // 2026-12-19、d〜h で 3,319 → 3,524。
-  assert.equal(pairs, 3319 + 205)
+  // 2026-12-28、同じ依頼の m〜o で 3,629 → 3,745。
+  // 2026-12-28、同じ依頼の p で 3,745 → 3,864。
+  // 2026-12-28、同じ依頼の q〜r で 3,864 → 3,964。
+  // 2026-12-28、同じ依頼の i〜z で 3,964 → 4,286。
+  assert.equal(pairs, 3319 + 205 + 105 + 116 + 119 + 100 + 322)
   assert.deepEqual(baseWordsOf('feasibility').words.map((w) => [w.word, w.levelLabel, w.meaning]), [['feasible', '2級', '実行可能な']])
   for (const [file, pattern] of [
     ['src/screens/VocabStudy.jsx', /flipped && reviewTrendForEntry\(entry\)\.latest === 0 && \(\s*<LowerLevelFamilyNote word=\{word\}/],

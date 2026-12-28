@@ -65,7 +65,7 @@ const RAW = [
   ['broadcast', '動', 'pre1', '放送する・放送(名)', 'The game was broadcast live.', 'その試合は生放送された。', 'broad(広く)+cast(投げる)→広く投げる。', { syn: [{ w: 'air', m: '放送する' }, { w: 'transmit', m: '送信する' }], field: 'メディア' }],
   ['journalism', '名', '1', '報道・ジャーナリズム', 'She studies journalism.', '彼女は報道を学ぶ。', 'journal(日刊紙)+ -ism→ journey と同系。', { field: 'メディア' }],
   ['advertisement', '名', 'pre2', '広告', 'I saw the advertisement on TV.', '私はその広告をテレビで見た。', 'ラテン ad+vertere(向ける)→ vers と同源。', { syn: [{ w: 'ad', m: '広告' }, { w: 'commercial', m: 'CM' }], field: 'メディア' }],
-  ['publish', '動', '2', '出版する・公表する', 'They published a new book.', '彼らは新刊を出版した。', 'ラテン publicare(公にする)→ public と同源。', { der: [{ w: 'publisher', m: '出版社' }], field: 'メディア' }],
+  ['publish', '動', '2', '出版する・公表する', 'They published a new book.', '彼らは新刊を出版した。', 'ラテン publicare(公にする)→ public と同源。', { field: 'メディア' }],
   ['rumor', '名', 'pre1', 'うわさ', 'The rumor spread quickly.', 'そのうわさはすぐ広まった。', 'ラテン rumor(評判)。', { syn: [{ w: 'gossip', m: 'うわさ話' }], field: 'メディア' }],
   // 上級副詞
   ['namely', '副', 'pre1', 'すなわち・つまり', 'One student passed, namely Tom.', '一人合格した、すなわちトムだ。', 'name(名)+ -ly。', { syn: [{ w: 'specifically', m: '具体的には' }], field: '副詞' }],

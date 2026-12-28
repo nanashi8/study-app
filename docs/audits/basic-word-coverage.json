@@ -154,6 +154,214 @@
     "ho": {
       "kind": "rare",
       "reason": "笑い声や呼び声（ho ho など）を表すまれな語"
+    },
+    "inter": {
+      "kind": "rare",
+      "reason": "動詞 inter（埋葬する）はかたい・まれな語で、学習でまず出会わない。international などの inter-（間の）の形で見ることが多い"
+    },
+    "ken": {
+      "kind": "rare",
+      "reason": "「理解・知識の範囲」（beyond one's ken）の意味のまれな語で、学習でまず出会わない。教材では人名の Ken として出る"
+    },
+    "leaved": {
+      "kind": "not-a-word",
+      "reason": "broad-leaved（葉の広い）のように、ほかの語のあとに付けてだけ使う形で、1語では使わない"
+    },
+    "lightninged": {
+      "kind": "rare",
+      "reason": "lightning を動詞（稲妻が光る）に使った形で、まれ。名詞 lightning を見出し語にしてある"
+    },
+    "lightnings": {
+      "kind": "rare",
+      "reason": "lightning（稲妻）はふつう数えない名詞で、複数形はまれ"
+    },
+    "livest": {
+      "kind": "rare",
+      "reason": "live（生きている・生放送の）の最上級の形で、ふつうは使わない"
+    },
+    "mod": {
+      "kind": "abbreviation",
+      "reason": "modification・moderator・modern などを短くしたくだけた書き方で、ふつうの語として学ぶ語ではない"
+    },
+    "nick": {
+      "kind": "rare",
+      "reason": "「小さな切り傷をつける・（イギリスのくだけた言い方で）盗む」の意味の、学習でまず出会わない語。教材では人名の Nick として出る"
+    },
+    "nicked": {
+      "kind": "rare",
+      "reason": "まれな動詞 nick（小さな切り傷をつける・盗む）の形"
+    },
+    "nicking": {
+      "kind": "rare",
+      "reason": "まれな動詞 nick（小さな切り傷をつける・盗む）の形"
+    },
+    "nicks": {
+      "kind": "rare",
+      "reason": "まれな動詞 nick（小さな切り傷をつける・盗む）の形"
+    },
+    "orientate": {
+      "kind": "variant",
+      "reason": "orient（方向づける）の別の形で、イギリス英語でよく使う",
+      "of": "orient"
+    },
+    "orientated": {
+      "kind": "variant",
+      "reason": "orient（方向づける）の別の形 orientate の過去形・過去分詞",
+      "of": "orient"
+    },
+    "orientates": {
+      "kind": "variant",
+      "reason": "orient（方向づける）の別の形 orientate の3単現",
+      "of": "orient"
+    },
+    "orientating": {
+      "kind": "variant",
+      "reason": "orient（方向づける）の別の形 orientate の ing 形",
+      "of": "orient"
+    },
+    "payed": {
+      "kind": "variant",
+      "reason": "pay の過去形はふつう paid。payed は船でロープをくり出すときだけのまれな形か、つづりの誤り",
+      "of": "pay"
+    },
+    "pended": {
+      "kind": "rare",
+      "reason": "動詞 pend（未決定のままにする）はまれで、ふつうは pending（未決定の・〜を待つ間）の形で使う。pending は見出し語にある"
+    },
+    "pends": {
+      "kind": "rare",
+      "reason": "まれな動詞 pend（未決定のままにする）の3単現"
+    },
+    "percents": {
+      "kind": "variant",
+      "reason": "percent は数が大きくても形が変わらない。percents は金融などでまれに使う形",
+      "of": "percent"
+    },
+    "phenomenons": {
+      "kind": "variant",
+      "reason": "phenomenon の複数形はふつう phenomena。phenomenons は「天才たち」などの意味でまれに使う形",
+      "of": "phenomenon"
+    },
+    "physic": {
+      "kind": "rare",
+      "reason": "「薬」の意味の古い語で、学習でまず出会わない。physics（物理学）・physical（身体の）は見出し語にある"
+    },
+    "pornography": {
+      "kind": "offensive",
+      "reason": "性的な語で、中高生の学習に載せない"
+    },
+    "previewer": {
+      "kind": "rare",
+      "reason": "preview（予告・下見）をする人や道具を言うまれな語で、辞書にもふつう載っていない"
+    },
+    "prostitute": {
+      "kind": "offensive",
+      "reason": "性的な語で、中高生の学習に載せない"
+    },
+    "prostitutes": {
+      "kind": "offensive",
+      "reason": "性的な語 prostitute の複数形で、中高生の学習に載せない"
+    },
+    "rape": {
+      "kind": "offensive",
+      "reason": "性的な暴力を言う語で、中高生の学習に載せない"
+    },
+    "re": {
+      "kind": "not-a-word",
+      "reason": "you’re・we’re などを切ったときの切れ端。単独では、手紙の件名に付ける Re:（〜について）の形でだけ使う"
+    },
+    "scotch": {
+      "kind": "name",
+      "reason": "「スコットランドの」を表す名前で、ふつうは Scotch（スコッチウイスキー）と大文字で書く"
+    },
+    "sexy": {
+      "kind": "offensive",
+      "reason": "性的な魅力を言う語で、中高生の学習に載せない"
+    },
+    "smith": {
+      "kind": "name",
+      "reason": "人名の Smith。「かじ屋」の意味では blacksmith を使う"
+    },
+    "sod": {
+      "kind": "offensive",
+      "reason": "イギリス英語で人をののしる下品な語として使う"
+    },
+    "sophisticating": {
+      "kind": "rare",
+      "reason": "sophisticate を動詞に使うことがまれな形。形容詞の sophisticated と名詞の sophisticate は引ける"
+    },
+    "spitted": {
+      "kind": "rare",
+      "reason": "「くしに刺した」の意味のまれな形。「つばを吐く」の spit の過去形は spit・spat"
+    },
+    "supervisions": {
+      "kind": "rare",
+      "reason": "supervision はふつう数えない名詞で、複数形は一部の大学の個別指導を言うときだけ使う"
+    },
+    "teared": {
+      "kind": "rare",
+      "reason": "tear up（涙ぐむ）の過去形としてだけ使うまれな形。「破る」の tear の過去形は tore"
+    },
+    "thieve": {
+      "kind": "rare",
+      "reason": "「盗みをする」という動詞はまれで、ふつうは steal を使う。見出し語にすると、本文の thieves（どろぼうの複数形）がこの動詞に当たってしまう"
+    },
+    "thous": {
+      "kind": "rare",
+      "reason": "thou（昔の英語の「あなたは」）の複数形で、ふつう使わない"
+    },
+    "towards": {
+      "kind": "variant",
+      "of": "toward",
+      "reason": "toward のイギリス英語の形"
+    },
+    "tripos": {
+      "kind": "name",
+      "reason": "ケンブリッジ大学の試験の名前"
+    },
+    "trouser": {
+      "kind": "variant",
+      "of": "trousers",
+      "reason": "trousers（ズボン）の単数の形で、trouser leg のようにほかの名詞の前でだけ使う"
+    },
+    "unset": {
+      "kind": "rare",
+      "reason": "コンピューターの設定を消すという専門の使い方だけの、まれな語"
+    },
+    "ups": {
+      "kind": "rare",
+      "reason": "ups and downs（よいときと悪いとき）という決まった言い方の中でだけ使う形"
+    },
+    "upwards": {
+      "kind": "variant",
+      "of": "upward",
+      "reason": "upward のイギリス英語の形"
+    },
+    "waked": {
+      "kind": "variant",
+      "of": "wake",
+      "reason": "wake の過去形・過去分詞のまれな形。ふつうは woke・woken"
+    },
+    "whilst": {
+      "kind": "variant",
+      "of": "while",
+      "reason": "while のイギリス英語のかたい形"
+    },
+    "willed": {
+      "kind": "rare",
+      "reason": "strong-willed（意志の強い）のように、ほかの語と組んで使う形"
+    },
+    "windowing": {
+      "kind": "rare",
+      "reason": "コンピューターの画面の表示方法だけを言う専門の語"
+    },
+    "wive": {
+      "kind": "rare",
+      "reason": "「妻をめとる」の意味の、今は使わない語"
+    },
+    "wont": {
+      "kind": "rare",
+      "reason": "「〜する習慣で」の意味の古い語。今の文では won’t（will not）の書きまちがいであることが多い"
     }
   }
 }

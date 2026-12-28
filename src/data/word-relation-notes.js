@@ -1338,6 +1338,7 @@ export const WORD_RELATION_NOTES = {
   'astute|obtuse': 'obtuse は「鈍感な」、astute は「鋭敏な」',
   'astute|perspicacious': 'perspicacious は「洞察の鋭い」かたい語。astute は「抜け目ない」',
   'astute|shrewd': 'shrewd は商売などで「抜け目のない・目先がきく」。astute は「鋭い判断力のある」',
+  'asymmetric|symmetric': 'symmetric は左右がつり合う「対称の」。asymmetric は a-（〜でない）がついて「非対称の」',
   'at length|briefly': 'briefly は「手短に」、at length は「長々と・詳しく」',
   'atomic|molecular': 'molecular は原子が結びついた「分子の」。atomic は物質のもとになる「原子の」や「原子力の」',
   'atomic|nuclear': 'nuclear は「核の・原子力の」（nuclear power）のふつうの語。atomic は「原子の」（atomic bomb）',

@@ -11,7 +11,7 @@ import {
   WORD_FORM_NOTES,
 } from '../src/data/word-forms.js'
 import { SPELLING_CONFUSABLE_EXTRAS, SPELLING_CONFUSABLE_PAIRS } from '../src/data/spelling-confusables.js'
-import { antonymWordsFor, confusablesFor, sameFormsFor, wordFormsFor, wordRelationsFor } from '../src/lib/wordRelations.js'
+import { antonymWordsFor, confusablesFor, sameFormsFor, wordFamilyFor, wordFormsFor, wordRelationsFor } from '../src/lib/wordRelations.js'
 import { wordFormCandidatePairs, wordFormExtraCandidates } from '../scripts/word-form-candidates.mjs'
 import { ipaForWord } from '../scripts/ipa-corrections.mjs'
 
@@ -41,8 +41,8 @@ test('ほかの品詞の形は、見ている語とちがう品詞だけを動�
   const considerable = wordFormsFor(getWord('consider')).find((word) => word.word === 'considerable')
   assert.match(considerable.formNote, /かなりの/)
   // 辞書に見出しのない形は、意味と発音記号を持つ。
-  const violence = wordFormsFor(getWord('violent')).find((word) => word.word === 'violence')
-  assert.deepEqual([violence.extra, violence.pos, violence.phonetic], [true, '名', '/ˈvaɪələns/'])
+  const soloist = wordFamilyFor(getWord('solo')).same.find((word) => word.word === 'soloist')
+  assert.deepEqual([soloist.extra, soloist.pos, soloist.phonetic], [true, '名', '/ˈsoʊˌloʊəst/'])
   assert.equal(formsOf('flow').some((form) => form.startsWith('flower')), false)
 })
 

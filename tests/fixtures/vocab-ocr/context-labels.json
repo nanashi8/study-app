@@ -1,5 +1,5 @@
 {
- "note": "写真の文字の読み取りで、不規則な変化形が別の見出し語と同じつづりになる16語を前後の語から読み分けるときの正解（2026-10-14）。dictionary＝辞書の全例文に出る所、hand＝両方の読みを確かめる手作りの文、heldout＝決まりを作るのに使わず一度だけ流した文（最初は40文中38文が当たり、外れた2つの型を決まりに足した）、passage＝アプリの長文に出る所（読んで確かめた）。正解の付け方は src/lib/ocrContext.js の先頭に書く。",
+ "note": "写真の文字の読み取りで、不規則な変化形が別の見出し語と同じつづりになる17語を前後の語から読み分けるときの正解（2026-10-14）。dictionary＝辞書の全例文に出る所、hand＝両方の読みを確かめる手作りの文、heldout＝決まりを作るのに使わず一度だけ流した文（最初は40文中38文が当たり、外れた2つの型を決まりに足した）、passage＝アプリの長文に出る所（読んで確かめた）。正解の付け方は src/lib/ocrContext.js の先頭に書く。",
  "labels": [
   {
    "source": "dictionary",
@@ -2233,6 +2233,69 @@
    "form": "lost",
    "nth": 0,
    "expected": "lost"
+  },
+  {
+   "source": "hand",
+   "en": "The boy shot an arrow at the target.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shoot"
+  },
+  {
+   "source": "hand",
+   "en": "The hunter shot at the deer.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shoot"
+  },
+  {
+   "source": "hand",
+   "en": "He was shot in the leg.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shoot"
+  },
+  {
+   "source": "hand",
+   "en": "She has shot three films in Kyoto.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shoot"
+  },
+  {
+   "source": "hand",
+   "en": "The guard shot three robbers.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shoot"
+  },
+  {
+   "source": "hand",
+   "en": "I had a flu shot yesterday.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shot"
+  },
+  {
+   "source": "hand",
+   "en": "It was a great shot from the corner.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shot"
+  },
+  {
+   "source": "hand",
+   "en": "The nurse gave him a shot.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shot"
+  },
+  {
+   "source": "hand",
+   "en": "He took a shot at the goal.",
+   "form": "shot",
+   "nth": 0,
+   "expected": "shot"
   },
   {
    "source": "heldout",

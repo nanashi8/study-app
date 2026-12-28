@@ -16,7 +16,7 @@ test('母集団は第1段・第2段の英小文字だけの語 10,713語で、�
 
 // この依頼で足した単語ファイル（words141.js 以降）と、同じつづりの別の語。
 const ADDED_FILES = readdirSync(new URL('../src/data/', import.meta.url)).filter((name) => /^words(\d+)\.js$/.test(name) && Number(name.match(/\d+/)[0]) >= 141)
-const ADDED_HOMOGRAPHS = ['bat_2', 'cricket_2']
+const ADDED_HOMOGRAPHS = ['bat_2', 'cricket_2', 'mine_2', 'pop_2', 'tire_2', 'yard_2']
 
 test('ADDED_HEADWORDS は、この依頼で足した見出し語（words141.js 以降と同じつづりの別の語）の数', async () => {
   const added = []

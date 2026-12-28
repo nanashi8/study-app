@@ -551,7 +551,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 1
-  )
+   + 1)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -731,7 +731,7 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 1
-  )
+   + 1)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -793,7 +793,10 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +1（requests/2026-12-25-base-word-for-every-word.json）。
   // 2026-12-27、選択肢の短い説明を書き足した表（src/data/subjects/noteExpansions.js）で +1（requests/2026-12-27-all-content-truth-and-explanations.json）。
   // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +2（requests/2026-12-16-pronunciation-guide-prototype.json）。
-  assert.equal(result.sourceFiles, 2 + 1 + 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
+  // 2026-12-28、英和辞書の抜けの見出し語（m〜o）のデータ words149.js・words150.js で +2（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  // 2026-12-28、英和辞書の抜けの見出し語（p）のデータ words151.js・words152.js で +2（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  // 2026-12-28、英和辞書の抜けの見出し語（s〜z）のデータ words155.js〜words159.js で +5（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(result.sourceFiles, 2 + 5 + 2 + 1 + 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2 + 2
     // 2026-12-27、読み込み直しても途中から続ける仕組みの2ファイルで +2（requests/2026-12-27-resume-after-update.json）。
     + 2
     // 2026-12-25、上の3ファイルと、見出し・読みの台帳（src/data/waei-heads.js・waei-readings.js）と、使い分けの台帳（waei-choice-notes.js）で +6（requests/2026-12-25-waei-dictionary.json）。
@@ -977,7 +980,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 1
-  )
+    // 2026-12-28、英和辞書の抜けの i〜l の見出し語のファイル（src/data/words147.js・words148.js）で +2（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+    + 2
+   + 2)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -1083,9 +1088,11 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // maternal の成り立ちで +1、もう使わない読み（彫刻刀・宿恨・刀）を外して -6：+39（requests/2026-12-27-explanation-reread.json）。
   // 2026-12-28、熟語の見出しの語（be 動詞・do not など）を熟語の語に入れ、熟語の意味に畳まれた語の意味が下線の意味の表から30行減り、
   // 取り違えで外した熟語の当たり6件の意味が熟語の表から減って -36（requests/2026-12-16-phrase-arc-be-and-gloss-translation.json）。
+  // 2026-12-28、英和辞書の抜けの m〜o の見出し語と、その台帳の日本語で +2,145（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-28、1文に2回ある熟語の2つ目22か所を熟語の当たりに足した・下線の意味の読み直しで +15（requests/2026-12-28-phrase-second-occurrence.json）。
   // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +98（requests/2026-12-16-pronunciation-guide-prototype.json）。
-  assert.equal(result.sourceJapaneseEntries, 98 + 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
+  // 2026-12-28、英和辞書の抜けの i〜z で +7,075（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(result.sourceJapaneseEntries, 98 + 7075 + 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
     // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
     + 41879
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問（問題文・解き方・計算の経過のタイルの説明）を足して +5418（requests/2026-12-25-math-exam-expand.json）。
@@ -1385,7 +1392,13 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 400
     // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 2141
-  )
+    // 2026-12-28、英和辞書の抜けの i〜l：見出し語130語（意味・例文の和訳・語の成り立ち）、ほかの意味15件、変化形・ほかの品詞の形・つづり注意・
+    // 使い分け・カタカナ語・語法・和英辞書の読みと使い分け・元の語の束・基本の語・語源解説の一言と対比の文・形の似た語の説明・10語を含む文章16本と語の意味で +1921
+    // （requests/2026-12-18-dictionary-basic-word-gaps.json）。
+    + 1921
+    // 2026-12-28、英和辞書の抜けの見出し語（p）の本文・台帳・10語を含む文章で +2139（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+    + 2139
+   + 1294)
   assert.equal(result.issues.length, 0)
 })
 

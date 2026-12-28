@@ -124,9 +124,21 @@ test('語根カードの似た語：母集団（語根カード 277枚の形に�
   // 母集団は全見出し語 8,929語（Monday・post office のような大文字・空白・記号を含む語も小文字にして比べる）。
   // 2026-12-18、英和辞書の抜けを見出し語にして、似た語を持つ語根カードが 162 → 168、つづり注意が 993 → 1,009 組（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h で、似た語を持つ語根カードが 168 → 175、カードと語の組が 1,037 → 1,068、似た語の見出し語が 943 → 970。
-  assert.equal(gaps.cards, 168 + 7, '似た語を持つ語根カード')
-  assert.equal(gaps.entries, 1037 + 31, 'カードと語の組')
-  assert.equal(gaps.words, 943 + 27, '似た語の見出し語')
+  // 2026-12-28、同じ依頼の i〜l で、似た語を持つ語根カードが 175 → 176（integ）、カードと語の組が 1,068 → 1,078、似た語の見出し語が 970 → 980。
+  // 2026-12-28、同じ依頼の m〜o で 176 → 178。
+  // 2026-12-28、同じ依頼の p で 178 → 182。
+  // 2026-12-28、同じ依頼の i〜z で 182 → 185。
+  assert.equal(gaps.cards, 168 + 7 + 1 + 2 + 4 + 3, '似た語を持つ語根カード')
+  // 2026-12-28、同じ依頼の m〜o で 1,078 → 1,089。
+  // 2026-12-28、同じ依頼の p で 1,089 → 1,138。
+  // 2026-12-28、同じ依頼の q〜r で 1,138 → 1,143。
+  // 2026-12-28、同じ依頼の i〜z で 1,143 → 1,179。
+  assert.equal(gaps.entries, 1037 + 31 + 10 + 11 + 49 + 5 + 36, 'カードと語の組')
+  // 2026-12-28、同じ依頼の m〜o で 980 → 991。
+  // 2026-12-28、同じ依頼の p で 991 → 1,027。
+  // 2026-12-28、同じ依頼の q〜r で 1,027 → 1,032。
+  // 2026-12-28、同じ依頼の i〜z で 1,032 → 1,066。
+  assert.equal(gaps.words, 943 + 27 + 10 + 11 + 36 + 5 + 34, '似た語の見出し語')
   // 大文字の見出し語も拾う（Monday は mon「注意させる」の形に似ているが別の語源）。
   assert.equal(lookalikeSectionsForWord(getWord('monday')).find((section) => section.card.rootId === 'mon')?.rows[0].kind, 'unrelated')
   for (const key of ['missing', 'stale', 'duplicate', 'badKind', 'notes', 'links']) {
@@ -138,7 +150,12 @@ test('つづり注意の組：993組の全件に語源のつながりと説明�
   const gaps = lookalikeOriginGaps()
   // 12-15 にカタカナで似て見える組を47組足した（requests/2026-12-15-katakana-lookalike-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h でつづり注意が35組増えた（1,009 → 1,044）。
-  assert.equal(gaps.confusables, 1009 + 35)
+  // 2026-12-28、同じ依頼の i〜l で、つづり注意が 1,044 → 1,062 組（つづりが似た17組と、intend と intensive）。
+  // 2026-12-28、同じ依頼の m〜o で 1,062 → 1,077。
+  // 2026-12-28、同じ依頼の p で 1,077 → 1,098。
+  // 2026-12-28、同じ依頼の q〜r で 1,098 → 1,120。
+  // 2026-12-28、同じ依頼の i〜z で 1,120 → 1,203。
+  assert.equal(gaps.confusables, 1009 + 35 + 18 + 15 + 21 + 22 + 83)
   assert.deepEqual(gaps.confusableMissing.slice(0, 20), [], '書いていない組')
   assert.deepEqual(gaps.confusableStale.slice(0, 20), [], '母集団にない組')
   assert.deepEqual(gaps.conflicts.slice(0, 20), [], '語根カードの台帳と食いちがう組')
@@ -152,7 +169,10 @@ test('つづり注意の組：993組の全件に語源のつながりと説明�
   }
   // 2026-12-18、英和辞書の抜けの見出し語でつづり注意を16組足した（見出し語どうしの組は両方に出る）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h でつづり注意を35組足した。
-  assert.equal(rows, (915 + 47 + 16 + 35) * 2 + 31, 'つづり注意の欄の行数（見出し語どうしの組は両方の語に出る）')
+  // 2026-12-28、同じ依頼の i〜l で、つづり注意の見出し語どうしの組が19組増え（つづりが似た17組・intend と intensive・lag と lager）、
+  // 見出し語になった intensive の「辞書にない語」の行を1つ消した。
+  // 2026-12-28、同じ依頼の s〜z で、つづり注意が83組増えて、欄の行が169増えた。
+  assert.equal(rows, (915 + 47 + 16 + 35 + 19 + 15 + 22 + 22) * 2 + 31 - 1 + 169, 'つづり注意の欄の行数（見出し語どうしの組は両方の語に出る）')
   assert.equal(confusablesFor(getWord('cure')).find((item) => item.word.id === 'care').origin.kind, 'unrelated')
   assert.equal(confusablesFor(getWord('state')).find((item) => item.word.id === 'statue').origin.kind, 'same')
   assert.equal(confusablesFor(getWord('weak')).find((item) => item.word.id === 'week').origin.kind, 'distant')
@@ -209,7 +229,10 @@ test('語源カードの画面：同じ語根の単語・カード・カード�
     const folded = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: card.rootId, collapsible: true }))
     assert.ok(folded.includes('語源解説') && !folded.includes('data-lookalike-word-card='), `${card.rootId}: 畳んだ欄`)
   }
-  assert.equal(cards, 168 + 7)
+  // 2026-12-28、同じ依頼の m〜o で 176 → 178。
+  // 2026-12-28、同じ依頼の p で 178 → 182。
+  // 2026-12-28、同じ依頼の i〜z で 182 → 185。
+  assert.equal(cards, 168 + 7 + 1 + 2 + 4 + 3)
   // 近い順（同じ語源→遠い親戚→はっきりしない→別の語源）に並ぶ。
   // 2026-12-19、humorous（ラテン語 ūmor「体液」から）を別の語源の行に足した。
   assert.deepEqual(lookalikeRowsForCard('humil').map((row) => row.kind), ['same', 'distant', 'unrelated', 'unrelated', 'unrelated'])
@@ -298,7 +321,10 @@ test('同じ語源・違う語源の語を箱で：単語の画面と語源カ�
     const html = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: card.rootId, onWord: () => {} }))
     assertWordCards(html, lookalikeOriginGroups(rows), card.rootId)
   }
-  assert.equal(cardScreens, 168 + 7)
+  // 2026-12-28、同じ依頼の m〜o で 176 → 178。
+  // 2026-12-28、同じ依頼の p で 178 → 182。
+  // 2026-12-28、同じ依頼の i〜z で 182 → 185。
+  assert.equal(cardScreens, 168 + 7 + 1 + 2 + 4 + 3)
   // 語を開けない所（カードの暗記の途中など）でも、カードの形で出す（ボタンにしない）。
   const still = renderToStaticMarkup(h(parts.LookalikeCardSection, { rootId: 'miss' }))
   assert.match(still, /<div class="[^"]*" data-lookalike-word-card="mitigate">[\s\S]*?>mitigate<[\s\S]*?>和らげる/)
@@ -324,10 +350,23 @@ test('語根の形がつづりに見えない語には「語根 X とつづり�
   }
   // 2026-12-18、英和辞書の抜けを見出し語にして、組が 1,847 → 1,930（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h で 1,930 → 2,066。
-  assert.equal(pairs, 1930 + 136)
+  // 2026-12-28、同じ依頼の i〜l で 2,066 → 2,096。
+  // 2026-12-28、同じ依頼の m〜o で 2,096 → 2,105。
+  // 2026-12-28、同じ依頼の m〜o で 2,105 → 2,119。
+  // 2026-12-28、同じ依頼の p で 2,119 → 2,147。
+  // 2026-12-28、同じ依頼の p で 2,147 → 2,230。
+  // 2026-12-28、同じ依頼の q〜r で 2,230 → 2,245。
+  // 2026-12-28、同じ依頼の i〜z で 2,245 → 2,305。
+  assert.equal(pairs, 1930 + 136 + 30 + 9 + 14 + 28 + 83 + 15 + 60)
   // 2026-12-18、英和辞書の抜けを見出し語にして 280 → 290（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h で 290 → 298。
-  assert.equal(hidden.length, 290 + 8)
+  // 2026-12-28、同じ依頼の i〜l で 298 → 304。
+  // 2026-12-28、同じ依頼の m〜o で 304 → 308。
+  // 2026-12-28、同じ依頼の p で 308 → 311。
+  // 2026-12-28、同じ依頼の p で 311 → 320。
+  // 2026-12-28、同じ依頼の q〜r で 320 → 324。
+  // 2026-12-28、同じ依頼の i〜z で 324 → 334。
+  assert.equal(hidden.length, 290 + 8 + 6 + 4 + 3 + 9 + 4 + 10)
   // mitigate: ag（act）の似た語（actual・exactly・interact…）は出さず、mit / miss の「別の語源」だけをカードで出す。
   const mitigate = lookalikeSectionsForWord(getWord('mitigate'))
   assert.deepEqual(mitigate.map((section) => `${section.card.rootId}:${section.role}`), ['miss:lookalike'])

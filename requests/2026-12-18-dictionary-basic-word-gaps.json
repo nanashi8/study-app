@@ -4,10 +4,12 @@
   "asked": [
     "英和辞書にbandがない。ほかにも簡易な英単語に漏れがあるのでは？",
     "（範囲の問いへの答え）第2段まで（推奨）",
-    "（見出し語はあるのに引けない形への答え）品詞と見出し語を足す（推奨）"
+    "（見出し語はあるのに引けない形への答え）品詞と見出し語を足す（推奨）",
+    "（2026-12-28、止まっていた依頼の質問への答え）全部おすすめで、中断の2件も再開しなさい"
   ],
   "sessions": [
-    "e401c5ec-0126-43aa-b938-8cfe734c137f"
+    "e401c5ec-0126-43aa-b938-8cfe734c137f",
+    "7a9fe18b-dc8a-4b93-9d18-db24b6b8abae"
   ],
   "status": "open",
   "decisions": [
@@ -29,7 +31,7 @@
       "population": "english-words-10 と english-words-20 の英小文字だけの語 10,713語（2026-12-18 の始めは引けない語 2,186語）",
       "check": "node scripts/checks/basic-word-coverage.mjs",
       "status": "todo",
-      "progress": "2026-12-18 第1回の公開：頭文字 a〜c は母集団の全語が引ける（見出し語 301語・同じつづりの別の語 bat_2・cricket_2・既にある語に動詞などのほかの意味を足した40件と変化形）。外した語は20語（下品な語 bastard・bastards・bugger・buggers・crap・cums・ass、切れ端 cs、人名 cumming、まれな語 assort・assorting・assorts・baud・buss・bearding・cased・cant・char・chars、別の形 backwards）。2026-12-19 第2回：頭文字 d〜h も母集団の全語が引ける（見出し語 269語・既にある語のほかの意味と変化形、外した語 18語は docs/audits/basic-word-coverage.json）。i〜z の 1,291語はまだ"
+      "progress": "2026-12-18 第1回の公開：頭文字 a〜c は母集団の全語が引ける（見出し語 301語・同じつづりの別の語 bat_2・cricket_2・既にある語に動詞などのほかの意味を足した40件と変化形）。外した語は20語（下品な語 bastard・bastards・bugger・buggers・crap・cums・ass、切れ端 cs、人名 cumming、まれな語 assort・assorting・assorts・baud・buss・bearding・cased・cant・char・chars、別の形 backwards）。2026-12-19 第2回：頭文字 d〜h も母集団の全語が引ける（見出し語 269語・既にある語のほかの意味と変化形、外した語 18語は docs/audits/basic-word-coverage.json）。2026-12-28 第3回（使用量の上限で止まっていたのを別のセッションが引き継いだ）：頭文字 i〜l の引けなかった187語（i 94・j 13・k 19・l 61）を全部引けるようにした。見出し語 130語（i 68・j 10・k 8・l 43 と、listings を引くための listing）、変化形から引ける語 52語（既にある index・influence・input・interface・internal・interview・key・kid・lecture・light・line・local に動詞・名詞の意味と変化形、implementation に複数形を足した分を含む）、外した語 6語：inter（かたい・まれな動詞。見出し語にすると長文の interest が inter の最上級と見なされ、語順訳の区切りが変わった）・ken（まれな語。見出し語にすると長文の人名 Ken に当たる）・leaved（ほかの語と組んでだけ使う形）・lightninged・lightnings・livest（ふつう使わない形）。残りは m〜z の 1,105語 2026-12-28 第4回：頭文字 m〜o の234語（m 111・n 55・o 68）を全部引けるようにした。見出し語 146語（同じつづりの別の語 mine_2「鉱山」を含む）、変化形とほかの意味から引ける語（market・order・note・nail・nest・network・number・obscure・man・mess・native・million・other・main・overhead など、既にある語に動詞・名詞の意味を足した分を含む）、外した語 9語：mod（略した書き方）、nick・nicked・nicking・nicks（まれな語。教材では人名の Nick）、orientate・orientated・orientates・orientating（orient の別の形）。2026-12-28 第5回：頭文字 p の211語を全部引けるようにした。見出し語 129語（同じつづりの別の語を1語含む）、外した語 10語：payed（pay の別の形）・pended・pends（まれな語）・percents（percent の別の形）・phenomenons（phenomenon の別の形）・physic（まれな語）・pornography・prostitute・prostitutes（性的な語）・previewer（まれな語）、残りは変化形とほかの意味から引ける。2026-12-28 第6回：頭文字 q の12語・r の128語を全部引けるようにした。見出し語 77語（q 6・r 69 と、readings・recordings を引くための reading・recording）、外した語 2語：rape（性的な暴力を言う語）・re（you’re などの切れ端）、残りは変化形とほかの意味（queue・rain・reason・review・ring・roll など14語）から引ける。第3回〜第6回（i〜r）は、公開の道具が並ぶ間に origin が進んで i〜l だけの公開が止まったので、1回の公開にまとめた。残りは s〜z の520語。"
     },
     {
       "id": "new-words-complete",
@@ -37,7 +39,7 @@
       "population": "この依頼で足した見出し語・品詞の全部（全見出し語を走査する既存のゲートで確かめる）",
       "check": "node scripts/run-tests.mjs && npm run check:content",
       "status": "todo",
-      "progress": "a〜c の 303語はすべての台帳と全テスト・中身の検査を通した（10語の文章 34本を足した）。d〜h の 269語も同じ台帳をそろえ、10語の文章 31本を足した（公開前の全テストは確認中）。i〜z はまだ"
+      "progress": "a〜c の 303語はすべての台帳と全テスト・中身の検査を通した（10語の文章 34本を足した）。d〜h の 269語も同じ台帳をそろえ、10語の文章 31本を足した。2026-12-28：i〜l の 130語も、意味・例文と和訳・語の成り立ち・発音記号・級・分野と、変化形・ほかの品詞の形（つなぐ61組・辞書にない形30）・つづり注意（17組を追加、171組を1組ずつ決定）・カタカナで似て見える組（34組）・使い分けカードの候補（399組）・カタカナ語（34語）・意味の読みのかな（119語）・学習者の日本語・語の成り立ちと元の語の束（379か所）・解説の英単語（38か所）・語法（32語に決まりと例、残りは意味だけ）・和英辞書（読み149件・使い分け128行）・基本の語（79語）・語源解説の一言（17語）・長文の下線の意味（66か所）・10語を含む文章16本をそろえた。2026-12-28：m〜o の146語も同じ台帳を全部そろえた（10語の文章 18本を足し、語源解説の一言・対比、和英辞書、語法、基本の語、長文の下線の意味を含む）。2026-12-28：p の129語と q〜r の77語も同じ台帳を全部そろえた（10語の文章は q〜r で12本を足した）。長文の語彙カバー率の基準は、辞書に語を足すと長文が変わらなくても割合だけが下がるので、40%（9,501語のとき）と同じ数の 3,800語に変えた（今 3,982語）。s〜z はまだ"
     },
     {
       "id": "dictionary-screen",

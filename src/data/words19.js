@@ -45,7 +45,7 @@ const RAW = [
   ["perform","動","2","行う・演じる","The band performed live.","そのバンドは生演奏した。","古フランス parfournir(完全に成し遂げる)。",{"syn":[{"w":"carry out","m":"実行する"}],"field":"動作・行為"}],
   ["possess","動","pre1","所有する","She possesses great talent.","彼女は大きな才能を持つ。","ラテン possidere(占有する)。",{"syn":[{"w":"own","m":"所有する"},{"w":"have","m":"持つ"}],"field":"動作・行為"}],
   ["praise","動","pre2","ほめる・賞賛(名)","The teacher praised her work.","先生は彼女の作品をほめた。","ラテン pretium(価値)→ price と同源。",{"syn":[{"w":"admire","m":"称賛する"},{"w":"compliment","m":"ほめる"}],"ant":[{"w":"criticize","m":"批判する"}],"field":"動作・行為"}],
-  ["punish","動","pre2","罰する","They punished him for lying.","彼らはうそをついた彼を罰した。","ラテン poena(罰)→ pain と同源。",{"ant":[{"w":"reward","m":"報いる"}],"der":[{"w":"punishment","m":"罰"}],"field":"動作・行為"}],
+  ["punish","動","pre2","罰する","They punished him for lying.","彼らはうそをついた彼を罰した。","ラテン poena(罰)→ pain と同源。",{"ant":[{"w":"reward","m":"報いる"}],"field":"動作・行為"}],
   ["recover","動","2","回復する・取り戻す","He recovered from illness.","彼は病気から回復した。","ラテン re+capere(取る)→ cept と同系。",{"syn":[{"w":"get better","m":"良くなる"}],"field":"動作・行為"}],
   ["register","動","2","登録する・記録する","Register before the deadline.","締切前に登録して。","ラテン regerere(記録する)。",{"syn":[{"w":"enroll","m":"登録する"}],"field":"動作・行為"}],
   ["relieve","動","pre1","和らげる・安心させる","The news relieved her.","その知らせは彼女を安心させた。","ラテン re+levare(軽くする)→ levis(軽い)。",{"syn":[{"w":"alleviate","m":"軽減する"}],"der":[{"w":"relief","m":"安心・軽減"}],"field":"動作・行為"}],

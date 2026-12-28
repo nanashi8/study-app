@@ -82,10 +82,15 @@ function main() {
     return out
   }
   const easiest = new Map()
+  // 英文に人名としてだけ出る語（Jack）。小文字の見出し語（jack「ジャッキ」）が出た証拠にしない。
+  // 小文字でも出ていたら人名だけではないので、下で誤りにする（2026-12-28、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  const PERSON_NAMES = new Set(['jack'])
+  const seenLowercase = new Set()
   for (const source of [DICTATION_ITEMS, LISTENING_ITEMS, ALL_PASSAGES, PHRASES]) {
     for (const item of source) {
       if (!LEVELS.includes(item.level)) continue
       const at = rank(item.level)
+      for (const token of englishOf(item).join(' ').match(/(?<![A-Za-z'’])[a-z]+(?![A-Za-z])/g) ?? []) seenLowercase.add(token)
       // 曲がったアポストロフィ（Don’t）も ' と同じに読む。読まないと don と t に割れ、don（身に着ける）が4級に出たことになる（2026-12-19）。
       for (const token of new Set(englishOf(item).join(' ').toLowerCase().replace(/’/g, "'").match(/[a-z']+/g) ?? [])) {
         const seen = easiest.get(token)
@@ -98,6 +103,9 @@ function main() {
     const word = head.toLowerCase()
     return (owners.get(word) ?? []).some((other) => other !== word)
   }
+  for (const name of PERSON_NAMES) {
+    if (seenLowercase.has(name)) errors.push(`${name}: 人名の一覧（PERSON_NAMES）にあるが、小文字でも英文に出ている → 一覧から外す`)
+  }
   for (const word of ALL_WORDS) {
     // 同じつづりの別の語（homograph-words.js）は、英文に同じつづりが出ても、どちらの語として
     // 使われたかが分からない。英文は元の語の級の根拠として見て、別の語の級の根拠にはしない。
@@ -109,6 +117,7 @@ function main() {
       // （2026-12-18、requests/2026-12-18-dictionary-basic-word-gaps.json）。
       // ほかの見出し語の活用形とも同じつづりなら（doe の複数形 does と do の3単現）、同じく証拠にしない（2026-12-19）。
       if (form !== word.word.toLowerCase() && (wordByHead.has(form) || (owners.get(form) ?? []).some((other) => other !== word.word.toLowerCase()))) continue
+      if (PERSON_NAMES.has(form)) continue
       const at = easiest.get(form)
       if (at !== undefined && (found === undefined || at < found)) found = at
     }

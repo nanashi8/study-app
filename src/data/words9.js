@@ -3,7 +3,7 @@ import { expandCompact } from './compact.js'
 
 const RAW = [
   ["solve","動","pre2","解く・解決する","She solved the puzzle quickly.","彼女は手早くパズルを解いた。","ラテン solvere(解く・緩める)→「解く」。",{"syn":[{"w":"resolve","m":"解決する"}],"field":"動作・行為"}],
-  ["prove","動","pre2","証明する・判明する","He proved that he was right.","彼は自分が正しいと証明した。","ラテン probare(良いと試す)→「証明する」。probe と同源。",{"der":[{"w":"proof","m":"証拠"}],"field":"動作・行為"}],
+  ["prove","動","pre2","証明する・判明する","He proved that he was right.","彼は自分が正しいと証明した。","ラテン probare(良いと試す)→「証明する」。probe と同源。",{"field":"動作・行為"}],
   ["suppose","動","pre2","思う・仮定する","I suppose you are busy.","あなたは忙しいのだと思う。","ラテン sub(下に)+ponere(置く)→下敷きに置く→「仮定する」。",{"syn":[{"w":"assume","m":"仮定する"},{"w":"guess","m":"思う"}],"field":"動作・行為"}],
   ["exist","動","pre2","存在する","Do ghosts really exist?","幽霊は本当に存在するのか？","ラテン ex(外に)+sistere(立つ)→現れ出る→「存在する」。",{"field":"動作・行為"}],
   ["raise","動","pre2","上げる・育てる","Please raise your hand.","手を挙げてください。","古ノルド reisa(立たせる)→「上げる」。rise と同源。",{"field":"動作・行為"}],

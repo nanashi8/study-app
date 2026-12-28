@@ -1,0 +1,43 @@
+// 単語データ — 英和辞書で引けなかった、よく使う基本語の補充（q〜recursive、2026-12-28、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+import { expandCompact } from './compact.js'
+
+const RAW = [
+  ['qualification', '名', 'pre1', '資格・必要な能力', 'You need a special qualification to teach at a school.', '学校で教えるには、特別な資格が必要だ。', '中世ラテン語 quālificāre「性質を与える」（quālis「どのような」＋ facere「作る」）から。', { field: '教育' }],
+  ['qualifier', '名', '1', '予選・予選を通った人・（文法で）意味をせばめる語', 'Our team lost the World Cup qualifier.', '私たちのチームはワールドカップの予選で負けた。', 'qualify「予選を通過する」＋ -er「〜するもの」。ラテン語 quālis「どのような」＋ facere「作る」から。', { field: 'スポーツ' }],
+  ['quantum', '名', '1', '量子（物理で、エネルギーなどの最小の単位）', 'Light energy comes in small units, and each unit is called a quantum.', '光のエネルギーは小さな単位で届き、その1つ1つを量子と呼ぶ。', 'ラテン語 quantum「どれだけの量」（quantus「どれだけの」）から。', { field: '科学' }],
+  ['questionable', '形', 'pre1', '疑わしい・問題のある', 'The report uses questionable numbers.', 'その報告書は疑わしい数字を使っている。', 'question「疑問」＋ -able「〜できる」。ラテン語 quaerere「たずねる・求める」から。', { field: '性質・状態' }],
+  ['quota', '名', '1', '割り当て・（決められた）数や量', 'Each boat has a quota of fish it may catch.', 'それぞれの船には、とってよい魚の割り当てがある。', 'ラテン語 quota pars「どれだけの部分」（quot「いくつ」）から。', { field: 'ビジネス' }],
+  ['quotation', '名', '2', '引用・引用した言葉・見積もり', 'She began her speech with a quotation from a poem.', '彼女は詩からの引用でスピーチを始めた。', '中世ラテン語 quotāre「番号をつける」（quot「いくつ」）から。番号をつけて文を指し示す→引用すること。', { field: '言語' }],
+  ['rabid', '形', '1', '狂犬病にかかった・（考えなどが）極端に激しい', 'A rabid dog bit the farmer.', '狂犬病にかかったイヌが、その農家の人をかんだ。', 'ラテン語 rabidus「荒れ狂った」（rabere「荒れ狂う」）から。', { field: '医学' }],
+  ['racism', '名', 'pre2', '人種差別', 'The players spoke out against racism.', '選手たちは人種差別に反対の声を上げた。', 'race「人種」＋ -ism「〜の考え方」。race はイタリア語 razza「血すじ」から。', { field: '社会' }],
+  ['racist', '形', '2', '人種差別的な・人種差別をする', 'The man was punished for his racist words.', 'その男は人種差別的な言葉のために罰を受けた。', 'race「人種」＋ -ist「〜の考えの」。race はイタリア語 razza「血すじ」から。', { field: '社会' }],
+  ['radically', '副', '1', '根本的に・大きく', 'The internet has radically changed our lives.', 'インターネットは私たちの生活を根本的に変えた。', 'radical「根本的な」＋ -ly「〜に」。ラテン語 rādīx「根」から。', { field: '様子・程度' }],
+  ['raid', '名', 'pre1', '急な攻撃・（警察の）手入れ', 'Many houses were burned in the night raid.', 'その夜の急な攻撃で、多くの家が焼けた。', '古英語 rād「馬に乗って行くこと」の、スコットランドでの形から。', { field: '軍事' }],
+  ['railroad', '名', '3', '（アメリカ英語で）鉄道・線路', 'The railroad runs along the river.', 'その鉄道は川に沿って走っている。', 'rail「レール」＋ road「道」。rail はラテン語 rēgula「まっすぐな棒」、road は古英語 rād「馬に乗って行くこと」から。', { field: '交通' }],
+  ['railway', '名', '3', '（イギリス英語で）鉄道・線路', 'My uncle works for a railway company.', '私のおじは鉄道の会社で働いている。', 'rail「レール」＋ way「道」。rail はラテン語 rēgula「まっすぐな棒」、way は古英語 weg「道」から。', { field: '交通' }],
+  ['ram', '名', '1', '雄の羊', 'The ram has big curved horns.', 'その雄の羊には、大きな曲がった角がある。', '古英語 ramm「雄の羊」から。', { field: '自然' }],
+  ['rant', '動', '1', 'わめきたてる・長々と不満を言う', 'He ranted about the bad service for an hour.', '彼はサービスの悪さについて、1時間もわめきたてた。', 'オランダ語 ranten「とりとめなく話す」から。', { field: 'コミュニケーション' }],
+  ['rat', '名', '4', '（大きな）ネズミ', 'A big rat ran across the kitchen floor.', '大きなネズミが台所の床を走って横切った。', '古英語 rætt「ネズミ」から。', { field: '自然' }],
+  ['rationally', '副', '1', '理性的に・合理的に', 'It is hard to think rationally when you are angry.', '怒っているときに理性的に考えるのは難しい。', 'rational「理性的な」＋ -ly「〜に」。ラテン語 ratiō「計算・理性」から。', { field: '様子・程度' }],
+  ['rave', '動', '1', '夢中になってほめる・（熱などで）うわごとを言う', 'Everyone raved about the new restaurant.', 'だれもがその新しいレストランを夢中になってほめた。', '中英語 raven「うわごとを言う」から。それより前の由来ははっきりしない。', { field: 'コミュニケーション' }],
+  ['razor', '名', '2', 'かみそり', 'He cut his chin with a razor.', '彼はかみそりであごを切ってしまった。', 'ラテン語 rādere「けずる」から、古フランス語 rasor を経て入った。', { field: '食・生活' }],
+  ['reactionary', '形', '1', '（社会が変わることに反対する）反動的な', 'The reactionary leaders tried to stop every reform.', 'その反動的な指導者たちは、あらゆる改革を止めようとした。', 'reaction「反動」＋ -ary「〜の」。ラテン語 re-「もとへ」＋ agere「行う」から。', { field: '政治' }],
+  ['reactor', '名', '1', '原子炉・反応を起こす装置', 'The reactor was shut down after the earthquake.', '地震のあと、その原子炉は止められた。', 'react「反応する」＋ -or「〜するもの」。ラテン語 re-「もとへ」＋ agere「行う」から。', { field: '科学' }],
+  ['readable', '形', '2', '読みやすい・読める', 'This science book is very readable.', 'この科学の本はとても読みやすい。', 'read「読む」＋ -able「〜できる」。read は古英語 rǣdan「助言する・読み解く」から。', { field: '言語' }],
+  ['reader', '名', '3', '読者・読む人', 'The writer got a letter from a young reader.', 'その作家は若い読者から手紙をもらった。', 'read「読む」＋ -er「〜する人」。read は古英語 rǣdan「助言する・読み解く」から。', { field: '文学' }],
+  ['readership', '名', '1', '（新聞や雑誌の）読者の数・読者全体', 'The magazine has a large readership among teachers.', 'その雑誌は、教師の間で読者の数が多い。', 'reader「読者」＋ -ship「〜の集まり」。read は古英語 rǣdan「助言する・読み解く」から。', { field: 'メディア' }],
+  ['reading', '名', '4', '読書・読むこと・（計器の）示す値', 'My hobby is reading.', '私の趣味は読書だ。', 'read「読む」＋ -ing「〜すること」。read は古英語 rǣdan「助言する・読み解く」から。', { field: '教育' }],
+  ['realistic', '形', 'pre2', '現実的な・本物そっくりの', 'We need a more realistic plan.', '私たちには、もっと現実的な計画が必要だ。', 'realist「現実主義者」＋ -ic「〜の」。ラテン語 rēs「物」から。', { field: '性質・状態' }],
+  ['rearrange', '動', 'pre1', '並べかえる・（予定を）組み直す', 'We rearranged the chairs before the party.', '私たちはパーティーの前にいすを並べかえた。', 're-「もう一度」＋ arrange「整える」。arrange は古フランス語 arangier「並べる」から。', { field: '動作・行為' }],
+  ['rebuild', '動', 'pre2', '建て直す・再建する', 'The town worked together to rebuild the bridge.', '町の人々は、橋を建て直すために協力した。', 're-「もう一度」＋ build「建てる」。build は古英語 byldan「家を建てる」から。', { field: '建築' }],
+  ['reclaim', '動', '1', '取りもどす・（土地を）使えるようにする', 'You can reclaim your bag at the front desk.', 'かばんは受付で取りもどすことができる。', 'ラテン語 reclāmāre「大声で反対する」（re-「もとへ」＋ clāmāre「さけぶ」）から。', { field: '動作・行為' }],
+  ['recorder', '名', '3', '（楽器の）リコーダー・録音機', 'We played the recorder in music class.', '私たちは音楽の授業でリコーダーを吹いた。', 'record「記録する」＋ -er「〜するもの」。ラテン語 recordārī「思い出す」（re-「もう一度」＋ cor「心」）から。', { field: '音楽' }],
+  ['recording', '名', 'pre2', '録音・録画', 'I listened to a recording of the concert.', '私はそのコンサートの録音を聞いた。', 'record「記録する」＋ -ing「〜すること」。ラテン語 recordārī「思い出す」（re-「もう一度」＋ cor「心」）から。', { field: 'メディア' }],
+  ['recreational', '形', '1', '気晴らしの・娯楽の', 'The park has many recreational facilities.', 'その公園には、娯楽の設備がたくさんある。', 'recreation「気晴らし」＋ -al「〜の」。ラテン語 recreāre「元気を取りもどさせる」（re-「もう一度」＋ creāre「作る」）から。', { field: '食・生活' }],
+  ['rectangle', '名', '2', '長方形', 'Draw a rectangle with two long sides and two short sides.', '2つの長い辺と2つの短い辺がある長方形をかきなさい。', 'ラテン語 rēctus「まっすぐな」＋ angulus「角」から。', { field: '数学' }],
+  ['rectangular', '形', 'pre1', '長方形の', 'We sat around a rectangular table.', '私たちは長方形のテーブルを囲んで座った。', 'rectangle「長方形」＋ -ar「〜の」。ラテン語 rēctus「まっすぐな」＋ angulus「角」から。', { field: '数学' }],
+  ['recursion', '名', '1', '再帰（同じ手順を自分の中でくり返し呼び出すこと）', 'The program uses recursion to search every folder.', 'そのプログラムは、すべてのフォルダーを調べるのに再帰を使っている。', 'ラテン語 recurrere「走ってもどる」（re-「もとへ」＋ currere「走る」）から。', { field: '情報', phonetic: '/ɹɪˈkɝʒən/' }],
+  ['recursive', '形', '1', '再帰的な（自分の中で自分をくり返し使う）', 'A recursive function calls itself.', '再帰的な関数は、自分自身を呼び出す。', 'ラテン語 recurrere「走ってもどる」（re-「もとへ」＋ currere「走る」）から。', { field: '情報' }],
+]
+
+export const WORDS_MORE152 = RAW.map(expandCompact)

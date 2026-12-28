@@ -35,7 +35,8 @@ test('本文全文・全和訳・全重点語・全問題と語彙カバー率�
   assert.equal(audit.ok, true)
   assert.equal(audit.metrics.totalWords, 9860)
   assert.equal(audit.metrics.unresolvedExtendedTokenCount, 0)
-  assert.ok(audit.metrics.combinedCoveragePercent >= 40)
+  // 2026-12-28、基準は語数で決める（英和辞書が 9,501語だったときの40%＝3,800語。requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.ok(audit.metrics.combinedCoveredVocabulary >= 3800)
   assert.ok(audit.metrics.coverageGain >= 1800)
   assert.deepEqual(audit.metrics.practiceTypeCounts, {
     'word-order': 4,

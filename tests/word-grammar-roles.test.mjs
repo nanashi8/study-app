@@ -28,7 +28,7 @@ import { searchDictionary } from '../src/lib/dictionary.js'
 import { exampleSenseGap } from '../scripts/checks/example-learned-sense.mjs'
 import { PHRASES } from '../src/data/phrases.js'
 
-const HEADWORDS = ['who', 'whom', 'whose', 'which', 'what', 'that', 'when', 'where', 'why', 'how', 'however']
+const HEADWORDS = ['who', 'whom', 'whose', 'which', 'what', 'that', 'when', 'where', 'why', 'how', 'whoever', 'whatever', 'whichever', 'whenever', 'wherever', 'however']
 const LEVEL_IDS = new Set(['5', '4', '3', 'pre2', '2', 'pre1', '1'])
 const roleOf = (id) => getWord(id).grammarRoles
 const find = (id, role, pos) => roleOf(id).filter((item) => item.role === role && (!pos || item.pos === pos))
@@ -48,16 +48,20 @@ after(async () => {
   await vite?.close()
 })
 
-test('疑問詞・関係詞の語17語のうち、辞書の見出し語11語すべてに働きがあり、見出し語にない6語は理由がある', () => {
+test('疑問詞・関係詞の語17語のうち、辞書の見出し語16語すべてに働きがあり、見出し語にない1語は理由がある', () => {
   assert.equal(WH_WORDS.length, 17)
   const headwords = WH_WORDS.filter((id) => getWord(id))
   assert.deepEqual(headwords, HEADWORDS)
   assert.deepEqual(Object.keys(WORD_GRAMMAR_ROLES).sort(), [...HEADWORDS].sort())
-  for (const id of headwords) assert.ok(roleOf(id).length >= 2, `${id}: 働きが2つ以上ある`)
+  // whichever・whenever・wherever は、「〜するものは」の使い方と「〜しても」（no matter 〜）の使い方を、1つの働きの解説で書く。
+  const ONE_ROLE = ['whichever', 'whenever', 'wherever']
+  for (const id of headwords) assert.ok(roleOf(id).length >= (ONE_ROLE.includes(id) ? 1 : 2), `${id}: 働きの数`)
+  for (const id of ONE_ROLE) assert.match(roleOf(id)[0].explain, /no matter/u, id)
   const missing = WH_WORDS.filter((id) => !getWord(id))
-  assert.deepEqual(missing, ['whoever', 'whomever', 'whatever', 'whichever', 'whenever', 'wherever'])
+  // 2026-12-28、複合関係詞の5語を見出し語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.deepEqual(missing, ['whomever'])
   for (const id of missing) assert.match(WH_WORDS_NOT_HEADWORDS[id], /複合関係詞.*参考書/u, id)
-  // 働きを持つのは、この11語だけ（ほかの語にまぎれこまない）。
+  // 働きを持つのは、この16語だけ（ほかの語にまぎれこまない）。
   assert.deepEqual(ALL_WORDS.filter((word) => word.grammarRoles?.length).map((word) => word.id).sort(), [...HEADWORDS].sort())
 })
 
@@ -148,6 +152,7 @@ test('テストの答えは代表義の先頭のまま変わらない', () => {
   assert.deepEqual(answers, {
     who: '誰が', whom: 'だれを', whose: '誰の', which: 'どれ', what: '何', that: 'あれ',
     when: 'いつ', where: 'どこに', why: 'なぜ', how: 'どのように', however: 'しかしながら',
+    whoever: '〜する人はだれでも', whatever: '〜するものは何でも', whichever: 'どちらでも', whenever: '〜するときはいつでも', wherever: '〜する所はどこでも',
   })
 })
 
@@ -257,7 +262,8 @@ test('働きの例文は、ほかのカード・熟語・構文・参考書の�
     for (const example of examples.filter(Boolean)) pool.push({ key: `参考書 ${unit.id}`, en: example.en })
   }
   const roleExamples = HEADWORDS.flatMap((id) => roleOf(id).filter((item) => item.example).map((item) => ({ id, en: item.example.en })))
-  assert.equal(roleExamples.length, 27)
+  // 2026-12-28、同じ依頼の i〜z で 27 → 30。
+  assert.equal(roleExamples.length, 27 + 3)
   const clashes = []
   for (const item of roleExamples) {
     const mine = contentWords(item.en, item.id)

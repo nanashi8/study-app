@@ -25,8 +25,8 @@ C	grou	ground groundbreaking underground / group	group（集団）はイタリ�
 Z	同源	haul overhaul
 Z	同源	head headache headline forehead
 Z	同源	hold uphold withhold
-C	mine	mine / mineral undermine / imminent prominent	mine（私のもの）は my の古い形。mineral・undermine の mine は中世ラテン語 mina「鉱山」から、imminent・prominent の -minent はラテン語 minēre「突き出る」から来た別の語。
-C	sigh	sigh / sight sighted insight insightful foresight oversight unsightly	sight（見ること）は see（見る）と同じ古英語 sēon から、sigh（ため息をつく）は古英語 sīcan（息の音をまねた語とされる）から来た別の語。
+C	mine	mine / mine_2 mineral undermine / imminent prominent	mine（私のもの）は my の古い形。mine（鉱山）・mineral・undermine の mine は中世ラテン語 mina「鉱山」から、imminent・prominent の -minent はラテン語 minēre「突き出る」から来た別の語。
+C	sigh	sigh / sight sighted sighting insight insightful foresight oversight unsightly	sight（見ること）は see（見る）と同じ古英語 sēon から、sigh（ため息をつく）は古英語 sīcan（息の音をまねた語とされる）から来た別の語。
 Z	同源	install installment stall forestall
 A	stalwart	説明済
 Z	同源	intellect intellectual intelligence intelligent intelligible
@@ -38,9 +38,10 @@ S	intelligible	tell	切り方
 Z	同源	tell foretell
 Z	同源	look outlook overlook
 Z	同源	under undergo undergraduate underground underlie underling underlying undermine understand understanding undertake undertaking underwater underwear underweight underestimate misunderstand misunderstanding
-C	over	~over overall overcast overcome overconsumption overdo overeating overflow overhaul overhear overjoyed overlap overlook overpower overpowering override overrun overseas oversee overseer oversight overtake overthrow overturn overweight overwhelm overwhelming overwhelmingly / overt	overt（公然の）は over＋t ではなく、古フランス語 overt「開かれた」（ラテン語 aperīre「開く」から）から来た語。over- の語（overtake・overthrow・overturn など）は古英語 ofer「上に・越えて」から。
+C	over	~over overall overcast overcome overconsumption overdo overdraft overdue overeating overflow overhaul overhead overhear overjoyed overlap overload overlong overlook overly overnight overpower overpowering overprice override overrun overseas oversee overseer oversight overtake overthrow overtime overtone overturn overview overweight overwhelm overwhelming overwhelmingly overwrite / overt	overt（公然の）は over＋t ではなく、古フランス語 overt「開かれた」（ラテン語 aperīre「開く」から）から来た語。over- の語（overtake・overthrow・overturn など）は古英語 ofer「上に・越えて」から。
 Z	同源	power overpower overpowering
 Z	同源	return returnee turn turnaround turncoat overturn
+S	turnip	turntable	同源
 A	turnip	説明済
 S	deride	ride	説明済
 Z	同源	ride override
@@ -61,7 +62,7 @@ S	stand	substandard	説明済
 Z	同源	stand standstill outstanding withstand understand understanding standard substandard
 Z	同源	substance substantial substantially substantiate
 Z	同源	take takeover intake mistake mistaken overtake undertake undertaking
-C	thro	throat / through throughout / throw overthrow	throat（のど）・through（〜を通って）・throw（投げる）は、どれも古英語から来た別々の語。thro まで同じでも関係ない。
+C	thro	throat / through throughout throughput / throw overthrow	throat（のど）・through（〜を通って）・throw（投げる）は、どれも古英語から来た別々の語。thro まで同じでも関係ない。
 C	wear	wear wearable underwear / weary weariness	weary（疲れた）は wear（身につける）の形ではなく、古英語 wērig「疲れた」から来た別の語。
 Z	同源	weigh weight outweigh overweight underweight
 C	with	~with withdraw withdrawal withhold within without withstand / wither	wither（しおれる）は with＋-er ではなく、中英語 wydderen「しぼむ」（weather「天気」と同じ語源とされる）から来た別の語。

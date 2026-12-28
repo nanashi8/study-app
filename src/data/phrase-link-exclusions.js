@@ -51,5 +51,9 @@ export const PHRASE_LINK_EXCLUDED = Object.freeze({
   'mean|curr_idm_2_by_no_means': 'means（手段）は mean（意味する）の変化形ではなく別の語で、means のカードに出る',
   'mean|curr_idm_pre1_a_means_of': 'means（手段）は mean（意味する）の変化形ではなく別の語で、means のカードに出る',
   'mean|exam_idm_by_means_of': 'means（手段）は mean（意味する）の変化形ではなく別の語で、means のカードに出る',
+  'pro|curr1900_idm_pre1_the_pros_and_cons': 'この pro は「賛成の点」という別の語で、見出し語の「プロ（professional を短くした語）」ではない。',
+  'tire|curr1900_idm_pre2_be_tired_from': 'この tire は「タイヤ」で、「疲れさせる」の tire とは別の語。',
+  'tire|curr_idm_3_be_tired_of': 'この tire は「タイヤ」で、「疲れさせる」の tire とは別の語。',
   'verse|curr1900_idm_2_be_versed_in': 'versed（精通した）は verse（韻文）の変化形ではない別の語',
+  'wee|curr_idm_pre1_weed_out': 'この weed は「雑草を抜く」という別の語で、wee（小さい）の形ではない。',
 })

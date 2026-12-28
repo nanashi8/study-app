@@ -1,0 +1,77 @@
+# 2026-12-28 英和辞書の抜けを埋めた見出し語（p）の組（requests/2026-12-18-dictionary-basic-word-gaps.json）
+C	pound	pound / compound expound / impound	pound（ポンド）はラテン語 pondō「重さで」、compound（複合の）・expound（詳しく説く）は pōnere「置く」、impound（押収する）は古英語 pund「囲い」から来た別の語。
+C	press	press / empress	empress（女帝）は emperor（皇帝）の女性の形で、ラテン語 imperāre「命令する」から。press（押す。ラテン語 premere）とは関係ない。
+C	ploy	ploy / deploy deployment employee employer employment	ploy（策略）は employ「使う」の頭が落ちた形ともされるが、はっきりしない。deploy（配備する）は displicāre「折りたたみを開く」、employee・employer・employment は implicāre「中に折りこむ→関わらせる」で、どちらも plicāre「折る」から。
+K	ploy	deploy	unclear	ploy は employ「使う」の頭が落ちた形ともされるが、はっきりしない。
+C	pars	parse / parsimonious	parse（文を分解する）はラテン語 pars「部分」、parsimonious（けちな）は parcere「惜しむ」から来た別の語。
+S	opportune	port	同源
+S	port	proportional	切り方
+S	employ	ploy	説明済
+S	port	portable	説明済
+S	port	portly	説明済
+S	port	portray	説明済
+S	port	portrait	説明済
+S	port	portion	説明済
+S	port	proportion	説明済
+S	port	portend	説明済
+S	port	portent	説明済
+S	port	portentous	説明済
+S	opportunity	port	説明済
+S	port	report	説明済
+S	port	transport	説明済
+S	port	support	説明済
+S	port	supporter	説明済
+S	port	supportive	説明済
+S	import	port	説明済
+S	important	port	説明済
+S	importance	port	説明済
+S	importantly	port	説明済
+S	importation	port	説明済
+S	export	port	説明済
+S	exportation	port	説明済
+S	deport	port	説明済
+S	deportation	port	説明済
+S	comport	port	説明済
+S	port	transportation	説明済
+S	port	reporter	説明済
+S	port	porter	説明済
+S	port	portability	説明済
+Z	同源	porter portability report reporter transport transportation support supporter supportive import important importance importantly importation export exportation deport deportation comport
+Z	同源	press express expression expressive expressionless expressway impress impression impressive depress depressed depression depressive compress compression oppress oppression oppressive suppress suppression repress repression
+Z	同源	plea plead pleasant pleasantly unpleasant please pleased pleasure displease displeased displeasure
+Z	切り方	life proliferation
+Z	説明済	painfully paint painter painting
+Z	同源	painfully painstaking
+Z	同源	paper paperback
+Z	同源	paraphrase phrase
+Z	同源	parochial parody
+Z	同源	partition part partial partially participant participate participation particle particular particularly partisan partly partner partnership party
+Z	同源	pathetic pathogen sympathetic
+Z	説明済	pathetic pathway
+Z	同源	pedagogy pedant pedantry
+Z	同源	perverse verse
+Z	同源	petrify petrol
+Z	同源	philander philosopher philosophical
+Z	同源	photocopier photocopy photogenic photographic photovoltaic
+Z	同源	physical physically physician physicist physics physiology
+Z	同源	pipe pipeline
+Z	同源	player playground
+Z	同源	plus surplus
+Z	同源	police police_officer police_station policeman policy political politically politician politics
+Z	説明済	polish polite politeness policeman politically politician
+Z	同源	polyglot polynomial
+Z	同源	populace popularity populate population
+Z	同源	position positioned positively
+Z	同源	possess possession possibility possibly
+Z	同源	potent potentate potentially
+Z	同源	primary prime primitive
+Z	同源	prince princess principal principally principle
+Z	説明済	prince princess principal principally principle printer printout
+Z	同源	privately privilege
+Z	同源	proceed proceedings
+Z	同源	professional professor
+Z	同源	propaganda propagate propagation
+Z	同源	psychiatrist psychological psychologist
+Z	同源	punch punctilious punctual punctuality punctuation puncture
+Z	同源	postscript script
+Z	切り方	post_2 postage postal postmaster postscript

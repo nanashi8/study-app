@@ -234,7 +234,7 @@ test('由来カードの内部整理軸を混ぜず、画面では関連語の�
 test('代表語を形成法と言語層の別軸へ分類し、旧来の無関係な束を分離する', () => {
   const word = (head) => ALL_WORDS.find((item) => item.word.toLowerCase() === head)
   assert.deepEqual(
-    [word('sun').compression.formationKey, word('sun').compression.sourceKey],
+    [word('bird').compression.formationKey, word('bird').compression.sourceKey],
     ['inherited', 'oldEnglish'],
   )
   assert.deepEqual(
@@ -265,15 +265,23 @@ test('既存語源パックを固定し、2種の補完語と同じつづりの�
   const curriculum1900Packs = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('curriculum-1900:'))
   const homographPacks = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('homograph:'))
 
-  // 2026-12-18、英和辞書の抜けを見出し語にした（同じつづりの別の語2つは別の名前空間なので ADDED_HEADWORDS - 2）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(legacyWords.length, 8216 + ADDED_HEADWORDS - 2)
+  // 2026-12-18、英和辞書の抜けを見出し語にした（同じつづりの別の語3つ（bat_2・cricket_2・mine_2。p の pop_2、t の tire_2、y の yard_2 を足して6つ）は別の名前空間なので ADDED_HEADWORDS - 6）（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  assert.equal(legacyWords.length, 8216 + ADDED_HEADWORDS - 6)
   // 2026-12-18、英和辞書の抜けを見出し語にして、旧パックが82増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h を足して、保存互換の旧パックが61増えた（scripts/check-etymology-learning-quality.mjs の retiredLegacyPacks と同じ）。
-  assert.equal(legacyPacks.length, 2782 + 61)
+  // 2026-12-28、同じ依頼の i〜l を足して、保存互換の旧パックが28増えた。
+  // 2026-12-28、同じ依頼の m〜o で 2,871 → 2,906。
+  // 2026-12-28、同じ依頼の p で 2,906 → 2,934。
+  // 2026-12-28、同じ依頼の q〜r で 2,934 → 2,952。
+  // 2026-12-28、同じ依頼の i〜z で 2,952 → 3,016。
+  assert.equal(legacyPacks.length, 2782 + 61 + 28 + 35 + 28 + 18 + 64)
   assert.equal(completionWords.length, 215)
   assert.equal(curriculum1900Words.length, 420)
   // 2026-12-18、同じつづりの別の語 bat_2・cricket_2 を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(homographWords.length, 80)
+  // 2026-12-28、同じ依頼の m〜o で 80 → 81。
+  // 2026-12-28、同じ依頼の p で 81 → 82。
+  // 2026-12-28、同じ依頼の i〜z で 82 → 84。
+  assert.equal(homographWords.length, 80 + 1 + 1 + 2)
   assert.ok(completionPacks.length > 0)
   assert.ok(curriculum1900Packs.length > 0)
   assert.ok(homographPacks.length > 0)
@@ -458,10 +466,14 @@ test('補完語の語族は既存語との境界を越えて109組すべて双�
     }
   }
 
-  assert.equal(pairIds.size, 109)
-  assert.equal(directed.size, 218)
-  assert.equal(legacyWords.size, 103)
-  assert.equal(completionWords.size, 105)
+  // 2026-12-28、同じ依頼の m〜o で 109 → 110。
+  assert.equal(pairIds.size, 109 + 1)
+  // 2026-12-28、同じ依頼の m〜o で 218 → 220。
+  assert.equal(directed.size, 218 + 2)
+  // 2026-12-28、同じ依頼の m〜o で 103 → 104。
+  assert.equal(legacyWords.size, 103 + 1)
+  // 2026-12-28、同じ依頼の m〜o で 105 → 106。
+  assert.equal(completionWords.size, 105 + 1)
   for (const pairId of pairIds) {
     const [left, right] = pairId.split('|')
     assert.ok(directed.has(`${left}>${right}`), pairId)
@@ -632,9 +644,11 @@ test('語の成り立ちは全語を確認記録つきで出す', () => {
     [story.origin]: (totals[story.origin] ?? 0) + 1,
   }), {})
   // prize は 2026-09-26、price と同じ古フランス語 pris「値打ち・ほうび」から来たことを書き直して、書き起こした本文に移した。
-  // 2026-12-18、英和辞書の抜けの見出し語の本文を固定台帳に、同じつづりの別の語2つの本文を書き起こした本文に足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  // 2026-12-18、英和辞書の抜けの見出し語の本文を固定台帳に、同じつづりの別の語（12-28 に mine_2 を足して3つ）の本文を書き起こした本文に足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-28、maternal の「mater＋-nal」を、ラテン語 māternus「母の」からと書き直して、書き起こした本文に移した（requests/2026-12-27-explanation-reread.json）。
-  assert.deepEqual(kinds, { 'reviewed-text': 8607 + 2 + 1, 'sealed-note': 322 + ADDED_HEADWORDS - 2 - 1 })
+  // 2026-12-28、同じ依頼の p で reviewed-text 8,611 → 8,612（pop_2 を足して、別のつづりの分の引き算が1つふえた）。
+  // 2026-12-28、同じ依頼の i〜z で reviewed-text 8,612 → 8,614、sealed-note 322 → 1,716。
+  assert.deepEqual(kinds, { 'reviewed-text': 8607 + 3 + 1 + 1 + 2, 'sealed-note': 322 + ADDED_HEADWORDS - 3 - 1 - 1 - 2 })
   for (const story of ETYMOLOGY_WORD_STORIES) {
     // 同じつづりの別の語は見出し語が元の語と同じなので、つづりではなく id で引く。
     // January / Ms. のように大文字で始まる見出し語もあるため、つづりは小文字にそろえて比べる。

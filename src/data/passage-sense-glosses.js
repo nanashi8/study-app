@@ -339,7 +339,7 @@ export const PASSAGE_SENSE_GLOSSES = Object.freeze({
     discovered: sense('discover', '発見した・分かった'),
     greatest: sense('great', '最も多い・最大の（greatの最上級）'),
   }),
-  'The students suggested offering two plate sizes at the start of lunch.': words({ start: sense('start', '始め') }),
+  'The students suggested offering two plate sizes at the start of lunch.': words({ offering: sense('offer', '出すこと・提供すること'), start: sense('start', '始め') }),
   'The cafeteria also put pictures of both portions near the entrance so students could choose before reaching the counter.': words({ reaching: sense('reach', '（〜に）着くこと') }),
   'The students now share their results with nearby schools and encourage them to measure their own waste.': words({ own: sense('own', '自分たちの') }),
   'They explain that every meal uses water, energy, and work before it reaches a plate, so even a small improvement can protect valuable resources.': words({
@@ -640,6 +640,7 @@ export const PASSAGE_SENSE_GLOSSES = Object.freeze({
   // p_3_multilingual_town_guide（旅行者が使える街歩きガイド）
   'Local students wanted to help them explore the town without getting lost.': words({ getting: sense('get', '（get lost で）道に迷うこと') }),
   'They decided to create a walking guide in Japanese and easy English.': words({ guide: sense('guide', '案内（書）・ガイド') }),
+  'The class therefore chose practical information instead of listing every famous place.': words({ listing: sense('list', '並べること・一覧にすること') }),
   'Others wanted to know where they could refill water bottles or leave trash.': words({
     others: sense('other', 'ほかの人々（others）'),
     leave: sense('leave', '（ごみを）置いていく・捨てる'),
@@ -1962,6 +1963,7 @@ export const PASSAGE_SENSE_GLOSSES = Object.freeze({
   // p_ext_1000_civic_decisions（公共の決定を読む語彙地図）
   'A town may hold meetings and publish notices, yet still hear only the people who already know how the system works.': words({ may: MAY }),
   'The council may nominate officials, form a coalition, or ask a committee to study a difficult problem.': words({ may: MAY_PERMISSION }),
+  'Reading it carefully is a civic skill rather than a narrow accounting one.': words({ reading: sense('read', '読むこと') }),
   'Outside those limits its orders carry no weight at all, however reasonable they may sound.': words({ may: MAY }),
   'Citizens who understand the limits of a rule can also see where their own responsibility begins.': words({ own: sense('own', '自分の') }),
   'Prosecutors must show why the charge fits the facts, and the defense may challenge every provision the state relies on.': words({
@@ -1984,6 +1986,7 @@ export const PASSAGE_SENSE_GLOSSES = Object.freeze({
   'Humanitarian and environmental arguments therefore enter debates once thought purely local.': words({ thought: sense('think', '思われていた（thinkの過去分詞）') }),
 
   // p_ext_2000_customs_across_borders（国境を越える風習）
+  'Elsewhere a polite guest declines twice before accepting, and a host who stops offering has ended the ritual too early.': words({ offering: sense('offer', '勧めること・差し出すこと') }),
   'It announces how close two people may stand, how formal the moment must be, and who is expected to speak first.': words({ may: MAY_PERMISSION }),
   'A visitor who has learned this stops reading warmth or coldness into the simple order of two ordinary words.': words({ learned: sense('learn', '学んだ') }),
   'A returnee may bow politely in one country and shake hands in another within a single week of travel.': words({

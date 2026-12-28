@@ -245,6 +245,7 @@ const contextGloss = (ja, id) => Object.freeze(
 // `s文の番号:語` は、同じ作品内でも用法が変わる語にだけ使う（文の番号は literature-sentences.js の番号）。
 export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
   lit_en_moby_dick_water_gazers: Object.freeze({
+    's58:whatsoever': contextGloss('どんな〜でも（every kind を強める）', 'whatsoever'),
     possibly: contextGloss('できる限り'),
     's4:find': contextGloss('（自分が〜だと）気づく'),
     's4:upper': contextGloss('上の（upper hand＝優勢）'),
@@ -260,6 +261,7 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's9:surf': contextGloss('打ち寄せる波'),
     's9:insular': contextGloss('島の・島にある'),
     's10:right': contextGloss('右へ'),
+    's11:mole': contextGloss('防波堤・突堤'),
     's10:take': contextGloss('（通りが人を）導く'),
     's10:left': contextGloss('左へ'),
     's11:battery': contextGloss('砲台のある岬（ニューヨーク南端の地名）'),
@@ -520,6 +522,9 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's57:get': contextGloss('〜させる'),
   }),
   lit_en_tale_two_cities_times: Object.freeze({
+    's11:yards': contextGloss('ヤード（長さの単位で、約91センチ）', 'yard_2'),
+    's18:shot': contextGloss('撃った（shoot の過去形）', 'shoot'),
+    's19:shot': contextGloss('撃った・撃たれた（shoot の過去形・過去分詞）', 'shoot'),
     favoured: contextGloss('恵まれたとされた'),
     's1:times': contextGloss('時代'),
     's1:before': contextGloss('〜の前に・行く手に'),
@@ -629,6 +634,7 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's18:gallantly': contextGloss('勇敢に'),
   }),
   lit_en_alice_rabbit_hole: Object.freeze({
+    's11:underneath': contextGloss('下に・下にいる', 'underneath'),
     's1:get': contextGloss('〜になる'),
     's1:by': contextGloss('〜のそばに'),
     's1:beginning': contextGloss('〜し始めている'),
@@ -800,6 +806,8 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's79:set': contextGloss('（set to work で）取りかかった'),
   }),
   lit_en_happy_prince_statue: Object.freeze({
+    's19:tire': contextGloss('（tire of で）〜にうんざりする', 'tire_2'),
+    's24:trifling': contextGloss('（trifle with で）もてあそぶ', 'trifle'),
     gilded: contextGloss('金箔でおおわれた'),
     lest: contextGloss('〜するといけないので'),
     // the moon rose の rose は rise の過去形（共通辞書の「バラ」ではない。requests/2026-12-17-compound-noun-gloss.json）。
@@ -1018,6 +1026,7 @@ export const LITERATURE_ENGLISH_CONTEXT_GLOSS = Object.freeze({
     's209:leaden': contextGloss('鉛でできた'),
   }),
   lit_en_gift_of_magi_opening: Object.freeze({
+    's30:sterling': contextGloss('本物の・確かな価値のある', 'sterling'),
     // a little singed cat の singed は singe（こがす）の過去分詞（共通辞書の sing「歌う」ではない）。
     bulldozing: contextGloss('強引に値切ること'),
     instigates: contextGloss('考えを呼び起こす'),

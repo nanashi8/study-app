@@ -139,4 +139,11 @@ export const HETERONYM_CANDIDATES_REVIEWED = Object.freeze([
   'akin', 'automobile', 'cannot',
   // 2026-12-19、英和辞書の抜けを見出し語にした（d〜h）。発音辞書の読みの差は強勢の置き方だけで、品詞や意味では変わらない。
   'effectiveness', 'emotionally',
+  // 2026-12-28、同じ依頼で i〜l を足した。id は、カードで教える身分証明書の ID（アイディー）だけを読む。発音辞書のもう1つの読み（イド）は
+  // 心理学の用語で、カードにない意味。inherently の読みの差は母音の揺れだけで、品詞や意味では変わらない。
+  'id', 'inherently',
+  // 2026-12-28 q〜r（reading の町の名前・reset などのアクセントのゆれで、学ぶ意味では1つの読み）
+  'reading', 'reset', 'rewrite', 'romance',
+  // 2026-12-28 s〜z（segment・sophisticate・syndicate は名詞の読み、winded は「息を切らした」の読みで、学ぶ品詞・意味では1つの読み）
+  'segment', 'sophisticate', 'syndicate', 'unreadable', 'winded', 'yourselves',
 ])

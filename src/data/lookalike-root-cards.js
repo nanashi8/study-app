@@ -13,6 +13,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'portray portrait', '古フランス語 portraire「描き出す」（pour-「前へ」＋ traire「引く」。ラテン語 prōtrahere から）。port ではなく por-「前へ」＋ trait「引く」で、tract（引く）の仲間。portāre とは関係ない。'],
     [U, 'portion proportion', 'ラテン語 portiō「分け前」（pars「部分」の仲間とされる）から。proportion は prō portiōne「分け前に応じて」から。portāre「運ぶ」とは関係ない。'],
     [U, 'portend portent portentous', 'ラテン語 portendere「前もって示す」（por-「前へ」＋ tendere「差し出す」）から。port ではなく por- ＋ tend（伸ばす）で、portāre とは関係ない。'],
+    [D, 'port', 'ラテン語 portus「港」から（古英語のころに入った語）。portāre「運ぶ」とは、どちらも「通り抜ける・渡る」を表す古い語根にさかのぼる遠い親戚。'],
+    [S, 'porter', '古フランス語 porteour「運ぶ人」（ラテン語 portāre「運ぶ」から）→「荷物運び」。このカードと同じ portāre から。'],
   ],
   // spect / spic ＝ 見る（ラテン語 specere）
   spect: [
@@ -28,20 +30,22 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // pos / pon ＝ 置く（ラテン語 pōnere）
   pos: [
-    [S, 'post postcard post_office', 'post はイタリア語 posta「宿場」（ラテン語 pōnere「置く」の過去分詞 posita から）。街道に置いた中継所→「郵便」、人を置く持ち場→「地位」。このカードと同じ pōnere から。'],
+    [S, 'post postcard post_office postage postal postmaster', 'post はイタリア語 posta「宿場」（ラテン語 pōnere「置く」の過去分詞 posita から）。街道に置いた中継所→「郵便」、人を置く持ち場→「地位」。このカードと同じ pōnere から。'],
     [Q, 'suppose impose depose', '古フランス語 poser「置く」から。poser は後期ラテン語 pausāre「止める・休ませる」から来たが、ラテン語 pōnere「置く」と混ざってその意味を受け継いだ。形の元は別の語で、意味は pōnere の仲間。'],
     [U, 'repose', '古フランス語 reposer「休む」（後期ラテン語 repausāre、pausāre「止まる・休む」から）。pause の仲間で、pōnere「置く」とは関係ない。'],
-    [U, 'possess possession possible impossible', 'ラテン語 potis「力のある」の仲間（posse「できる」、possidēre「占有する」＝ potis ＋ sedēre「座る」）。この pos は pōnere「置く」ではない。'],
+    [U, 'possess possession possible possibility possibly impossible', 'ラテン語 potis「力のある」の仲間（posse「できる」、possidēre「占有する」＝ potis ＋ sedēre「座る」）。この pos は pōnere「置く」ではない。'],
     [U, 'ponder ponderous', 'ラテン語 pondus「重さ」（pendere「量る」の仲間）から。重さを量る→「熟考する」。pend（ぶら下がる・量る）の仲間で、pōnere とは関係ない。'],
     [U, 'postulate', 'ラテン語 postulāre「求める」（poscere「求める」の仲間）から。議論の出発点として認めるよう求める→「仮定する」。pōnere「置く」とは関係ない。'],
     [U, 'post_2 poster', 'ラテン語 postis「戸口の柱」から。柱に貼り紙を掲げる→「掲示する・投稿する」、貼り出すもの→「ポスター」。「郵便」の post とは別の語で、pōnere とは関係ない。'],
     [U, 'pond', '中英語 ponde「囲った水」から（pound「囲い」と同じ語源）。英語にもとからある語で、pōnere とは関係ない。'],
+    [U, 'postscript', 'ラテン語 post「後に」＋ scrībere「書く」から→後で書き足したもの→「追伸」。この pos は post「後に」の一部で、pōnere「置く」とは関係ない。'],
   ],
   // ven / vent ＝ 来る（ラテン語 venīre）
   vent: [
-    [U, 'vendor venal venality', 'ラテン語 vēnum「売り物」の仲間（vendere「売る」＝ vēnum ＋ dare「与える」、vēnālis「売り物の」）。venīre「来る」とは関係ない。'],
+    [U, 'vendor venal venality vend', 'ラテン語 vēnum「売り物」の仲間（vendere「売る」＝ vēnum ＋ dare「与える」、vēnālis「売り物の」）。venīre「来る」とは関係ない。'],
     [U, 'revenge vengeance vengeful', '古フランス語 vengier「仕返しする」（ラテン語 vindicāre「取り戻す・罰する」から）。avenge の仲間で、venīre「来る」とは関係ない。'],
     [U, 'venerate veneration venerable venom', 'ラテン語 venus「愛・魅力」と同じ仲間の語から。venerārī「あがめる」から venerate、venēnum（もとは「ほれ薬」→「毒」）から venom。venīre「来る」とは関係ない。'],
+    [S, 'venue', '古フランス語 venue「来ること」（venir「来る」。ラテン語 venīre から）→人が来て集まる所→「会場」。このカードと同じ venīre から。'],
   ],
   // fer ＝ 運ぶ・もたらす（ラテン語 ferre）
   fer: [
@@ -71,7 +75,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [D, 'attend attendance attendant extend extended extensive extension intend intense intensely intensify intensified intensity pretend pretense contend portend tend tendency tendentious tense tension tend_2', 'ラテン語 tendere「伸ばす・張る」の仲間（tend のカード）。tenēre「保つ」とは別の語だが、どちらも「ぴんと張る・引き伸ばす」を表す古い語根にさかのぼる遠い親戚（しっかり張って離さない→保つ）。'],
     [D, 'tender', 'ラテン語 tener「柔らかい・か弱い」から。tenuis「細い」と同じく「引き伸ばす」を表す古い語根から来たとされ、tenēre とは遠い親戚（引き伸ばして薄い→か弱い）。'],
     [D, 'tenuous attenuate', 'ラテン語 tenuis「細い・薄い」から（引き伸ばして細い）。tenēre と同じ「引き伸ばす」を表す古い語根にさかのぼる遠い親戚。'],
-    [Q, 'tentative', 'ラテン語 temptāre・tentāre「さわってみる・試す」から（tempt・attempt の仲間）。tenēre・tendere とつながるとする説もあるが、はっきりしない。'],
+    [Q, 'tentative tentatively', 'ラテン語 temptāre・tentāre「さわってみる・試す」から（tempt・attempt の仲間）。tenēre・tendere とつながるとする説もあるが、はっきりしない。'],
     [Q, 'tense_2', '古フランス語 tens「時」（ラテン語 tempus「時」から）。文法の「時制」の tense。tempus は「引き伸ばす」を表す古い語根から来たとする説もあるが、はっきりしない。'],
     [U, 'attain', '古フランス語 ataindre（ラテン語 attingere、ad-「〜へ」＋ tangere「触れる」）から。手が届く→「達成する」。tact（触れる）の仲間で、tenēre とは関係ない。'],
     [U, 'taint tainted', '古フランス語 teint「染めた」（ラテン語 tingere「染める・ぬらす」から）。tint の仲間で、tenēre とは関係ない。'],
@@ -87,6 +91,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // mov / mot ＝ 動く（ラテン語 movēre）
   mot: [
+    [S, 'motorway', 'motor「エンジン」＋ way「道」。motor はラテン語 mōtor「動かすもの」（movēre「動かす」から）→車のための道→「高速道路」。このカードと同じ movēre から。'],
+    [U, 'motto', 'イタリア語 motto「ことば」（ラテン語 muttum「つぶやき」から）→「標語」。movēre「動く」とは関係ない。'],
     [U, 'mother', '古英語 mōdor「母」から。英語にもとからある語で、ラテン語 movēre「動く」とは関係ない。'],
     [U, 'moth', '古英語 moþþe「ガ」から。英語にもとからある語で、movēre とは関係ない。'],
   ],
@@ -119,7 +125,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // rect / reg ＝ まっすぐ・治める（ラテン語 regere）
   rect: [
-    [U, 'regret regrettable', '古フランス語 regreter「亡くした人を嘆く」から（re- に、泣くことを表すゲルマン語が付いた語とされる）。regere「導く・治める」とは関係ない。'],
+    [S, 'rectangle rectangular', 'ラテン語 rēctus「まっすぐな」（regere「導く・まっすぐにする」の過去分詞）＋ angulus「角」→角がまっすぐ（直角）な形→「長方形」。このカードと同じ regere から。'],
+    [U, 'regret regrettable regrettably', '古フランス語 regreter「亡くした人を嘆く」から（re- に、泣くことを表すゲルマン語が付いた語とされる）。regere「導く・治める」とは関係ない。'],
     [U, 'regard regarding regardless disregard', '古フランス語 regarder「見る・気にかける」（re- ＋ garder「見張る」。guard の仲間でゲルマン語から）。regere とは関係ない。'],
     [U, 'register registration', '中世ラテン語 regesta「書き留めたもの」（regerere「記録する」＝ re- ＋ gerere「運ぶ」）から。この reg は re- ＋ gerere で、regere「導く・治める」ではない。'],
     [U, 'regain', 're-「再び」＋ gain「得る」（古フランス語 gaaignier「かせぐ」、ゲルマン語から）。regere とは関係ない。'],
@@ -138,9 +145,11 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // sens / sent ＝ 感じる（ラテン語 sentīre）
   sens: [
     [U, 'present', 'ラテン語 praesēns「目の前にある」（prae-「前に」＋ esse「ある」）から。目の前にある→「現在」、差し出すもの→「贈り物」。この sent は sentīre「感じる」ではない。'],
+    [S, 'sentient', 'ラテン語 sentīre「感じる」から→「感じる力のある」。このカードと同じ sentīre から。'],
   ],
   // meter / metr ＝ 測る・尺度（ギリシャ語 metron）
   meter: [
+    [U, 'metro', 'フランス語 métro から。métropolitain「首都の」を短くした形で、この metr は metron「尺度」ではなく mētēr「母」（metropolitan と同じ）。'],
     [U, 'metropolitan', 'ギリシャ語 mētropolis「母なる都市」（mētēr「母」＋ polis「都市」）から→「大都市の・首都圏の」。この metr は metron「尺度」ではなく mētēr「母」。'],
   ],
   // clud / clus / clos ＝ 閉じる（ラテン語 claudere）
@@ -165,9 +174,10 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // tact / tang / tag ＝ 触れる（ラテン語 tangere）
   tact: [
-    [U, 'tactics tactician', 'ギリシャ語 taktikē「兵を並べる技」（tassein「並べる」から）。ラテン語 tangere「触れる」とは関係ない。'],
+    [U, 'tactics tactician tactic tactical', 'ギリシャ語 taktikē「兵を並べる技」（tassein「並べる」から）。ラテン語 tangere「触れる」とは関係ない。'],
     [U, 'tag', '中英語 tagge「垂れ下がった布切れ」から（その前ははっきりしない）。tangere とは関係ない。'],
     [U, 'tangle', '中英語 tangilen「もつれさせる」から（北ヨーロッパの言葉から来たとされる）。tangere とは関係ない。'],
+    [S, 'tangent', 'ラテン語 tangere「触れる」から→円に1か所だけ触れる線→「接線」。このカードと同じ tangere から。'],
   ],
   // ann / enn ＝ 年（ラテン語 annus）
   ann: [
@@ -307,10 +317,11 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // lig / li ＝ 結ぶ（ラテン語 ligāre）
   lig: [
     [U, 'light lighten lighting lightning enlighten', '古英語 lēoht「光」から。英語にもとからある語で、ラテン語 ligāre「結ぶ」とは関係ない。'],
-    [U, 'light_2 lighten_2', '古英語 lēoht「軽い」から。英語にもとからある語で、ligāre とは関係ない（「光」の light とも別の語）。'],
+    [U, 'light_2 lighten_2 lightly', '古英語 lēoht「軽い」から。英語にもとからある語で、ligāre とは関係ない（「光」の light とも別の語）。'],
   ],
   // minu / mini / minor ＝ 小さい・少ない（ラテン語 minuere / minor）
   mini: [
+    [S, 'minus', 'ラテン語 minus「より少なく」（minor「より小さい」の仲間）から→「〜を引いて」。このカードと同じ語源。'],
     [S, 'minutiae', 'ラテン語 minūtia「小ささ」（minūtus「小さくした」、minuere「小さくする」から）→「ささいな事柄・細部」。このカードと同じ minuere から。'],
     [U, 'minion', 'フランス語 mignon「かわいい者・お気に入り」から（ケルト語かゲルマン語から来たとされる）。minor「小さい」とは関係ない。'],
   ],
@@ -320,7 +331,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [Q, 'money monetary', 'ラテン語 monēta「貨幣・お金を造る所」から。硬貨を造った神殿の女神ユノの呼び名 Monēta から出た語で、この名を monēre「注意させる」（警告する女神）から来たとみる説があるが、はっきりしない。'],
     [U, 'monotony monotonous monotone monarch monarchy monopoly monochrome monologue monocycle monk', 'ギリシャ語 monos「ただ一つの・独りの」の仲間（monk は「独りで暮らす人」）。monēre「注意させる」とは関係ない。'],
     [U, 'common', 'ラテン語 commūnis「共有の」（com-「共に」＋ mūnis「務め」）から。この mon は com- ＋ mūnis で、monēre ではない。'],
-    [U, 'month', '古英語 mōnaþ「月（暦）」から（moon「月」と同じ語源）。英語にもとからある語で、monēre とは関係ない。'],
+    [U, 'month monthly', '古英語 mōnaþ「月（暦）」から（moon「月」と同じ語源。monthly は month ＋ -ly）。英語にもとからある語で、monēre とは関係ない。'],
     [U, 'monkey', '16世紀から使われている語で、由来ははっきりしない（低地ドイツ語から来たとする説がある）。monēre とは関係ない。'],
     [U, 'monday', '古英語 mōnandæg「月の日」（mōna「月」＋ dæg「日」）から。英語にもとからある語で、monēre「注意させる」とは関係ない。'],
   ],
@@ -337,15 +348,17 @@ export const ROOT_LOOKALIKES = Object.freeze({
   pare: [
     [S, 'parade', 'スペイン語 parada「止まること・隊列」（parar「止める・整える」、ラテン語 parāre から）→フランス語を経た語。隊列を整えて見せる→「パレード」。このカードと同じ parāre から。'],
     [D, 'parent', 'ラテン語 parere「産む」から。parāre「整える・用意する」とは、「生み出す・用意する」を表す同じ古い語根から出た兄弟の語とされる遠い親戚。'],
-    [U, 'part partly partial partially impartial particle particular particularly participate participant participation partner partnership party partisan parcel depart departure department', 'ラテン語 pars「部分」の仲間（part のカード）。parāre「整える」とは別の語。'],
-    [U, 'compare parity disparity', 'ラテン語 pār「等しい」の仲間（pair「一対」、peer「同等の人」も同じ）。compare は並べて比べる、parity は同等。parāre「整える」とは別の語。'],
-    [U, 'paragraph paradox parallel parasite parasitic paradigm parable paralysis paralyze parameter parochial paragon parliament parley', 'ギリシャ語 para-「そばに・並んで・反して」で始まる語（paragraph は本文のそばの印、parallel は並んだ、paradox は常識に反する説、parochial は教区＝そばに住む人々）。parliament・parley はフランス語 parler「話す」からで、これもギリシャ語 parabolē「たとえ話」（parable と同じ語）にさかのぼる。ラテン語 parāre とは関係ない。', 'affix'],
+    [U, 'part partly partial partially impartial particle particular particularly participate participant participation partner partnership partition party parse partisan parcel depart departure department', 'ラテン語 pars「部分」の仲間（part のカード）。parāre「整える」とは別の語。'],
+    [U, 'compare par parity disparity', 'ラテン語 pār「等しい」の仲間（pair「一対」、peer「同等の人」も同じ）。compare は並べて比べる、parity は同等。parāre「整える」とは別の語。'],
+    [U, 'paragraph paradox parallel parasite parasitic paradigm parable paralysis paralyze parameter paranoia paranoid paraphrase parenthesis parody parochial paragon parliament parley', 'ギリシャ語 para-「そばに・並んで・反して」で始まる語（paragraph は本文のそばの印、parallel は並んだ、paradox は常識に反する説、parochial は教区＝そばに住む人々）。parliament・parley はフランス語 parler「話す」からで、これもギリシャ語 parabolē「たとえ話」（parable と同じ語）にさかのぼる。ラテン語 parāre とは関係ない。', 'affix'],
     [U, 'transparent transparency', 'ラテン語 trānspārēre「透けて見える」（trans-「越えて」＋ pārēre「現れる」）から。appear の仲間（par / pear のカード）で、parāre「整える」とは別の語。'],
     [U, 'paramount', '古フランス語 par amont「上の方に」（amont はラテン語 ad montem「山の方へ」から）→「最高の」。parāre とは関係ない。'],
     [U, 'pardon', '中世ラテン語 perdōnāre（per-「すっかり」＋ dōnāre「与える」）から。この par は per- で、parāre とは関係ない。'],
     [U, 'park', '古フランス語 parc「囲い地」（ゲルマン語から入った語）から。parāre とは関係ない。'],
     [U, 'pariah', 'タミル語 paraiyar「太鼓をたたく人」から。parāre とは関係ない。'],
     [U, 'parsimonious', 'ラテン語 parsimōnia「倹約」（parcere「惜しむ」から）。parāre とは関係ない。'],
+    [U, 'paradise', '古いペルシャ語の「囲いのある庭」から（ギリシャ語 paradeisos、ラテン語、古フランス語を経た語）→「楽園」。parāre とは関係ない。'],
+    [U, 'parrot', '16世紀に入った語。フランス語の人の名前 Pierre を親しんで呼ぶ形 Perrot から来たとされる。parāre とは関係ない。'],
   ],
   // pass / pace ＝ 歩み・通る（ラテン語 passus）
   pass: [
@@ -355,31 +368,34 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // path ＝ 感じる・苦しむ（ギリシャ語 pathos）
   path: [
     [U, 'path pathway', '古英語 pæþ「小道」から。英語にもとからある語で、ギリシャ語 pathos「感情・苦しみ」とは関係ない。'],
+    [S, 'pathetic', 'ギリシャ語 pathētikos「感じやすい」（pathos「感情・苦しみ」から）→あわれみを感じさせる→「哀れな・情けない」。このカードと同じ pathos から。'],
   ],
   // par / pear ＝ 現れる（ラテン語 appārēre）
   pear: [
     [U, 'prepare preparation separate separately reparation parade', 'ラテン語 parāre「整える・用意する」の仲間（par / pare のカード）。pārēre「現れる」とは別の語。'],
     [U, 'parent', 'ラテン語 parere「産む」から。pārēre「現れる」とは別の語。'],
-    [U, 'part partly partial partially impartial particle particular particularly participate participant participation partner partnership party partisan parcel depart departure department', 'ラテン語 pars「部分」の仲間（part のカード）。pārēre「現れる」とは別の語。'],
-    [U, 'compare parity disparity', 'ラテン語 pār「等しい」の仲間（pair「一対」、peer「同等の人」も同じ）。pārēre とは別の語。'],
-    [U, 'paragraph paradox parallel parasite parasitic paradigm parable paralysis paralyze parameter parochial paragon parliament parley', 'ギリシャ語 para-「そばに・並んで・反して」で始まる語（paragraph は本文のそばの印、parallel は並んだ、paradox は常識に反する説、parochial は教区＝そばに住む人々）。parliament・parley はフランス語 parler「話す」からで、これもギリシャ語 parabolē「たとえ話」（parable と同じ語）にさかのぼる。ラテン語 pārēre とは関係ない。', 'affix'],
+    [U, 'part partly partial partially impartial particle particular particularly participate participant participation partner partnership partition party parse partisan parcel depart departure department', 'ラテン語 pars「部分」の仲間（part のカード）。pārēre「現れる」とは別の語。'],
+    [U, 'compare par parity disparity', 'ラテン語 pār「等しい」の仲間（pair「一対」、peer「同等の人」も同じ）。pārēre とは別の語。'],
+    [U, 'paragraph paradox parallel parasite parasitic paradigm parable paralysis paralyze parameter paranoia paranoid paraphrase parenthesis parody parochial paragon parliament parley', 'ギリシャ語 para-「そばに・並んで・反して」で始まる語（paragraph は本文のそばの印、parallel は並んだ、paradox は常識に反する説、parochial は教区＝そばに住む人々）。parliament・parley はフランス語 parler「話す」からで、これもギリシャ語 parabolē「たとえ話」（parable と同じ語）にさかのぼる。ラテン語 pārēre とは関係ない。', 'affix'],
     [U, 'paramount', '古フランス語 par amont「上の方に」（amont はラテン語 ad montem「山の方へ」から）→「最高の」。pārēre とは関係ない。'],
     [U, 'pardon', '中世ラテン語 perdōnāre（per-「すっかり」＋ dōnāre「与える」）から。この par は per- で、pārēre とは関係ない。'],
     [U, 'park', '古フランス語 parc「囲い地」（ゲルマン語から入った語）から。pārēre とは関係ない。'],
     [U, 'pariah', 'タミル語 paraiyar「太鼓をたたく人」から。pārēre とは関係ない。'],
     [U, 'parsimonious', 'ラテン語 parsimōnia「倹約」（parcere「惜しむ」から）。pārēre とは関係ない。'],
     [U, 'pearl', '古フランス語 perle から（ラテン語 perna「脚の形をした貝」にさかのぼるとされる）。pārēre とは関係ない。'],
+    [U, 'paradise', '古いペルシャ語の「囲いのある庭」から（ギリシャ語 paradeisos、ラテン語、古フランス語を経た語）→「楽園」。pārēre とは関係ない。'],
+    [U, 'parrot', '16世紀に入った語。フランス語の人の名前 Pierre を親しんで呼ぶ形 Perrot から来たとされる。pārēre とは関係ない。'],
   ],
   // ped ＝ 足（ラテン語 pēs / pedis）
   ped: [
     [S, 'pedigree', '中期フランス語 pié de grue「ツルの足」から。家系図の枝分かれをツルの足に見立てた→「血統」。pié「足」はラテン語 pēs から来た語で、このカードと同じ。'],
-    [U, 'pedagogy pedantic', 'pedagogy はギリシャ語 pais（paidos）「子ども」＋ agōgos「導く人」から。pedantic はイタリア語 pedante「先生」からで、これも同じギリシャ語から来たとされる。pēs「足」とは関係ない。'],
+    [U, 'pedagogy pedant pedantic pedantry', 'pedagogy はギリシャ語 pais（paidos）「子ども」＋ agōgos「導く人」から。pedant・pedantic・pedantry はイタリア語 pedante「先生」からで、これも同じギリシャ語から来たとされる。pēs「足」とは関係ない。'],
   ],
   // pet / petit ＝ 求める・向かう（ラテン語 petere）
   pet: [
     [S, 'petulant', 'ラテン語 petulāns「生意気な」（petere「襲いかかる・向かう」から）→すぐ突っかかる→「不機嫌な・短気な」。このカードと同じ petere から。'],
     [U, 'petty petite pettiness', 'フランス語 petit「小さい」から。子どもの言葉のような語から来たとされ、petere「求める」とは関係ない。'],
-    [U, 'petrify', 'ギリシャ語 petra「岩」（ラテン語を経た語）＋ -fy「〜にする」→石にする→「石化する・すくませる」。petere とは関係ない。'],
+    [U, 'petrify petrol', 'ギリシャ語 petra「岩」（ラテン語を経た語）＋ -fy「〜にする」→石にする→「石化する・すくませる」。petrol はラテン語 petra「岩」＋ oleum「油」から。petere とは関係ない。'],
     [U, 'petal', 'ギリシャ語 petalon「葉・薄い板」（「広がる」を表す語から）。petere とは関係ない。'],
     [U, 'pet', '16世紀から使われている語で、由来ははっきりしない（スコットランドの言葉から来たとする説がある）。petere とは関係ない。'],
   ],
@@ -387,14 +403,14 @@ export const ROOT_LOOKALIKES = Object.freeze({
   plere: [
     [S, 'plenty plentiful', 'plenty「たくさん」（ラテン語 plēnitās「満ちていること」、plēnus「満ちた」から）。このカードと同じ plēre から。'],
     [D, 'plethora', 'ギリシャ語 plēthōrē「満ちあふれること」（plēthein「満ちる」から）。ラテン語 plēre とは、どちらも「満たす」を表す古い語根から分かれた遠い親戚。'],
-    [U, 'please pleased pleasant pleasure displease displeasure plead', 'ラテン語 placēre「気に入る」の仲間（plac / pleas のカード）。plead は古フランス語 plaidier「訴える」（ラテン語 placitum「決まったこと」、placēre から）から。plēre「満たす」とは別の語。'],
+    [U, 'please pleased pleasant pleasantly pleasure displease displeasure plea plead', 'ラテン語 placēre「気に入る」の仲間（plac / pleas のカード）。plea・plead は古フランス語 plait「訴え」・ plaidier「訴える」（ラテン語 placitum「決まったこと」、placēre から）から。plēre「満たす」とは別の語。'],
     [U, 'complex complexity perplex perplexing perplexity', 'ラテン語 plectere「編む・からませる」の仲間（plic / plex のカード）。complex はからみ合った、perplex はすっかりからまって困らせる。plēre「満たす」とは別の語。'],
     [U, 'pledge', '古フランス語 plege「保証人・担保」（ゲルマン語から入った語）から。plēre とは関係ない。'],
   ],
   // sed / sid / sess ＝ 座る（ラテン語 sedēre）
   sed: [
     [S, 'subside', 'ラテン語 subsīdere（sub-「下に」＋ sīdere「腰を下ろす・沈む」）→「静まる・沈下する」。sīdere は sedēre「座る」と同じ語根から出た動詞で、このカードの仲間。'],
-    [U, 'side sidewalk', '古英語 sīde「脇腹」から。英語にもとからある語で、ラテン語 sedēre「座る」とは関係ない。'],
+    [U, 'side sidewalk sideways', '古英語 sīde「脇腹」から。英語にもとからある語で、ラテン語 sedēre「座る」とは関係ない。'],
     [U, 'sedition seditious', 'ラテン語 sēditiō「離れて行くこと・反乱」（sēd-「離れて」＋ īre「行く」）から。この sed は sedēre「座る」ではない。'],
   ],
   // serv ＝ 守る・保つ（ラテン語 servāre）
@@ -409,12 +425,12 @@ export const ROOT_LOOKALIKES = Object.freeze({
   sta: [
     [S, 'stay staid', '古フランス語 ester「立つ・とどまる」（ラテン語 stāre「立つ」から）→「とどまる・滞在する」。staid は stay の古い過去分詞で、とどまって動かない→「落ち着いた」。このカードと同じ stāre から。'],
     [S, 'statue', 'ラテン語 statua「立像」（stāre「立つ」から）。このカードと同じ stāre から。'],
-    [S, 'statistics statistical', 'ドイツ語 Statistik「国の状態の学問」（ラテン語 status「状態」から）→「統計」。state と同じく status（stāre から）にさかのぼる。'],
+    [S, 'statistics statistical statistic', 'ドイツ語 Statistik「国の状態の学問」（ラテン語 status「状態」から）→「統計」。state と同じく status（stāre から）にさかのぼる。'],
     [S, 'stationery', 'stationer「決まった店を持つ本屋」（中世ラテン語 statiōnārius、statiō「立つ所・持ち場」から）→その店で売る品→「文房具」。station と同じく stāre から。'],
     [S, 'stable_2', 'ラテン語 stabulum「家畜を立たせておく所」（stāre「立つ」から）→「馬小屋」。「安定した」の stable とは別々に入った語だが、同じ stāre から。'],
     [S, 'destabilize instability', 'de-「反対に」・in-「〜でない」＋ stabilize・stability（ラテン語 stabilis「しっかり立った」から）。このカードと同じ stāre から。'],
     [S, 'stamina', 'ラテン語 stāmen「（はた織りの）縦糸」の複数形 stāmina から。運命の女神が紡ぐ命の糸→「持久力」。stāmen はぴんと立つ縦糸のことで、stāre「立つ」と同じ語根から出た語。'],
-    [D, 'stand standstill', '古英語 standan「立つ」から。英語にもとからある語だが、ラテン語 stāre と同じ「立つ」を表す古い語根にさかのぼる遠い親戚。'],
+    [D, 'stand standstill standpoint', '古英語 standan「立つ」から。英語にもとからある語だが、ラテン語 stāre と同じ「立つ」を表す古い語根にさかのぼる遠い親戚。'],
     [D, 'stalwart', '古英語 stǣlwierþe「役に立つ・しっかりした」（staþol「土台・立つ場所」＋ wierþe「値する」）から。staþol は stāre と同じ「立つ」を表す古い語根にさかのぼる遠い親戚。'],
     [Q, 'standard standardize substandard', '古フランス語 estandart「軍旗」から。ゲルマン語の「しっかり立つ」（stand の仲間）から来たとする説と、ラテン語 extendere「広げる」から来たとする説があり、はっきりしない。前者なら stāre とは遠い親戚。'],
     [Q, 'staunch', '古フランス語 estanche「水を通さない・しっかりした」（estanchier「流れを止める」から）。これをラテン語 stāre「立つ」の分詞 stāns から来たとみる説があるが、はっきりしない。'],
@@ -423,7 +439,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'stalk', '中英語 stalke「茎」（古英語 stalu「立てた木」から来たとされる）。stāre とは関係ない。'],
     [U, 'stalk_2', '古英語 bestealcian「こっそり歩く」から（steal「盗む」の仲間とされる）。stāre とは関係ない。'],
     [U, 'star', '古英語 steorra「星」から。英語にもとからある語で、stāre「立つ」とは関係ない。'],
-    [U, 'start startle', '古英語 styrtan「跳び上がる」から（startle も同じ仲間）。stāre とは関係ない。'],
+    [U, 'start startle starter', '古英語 styrtan「跳び上がる」から（startle も同じ仲間）。stāre とは関係ない。'],
     [U, 'stare', '古英語 starian「じっと見る」（「こわばる」を表す語から）。stāre「立つ」とは関係ない。'],
     [U, 'stark', '古英語 stearc「硬い・強い」から→飾りのない→「荒涼とした・全くの」。stāre とは関係ない。'],
     [U, 'starve starvation', '古英語 steorfan「死ぬ」（こわばる→死ぬ）から。飢えて死ぬ→「飢える」。stāre とは関係ない。'],
@@ -435,7 +451,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'distaste', 'dis-「反対に」＋ taste「味・好み」（古フランス語 taster「さわって確かめる・味わう」から）。stāre とは関係ない。'],
     [U, 'stack', '古ノルド語 stakkr「干し草の山」から。stāre とは関係ない。'],
     [U, 'stake stakeholder', '古英語 staca「くい」から→くいに掛けた掛け金→「利害・持ち分」。stāre とは関係ない。'],
-    [U, 'stair', '古英語 stǣger「階段」（stīgan「登る」から）。stāre「立つ」とは関係ない。'],
+    [U, 'stair staircase', '古英語 stǣger「階段」（stīgan「登る」から）。stāre「立つ」とは関係ない。'],
     [U, 'stamp', '中英語 stampen「踏みつける」（ゲルマン語から）から。stāre とは関係ない。'],
     [U, 'staple', '古英語 stapol「柱」から（留め金の意味）、同じ語の中世オランダ語 stapel「市場・倉庫」から（主要な品）。stāre とは関係ない。'],
     [U, 'staff', '古英語 stæf「棒・つえ」から→支える人々→「職員」。stāre とは関係ない。'],
@@ -447,7 +463,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'salary salad', 'ラテン語 sal「塩」の仲間。salary は兵士が塩を買うために出した手当（salārium）が元と言われ、salad は塩で味をつけた野菜から。salīre「跳ぶ」とは関係ない。'],
     [U, 'salt salty', '古英語 sealt「塩」から。英語にもとからある語で、salīre「跳ぶ」とは関係ない。'],
     [U, 'salvation salvage salutary', 'ラテン語 salvus「無事な」・salūs「健康・無事」の仲間（salv のカード）。salīre「跳ぶ」とは関係ない。'],
-    [U, 'sale', '古ノルド語 sala「売ること」から（sell「売る」の仲間）。salīre とは関係ない。'],
+    [U, 'sale salesman', '古ノルド語 sala「売ること」から（sell「売る」の仲間）。salīre とは関係ない。'],
   ],
   // test / testi ＝ 証人・証言する（ラテン語 testis / testārī）
   testis: [
@@ -462,6 +478,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // tour / turn ＝ 回る（ラテン語 tornāre）
   turn: [
     [Q, 'turnip', '中英語で、turn「回す→丸い形」＋ nepe「カブ」（ラテン語 nāpus から）とされる語。turn の部分が本当に tornāre から来たかは、はっきりしない。'],
+    [S, 'turntable', 'turn「回る」＋ table「台」。turn はラテン語 tornāre「回す」から→「回転台」。このカードと同じ tornāre から。'],
   ],
   // via / voy ＝ 道（ラテン語 via）
   via: [
@@ -517,12 +534,12 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // prim / prin ＝ 第一・最初（ラテン語 prīmus）
   prim: [
-    [U, 'print', '古フランス語 preinte「押した跡」（ラテン語 premere「押す」から）。press の仲間で、prīmus「最初の」とは関係ない。'],
+    [U, 'print printer printout', '古フランス語 preinte「押した跡」（ラテン語 premere「押す」から）。press の仲間で、prīmus「最初の」とは関係ない。'],
     [Q, 'prim', '17世紀から使われている語で、由来ははっきりしない。古フランス語 prim「すぐれた・繊細な」（ラテン語 prīmus「最初の」から）から来たとする説がある。'],
   ],
   // prob / prov ＝ ためす・証明（ラテン語 probāre）
   prob: [
-    [U, 'provoke provocation', 'ラテン語 prōvocāre（prō-「前へ」＋ vocāre「呼ぶ」）→呼び出す→「挑発する」。この prov は prō- ＋ voc で、probāre「ためす」ではない。'],
+    [U, 'provoke provocation provocative', 'ラテン語 prōvocāre（prō-「前へ」＋ vocāre「呼ぶ」）→呼び出す→「挑発する」。この prov は prō- ＋ voc で、probāre「ためす」ではない。'],
     [U, 'provide provision provisional', 'ラテン語 prōvidēre（prō-「前もって」＋ vidēre「見る」）→先を見て備える→「供給する・備え」。この prov は prō- ＋ vid で、probāre ではない。'],
     [U, 'provenance', 'フランス語 provenance「出所」（provenir、ラテン語 prōvenīre「前へ出て来る」から）。この prov は prō- ＋ ven で、probāre ではない。'],
     [U, 'proverb', 'ラテン語 prōverbium「広く使われる言い回し」（prō-「前に」＋ verbum「ことば」）から。probāre とは関係ない。'],
@@ -532,7 +549,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // terr ＝ 土地・大地（ラテン語 terra）
   terr: [
-    [U, 'terrible terror terrify terrified terrifying', 'ラテン語 terrēre「怖がらせる」の仲間（terr / terrif のカード）。terra「大地」とは別の語。'],
+    [U, 'terrible terribly terror terrorism terrorist terrify terrified terrifying', 'ラテン語 terrēre「怖がらせる」の仲間（terr / terrif のカード）。terra「大地」とは別の語。'],
   ],
   // tort ＝ ねじる（ラテン語 torquēre）
   tort: [
@@ -544,7 +561,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // vad / vas ＝ 行く・進む（ラテン語 vādere）
   vad: [
-    [U, 'vast devastate', 'ラテン語 vastus「がらんとした・広大な」の仲間（devastate は vastāre「荒らす」から）。waste と同じ語源で、vādere「行く」とは関係ない。'],
+    [U, 'vast vastly devastate', 'ラテン語 vastus「がらんとした・広大な」の仲間（devastate は vastāre「荒らす」から）。waste と同じ語源で、vādere「行く」とは関係ない。'],
     [U, 'vase', 'ラテン語 vās「器」から（フランス語を経た語）。vessel と同じ語源で、vādere とは関係ない。'],
   ],
   // stinct / sting ＝ 刺す・印をつける（ラテン語 stinguere につながる語形）
@@ -603,10 +620,11 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // ide / idea ＝ 見えるもの・姿・観念（ギリシャ語 idea）
   ide: [
-    [U, 'identify identification identifiable identical identity', 'ラテン語 idem「同じ」の仲間（ident / idem のカード）。ギリシャ語 idea「見えるもの・姿」とは別の語。'],
+    [U, 'identify identification identifiable identical identically identifier identity', 'ラテン語 idem「同じ」の仲間（ident / idem のカード）。ギリシャ語 idea「見えるもの・姿」とは別の語。'],
   ],
   // junct / jug / join ＝ つなぐ（ラテン語 jungere）
   junct: [
+    [S, 'junction', 'ラテン語 iūnctiō「つなぐこと」（jungere「つなぐ」から）→道路や線路が合流する所。このカードと同じ語源。'],
     [U, 'juggle', '古フランス語 jogler「芸をする」（ラテン語 joculārī「冗談を言う」、jocus「冗談」から）。joke の仲間で、jungere「結ぶ」とは関係ない。'],
     [U, 'juggernaut', 'ヒンディー語 Jagannāth「世界の主（クリシュナ神の呼び名）」から。この神の像を乗せた巨大な山車が止められずに進んだことから。jungere とは関係ない。'],
   ],
@@ -614,6 +632,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   lex: [
     [S, 'relegate', 'ラテン語 relēgāre（re-「遠くへ」＋ lēgāre「任務を与えて送る」）→遠くへ送りやる→「左遷する」。lēgāre は lēx「法」から出た動詞で（delegate と同じ）、このカードと同じ lēx から。'],
     [Q, 'legend legendary', '中世ラテン語 legenda「読まれるべきもの」（legere「読む」から、lect のカード）。lēx「法」も legere と同じ「集める」を表す古い語根から来たとする説があるが、はっきりしない。'],
+    [Q, 'legible', '後期ラテン語 legibilis「読める」（legere「読む」から、lect のカード）。lēx「法」も legere と同じ古い語根から来たとする説があるが、はっきりしない。'],
     [U, 'leg', '古ノルド語 leggr「脚」から。ラテン語 lēx「法」とは関係ない。'],
   ],
   // lingu / langu ＝ 舌・ことば（ラテン語 lingua）
@@ -622,13 +641,14 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // log / logue / logy ＝ ことば・理（ギリシャ語 logos）
   log: [
+    [S, 'logo', 'logotype「ロゴの活字」を短くした形で、ギリシャ語 logos「ことば」から。このカードと同じ語源。'],
     [Q, 'logistics', 'フランス語 logistique「軍の泊まる場所と補給の計画」（loger「泊まらせる」、ゲルマン語から）。ギリシャ語 logistikos「計算の」（logos の仲間）の影響も受けたとされ、つながりははっきりしない。'],
     [U, 'log', '中英語 logge「丸太」から（北ヨーロッパの言葉から来たとされる）。丸太を流して船の速さを測り書き留めた→「記録」。ギリシャ語 logos とは関係ない。'],
   ],
   // luc / lumin ＝ 光（ラテン語 lūx / lūmen）
   luc: [
     [U, 'lucrative', 'ラテン語 lucrum「もうけ」から。lūx「光」とは関係ない。'],
-    [U, 'luck lucky', '中世オランダ語 luc「幸運」から（賭け事のことばとして入ったとされる）。lūx とは関係ない。'],
+    [U, 'luck lucky luckily', '中世オランダ語 luc「幸運」から（賭け事のことばとして入ったとされる）。lūx とは関係ない。'],
   ],
   // mut ＝ 変える（ラテン語 mūtāre）
   mut: [
@@ -641,7 +661,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // opt ＝ 選ぶ・願う（ラテン語 optāre）
   opt: [
-    [U, 'optimism optimist optimistic optimal optimize optimization', 'ラテン語 optimus「最もよい」の仲間（optim のカード）。optāre「選ぶ・願う」とは別の語。'],
+    [U, 'optic optical', 'ギリシャ語 optikos「見ることの」（ops「目」から）の仲間。optāre「選ぶ・願う」とは別の語。'],
+    [U, 'optimism optimist optimistic optimal optimum optimize optimization', 'ラテン語 optimus「最もよい」の仲間（optim のカード）。optāre「選ぶ・願う」とは別の語。'],
   ],
   // pati / pass ＝ 耐える・感じる（ラテン語 patī / passus）
   pati: [
@@ -650,7 +671,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // poli / polit ＝ 都市・国（ギリシャ語 polis）
   polis: [
-    [S, 'police_officer police_station', 'police officer は「警察官」、police station は「警察署」。どちらも police「警察」（このカードの語）を使った語で、このカードと同じ polis から。'],
+    [S, 'police_officer police_station policeman', 'police officer・policeman は「警察官」、police station は「警察署」。どれも police「警察」（このカードの語）を使った語で、このカードと同じ polis から。'],
     [U, 'polite politeness impolite polish', 'ラテン語 polīre「磨く」の仲間（polite は politus「磨かれた」から）。ギリシャ語 polis「都市」とは関係ない。'],
   ],
   // pot / poss ＝ できる・力（ラテン語 posse / potis）
@@ -671,7 +692,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // sen ＝ 年老いた（ラテン語 senex）
   sen: [
-    [U, 'sense sensible sensibly sensitive sensitivity insensitive sensor sensory sensation sensational sentiment sentimental sentence consent consensus dissent resent resentful resentment', 'ラテン語 sentīre「感じる」の仲間（sens / sent のカード）。senex「年老いた」とは関係ない。'],
+    [U, 'sense sensible sensibly sensitive sensitivity insensitive sensor sensory sensation sensational sentient sentiment sentimental sentence consent consensus dissent resent resentful resentment', 'ラテン語 sentīre「感じる」の仲間（sens / sent のカード）。senex「年老いた」とは関係ない。'],
     [U, 'present', 'ラテン語 praesēns「目の前にある」（prae-「前に」＋ esse「ある」）から。senex とは関係ない。'],
     [U, 'send sender', '古英語 sendan「送る」から。英語にもとからある語で、senex とは関係ない。'],
     [U, 'disengage', 'dis-「反対に」＋ engage「約束する・かかわる」（古フランス語 engagier、gage「担保」から）。senex とは関係ない。'],
@@ -686,6 +707,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
     [U, 'solemn', 'ラテン語 sollemnis「毎年決まって行う（儀式の）」から→儀式のように重々しい→「厳粛な」。sōlus とは関係ない。'],
     [U, 'solar', 'ラテン語 sōl「太陽」から。sōlus「ただ一つの」とは関係ない。'],
     [U, 'sole_2', 'ラテン語 solea「サンダル・足の裏」（solum「地面・底」から）から。「唯一の」の sole（sōlus から）とは別の語で、sōlus とは関係ない。'],
+    [S, 'solo', 'イタリア語 solo「1人で」（ラテン語 sōlus「ただ一つの」から）→1人での演奏→「独奏」。このカードと同じ sōlus から。'],
   ],
   // sper ＝ 望む（ラテン語 spērāre）
   sper: [
@@ -723,6 +745,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // stand ＝ 立つ（古英語 standan）
   'ge-stand': [
     [Q, 'standard standardize substandard', '古フランス語 estandart「軍旗」から。ゲルマン語の「しっかり立つ」（stand の仲間）から来たとする説と、ラテン語 extendere「広げる」から来たとする説があり、はっきりしない。前者ならこのカードと同じ語源。'],
+    [S, 'standpoint', 'ドイツ語 Standpunkt「立つ点」をまねて、stand「立つ」＋ point「点」で作られた語→ものを見るときに立つ所→「見地」。このカードと同じ stand から。'],
   ],
   // wit / wis ＝ 知る・賢い（古英語 witan / wīs）
   'ge-wit': [
@@ -735,6 +758,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // tell / tale ＝ 数える・語る（古英語 tellan）
   'ge-tell': [
     [U, 'talent talented', 'ギリシャ語 talanton「てんびん・重さとお金の単位」から（ラテン語を経た語）。聖書の、預かったお金を生かす話から→神から預かった力→「才能」。古英語 tellan「語る」とは関係ない。'],
+    [S, 'tale', '古英語 talu「話」から→「物語」。このカードと同じ、「数える・語る」を表すゲルマン系の語から。'],
   ],
   // bear / birth ＝ 運ぶ・産む（古英語 beran）
   'ge-bear': [
@@ -757,9 +781,11 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // two / twi- ＝ 2（古英語 twā）
   'ge-two': [
     [S, 'twig', '古英語 twigge「小枝」から。もとは「2つに分かれた所（枝の股）」を表した語とされ、このカードと同じ「2」の語根から。'],
+    [S, 'twin', '古英語 twinn「二重の」から→「ふたご」。このカードと同じ「2」の語根から。'],
   ],
   // one / -one ＝ 1（古英語 ān）
   'ge-one': [
+    [S, 'oneself', 'one「人」＋ self「自身」。one は古英語 ān「1つの」から→「自分自身」。このカードと同じ ān から。'],
     [U, 'exonerate onerous', 'ラテン語 onus「重荷」の仲間（exonerate は ex-「外へ」＋ onus →重荷を下ろす→「潔白を証明する」）。古英語 ān「1つの」とは関係ない。'],
   ],
   // break / breach ＝ 壊す・破る（古英語 brecan）
@@ -780,17 +806,18 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // uni / un ＝ 1つ（ラテン語 ūnus）
   uni: [
-    [S, 'universe universal university uniform uniformity uniformly unicycle reunion', 'ラテン語 ūnus「1つ」から（universe は ūnus ＋ vertere「回す」で1つにまとめた全体、uniform は1つの形、unicycle は車輪が1つ、reunion は再び1つに）。このカードと同じ ūnus から。'],
-    [U, 'unintentional unintentionally unintended unimaginative unimpressive uninformed uninspired', '英語の un-「〜でない」（un- のカード）＋ intentional・imaginative などの語。uni- ではなく un- ＋ i で始まる語で、ūnus「1つ」とは関係ない。', 'affix'],
+    [S, 'universe universal universally university uniform uniformity uniformly unicycle reunion', 'ラテン語 ūnus「1つ」から（universe は ūnus ＋ vertere「回す」で1つにまとめた全体、uniform は1つの形、unicycle は車輪が1つ、reunion は再び1つに）。このカードと同じ ūnus から。'],
+    [U, 'unintentional unintentionally unintended unimaginative unimpressive uninformed uninspired unimportant uninteresting', '英語の un-「〜でない」（un- のカード）＋ intentional・imaginative などの語。uni- ではなく un- ＋ i で始まる語で、ūnus「1つ」とは関係ない。', 'affix'],
   ],
   // radi ＝ 光線・放射（ラテン語 radius）
   radi: [
-    [U, 'eradicate radical', 'ラテン語 rādīx「根」の仲間（eradicate は根を抜く→「根絶する」、radical は根本の→「根本的な・急進的な」）。radius「光線・車輪のスポーク」とは別の語。'],
+    [U, 'eradicate radical radically', 'ラテン語 rādīx「根」の仲間（eradicate は根を抜く→「根絶する」、radical は根本の→「根本的な・急進的な」）。radius「光線・車輪のスポーク」とは別の語。'],
   ],
   // rat / ratio ＝ 計算・理（ラテン語 ratiō）
   rat: [
     [S, 'irrational', 'in-「〜でない」＋ rational「理性的な」（ラテン語 ratiō「計算・理」から）。このカードと同じ ratiō から。'],
     [S, 'ratify ratification', 'ラテン語 ratus「決まった」（rērī「数える・考える」の過去分詞）＋ facere「する」→確定させる→「批准する」。ratiō も ratus から出た語で、このカードと同じ語源。'],
+    [U, 'rat', '古英語 rætt「ネズミ」から。英語にもとからある語で、ratiō とは関係ない。'],
     [U, 'rattle', 'ガラガラという音をまねた中英語の語。ratiō とは関係ない。'],
     [U, 'rather', '古英語 hraþor「より早く」（hraþe「すばやく」の比べる形）から→より早く選ぶ→「むしろ」。ratiō とは関係ない。'],
   ],
@@ -824,8 +851,8 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // und ＝ 波・あふれる（ラテン語 unda）
   und: [
     [S, 'inundate', 'ラテン語 inundāre（in-「中へ」＋ unda「波」）→波が押し寄せる→「水浸しにする・殺到する」。このカードと同じ unda から。'],
-    [U, 'under underground underlying underlie underwater underwear underweight underling underestimate undergraduate undergo undertake undertaking undermine understand understanding', '英語の under「下に」（古英語 under から）で始まる語。英語にもとからある語で、ラテン語 unda「波」とは関係ない。', 'affix'],
-    [U, 'undo undamaged undoubtedly unduly undying undecided', '英語の un-「〜でない・元に戻す」（un- のカード）＋ do・damaged・doubt などの語。ラテン語 unda「波」とは関係ない。', 'affix'],
+    [U, 'under underground underlying underlie underline underneath underwater underwear underweight underling underestimate undergraduate undergo undertake undertaking undermine understand understanding understandable', '英語の under「下に」（古英語 under から）で始まる語。英語にもとからある語で、ラテン語 unda「波」とは関係ない。', 'affix'],
+    [U, 'undo undamaged undoubtedly unduly undying undecided undefined undesirable undocumented', '英語の un-「〜でない・元に戻す」（un- のカード）＋ do・damaged・doubt などの語。ラテン語 unda「波」とは関係ない。', 'affix'],
   ],
   // vari ＝ さまざまな（ラテン語 varius）
   vari: [
@@ -856,12 +883,12 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   // tex / text ＝ 織る（ラテン語 texere）
   tex: [
-    [S, 'text context', 'ラテン語 textus「織られたもの」（texere「織る」から）→ことばを織り上げたもの→「文章」、context は com-「共に」＋ texere →前後の織り合わせ→「文脈」。このカードと同じ texere から。'],
+    [S, 'text textual context', 'ラテン語 textus「織られたもの」（texere「織る」から）→ことばを織り上げたもの→「文章」、context は com-「共に」＋ texere →前後の織り合わせ→「文脈」。このカードと同じ texere から。'],
   ],
   // preti / prec / prais ＝ 値段・価値（ラテン語 pretium）
   preti: [
     [S, 'depreciate', 'ラテン語 dēpretiāre（dē-「下へ」＋ pretium「値段」）→「価値が下がる」。このカードと同じ pretium から。'],
-    [U, 'precise precisely precision precede preceding precedent precursor preclude precaution precocious precipitate precipitous precept', 'ラテン語 prae-「前に」で始まる語（precise は prae- ＋ caedere「切る」、precede は prae- ＋ cēdere「行く」、precipitate は prae- ＋ caput「頭」など）。pretium「値段」とは関係ない。', 'affix'],
+    [U, 'precise precisely precision precede precedence preceding precedent precursor preclude precaution precocious precipitate precipitous precept', 'ラテン語 prae-「前に」で始まる語（precise は prae- ＋ caedere「切る」、precede は prae- ＋ cēdere「行く」、precipitate は prae- ＋ caput「頭」など）。pretium「値段」とは関係ない。', 'affix'],
     [U, 'precarious precariously deprecate', 'ラテン語 prex（precis）「頼み・祈り」の仲間（precarious は頼んで得た→いつ取り上げられるか分からない→「不安定な」、deprecate は祈って退ける→「非難する」）。pretium とは関係ない。'],
   ],
   // acu / ac / acr ＝ 鋭い・とがった（ラテン語 acus / acer）
@@ -902,7 +929,10 @@ export const ROOT_LOOKALIKES = Object.freeze({
   poen: [
     [S, 'painstaking', 'pains「骨折り」（pain、ラテン語 poena「罰」から）＋ taking「引き受ける」→苦労をいとわない→「入念な」。このカードと同じ poena から。'],
     [U, 'paint painter painting', 'ラテン語 pingere「描く・塗る」の仲間（pict / paint のカード）→古フランス語 peint を経た語。poena「罰」とは関係ない。'],
-    [U, 'punctual punctuality punctilious pungent compunction', 'ラテン語 pungere「刺す」・punctum「点」の仲間（point / punct のカード）。poena とは関係ない。'],
+    [U, 'punctual punctuality punctuation puncture punctilious pungent compunction', 'ラテン語 pungere「刺す」・punctum「点」の仲間（point / punct のカード）。poena とは関係ない。'],
+    [Q, 'punch', '中英語 punchen「突く・つつく」から。古フランス語 poinçonner「刻印を押す」から来たとされるが、はっきりしない。poena「罰」との関係は示されていない。'],
+    [Q, 'pun', '17世紀から使われている語で、由来ははっきりしない。poena「罰」との関係は示されていない。'],
+    [U, 'punt', 'ラテン語 pontō「平底の船」から。poena「罰」とは関係ない。'],
   ],
   // grav / griev ＝ 重い（ラテン語 gravis）
   grav: [
@@ -929,7 +959,7 @@ export const ROOT_LOOKALIKES = Object.freeze({
   // imper / empir ＝ 命じる・支配（ラテン語 imperium）
   imper: [
     [S, 'imperative', 'ラテン語 imperātīvus「命令の」（imperāre「命じる」から）→「必須の」。このカードと同じ imperium の仲間。'],
-    [U, 'imperil impertinent impersonate impersonation imperceptible impervious', 'ラテン語 in-（im-）「〜に・〜でない」で始まる語（imperil は im- ＋ peril「危険」、impertinent は im- ＋ pertinent「関係のある」、impersonate は im- ＋ persona「役」、imperceptible・impervious は im-「〜でない」＋ per- の語）。imperium とは関係ない。', 'affix'],
+    [U, 'imperil impertinent impersonate impersonation impersonal imperfect imperceptible impervious', 'ラテン語 in-（im-）「〜に・〜でない」で始まる語（imperil は im- ＋ peril「危険」、impertinent は im- ＋ pertinent「関係のある」、impersonate は im- ＋ persona「役」、imperceptible・impervious は im-「〜でない」＋ per- の語）。imperium とは関係ない。', 'affix'],
     [U, 'empirical', 'ギリシャ語 empeiria「経験」（en-「中で」＋ peira「試み」から）→「経験にもとづく」。imperium とは関係ない。'],
   ],
   // brev / bridg ＝ 短い（ラテン語 brevis）
@@ -1015,6 +1045,46 @@ export const ROOT_LOOKALIKES = Object.freeze({
   ],
   'ge-drive': [
     [U, 'drivel', '古英語 dreflian「よだれをたらす」から。drīfan「駆る」とは関係ない。'],
+  ],
+  // matr / mater ＝ 母・もと（ラテン語 māter）
+  matr: [
+    [S, 'matrix', 'ラテン語 mātrix「母体」（māter「母」から）→物を生み出すもと→「（数学の）行列・母体」。このカードと同じ māter から。'],
+  ],
+  // oper ＝ 仕事・働く（ラテン語 opus / operārī）
+  oper: [
+    [S, 'opera', 'ラテン語 opera「仕事」（opus「仕事・作品」の仲間）から、イタリア語 opera「作品」を経て→「オペラ・歌劇」。このカードと同じ語源。'],
+  ],
+  // integ ＝ 手をつけていない・完全な（ラテン語 integer）
+  integ: [
+    [S, 'integer', 'ラテン語 integer「手をつけていない・完全な」そのままの形で、数学の「整数」。このカードと同じ語源。'],
+  ],
+  // plic / plex ＝ 折る・からむ（ラテン語 plicāre）
+  plic: [
+    [Q, 'ploy', '18世紀にスコットランドで使われ始めた語。employ「使う」（ラテン語 implicāre「中に折りこむ」から）の頭が落ちた形ともされるが、はっきりしない。'],
+  ],
+  // popul ＝ 人々（ラテン語 populus）
+  popul: [
+    [S, 'populace', 'イタリア語 popolaccio「下層の民衆」から（ラテン語 populus「人々」にさかのぼる）→「一般の人々」。このカードと同じ populus から。'],
+  ],
+  // punct ＝ 突く・点（ラテン語 pungere）
+  punct: [
+    [S, 'punctuation puncture', 'ラテン語 pungere「突く」から。punctuation は点を打つこと→「句読点」、puncture は突いてできた穴→「パンク」。このカードと同じ pungere から。'],
+  ],
+  // part ＝ 部分（ラテン語 pars）
+  part: [
+    [S, 'partition', 'ラテン語 partītiō「分けること」（pars「部分」から）→「仕切り・分割」。このカードと同じ pars から。'],
+  ],
+  // sequ / secut ＝ 従う・続く（ラテン語 sequī）
+  sequ: [
+    [S, 'sequel', 'ラテン語 sequēla「あとに続くもの」（sequī「従う・続く」から）→話のあとに続くもの→「続編」。このカードと同じ sequī から。'],
+  ],
+  // tele ＝ 遠い（ギリシャ語 tēle）
+  tele: [
+    [S, 'telescope', 'ギリシャ語 tēle「遠くに」＋ skopein「見る」→遠くを見る道具→「望遠鏡」。このカードと同じ tēle から。'],
+  ],
+  // spond / spons ＝ 約束する（ラテン語 spondēre）
+  spond: [
+    [S, 'sponsor', 'ラテン語 spōnsor「保証人」（spondēre「約束する」から）→うしろだてになると約束する人→「後援者」。このカードと同じ spondēre から。'],
   ],
 })
 

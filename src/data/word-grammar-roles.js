@@ -59,12 +59,7 @@ export const WH_WORDS = Object.freeze([
 
 /** 疑問詞・関係詞の語のうち、辞書の見出し語にない語と、見出し語を足さない理由。 */
 export const WH_WORDS_NOT_HEADWORDS = Object.freeze({
-  whoever: '複合関係詞。準1級の文法の参考書「複合関係詞」で学ぶ。見出し語を足すのは別の依頼として利用者に聞く',
   whomever: '複合関係詞。準1級の文法の参考書「複合関係詞」で学ぶ。見出し語を足すのは別の依頼として利用者に聞く',
-  whatever: '複合関係詞。準1級の文法の参考書「複合関係詞」「whatever等」で学ぶ。見出し語を足すのは別の依頼として利用者に聞く',
-  whichever: '複合関係詞。準1級の文法の参考書「複合関係詞」で学ぶ。見出し語を足すのは別の依頼として利用者に聞く',
-  whenever: '複合関係詞。準1級の文法の参考書「複合関係詞」で学ぶ。見出し語を足すのは別の依頼として利用者に聞く',
-  wherever: '複合関係詞。準1級の文法の参考書「複合関係詞」で学ぶ。見出し語を足すのは別の依頼として利用者に聞く',
 })
 
 const role = (item) => Object.freeze({
@@ -393,6 +388,99 @@ export const WORD_GRAMMAR_ROLES = Object.freeze({
     }),
   ]),
 
+  whoever: Object.freeze([
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '代',
+      level: 'pre1',
+      meaning: '〜する人はだれでも',
+      form: 'Whoever ＋ 動詞 〜 ＋ 動詞 …',
+      explain: 'anyone who で言いかえられ、まとまり全体が主語や目的語になる。whoever は3人称単数として扱う（Whoever comes 〜）。',
+      grammar: ['gref_pre1_compound'],
+    }),
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '代',
+      level: 'pre1',
+      meaning: 'だれが〜しても',
+      form: 'Whoever ＋ 動詞 〜, 主語 ＋ 動詞 …',
+      explain: '文の前か後ろに置いて「だれが〜しても」という意味を足す。no matter who で言いかえられる。',
+      example: { en: 'Whoever calls, tell them that I am busy.', ja: 'だれが電話してきても、私は忙しいと言いなさい。' },
+      grammar: ['gref_pre1_compound'],
+    }),
+  ]),
+  whatever: Object.freeze([
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '代',
+      level: 'pre1',
+      meaning: '〜するものは何でも',
+      form: 'whatever ＋ 主語 ＋ 動詞 〜',
+      explain: 'anything that で言いかえられ、まとまり全体が主語や目的語になる。先行詞は前に置かない。',
+      grammar: ['gref_pre1_compound'],
+    }),
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '代',
+      level: 'pre1',
+      meaning: '何が〜しても',
+      form: 'Whatever ＋ 動詞 〜, 主語 ＋ 動詞 …',
+      explain: '文の前か後ろに置いて「何が（何を）〜しても」という意味を足す。no matter what で言いかえられる。',
+      example: { en: 'Whatever happens, I will be on your side.', ja: '何が起こっても、私はあなたの味方だ。' },
+      grammar: ['gref_pre1_compound'],
+    }),
+  ]),
+  whichever: Object.freeze([
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '代',
+      level: 'pre1',
+      meaning: 'どちらでも・どれでも',
+      form: 'whichever ＋ 主語 ＋ 動詞 〜',
+      explain: '限られた中から「〜するものはどれでも」と選ぶときに使う。whatever は選ぶ範囲が決まっていないときに使う。「どれが〜しても」の意味では no matter which で言いかえられる。',
+      grammar: ['gref_pre1_compound'],
+    }),
+  ]),
+  whenever: Object.freeze([
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '接',
+      level: 'pre1',
+      meaning: '〜するときはいつでも',
+      form: 'whenever ＋ 主語 ＋ 動詞 〜',
+      explain: 'at any time when で言いかえられる。後ろには主語と動詞のそろった文が続く。「いつ〜しても」の意味では no matter when で言いかえられる。',
+      grammar: ['gref_pre1_compound'],
+    }),
+  ]),
+  wherever: Object.freeze([
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '接',
+      level: 'pre1',
+      meaning: '〜する所はどこでも',
+      form: 'wherever ＋ 主語 ＋ 動詞 〜',
+      explain: 'at any place where で言いかえられる。後ろには主語と動詞のそろった文が続く。「どこで〜しても」の意味では no matter where で言いかえられる。',
+      example: { en: 'Sit wherever you like.', ja: '好きな所ならどこでも座りなさい。' },
+      grammar: ['gref_pre1_compound'],
+    }),
+    role({
+      main: true,
+      role: '複合関係詞',
+      pos: '接',
+      level: 'pre1',
+      meaning: 'どこへ〜しても',
+      form: 'Wherever ＋ 主語 ＋ 動詞 〜, 主語 ＋ 動詞 …',
+      explain: '「どこへ（どこで）〜しても」という意味を足す。no matter where で言いかえられる。',
+      grammar: ['gref_pre1_compound'],
+    }),
+  ]),
   however: Object.freeze([
     role({
       main: true,

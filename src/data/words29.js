@@ -3,7 +3,7 @@ import { expandCompact } from './compact.js'
 
 const RAW = [
   // 芸術・文学
-  ['poem', '名', '3', '詩', 'She wrote a beautiful poem.', '彼女は美しい詩を書いた。', 'ギリシャ poiema(作られたもの)。', { syn: [{ w: 'verse', m: '韻文' }], der: [{ w: 'poetry', m: '詩(全体)' }], field: '芸術' }],
+  ['poem', '名', '3', '詩', 'She wrote a beautiful poem.', '彼女は美しい詩を書いた。', 'ギリシャ poiema(作られたもの)。', { syn: [{ w: 'verse', m: '韻文' }], field: '芸術' }],
   ['novel', '名', '3', '小説・斬新な(形)', 'He is reading a novel.', '彼は小説を読んでいる。', 'ラテン novus(新しい)→ new と同系。', { syn: [{ w: 'fiction', m: '小説' }], field: '芸術' }],
   ['fiction', '名', 'pre1', '小説・フィクション・作り事', 'I prefer fiction to facts.', '私は事実より小説が好きだ。', 'ラテン fingere(形作る)→ figure と同系。', { ant: [{ w: 'nonfiction', m: 'ノンフィクション' }], field: '芸術' }],
   ['biography', '名', 'pre1', '伝記', 'I read a biography of Edison.', '私はエジソンの伝記を読んだ。', 'ギリシャ bio(生)+graphein(書く)→ graph と同源。', { ant: [{ w: 'autobiography', m: '自伝' }], field: '芸術' }],

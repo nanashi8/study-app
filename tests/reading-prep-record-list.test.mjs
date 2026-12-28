@@ -44,7 +44,11 @@ test('長文42本の準備は、必須語彙も熟語・表現も既存SRSへ記
   // 本文に出る熟語47件を足し、本文の形と合わない熟語を入れ替えた（requests/2026-10-09-reading-prep-alignment.json）。
   // 2026-12-18、英和辞書の抜けを見出し語にして、cannot が準備の語に入った（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼で d〜h を足し、distortion・diagnostic が準備の語に入った。
-  assert.equal(words, 1_725 + 2 + 126)
+  // 2026-12-28、同じ依頼の p で 1,853 → 1,856。
+  // 2026-12-28、同じ依頼の p で 1,856 → 1,854。
+  // 2026-12-28、同じ依頼の q〜r で 1,854 → 1,857。
+  // 2026-12-28、同じ依頼の i〜z で 1,857 → 1,868。
+  assert.equal(words, 1_725 + 2 + 126 + 3 - 2 + 3 + 11)
   assert.equal(caseWords, 1_484)
   assert.equal(phrases, 251 + 16)
 })

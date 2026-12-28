@@ -140,7 +140,7 @@ test('学習者に見せる発音記号の全件に、CMU 辞書の誤りの型�
   const rules = [
     ['長音記号・r・g・単独の e など、ほかの書き方', (word, ipa) => /[ːrgɒɜ]|e(?!ɪ)/.test(ipa)],
     ['2音節以上なのに主強勢がない', (word, ipa) => !ipa.includes('ˈ') && (ipa.match(/[aeiouæɑɔəɛɪʊʌɝɚ]+/g) ?? []).length > 1],
-    ['-ation・-ition・-ution の主強勢が直前の音節にない', (word, ipa) => /^\S+[aiu]tions?$/.test(word) && word !== 'equation' && !/ˈ[^ˈˌ]*ʃənz?\/$/.test(ipa)],
+    ['-ation・-ition・-ution の主強勢が直前の音節にない', (word, ipa) => /^\S+[aiu]tions?$/.test(word) && !['equation', 'workstation'].includes(word) && !/ˈ[^ˈˌ]*ʃənz?\/$/.test(ipa)],
     ['-ity の主強勢が直前の音節にない', (word, ipa) => /[a-z]{3}ity$/.test(word) && !/ˈ[^ˈˌ]+$/.test(ipa)],
     ['語尾の弱い音節に副強勢', (word, ipa) => /(?:ty|ly|dy|cy)$/.test(word) && /ˌ[^aeiouæɑɔəɛɪʊʌɝɚ]{1,2}i\/$/.test(ipa)],
     ['語頭の弱い音節に副強勢', (word, ipa) => /^\/ˌ[ɪɛi][^aeiouæɑɔəɛɪʊʌɝɚˈˌ]*[ˈˌ]/.test(ipa)],

@@ -7,6 +7,12 @@ import { WORD_INFLECTIONS } from '../../src/data/word-inflections.js'
 
 export const INFLECTED_POS = ['名', '動', '形', '副']
 
+// 意味の欄・ほかの意味に品詞を書けない語の、変化形だけを台帳に持つ品詞。
+// one：the red ones のように、前に出た名詞の代わりに使うときの複数形 ones。one にほかの意味（名）を足すと、長文の語順訳の
+// 手で確かめた対応づけが変わる（2026-12-28、p_pre1_cashless_inclusion の第29文）ので、品詞だけをここで足す
+// （requests/2026-12-18-dictionary-basic-word-gaps.json）。
+const EXTRA_INFLECTED_POS = Object.freeze({ one: Object.freeze(['名']) })
+
 /** 見出し語 word が変化形を持つ品詞（代表の品詞が先）。 */
 export function inflectionPosOf(word) {
   if (!INFLECTED_POS.includes(word.pos)) return []
@@ -18,6 +24,7 @@ export function inflectionPosOf(word) {
   for (const sense of word.otherSenses ?? []) {
     if (INFLECTED_POS.includes(sense.pos) && !list.includes(sense.pos)) list.push(sense.pos)
   }
+  for (const pos of EXTRA_INFLECTED_POS[word.id] ?? []) if (!list.includes(pos)) list.push(pos)
   return list
 }
 

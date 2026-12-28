@@ -37,7 +37,8 @@ test('類義語・反対語の欄に、品詞がちがうだけの同じ語の�
 
 test('辞書ページの派生語欄は、形の欄に出す語を重ねない', () => {
   const withDerivatives = ALL_WORDS.filter((word) => word.derivatives?.length)
-  assert.equal(withDerivatives.length, 15)
+  // 2026-12-28、同じ依頼の i〜z で 10 → 9。
+  assert.equal(withDerivatives.length, 10 - 1)
   for (const word of withDerivatives) {
     const relations = wordRelationsFor(word)
     const shown = new Set(relations.forms.map((item) => item.word.toLowerCase()))

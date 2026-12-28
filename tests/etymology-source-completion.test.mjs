@@ -85,7 +85,12 @@ test('既存語源パック・語源補完・補完語・同じつづりの別�
   const homograph = ETYMOLOGY_PACKS.filter((pack) => pack.id.startsWith('homograph:'))
   // 2026-12-18、英和辞書の抜けを見出し語にして、旧パックが82増えた（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-19、同じ依頼の d〜h を足して、保存互換の旧パックが61増えた（scripts/check-etymology-learning-quality.mjs の retiredLegacyPacks と同じ）。
-  assert.equal(legacy.length, 2782 + 61)
+  // 2026-12-28、同じ依頼の i〜l を足して、保存互換の旧パックが28増えた。
+  // 2026-12-28、同じ依頼の m〜o で 2,871 → 2,906。
+  // 2026-12-28、同じ依頼の p で 2,906 → 2,934。
+  // 2026-12-28、同じ依頼の q〜r で 2,934 → 2,952。
+  // 2026-12-28、同じ依頼の i〜z で 2,952 → 3,016。
+  assert.equal(legacy.length, 2782 + 61 + 28 + 35 + 28 + 18 + 64)
   assert.ok(completion.length > 0)
   assert.ok(curriculum1900.length > 0)
   assert.ok(homograph.length > 0)

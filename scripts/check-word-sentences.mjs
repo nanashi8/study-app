@@ -45,7 +45,7 @@ export function similarity(a, b) {
 const LEVEL_RANK = Object.freeze({ 5: 0, 4: 1, 3: 2, pre2: 3, 2: 4, pre1: 5, 1: 6 })
 const HARDEST_SURROUNDING = Object.freeze({ 5: 2, 4: 3, 3: 3, pre2: 2, 2: 3, pre1: 4, 1: 5 })
 // 見出し語と同じつづりの人名・星の名前と、音をまねた語は、意味を知らなくても読めるので難しい語に数えない。
-const NAMES_AND_SOUNDS = new Set(['Bob', 'Mars', 'boom', 'Bang', 'Roar'])
+const NAMES_AND_SOUNDS = new Set(['Pat', 'Bob', 'Mars', 'boom', 'Bang', 'Roar', 'Jack'])
 const easiestRank = new Map()
 for (const word of ALL_WORDS) {
   for (const form of [word.word, ...allInflectedForms(word.id, word.word)]) {

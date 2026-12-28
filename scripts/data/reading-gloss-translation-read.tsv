@@ -550,7 +550,6 @@ p_1_collective_memory	7	1	is	〜です	6f002ce10b
 p_1_collective_memory	7	2	now	今	6f002ce10b
 p_1_collective_memory	7	3	possible	可能な	6f002ce10b
 p_1_collective_memory	7	13	and	そして	6f002ce10b
-p_1_collective_memory	7	15	people	人々	6f002ce10b
 p_1_collective_memory	7	16	therefore	したがって	6f002ce10b
 p_1_collective_memory	7	22	less	より〜にくい	6f002ce10b
 p_1_collective_memory	7	23	likely	ありそうな	6f002ce10b
@@ -729,7 +728,6 @@ p_1_collective_memory	42	15	their	彼らの	ddaeecfe8c
 p_1_collective_memory	43	3	explains	説明する	2224d201ce
 p_1_collective_memory	43	4	why	なぜ	2224d201ce
 p_1_collective_memory	43	7	cannot	〜できない	2224d201ce
-p_1_collective_memory	43	18	people	人々	2224d201ce
 p_1_collective_memory	44	0	Its	それの	1260bc9dba
 p_1_collective_memory	44	p:idm_depend_on:2,3	depend on	〜に頼る	1260bc9dba
 p_1_collective_memory	44	14	recognize	認識する	1260bc9dba
@@ -1310,7 +1308,6 @@ p_1_metric_fixation	10	19	unlikely	ありそうにない	88ea94f74e
 p_1_metric_fixation	10	22	its	それの	88ea94f74e
 p_1_metric_fixation	11	2	may	〜かもしれない	6bd126ccd1
 p_1_metric_fixation	11	6	or	あるいは	6bd126ccd1
-p_1_metric_fixation	11	7	redefine	再定義する	6bd126ccd1
 p_1_metric_fixation	11	8	when	いつ	6bd126ccd1
 p_1_metric_fixation	12	2	can	〜することがある	50260478e4
 p_1_metric_fixation	12	3	improve	改善する	50260478e4
@@ -1324,7 +1321,6 @@ p_1_metric_fixation	14	3	may	〜かもしれない	9ea3acd0cf
 p_1_metric_fixation	14	10	required	必要とする	9ea3acd0cf
 p_1_metric_fixation	14	11	for	〜のために	9ea3acd0cf
 p_1_metric_fixation	15	1	sometimes	ときどき	8388796a01
-p_1_metric_fixation	15	5	itself	それ自体	8388796a01
 p_1_metric_fixation	15	6	is	〜です	8388796a01
 p_1_metric_fixation	15	9	and	そして	8388796a01
 p_1_metric_fixation	16	2	underestimates	過小評価する	c3fb8fc0d5
@@ -1484,7 +1480,6 @@ p_4_emergency_map	2	p:curr1900_idm_4_decide_to:6,7	decide to	〜することに�
 p_4_emergency_map	3	2	interviewed	聞き取りをした	065ce77e81
 p_4_emergency_map	3	7	became	〜になった	065ce77e81
 p_4_emergency_map	4	0	Several	何人かの	87e56e893c
-p_4_emergency_map	4	1	people	人々	87e56e893c
 p_4_emergency_map	4	p:curr_idm_pre2_warn_a_about_b:2,4	warn A about B	AにBについて注意する	87e56e893c
 p_4_emergency_map	4	3	them	彼らに	87e56e893c
 p_4_emergency_map	5	1	can	〜することがある	5cbe30d410
@@ -1530,7 +1525,6 @@ p_3_multilingual_town_guide	3	7	in	〜で	11c34496b7
 p_3_multilingual_town_guide	4	0	Before	〜の前に	6bd946ed8f
 p_3_multilingual_town_guide	4	1	writing	書くこと	6bd946ed8f
 p_3_multilingual_town_guide	4	4	gave	行った	6bd946ed8f
-p_3_multilingual_town_guide	5	1	people	人々	cdafebf21b
 p_3_multilingual_town_guide	5	2	said	答えた	cdafebf21b
 p_3_multilingual_town_guide	5	9	were	〜だった	cdafebf21b
 p_3_multilingual_town_guide	6	0	Others	ほかの人々	6cb741da9c
@@ -1919,7 +1913,6 @@ p_pre1_dark_sky_policy	16	p:curr_idm_4_less_than:5,6	less than	〜より少な�
 p_pre1_dark_sky_policy	16	7	blue-rich	青みの強い	e7f3283905
 p_pre1_dark_sky_policy	17	4	can	〜できる	8b6dd0783a
 p_pre1_dark_sky_policy	17	5	provide	供給する	8b6dd0783a
-p_pre1_dark_sky_policy	17	8	people	人々	8b6dd0783a
 p_pre1_dark_sky_policy	17	9	are	〜です	8b6dd0783a
 p_pre1_dark_sky_policy	17	p:exam_syn_without_doing:11	without doing	〜せずに	8b6dd0783a
 p_pre1_dark_sky_policy	17	12	maintaining	維持する	8b6dd0783a
@@ -1993,7 +1986,6 @@ p_pre1_dark_sky_policy	33	14	alter	変える	b52f633e62
 p_pre1_dark_sky_policy	34	2	allow	〜できるようにする	ca1ac9da37
 p_pre1_dark_sky_policy	35	p:jr_idm_not_a_but_b:5,11	not A but B	AではなくB	02013edafb
 p_pre1_dark_sky_policy	35	6	a	1つの	02013edafb
-p_1_choice_architecture	1	0	People	人々	6b3696f512
 p_1_choice_architecture	1	p:curr1900_idm_pre2_as_if:4,5	as if	まるで〜のように	6b3696f512
 p_1_choice_architecture	1	6	it	それが	6b3696f512
 p_1_choice_architecture	2	4	also	〜もまた	6df23538a1
@@ -2004,7 +1996,6 @@ p_1_choice_architecture	2	21	nothing	何も〜ない	6df23538a1
 p_1_choice_architecture	3	0	These	これら(の)	5fcac010a9
 p_1_choice_architecture	3	2	form	作る	5fcac010a9
 p_1_choice_architecture	3	8	within	〜の中で	5fcac010a9
-p_1_choice_architecture	3	10	people	人々	5fcac010a9
 p_1_choice_architecture	4	6	because	〜なので	49447e718e
 p_1_choice_architecture	4	8	digital	デジタルの	49447e718e
 p_1_choice_architecture	4	12	and	〜と	49447e718e
@@ -2156,7 +2147,6 @@ p_1_choice_architecture	36	5	not	〜ない	86ce1b300e
 p_1_choice_architecture	36	6	become	〜になる	86ce1b300e
 p_1_choice_architecture	36	7	permanent	永久の	86ce1b300e
 p_1_choice_architecture	36	8	without	〜なしで	86ce1b300e
-p_1_choice_architecture	37	0	People	人々	07f7df457c
 p_1_choice_architecture	37	3	adapt	適応する	07f7df457c
 p_1_choice_architecture	37	4	technologies	科学技術	07f7df457c
 p_1_choice_architecture	37	5	change	変化する	07f7df457c
@@ -2259,6 +2249,7 @@ p_3_ai_class_rules	2	2	them	それらを	2954458f9d
 p_3_ai_class_rules	2	6	and	そして	2954458f9d
 p_3_ai_class_rules	2	7	others	ほかの人たち	2954458f9d
 p_3_ai_class_rules	2	11	before	〜の前に	2954458f9d
+p_3_ai_class_rules	2	12	writing	書くこと	2954458f9d
 p_3_ai_class_rules	3	p:curr_idm_4_a_few:0,1	a few	少しの	d387015f42
 p_3_ai_class_rules	3	3	copied	写した	d387015f42
 p_3_ai_class_rules	3	6	and	そして	d387015f42
@@ -2358,7 +2349,6 @@ p_pre2_crowded_town_tourism	10	10	it	それは	0171a38ff1
 p_pre2_crowded_town_tourism	11	7	and	そして	ce55df5c06
 p_pre2_crowded_town_tourism	11	8	recorded	記録した	ce55df5c06
 p_pre2_crowded_town_tourism	12	4	most	ほとんどの	42cb1b179b
-p_pre2_crowded_town_tourism	12	5	people	人々	42cb1b179b
 p_pre2_crowded_town_tourism	12	p:curr_idm_4_between_a_and_b:7,9	between A and B	AからBの間に	42cb1b179b
 p_pre2_crowded_town_tourism	13	2	then	それから	5539ad9255
 p_pre2_crowded_town_tourism	13	p:jr_idm_ask_a_to_do:3,7	ask A to do	Aに〜するように頼む	5539ad9255
@@ -2444,7 +2434,6 @@ p_pre2plus_rural_bus_future	10	7	and	そして	4a2d82b1ca
 p_pre2plus_rural_bus_future	10	8	happened	起きた	4a2d82b1ca
 p_pre2plus_rural_bus_future	11	0	Very	とても	ba04234f69
 p_pre2plus_rural_bus_future	11	1	few	ごくわずかな	ba04234f69
-p_pre2plus_rural_bus_future	11	2	people	人々	ba04234f69
 p_pre2plus_rural_bus_future	11	3	used	使った	ba04234f69
 p_pre2plus_rural_bus_future	11	p:curr_idm_4_from_a_to_b:7,9	from A to B	AからBまで	ba04234f69
 p_pre2plus_rural_bus_future	12	6	carried	運んだ	2d98e17d62
@@ -2508,7 +2497,6 @@ p_2_space_debris	1	5	now	今	e527707377
 p_2_space_debris	1	10	and	そして	e527707377
 p_2_space_debris	2	9	to	〜に	c558aa83d5
 p_2_space_debris	3	8	most	ほとんどの	912f089397
-p_2_space_debris	3	9	people	人々	912f089397
 p_2_space_debris	4	0	However	しかしながら	d34fea064e
 p_2_space_debris	4	4	also	〜もまた	d34fea064e
 p_2_space_debris	4	5	hold	存在する	d34fea064e
@@ -2730,7 +2718,6 @@ p_1_synthetic_media_trust	3	9	slow	時間のかかる	2ab0f9036a
 p_1_synthetic_media_trust	3	10	and	そして	2ab0f9036a
 p_1_synthetic_media_trust	4	2	required	必要とする	04a401c301
 p_1_synthetic_media_trust	4	8	very	とても	04a401c301
-p_1_synthetic_media_trust	4	10	people	人々	04a401c301
 p_1_synthetic_media_trust	4	11	possessed	所有する	04a401c301
 p_1_synthetic_media_trust	5	2	could	〜できた	c021394a71
 p_1_synthetic_media_trust	5	3	therefore	したがって	c021394a71
@@ -2748,7 +2735,6 @@ p_1_synthetic_media_trust	8	7	each	それぞれの	522055c340
 p_1_synthetic_media_trust	8	9	lowers	下げる	522055c340
 p_1_synthetic_media_trust	9	4	can	〜することがある	190508271a
 p_1_synthetic_media_trust	9	p:jr_idm_millions_of:6,7	millions of	何百万もの	190508271a
-p_1_synthetic_media_trust	9	8	people	人々	190508271a
 p_1_synthetic_media_trust	9	10	before	〜の前に	190508271a
 p_1_synthetic_media_trust	9	11	any	どんな〜も	190508271a
 p_1_synthetic_media_trust	9	14	it	それを	190508271a
@@ -2789,7 +2775,6 @@ p_1_synthetic_media_trust	18	0	It	それは	a99b915661
 p_1_synthetic_media_trust	18	1	requires	必要とする	a99b915661
 p_1_synthetic_media_trust	18	2	no	1つも〜ない	a99b915661
 p_1_synthetic_media_trust	18	5	because	〜なので	a99b915661
-p_1_synthetic_media_trust	18	7	itself	それ自体	a99b915661
 p_1_synthetic_media_trust	18	10	extremely	極度に	a99b915661
 p_1_synthetic_media_trust	19	2	whenever	〜するときはいつでも	4a388a7a58
 p_1_synthetic_media_trust	19	9	without	〜なしで	4a388a7a58
@@ -3130,7 +3115,6 @@ p_2_factory_museum	8	2	showed	示していた	a92d343d59
 p_2_factory_museum	8	p:curr_idm_pre2_in_detail:9,11	in detail	詳しく	a92d343d59
 p_2_factory_museum	8	10	clear	はっきりした	a92d343d59
 p_2_factory_museum	9	1	hundred	百	f04e8b6ab6
-p_2_factory_museum	9	2	people	人々	f04e8b6ab6
 p_2_factory_museum	9	3	came	来た	f04e8b6ab6
 p_2_factory_museum	9	5	a	1つの	f04e8b6ab6
 p_2_factory_museum	10	2	then	それから	18d4849e24
@@ -3259,7 +3243,6 @@ p_2_disaster_translators	14	6	with	〜といっしょに	aa5b3913d9
 p_2_disaster_translators	16	2	then	それから	c45a4895cf
 p_2_disaster_translators	16	3	added	加えた	c45a4895cf
 p_2_disaster_translators	18	2	needed	必要とした	f162024977
-p_2_disaster_translators	18	3	people	人々	f162024977
 p_2_disaster_translators	18	5	could	〜できるだろう	f162024977
 p_2_disaster_translators	18	6	interpret	通訳する	f162024977
 p_2_disaster_translators	19	2	joined	参加した	9408230519
@@ -3291,7 +3274,6 @@ p_2_disaster_translators	37	2	therefore	したがって	9231d5e341
 p_2_disaster_translators	37	8	neighbors	隣人	9231d5e341
 p_2_disaster_translators	38	1	argue	主張する	a2df620d25
 p_2_disaster_translators	38	8	between	〜の間に(2つ)	a2df620d25
-p_2_disaster_translators	38	9	people	人々	a2df620d25
 p_2_disaster_translators	38	12	times	とき	a2df620d25
 p_pre2_green_umbrella	1	1	missed	乗り遅れた	1cd5353f31
 p_pre2_green_umbrella	1	5	because	〜なので	1cd5353f31
@@ -3419,7 +3401,6 @@ p_2_river_day_messages	6	8	and	そして	c621aa1157
 p_2_river_day_messages	6	10	can	〜できる	c621aa1157
 p_2_river_day_messages	6	11	join	加わる	c621aa1157
 p_2_river_day_messages	6	12	it	それに	c621aa1157
-p_2_river_day_messages	7	0	People	人々	01c0132524
 p_2_river_day_messages	7	4	join	加わる	01c0132524
 p_2_river_day_messages	7	5	must	〜しなければならない	01c0132524
 p_2_river_day_messages	8	1	sent	送った	117d135fb0
@@ -3485,7 +3466,6 @@ p_2_river_day_messages	19	6	them	彼ら	e88b39c543
 p_2_river_day_messages	19	7	should	〜する	e88b39c543
 p_2_river_day_messages	20	1	for	〜のために	71a05a07af
 p_2_river_day_messages	20	3	hundred	100	71a05a07af
-p_2_river_day_messages	20	4	people	人々	71a05a07af
 p_2_river_day_messages	20	5	requires	必要とする	71a05a07af
 p_2_river_day_messages	20	6	many	多くの	71a05a07af
 p_2_river_day_messages	20	8	and	そして	71a05a07af
@@ -3511,7 +3491,6 @@ p_2_river_day_messages	27	4	one	1つの	ecad0391e1
 p_2_river_day_messages	27	6	earlier	より早く	ecad0391e1
 p_2_river_day_messages	27	7	because	〜なので	ecad0391e1
 p_2_river_day_messages	27	8	more	もっと多くの	ecad0391e1
-p_2_river_day_messages	27	9	people	人々	ecad0391e1
 p_2_river_day_messages	27	10	will	〜だろう	ecad0391e1
 p_2_river_day_messages	27	11	need	必要とする	ecad0391e1
 p_2_river_day_messages	28	p:curr_idm_4_have_a_question:2,3	have a question	質問がある	751d1b816f
@@ -3568,7 +3547,6 @@ p_pre2plus_library_draft	12	0	She	彼女は	4e23dc3f3b
 p_pre2plus_library_draft	12	5	without	〜なしで	4e23dc3f3b
 p_pre2plus_library_draft	13	0	If	もし〜なら	2ae0fb6a82
 p_pre2plus_library_draft	13	3	closed	閉まった	2ae0fb6a82
-p_pre2plus_library_draft	13	6	people	人々	2ae0fb6a82
 p_pre2plus_library_draft	13	8	her	彼女	2ae0fb6a82
 p_pre2plus_library_draft	13	9	would	〜だろう	2ae0fb6a82
 p_pre2plus_library_draft	14	1	longer	長い	dc0a47471b
@@ -3602,7 +3580,6 @@ p_pre2plus_library_draft	25	8	they	彼らは	09cee1f6c3
 p_pre2plus_library_draft	26	1	plans	予定だ	20aaf76017
 p_pre2plus_library_draft	26	6	and	そして	20aaf76017
 p_pre2plus_library_draft	26	8	it	それを	20aaf76017
-p_pre2plus_homework_views	1	5	people	人々	5c02613b70
 p_pre2plus_homework_views	1	8	should	〜すべきだ	5c02613b70
 p_pre2plus_homework_views	1	9	be	〜である	5c02613b70
 p_pre2plus_homework_views	2	0	Their	彼らの	1ea707ba23
@@ -3780,7 +3757,6 @@ p_ext_1000_civic_decisions	20	7	but	しかし	00d416b85f
 p_ext_1000_civic_decisions	20	10	deters	抑止する	00d416b85f
 p_ext_1000_civic_decisions	20	11	nobody	誰も〜ない	00d416b85f
 p_ext_1000_civic_decisions	20	12	if	もし〜なら	00d416b85f
-p_ext_1000_civic_decisions	20	15	itself	それ自体	00d416b85f
 p_ext_1000_civic_decisions	20	16	is	〜です	00d416b85f
 p_ext_1000_civic_decisions	20	17	unknown	未知の	00d416b85f
 p_ext_1000_civic_decisions	21	3	with	〜のある	8ddc5f94dd
@@ -3916,7 +3892,6 @@ p_ext_1000_civic_decisions	54	16	open	開いた	6e1a677b74
 p_ext_1000_civic_decisions	55	5	harder	より難しい	c5503a96f0
 p_ext_1000_civic_decisions	56	5	or	または	1fb389fc5b
 p_ext_1000_civic_decisions	56	7	now	今	1fb389fc5b
-p_ext_1000_civic_decisions	56	10	people	人々	1fb389fc5b
 p_ext_1000_civic_decisions	56	12	never	一度も〜ない	1fb389fc5b
 p_ext_1000_civic_decisions	56	13	voted	投票する	1fb389fc5b
 p_ext_1000_civic_decisions	57	4	therefore	したがって	4163b2915d
@@ -3942,7 +3917,6 @@ p_ext_2000_customs_across_borders	1	19	its	それの	62af1c6a4d
 p_ext_2000_customs_across_borders	1	22	suggest	思わせる	62af1c6a4d
 p_ext_2000_customs_across_borders	2	0	It	それは	123bab54bc
 p_ext_2000_customs_across_borders	2	4	two	2つの	123bab54bc
-p_ext_2000_customs_across_borders	2	5	people	人々	123bab54bc
 p_ext_2000_customs_across_borders	2	6	may	〜してよい	123bab54bc
 p_ext_2000_customs_across_borders	2	9	formal	改まった	123bab54bc
 p_ext_2000_customs_across_borders	2	12	must	〜しなければならない	123bab54bc
@@ -4151,6 +4125,7 @@ p_ext_2000_customs_across_borders	53	16	never	決して〜ない	3bdf6e8a7c
 p_ext_2000_customs_across_borders	53	17	had	持っていた	3bdf6e8a7c
 p_ext_2000_customs_across_borders	53	19	could	〜できた	3bdf6e8a7c
 p_ext_2000_customs_across_borders	53	20	not	〜ない	3bdf6e8a7c
+p_ext_2000_customs_across_borders	54	0	Reading	読むこと	7aea9b4764
 p_ext_2000_customs_across_borders	54	5	means	〜ということだ	7aea9b4764
 p_ext_2000_customs_across_borders	54	7	who	だれ	7aea9b4764
 p_ext_2000_customs_across_borders	54	10	who	だれ	7aea9b4764
@@ -4212,7 +4187,6 @@ p_ext_2000_customs_across_borders	68	3	not	〜ない	6a6e979f12
 p_ext_2000_customs_across_borders	68	7	because	〜なので	6a6e979f12
 p_ext_2000_customs_across_borders	68	8	it	それは	6a6e979f12
 p_ext_2000_customs_across_borders	68	14	how	どのように	6a6e979f12
-p_ext_2000_customs_across_borders	68	15	people	人々	6a6e979f12
 p_ext_2000_customs_across_borders	68	16	should	〜すべきだ	6a6e979f12
 p_ext_2000_customs_across_borders	69	6	therefore	したがって	bcfaca1766
 p_ext_2000_customs_across_borders	69	16	for	〜のために	bcfaca1766
@@ -4293,7 +4267,6 @@ p_ext_2000_customs_across_borders	90	13	often	しばしば	708f0a7dcd
 p_ext_2000_customs_across_borders	91	13	any	どんな〜も	9780139c6c
 p_ext_2000_customs_across_borders	91	p:curr1900_idm_pre2_at_all:16,17	at all	まったく	9780139c6c
 p_ext_2000_customs_across_borders	92	9	and	そして	d109e2cda2
-p_ext_2000_customs_across_borders	92	17	people	人々	d109e2cda2
 p_ext_2000_customs_across_borders	93	3	not	〜ない	b0d7a7beee
 p_ext_2000_customs_across_borders	93	7	because	〜なので	b0d7a7beee
 p_ext_2000_customs_across_borders	93	14	over	〜にわたって	b0d7a7beee
@@ -4566,7 +4539,6 @@ p_ext_3000_shared_watershed	49	10	then	それから	0a6bc6a8cf
 p_ext_3000_shared_watershed	49	11	into	〜の中へ	0a6bc6a8cf
 p_ext_3000_shared_watershed	49	16	into	〜の中へ	0a6bc6a8cf
 p_ext_3000_shared_watershed	49	19	other	ほかの	0a6bc6a8cf
-p_ext_3000_shared_watershed	49	20	people	人々	0a6bc6a8cf
 p_ext_3000_shared_watershed	50	9	can	〜することがある	c7a5a38e83
 p_ext_3000_shared_watershed	51	6	it	それは	5079b1c15a
 p_ext_3000_shared_watershed	51	10	on	〜に	5079b1c15a
@@ -4665,7 +4637,7 @@ p_ext_3000_shared_watershed	73	8	no	1つも〜ない	892fc838b2
 p_ext_3000_shared_watershed	73	10	can	〜できる	892fc838b2
 p_ext_3000_shared_watershed	73	11	ever	これまでに	892fc838b2
 p_ext_3000_shared_watershed	74	12	after	〜の後で	02d12d9856
-p_ext_3000_shared_watershed	74	15	itself	それ自体	02d12d9856
+p_ext_3000_shared_watershed	74	15	itself	そのもの	02d12d9856
 p_ext_3000_shared_watershed	75	11	routine	生活	6acb815c5b
 p_ext_3000_shared_watershed	75	12	can	〜できる	6acb815c5b
 p_ext_3000_shared_watershed	75	16	if	もし〜なら	6acb815c5b
@@ -4693,7 +4665,6 @@ p_ext_3000_shared_watershed	80	7	by	〜によって	ddedbbb00a
 p_ext_3000_shared_watershed	80	10	by	〜によって	ddedbbb00a
 p_ext_3000_shared_watershed	80	11	more	もっと	ddedbbb00a
 p_ext_3000_shared_watershed	80	14	by	〜によって	ddedbbb00a
-p_ext_3000_shared_watershed	80	18	itself	それ自体	ddedbbb00a
 p_ext_3000_shared_watershed	81	p:curr_idm_4_most_of:0,1	most of	〜の大部分	1410382dda
 p_ext_3000_shared_watershed	81	15	easy	〜しやすい	1410382dda
 p_ext_3000_shared_watershed	82	6	may	〜かもしれない	067ddac87a
@@ -5092,7 +5063,7 @@ p_ext_4000_generational_city	11	15	only	〜してやっと	f59454b913
 p_ext_4000_generational_city	11	16	after	〜の後で	f59454b913
 p_ext_4000_generational_city	12	0	No	1つも〜ない	cbfbaa15fc
 p_ext_4000_generational_city	12	p:curr1900_idm_3_have_to:2,3	have to	〜しなければならない	cbfbaa15fc
-p_ext_4000_generational_city	12	13	itself	それ自体	cbfbaa15fc
+p_ext_4000_generational_city	12	13	itself	それ自身を	cbfbaa15fc
 p_ext_4000_generational_city	12	14	in	〜で	cbfbaa15fc
 p_ext_4000_generational_city	12	15	one	1つの	cbfbaa15fc
 p_ext_4000_generational_city	12	17	after	〜のあとに	cbfbaa15fc
@@ -5239,7 +5210,6 @@ p_ext_4000_generational_city	40	9	is	〜です	200701e167
 p_ext_4000_generational_city	40	14	than	〜よりも	200701e167
 p_ext_4000_generational_city	41	1	is	〜です	2bd20c8a77
 p_ext_4000_generational_city	41	5	most	ほとんどの	2bd20c8a77
-p_ext_4000_generational_city	41	6	people	人々	2bd20c8a77
 p_ext_4000_generational_city	41	12	it	それは	2bd20c8a77
 p_ext_4000_generational_city	41	13	is	〜です	2bd20c8a77
 p_ext_4000_generational_city	41	14	also	〜もまた	2bd20c8a77
@@ -5797,7 +5767,7 @@ p_ext_4000_generational_city	175	11	without	〜なしで	4fa5ebedb3
 p_ext_4000_generational_city	175	12	any	どんな〜も	4fa5ebedb3
 p_ext_4000_generational_city	175	13	change	変化	4fa5ebedb3
 p_ext_4000_generational_city	175	16	in	〜の	4fa5ebedb3
-p_ext_4000_generational_city	175	19	itself	それ自体	4fa5ebedb3
+p_ext_4000_generational_city	175	19	itself	そのもの	4fa5ebedb3
 p_ext_4000_generational_city	176	4	before	〜の前に	2a7904a7ae
 p_ext_4000_generational_city	176	5	any	どんな〜も	2a7904a7ae
 p_ext_4000_generational_city	176	p:jr_idm_not_a_but_b:10,13	not A but B	AではなくB	2a7904a7ae
@@ -5852,7 +5822,7 @@ p_ext_4000_generational_city	187	7	easily	容易に	65280b4974
 p_ext_4000_generational_city	187	16	once	一度	65280b4974
 p_ext_4000_generational_city	188	6	those	あれら(の)	9c01e7187c
 p_ext_4000_generational_city	188	7	particular	特定の	9c01e7187c
-p_ext_4000_generational_city	188	12	itself	それ自体	9c01e7187c
+p_ext_4000_generational_city	188	12	itself	そのもの	9c01e7187c
 p_ext_4000_generational_city	188	17	for	〜のために	9c01e7187c
 p_ext_4000_generational_city	188	18	later	あとの	9c01e7187c
 p_ext_4000_generational_city	189	10	for	〜のための	832eb4395e
@@ -8604,7 +8574,7 @@ lit_en_moby_dick_water_gazers	80	27	and	そして	44d61f1a1e
 lit_en_moby_dick_water_gazers	80	p:curr_idm_1_on_no_account:29,30,31	on no account	決して〜ない	44d61f1a1e
 lit_en_moby_dick_water_gazers	80	32	can	〜できる	44d61f1a1e
 lit_en_moby_dick_water_gazers	81	1	how	なんて	4c22b4cae1
-lit_en_moby_dick_water_gazers	81	5	ourselves	私たち自身	4c22b4cae1
+lit_en_moby_dick_water_gazers	81	5	ourselves	私たち自身を	4c22b4cae1
 lit_en_moby_dick_water_gazers	81	6	to	〜に	4c22b4cae1
 lit_en_moby_dick_water_gazers	82	1	I	私は	362802fd75
 lit_en_moby_dick_water_gazers	82	p:curr_idm_3_because_of:9,10	because of	〜のために	362802fd75
@@ -8632,7 +8602,6 @@ lit_en_moby_dick_water_gazers	86	3	was	〜だった	0318b6945b
 lit_en_moby_dick_water_gazers	86	4	that	〜のは	0318b6945b
 lit_en_moby_dick_water_gazers	86	5	after	〜の後で	0318b6945b
 lit_en_moby_dick_water_gazers	86	6	having	〜してきた	0318b6945b
-lit_en_moby_dick_water_gazers	86	7	repeatedly	繰り返し	0318b6945b
 lit_en_moby_dick_water_gazers	86	8	smelt	かいだ	0318b6945b
 lit_en_moby_dick_water_gazers	86	15	I	私は	0318b6945b
 lit_en_moby_dick_water_gazers	86	16	should	〜するのだろう	0318b6945b
@@ -9508,6 +9477,7 @@ lit_en_alice_rabbit_hole	11	23	it	それは	a389e0cce2
 lit_en_alice_rabbit_hole	11	25	empty	空っぽの	a389e0cce2
 lit_en_alice_rabbit_hole	11	26	she	彼女は	a389e0cce2
 lit_en_alice_rabbit_hole	11	p:curr_idm_pre1_for_fear_of:34,35,36	for fear of	〜を恐れて	a389e0cce2
+lit_en_alice_rabbit_hole	11	38	somebody	だれか	a389e0cce2
 lit_en_alice_rabbit_hole	11	40	so	だから	a389e0cce2
 lit_en_alice_rabbit_hole	11	p:curr1900_idm_2_manage_to_do:41,42	manage to do	何とか〜する	a389e0cce2
 lit_en_alice_rabbit_hole	11	p:jr_idm_put_a_into_b:43,45	put A into B	AをBにしまう	a389e0cce2
@@ -9866,7 +9836,6 @@ lit_en_alice_rabbit_hole	55	24	another	別の	1498edf7b5
 lit_en_alice_rabbit_hole	55	27	it	それ	1498edf7b5
 lit_en_alice_rabbit_hole	55	28	or	あるいは	1498edf7b5
 lit_en_alice_rabbit_hole	55	36	for	〜のための	1498edf7b5
-lit_en_alice_rabbit_hole	55	38	people	人々	1498edf7b5
 lit_en_alice_rabbit_hole	55	39	up	（ちぢめて）しまう	1498edf7b5
 lit_en_alice_rabbit_hole	56	2	she	彼女は	3c2e9996ed
 lit_en_alice_rabbit_hole	56	3	found	見つけた	3c2e9996ed
@@ -10068,7 +10037,6 @@ lit_en_alice_rabbit_hole	72	p:exc_idm_be_fond_of:55,57,58	be fond of	〜が好�
 lit_en_alice_rabbit_hole	73	0	But	しかし	db764fb486
 lit_en_alice_rabbit_hole	73	2	no	1つも〜ない	db764fb486
 lit_en_alice_rabbit_hole	73	12	two	2つの	db764fb486
-lit_en_alice_rabbit_hole	73	13	people	人々	db764fb486
 lit_en_alice_rabbit_hole	74	0	Why	まあ	fdae5f8c6e
 lit_en_alice_rabbit_hole	74	p:syn_there_is:1	there is / are ~	〜がある	fdae5f8c6e
 lit_en_alice_rabbit_hole	74	2	hardly	ほとんど〜ない	fdae5f8c6e
@@ -10690,7 +10658,7 @@ lit_en_happy_prince_statue	99	0	He	彼は	513d7457c7
 lit_en_happy_prince_statue	99	1	visited	見物した	513d7457c7
 lit_en_happy_prince_statue	99	2	all	すべての	513d7457c7
 lit_en_happy_prince_statue	99	6	and	そして	513d7457c7
-lit_en_happy_prince_statue	100	0	Wherever	どこでも	4e7aeb2819
+lit_en_happy_prince_statue	100	0	Wherever	どこへ〜しても	4e7aeb2819
 lit_en_happy_prince_statue	100	1	he	彼は	4e7aeb2819
 lit_en_happy_prince_statue	100	2	went	行った	4e7aeb2819
 lit_en_happy_prince_statue	100	5	chirruped	さえずった	4e7aeb2819
@@ -11012,7 +10980,7 @@ lit_en_happy_prince_statue	157	22	their	それらの	b93d30ee64
 lit_en_happy_prince_statue	158	4	is	〜です	ee47258dee
 lit_en_happy_prince_statue	158	p:jr_idm_as_blank_as_blank:5,7	as ... as ~	〜と同じくらい…	ee47258dee
 lit_en_happy_prince_statue	158	6	old	年をとった	ee47258dee
-lit_en_happy_prince_statue	158	10	itself	それ自体	ee47258dee
+lit_en_happy_prince_statue	158	10	itself	そのもの	ee47258dee
 lit_en_happy_prince_statue	158	11	and	そして	ee47258dee
 lit_en_happy_prince_statue	158	16	and	そして	ee47258dee
 lit_en_happy_prince_statue	158	18	everything	すべてのもの	ee47258dee
@@ -11148,13 +11116,14 @@ lit_en_happy_prince_statue	181	7	to	〜に	d2f5e0230c
 lit_en_happy_prince_statue	182	3	he	彼は	aad1da2e3c
 lit_en_happy_prince_statue	182	p:jr_idm_will_you_blank:5,6	Will you ~ ?	〜してくれませんか	aad1da2e3c
 lit_en_happy_prince_statue	182	p:jr_idm_let_me_blank:7,8	Let me ~ .	私に〜させてください	aad1da2e3c
-lit_en_happy_prince_statue	182	9	kiss	キスをする	aad1da2e3c
+lit_en_happy_prince_statue	182	9	kiss	キスする	aad1da2e3c
 lit_en_happy_prince_statue	183	0	I	私は	5a71faae8c
 lit_en_happy_prince_statue	183	1	am	〜です	5a71faae8c
 lit_en_happy_prince_statue	183	19	too	〜すぎる	5a71faae8c
 lit_en_happy_prince_statue	183	22	but	しかし	5a71faae8c
 lit_en_happy_prince_statue	183	23	you	あなた	5a71faae8c
 lit_en_happy_prince_statue	183	24	must	〜しなければならない	5a71faae8c
+lit_en_happy_prince_statue	183	25	kiss	キスする	5a71faae8c
 lit_en_happy_prince_statue	183	26	me	わたしに	5a71faae8c
 lit_en_happy_prince_statue	183	30	for	なぜなら	5a71faae8c
 lit_en_happy_prince_statue	183	31	I	私は	5a71faae8c
@@ -11961,7 +11930,6 @@ lit_en_ryecroft_spring	5	19	support	養う	c8eda740b1
 lit_en_ryecroft_spring	5	20	myself	自分	c8eda740b1
 lit_en_ryecroft_spring	5	p:curr1900_idm_3_have_to:24,25	have to	〜しなければならない	c8eda740b1
 lit_en_ryecroft_spring	5	p:exam_syn_regard_a_as_b:26,28	regard A as B	AをBと見なす	c8eda740b1
-lit_en_ryecroft_spring	5	31	itself	それ自体	c8eda740b1
 lit_en_ryecroft_spring	6	0	I	私は	99b92fbb7a
 lit_en_ryecroft_spring	6	1	could	〜できる	99b92fbb7a
 lit_en_ryecroft_spring	6	2	imagine	〜な気がする	99b92fbb7a
@@ -12005,7 +11973,7 @@ lit_en_ryecroft_spring	17	21	shimmered	きらめいた	75d00e9f5c
 lit_en_ryecroft_spring	17	25	and	そして	75d00e9f5c
 lit_en_ryecroft_spring	17	26	made	させた	75d00e9f5c
 lit_en_ryecroft_spring	17	27	me	私に	75d00e9f5c
-lit_en_ryecroft_spring	17	33	madness	気がふれること	75d00e9f5c
+lit_en_ryecroft_spring	17	33	madness	正気でないこと	75d00e9f5c
 lit_en_ryecroft_spring	17	34	for	〜を求めて	75d00e9f5c
 lit_en_ryecroft_spring	17	41	for	〜を求めて	75d00e9f5c
 lit_en_ryecroft_spring	17	47	for	〜を求めて	75d00e9f5c
@@ -12360,7 +12328,6 @@ writing:wt_5_important_thing	10	20	you	あなたに	e525fd09de
 writing:wt_5_important_thing	11	4	tells	伝える	e9fff2a3f9
 writing:wt_5_important_thing	11	5	us	私たちに	e9fff2a3f9
 writing:wt_5_important_thing	11	10	after	〜の後で	e9fff2a3f9
-writing:wt_5_important_thing	11	11	people	人々	e9fff2a3f9
 writing:wt_5_important_thing	11	13	them	それらを	e9fff2a3f9
 writing:wt_5_important_thing	11	14	for	〜の間	e9fff2a3f9
 writing:wt_5_important_thing	11	15	many	多くの	e9fff2a3f9
@@ -12370,7 +12337,6 @@ writing:wt_5_important_thing	12	5	they	それらは	f51cd663c8
 writing:wt_5_important_thing	12	6	get	なる	f51cd663c8
 writing:wt_5_important_thing	12	7	angry	怒って	f51cd663c8
 writing:wt_5_important_thing	12	8	when	〜とき	f51cd663c8
-writing:wt_5_important_thing	12	9	people	人々	f51cd663c8
 writing:wt_5_important_thing	13	0	Some	一部の	adf8740671
 writing:wt_5_important_thing	13	9	them	彼らに	adf8740671
 writing:wt_5_important_thing	14	0	I	私は	98e273aec9
@@ -12456,7 +12422,6 @@ writing:wt_5_local_food	19	3	is	〜です	c397d0bf30
 writing:wt_5_local_food	19	4	one	1つの	c397d0bf30
 writing:wt_5_local_food	20	1	is	〜です	dede6544f2
 writing:wt_5_local_food	20	2	one	1つの	dede6544f2
-writing:wt_5_local_food	21	1	people	人々	9041cd3839
 writing:wt_5_local_food	21	5	are	〜です	9041cd3839
 writing:wt_5_local_food	21	6	hungry	おなかをすかせた	9041cd3839
 writing:wt_5_local_food	21	7	but	しかし	9041cd3839
@@ -12563,7 +12528,6 @@ writing:wt_4_festival_ad	1	0	Have	〜したことがある	283438e444
 writing:wt_4_festival_ad	1	1	you	あなたは	283438e444
 writing:wt_4_festival_ad	1	2	ever	これまでに	283438e444
 writing:wt_4_festival_ad	1	4	of	〜の	283438e444
-writing:wt_4_festival_ad	2	5	people	人々	239e899b9e
 writing:wt_4_festival_ad	2	15	for	〜の間	239e899b9e
 writing:wt_4_festival_ad	2	16	many	多くの	239e899b9e
 writing:wt_4_festival_ad	2	17	years	年	239e899b9e
@@ -12615,7 +12579,6 @@ writing:wt_4_festival_ad	15	6	make	する	a69f580477
 writing:wt_4_festival_ad	15	7	all	すべての	a69f580477
 writing:wt_4_festival_ad	16	0	I	私は	cda66f3966
 writing:wt_4_festival_ad	16	1	hope	願う	cda66f3966
-writing:wt_4_festival_ad	16	3	people	人々	cda66f3966
 writing:wt_4_festival_ad	16	4	will	〜だろう	cda66f3966
 writing:wt_4_festival_ad	16	6	about	〜について	cda66f3966
 writing:wt_4_festival_ad	17	0	We	私たちは	eeefa13e09
@@ -12637,7 +12600,6 @@ writing:wt_3_tour_choice	3	6	can	〜できる	997f00efa0
 writing:wt_3_tour_choice	3	8	about	〜について	997f00efa0
 writing:wt_3_tour_choice	4	2	also	〜もまた	26b69c313a
 writing:wt_3_tour_choice	4	5	them	彼ら	26b69c313a
-writing:wt_3_tour_choice	4	10	people	人々	26b69c313a
 writing:wt_3_tour_choice	5	5	and	そして	d18b05fb1b
 writing:wt_3_tour_choice	5	7	it	それを	d18b05fb1b
 writing:wt_3_tour_choice	5	10	try	やってみる	d18b05fb1b
@@ -12693,7 +12655,6 @@ writing:wt_3_tour_choice	23	9	foreign	外国の	be8d6d9fd9
 writing:wt_3_tour_choice	24	0	What	〜するもの	bc26a05b29
 writing:wt_3_tour_choice	24	4	special	特長のある	bc26a05b29
 writing:wt_3_tour_choice	24	8	they	それらが	bc26a05b29
-writing:wt_3_tour_choice	24	14	people	人々	bc26a05b29
 writing:wt_3_tour_choice	25	12	sung	歌われる	a1512e9096
 writing:wt_3_tour_choice	25	13	by	〜によって	a1512e9096
 writing:wt_3_tour_choice	26	0	After	〜の後で	50a1815cb8
@@ -12728,7 +12689,6 @@ writing:wt_3_tour_choice	33	5	will	〜だろう	b4a00fe0b6
 writing:wt_3_tour_choice	33	7	about	〜について	b4a00fe0b6
 writing:wt_3_tour_choice	33	12	and	そして	b4a00fe0b6
 writing:wt_3_tour_choice	33	16	by	〜によって	b4a00fe0b6
-writing:wt_3_tour_choice	33	20	people	人々	b4a00fe0b6
 writing:wt_3_tour_choice	34	2	said	言った	bc4d0e6b28
 writing:wt_3_tour_choice	34	16	was	〜だった	bc4d0e6b28
 writing:wt_3_tour_choice	35	2	you	あなた	c1ff0e36a4
@@ -12830,7 +12790,6 @@ writing:wt_3_washi	17	5	necessary	欠かせない	4f57f1674b
 writing:wt_3_washi	17	9	and	〜と	4f57f1674b
 writing:wt_3_washi	18	0	I	私は	54e142043c
 writing:wt_3_washi	18	1	hope	願う	54e142043c
-writing:wt_3_washi	18	3	people	人々	54e142043c
 writing:wt_3_washi	18	4	will	〜だろう	54e142043c
 writing:wt_3_washi	18	5	understand	わかる	54e142043c
 writing:wt_3_washi	18	9	do	する	54e142043c
@@ -12841,7 +12800,6 @@ writing:wt_3_washi	19	1	with	〜とともに	46591393af
 writing:wt_3_washi	20	4	fewer	少ない	cd50e9aa0d
 writing:wt_3_washi	20	5	and	そして	cd50e9aa0d
 writing:wt_3_washi	20	6	fewer	少ない	cd50e9aa0d
-writing:wt_3_washi	20	7	people	人々	cd50e9aa0d
 writing:wt_3_washi	20	8	in	〜の	cd50e9aa0d
 writing:wt_3_washi	22	0	Here	ここに	c5aa08a663
 writing:wt_3_washi	22	1	I	私は	c5aa08a663
@@ -12921,7 +12879,6 @@ writing:wt_3_packages	3	2	are	〜です	d8e1223f1a
 writing:wt_3_packages	3	3	out	外に	d8e1223f1a
 writing:wt_3_packages	3	10	and	そして	d8e1223f1a
 writing:wt_3_packages	4	0	I	私は	136ddcc084
-writing:wt_3_packages	4	6	people	人々	136ddcc084
 writing:wt_3_packages	5	0	Because	〜のせいで	9cf2eeaf4f
 writing:wt_3_packages	5	1	of	〜の	9cf2eeaf4f
 writing:wt_3_packages	5	3	many	多くの	9cf2eeaf4f
@@ -13005,7 +12962,6 @@ writing:wt_3_packages	30	16	suits	都合がよい	2093271a84
 writing:wt_3_packages	30	17	them	彼らに	2093271a84
 writing:wt_3_packages	32	0	You’re	あなたは〜だ	776623c7d8
 writing:wt_3_packages	32	1	right	正しい	776623c7d8
-writing:wt_3_packages	33	7	people	人々	bdc45adb94
 writing:wt_3_packages	33	12	because	〜なので	bdc45adb94
 writing:wt_3_packages	33	13	both	両方の	bdc45adb94
 writing:wt_3_packages	33	17	can	〜できる	bdc45adb94
@@ -13108,7 +13064,6 @@ writing:wt_pre2_sustainable_travel	8	12	get	なる	538db69bb8
 writing:wt_pre2_sustainable_travel	8	13	to	〜するように	538db69bb8
 writing:wt_pre2_sustainable_travel	8	18	and	そして	538db69bb8
 writing:wt_pre2_sustainable_travel	8	20	your	あなたの	538db69bb8
-writing:wt_pre2_sustainable_travel	8	24	people	人々	538db69bb8
 writing:wt_pre2_sustainable_travel	9	0	Every	すべての	0e564da504
 writing:wt_pre2_sustainable_travel	9	2	you	あなたが	0e564da504
 writing:wt_pre2_sustainable_travel	9	4	makes	なる	0e564da504
@@ -13162,6 +13117,7 @@ writing:wt_pre2_sustainable_travel	23	16	your	あなたの	f50d63ce13
 writing:wt_pre2_sustainable_travel	23	21	you	あなたが	f50d63ce13
 writing:wt_pre2_sustainable_travel	23	22	find	見つける	f50d63ce13
 writing:wt_pre2_sustainable_travel	23	28	them	それらを	f50d63ce13
+writing:wt_pre2_sustainable_travel	25	2	locally	地元で	5517e07a1e
 writing:wt_pre2_sustainable_travel	25	3	owned	営まれている	5517e07a1e
 writing:wt_pre2_sustainable_travel	25	7	made	作られた	5517e07a1e
 writing:wt_pre2_sustainable_travel	25	11	and	そして	5517e07a1e
@@ -13242,7 +13198,6 @@ writing:wt_pre2_alcohol_guideline	7	0	Some	いくつかの	b20eee70fa
 writing:wt_pre2_alcohol_guideline	7	5	without	〜なしで	b20eee70fa
 writing:wt_pre2_alcohol_guideline	7	6	asking	たずねること	b20eee70fa
 writing:wt_pre2_alcohol_guideline	8	2	many	多くの	ac0b6c6d73
-writing:wt_pre2_alcohol_guideline	8	3	people	人々	ac0b6c6d73
 writing:wt_pre2_alcohol_guideline	8	6	because	〜なので	ac0b6c6d73
 writing:wt_pre2_alcohol_guideline	8	7	they	彼らが	ac0b6c6d73
 writing:wt_pre2_alcohol_guideline	8	10	sick	病気の	ac0b6c6d73
@@ -13370,7 +13325,6 @@ writing:wt_pre2_technology_japan	14	7	never	決して〜ない	0fb3b5d475
 writing:wt_pre2_technology_japan	15	2	want	〜したい	2447e553e5
 writing:wt_pre2_technology_japan	15	8	must	〜しなければならない	2447e553e5
 writing:wt_pre2_technology_japan	15	9	keep	いつづける	2447e553e5
-writing:wt_pre2_technology_japan	15	12	people	人々	2447e553e5
 writing:wt_pre2_technology_japan	15	17	and	そして	2447e553e5
 writing:wt_pre2_technology_japan	15	18	they	彼らは	2447e553e5
 writing:wt_pre2_technology_japan	15	19	must	〜しなければならない	2447e553e5
@@ -13387,12 +13341,10 @@ writing:wt_2_slurping_noodles	2	9	slurping	すすること	2e54b7455d
 writing:wt_2_slurping_noodles	2	12	is	〜です	2e54b7455d
 writing:wt_2_slurping_noodles	2	14	or	または	2e54b7455d
 writing:wt_2_slurping_noodles	2	16	stressful	ストレスになる	2e54b7455d
-writing:wt_2_slurping_noodles	2	18	people	人々	2e54b7455d
 writing:wt_2_slurping_noodles	3	p:Western countries:2,3	Western countries	西洋の国	ad6907ae17
 writing:wt_2_slurping_noodles	3	9	as	〜として	ad6907ae17
 writing:wt_2_slurping_noodles	3	12	and	そして	ad6907ae17
 writing:wt_2_slurping_noodles	3	13	some	いくつかの	ad6907ae17
-writing:wt_2_slurping_noodles	3	14	people	人々	ad6907ae17
 writing:wt_2_slurping_noodles	4	9	after	〜の後で	8cd4084654
 writing:wt_2_slurping_noodles	4	14	claimed	言った	8cd4084654
 writing:wt_2_slurping_noodles	4	21	and	そして	8cd4084654
@@ -13400,7 +13352,6 @@ writing:wt_2_slurping_noodles	5	5	took	取り上げた	4eb9246830
 writing:wt_2_slurping_noodles	5	6	up	（取り）上げた	4eb9246830
 writing:wt_2_slurping_noodles	6	0	When	〜とき	1d266e43da
 writing:wt_2_slurping_noodles	6	3	let	させた	1d266e43da
-writing:wt_2_slurping_noodles	6	8	people	人々	1d266e43da
 writing:wt_2_slurping_noodles	6	13	them	彼ら	1d266e43da
 writing:wt_2_slurping_noodles	6	14	said	言った	1d266e43da
 writing:wt_2_slurping_noodles	6	17	was	〜だった	1d266e43da
@@ -13422,7 +13373,6 @@ writing:wt_2_slurping_noodles	7	21	diners	食べる人	e8c3d6c03f
 writing:wt_2_slurping_noodles	8	1	has	ある	04b6dafb81
 writing:wt_2_slurping_noodles	8	7	and	そして	04b6dafb81
 writing:wt_2_slurping_noodles	8	8	some	いくつかの	04b6dafb81
-writing:wt_2_slurping_noodles	8	9	people	人々	04b6dafb81
 writing:wt_2_slurping_noodles	8	10	trace	たどる	04b6dafb81
 writing:wt_2_slurping_noodles	8	11	it	それを	04b6dafb81
 writing:wt_2_slurping_noodles	8	12	back	さかのぼって	04b6dafb81
@@ -13483,7 +13433,6 @@ writing:wt_2_slurping_noodles	18	17	be	いる	986156ee30
 writing:wt_2_slurping_noodles	18	18	more	もっと	986156ee30
 writing:wt_2_slurping_noodles	18	22	than	〜よりも	986156ee30
 writing:wt_2_slurping_noodles	18	23	Japanese	日本人の	986156ee30
-writing:wt_2_slurping_noodles	18	24	people	人々	986156ee30
 writing:wt_2_slurping_noodles	19	3	these	これら(の)	f3be8d41a4
 writing:wt_2_slurping_noodles	19	5	is	〜です	f3be8d41a4
 writing:wt_2_slurping_noodles	19	9	about	〜について	f3be8d41a4
@@ -13509,7 +13458,6 @@ writing:wt_2_inbound_tourism	3	1	that	〜したので	c18aeb1ff7
 writing:wt_2_inbound_tourism	3	4	is	〜です	c18aeb1ff7
 writing:wt_2_inbound_tourism	3	5	over	終わって	c18aeb1ff7
 writing:wt_2_inbound_tourism	3	6	and	そして	c18aeb1ff7
-writing:wt_2_inbound_tourism	3	11	people	人々	c18aeb1ff7
 writing:wt_2_inbound_tourism	3	13	could	〜できた	c18aeb1ff7
 writing:wt_2_inbound_tourism	3	14	not	〜ない	c18aeb1ff7
 writing:wt_2_inbound_tourism	3	15	travel	旅行する	c18aeb1ff7
@@ -13570,21 +13518,18 @@ writing:wt_2_inbound_tourism	15	6	to	〜しなければならない	2f49c7846b
 writing:wt_2_inbound_tourism	15	20	and	〜と	2f49c7846b
 writing:wt_2_inbound_tourism	16	5	also	〜もまた	8010de1dc7
 writing:wt_2_inbound_tourism	16	7	the	その	8010de1dc7
-writing:wt_2_inbound_tourism	16	11	people	人々	8010de1dc7
 writing:wt_2_inbound_tourism	17	4	closed	入れないようにした	b3c0981ae3
 writing:wt_2_inbound_tourism	17	5	some	一部の	b3c0981ae3
 writing:wt_2_inbound_tourism	17	14	after	〜の後で	b3c0981ae3
 writing:wt_2_inbound_tourism	18	14	and	そして	0dc34358b6
 writing:wt_2_inbound_tourism	18	15	made	した	0dc34358b6
 writing:wt_2_inbound_tourism	18	18	for	〜にとって	0dc34358b6
-writing:wt_2_inbound_tourism	18	20	people	人々	0dc34358b6
 writing:wt_2_inbound_tourism	19	1	can	〜できる	90886ca67d
 writing:wt_2_inbound_tourism	19	7	after	〜の後で	90886ca67d
 writing:wt_2_inbound_tourism	20	1	so	そう	b352ea655a
 writing:wt_2_inbound_tourism	20	4	must	〜しなければならない	b352ea655a
 writing:wt_2_inbound_tourism	20	5	find	とる	b352ea655a
 writing:wt_2_inbound_tourism	20	8	between	〜の間に(2つ)	b352ea655a
-writing:wt_2_inbound_tourism	20	19	people	人々	b352ea655a
 writing:wt_2_inbound_tourism	21	1	should	〜すべきだ	b42e7164f8
 writing:wt_2_inbound_tourism	21	3	without	〜なしで	b42e7164f8
 writing:wt_2_inbound_tourism	21	4	harming	そこなうこと	b42e7164f8
@@ -13613,7 +13558,6 @@ writing:wt_pre1_politeness_rule	1	3	and	そして	30368b7336
 writing:wt_pre1_politeness_rule	1	5	120-150	120〜150	30368b7336
 writing:wt_pre1_politeness_rule	2	7	asked	求めた	22b11c15f8
 writing:wt_pre1_politeness_rule	2	8	its	その	22b11c15f8
-writing:wt_pre1_politeness_rule	2	17	people	人々	22b11c15f8
 writing:wt_pre1_politeness_rule	3	0	When	〜するとき	def837a1cc
 writing:wt_pre1_politeness_rule	3	2	was	〜だった	def837a1cc
 writing:wt_pre1_politeness_rule	3	3	about	およそ	def837a1cc

@@ -643,4 +643,32 @@ export const HOMOGRAPH_WORDS = Object.freeze([
     example: Object.freeze({ en: 'We heard crickets singing in the grass.', ja: '草むらでコオロギが鳴くのが聞こえた。' }),
     etymology: Object.freeze({ note: '古フランス語 criquet(鳴き声をまねた語)から。球技の cricket とは別の語で、つづりが同じになっただけ。' }),
   }),
+  Object.freeze({
+    id: 'mine_2', word: 'mine', homographOf: 'mine',
+    pos: '名', level: 'pre2', field: '自然',
+    meaning: '鉱山・地雷',
+    example: Object.freeze({ en: 'His grandfather worked in a coal mine.', ja: '彼の祖父は石炭の鉱山で働いていた。' }),
+    etymology: Object.freeze({ note: '古フランス語 mine「鉱山」から。「私のもの」の mine(古英語 mīn)とは別の語で、つづりが同じになっただけ。' }),
+  }),
+  Object.freeze({
+    id: 'pop_2', word: 'pop', homographOf: 'pop',
+    pos: '動', level: 'pre2', field: '動作・行為',
+    meaning: 'ぽんとはじける・（pop in で）ちょっと立ち寄る',
+    example: Object.freeze({ en: 'The balloon popped with a loud noise.', ja: '風船は大きな音を立ててぽんとはじけた。' }),
+    etymology: Object.freeze({ note: 'はじける音「ポン」をまねて、中英語のころから使われている語。急に現れる動きにも使う→「ちょっと立ち寄る」。「大衆的な」の pop（popular を短くした語）とは別の語。' }),
+  }),
+  Object.freeze({
+    id: 'tire_2', word: 'tire', homographOf: 'tire',
+    pos: '動', level: 'pre2', field: '医学',
+    meaning: '疲れさせる・疲れる',
+    example: Object.freeze({ en: 'The long walk tired the children.', ja: '長く歩いたことが、子どもたちを疲れさせた。' }),
+    etymology: Object.freeze({ note: '古英語 tēorian「疲れる」から。「タイヤ」の tire（attire「よそおい」を短くした語とされる）とは別の語で、つづりが同じになっただけ。' }),
+  }),
+  Object.freeze({
+    id: 'yard_2', word: 'yard', homographOf: 'yard',
+    pos: '名', level: 'pre2', field: '時間・数量',
+    meaning: 'ヤード（長さの単位で、約91センチ）',
+    example: Object.freeze({ en: 'The pool is fifty yards long.', ja: 'そのプールの長さは50ヤードだ。' }),
+    etymology: Object.freeze({ note: '古英語 gerd「棒」から。測るのに使った棒の長さが、長さの単位になった。「庭」の yard（古英語 geard「囲い」）とは別の語で、つづりが同じになっただけ。' }),
+  }),
 ])

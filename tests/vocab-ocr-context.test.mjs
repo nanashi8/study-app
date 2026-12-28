@@ -37,15 +37,15 @@ function formsSpelledLikeAnotherCard() {
   return forms
 }
 
-test('読み分ける並びは、不規則形が別のカードと同じつづりになる全件（16語）', () => {
+test('読み分ける並びは、不規則形が別のカードと同じつづりになる全件（17語）', () => {
   assert.deepEqual([...CONTEXT_FORMS].sort(), [...formsSpelledLikeAnotherCard()].sort())
-  assert.equal(CONTEXT_FORMS.length, 16)
+  assert.equal(CONTEXT_FORMS.length, 17)
 })
 
-test('正解の表（辞書の全例文 280・手作り 39・決まりを作るのに使わなかった文 40・長文 49）の全 408 か所で、正しいカードを選ぶ', () => {
+test('正解の表（辞書の全例文 280・手作り 48・決まりを作るのに使わなかった文 40・長文 49）の全 417 か所で、正しいカードを選ぶ', () => {
   const counts = {}
   for (const label of labels) counts[label.source] = (counts[label.source] ?? 0) + 1
-  assert.deepEqual(counts, { dictionary: 280, hand: 39, heldout: 40, passage: 49 })
+  assert.deepEqual(counts, { dictionary: 280, hand: 48, heldout: 40, passage: 49 })
   const wrong = []
   for (const label of labels) {
     assert.ok(ids.has(label.expected), `${label.expected} のカードがない`)
@@ -58,7 +58,7 @@ test('正解の表（辞書の全例文 280・手作り 39・決まりを作る�
   assert.deepEqual(wrong, [])
 })
 
-test('正解の表は、16語のそれぞれについて、ほかのカードの読みも1件以上ふくむ', () => {
+test('正解の表は、17語のそれぞれについて、ほかのカードの読みも1件以上ふくむ', () => {
   for (const form of CONTEXT_FORMS) {
     const expected = new Set(labels.filter((label) => label.form === form).map((label) => label.expected))
     assert.ok(expected.size >= 2, `${form}: ${[...expected]}`)

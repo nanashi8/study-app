@@ -1426,7 +1426,6 @@ magnet	self
 frequency	form	frequent
 velocity	synonym	speed
 formula	form	form
-laboratory	self
 infection	form	infect
 diagnosis	form	diagnose
 surgery	self
@@ -3337,7 +3336,6 @@ lowland	form	low land
 luck	self
 lumber	synonym	timber
 lunar	self
-maddening	form	madden
 magnetic	form	magnet
 mail	self
 maker	form	make
@@ -3360,7 +3358,6 @@ informal	form	formal
 infuriating	form	infuriate
 jeer	synonym	mock
 loom	synonym	appear
-madden	self
 malfunction	form	function
 manager	self
 mark	self
@@ -3628,7 +3625,6 @@ partner	self
 payout	form	pay out
 peek	synonym	look
 penitentiary	synonym	prison
-penniless	synonym	poor
 performer	form	perform
 perilous	form	peril
 pessimism	self
@@ -3746,7 +3742,6 @@ warranty	self
 waver	form	wave
 weep	synonym	cry
 weigh	self
-wickedness	synonym	evil
 willing	synonym	ready
 windfall	form	wind fall
 wipe	synonym	clean
@@ -3766,7 +3761,6 @@ undo	form	do
 undoubtedly	form	doubt
 unduly	form	due
 undying	form	die
-unemployment	form	employment
 unequal	form	equal
 unfaithful	form	faithful
 unfinished	form	finish
@@ -4070,7 +4064,6 @@ stipulate	synonym	require
 stoic	synonym	calm
 storehouse	form	store house
 storyteller	form	story
-strategist	form	strategy
 streamlined	form	stream
 stride	synonym	walk
 strife	synonym	fight
@@ -4153,7 +4146,6 @@ swiftly	form	swift
 swindler	form	swindle
 symbiosis	origin	biology
 tacit	synonym	implicit
-tactician	form	tactics
 turncoat	form	turn coat
 unconfirmed	form	confirm
 unconnected	form	connect
@@ -4178,7 +4170,6 @@ experiment	synonym	test
 potential	synonym	possible
 specific	origin	special
 respond	synonym	answer
-reflect	synonym	mirror
 target	synonym	goal
 theme	synonym	topic
 volume	synonym	amount
@@ -4189,7 +4180,6 @@ external	synonym	outside
 highlight	form	high light
 infant	synonym	baby
 interfere	self
-invade	synonym	attack
 invisible	form	visible
 launch	synonym	start
 linguistic	origin	language
@@ -4242,7 +4232,6 @@ tide	self
 trace	synonym	track
 tragedy	synonym	disaster
 utility	form	use
-verbal	synonym	oral
 version	synonym	edition
 vertical	synonym	upright
 vessel	synonym	ship
@@ -4444,7 +4433,7 @@ numb	self
 oak	self
 oath	synonym	pledge
 onion	self
-orchard	origin	garden
+orchard	synonym	garden
 orphan	self
 ounce	synonym	bit
 outfit	synonym	clothes
@@ -4508,7 +4497,6 @@ ripe	synonym	mature
 roar	synonym	thunder
 robe	synonym	clothes
 rod	synonym	pole
-roller	synonym	turn
 rope	self
 rot	synonym	bad
 rotten	form	rot
@@ -5473,7 +5461,6 @@ malleable	synonym	adaptable
 maudlin	synonym	sentimental
 mawkish	synonym	sentimental
 mendacious	form	mendacity
-mercurial	synonym	volatile
 mettle	synonym	courage
 misanthrope	self
 mollify	synonym	pacify
@@ -7064,7 +7051,6 @@ raft_2	self
 defer_2	synonym	obey
 pry_2	synonym	open
 march_2	self
-mummy_2	synonym	mom
 refrain_2	synonym	chorus
 lean_2	self
 light_2	self
@@ -7091,3 +7077,460 @@ bowl_2	self
 bow_2	self
 bat_2	self
 cricket_2	self
+id	self
+idiom	self
+idiosyncratic	origin	idiom
+immature	form	mature
+imperfect	form	perfect
+impersonal	form	personal
+impractical	form	practical
+inaccessible	form	accessible
+inch	self
+incoherent	form	coherent
+incoming	form	come
+incomprehensible	form	comprehensible
+inconvenience	form	convenience
+inconvenient	form	convenient
+incorrectly	form	correctly
+incredibly	form	incredible
+increment	origin	increase
+indefensible	origin	defend
+indefinite	form	definite
+indent	origin	dentist
+indeterminate	origin	determine
+infallible	form	fallible
+infelicity	self
+insane	self
+insofar	form	far
+installation	form	install
+integer	self
+intercourse	form	course
+interim	self
+interpretation	form	interpret
+interrogate	self
+invasion	self
+inverse	form	invert
+invert	origin	reverse
+ion	self
+irrespective	form	respective
+irresponsible	form	responsible
+itself	form	it
+jack	self
+jargon	self
+jazz	self
+jeans	self
+jerk	self
+jest	synonym	joke
+joke	self
+junction	self
+kernel	self
+keyboard	form	key
+keystroke	form	key
+keyword	form	key
+kidnap	form	kid
+kiss	self
+lab	self
+lad	synonym	boy
+lager	synonym	beer
+lark	synonym	bird
+laser	self
+lavatory	synonym	toilet
+leach	self
+leaded	self
+legible	self
+lesbian	self
+lest	self
+lethal	synonym	deadly
+liaison	self
+libel	origin	library
+lifestyle	form	life
+lifetime	form	life
+lisp	self
+logo	self
+lorry	synonym	truck
+lousy	synonym	bad
+ludicrous	self
+ludicrously	form	ludicrous
+luggage	self
+lunatic	origin	lunar
+lunchtime	form	lunch
+lust	self
+lyric	self
+mad	self
+magic	self
+marriage	form	marry
+mathematics	form	math
+mile	self
+mint	self
+minus	self
+miracle	self
+mole	self
+motto	self
+mug	self
+mum	self
+murder	self
+mystery	self
+nut	self
+oh	self
+opera	self
+ozone	self
+mask	self
+ought	self
+mine_2	self
+mist	synonym	fog
+mercury	synonym	metal
+metro	synonym	subway
+oar	synonym	boat
+nun	self
+mailbox	form	mail box
+mainframe	form	main frame
+manpower	form	man power
+meantime	form	time
+microcomputer	form	computer
+microprocessor	form	process
+microwave	form	wave
+midday	form	day
+mysterious	form	mystery
+misdirect	form	direct
+misrepresent	form	represent
+motorway	form	way
+newcomer	form	new come
+newsletter	form	news letter
+nickname	form	name
+nowhere	form	no where
+offhand	form	hand
+oneself	form	one self
+optical	synonym	eye
+orthodox	synonym	traditional
+ourselves	form	our
+outgoing	form	go out
+outset	form	set
+overdraft	form	draft
+overdue	form	due
+overhead	form	head
+overload	form	load
+overly	form	over
+overnight	form	night
+overprice	form	price
+overtime	form	time
+overtone	form	tone
+overview	form	view
+overwrite	form	write
+manifesto	form	manifest
+marital	origin	marry
+miscellaneous	origin	mix
+neural	origin	neuron
+opus	origin	operate
+naughty	origin	not
+maize	synonym	corn
+mangle	synonym	destroy
+mate	synonym	friend
+matrix	synonym	table
+megabyte	synonym	data
+mnemonic	synonym	memory
+mob	synonym	crowd
+muck	synonym	mud
+mystic	synonym	priest
+nay	synonym	no
+nil	synonym	zero
+node	synonym	knot
+onus	synonym	responsibility
+obnoxious	synonym	unpleasant
+overlong	form	long
+pad	self
+pale	self
+pan	self
+paperback	form	paper back
+par	synonym	equal
+paradise	synonym	heaven
+paranoia	synonym	doubt
+paranoid	form	paranoia
+paraphrase	form	phrase
+parenthesis	self
+parody	synonym	joke
+parrot	self
+parse	origin	part
+partition	origin	part
+pat	synonym	touch
+pathetic	synonym	sad
+pavement	form	pave
+peanut	self
+pedant	self
+pedantry	form	pedant
+penny	self
+per	self
+perverse	origin	reverse
+petrol	synonym	gas
+philosopher	form	philosophy
+phoenix	self
+physiology	origin	physical
+pi	self
+pigeon	self
+pint	self
+pipeline	form	pipe line
+pitfall	form	pit fall
+plaster	self
+playground	form	play ground
+plea	form	plead
+ploy	synonym	trick
+plus	self
+policeman	form	police man
+politician	origin	police
+polynomial	origin	name
+pompous	synonym	proud
+pope	self
+populace	origin	people
+port	self
+porter	origin	transport
+postscript	origin	describe
+pound	self
+powder	self
+press	self
+primary	synonym	main
+proceedings	form	proceed
+professor	synonym	teacher
+pronoun	origin	name
+pronunciation	form	pronounce
+propaganda	synonym	advertisement
+proposal	form	propose
+pseudo	synonym	fake
+pub	form	public
+pudding	self
+pulp	self
+pun	synonym	joke
+punch	synonym	hit
+punctuation	origin	point
+puncture	synonym	hole
+punt	synonym	boat
+purge	origin	pure
+putt	form	put
+python	synonym	snake
+pop_2	self
+proof	form	prove
+punishment	form	punish
+quantum	self
+quota	synonym	share
+quotation	form	quote
+rabid	synonym	mad
+racism	form	race_2
+raid	synonym	attack
+railroad	synonym	train
+railway	synonym	train
+ram	synonym	sheep
+rant	synonym	shout
+rat	synonym	mouse
+rave	synonym	praise
+razor	self
+reclaim	form	claim
+recreational	synonym	fun
+rectangle	self
+recursion	synonym	repeat
+recursive	synonym	repeat
+referendum	synonym	vote
+reflection	synonym	mirror
+rend	synonym	break
+repent	synonym	sorry
+repertoire	synonym	list
+resurrection	synonym	life
+retract	synonym	cancel
+revert	synonym	return
+rip	synonym	break
+roll	synonym	turn
+roman	self
+romantic	synonym	love
+rout	synonym	defeat
+sabotage	synonym	damage
+saga	synonym	story
+sane	synonym	normal
+scanner	form	scan
+scarlet	synonym	red
+scum	synonym	dirt
+sect	synonym	group
+segment	synonym	part
+semantic	synonym	meaning
+semantics	synonym	meaning
+sentient	origin	sense
+sequel	origin	second
+sex	self
+sheet	self
+shell	self
+shelve	origin	shelf
+shiny	form	shine
+shorthand	form	short hand
+shot	self
+shutdown	form	shut down
+sic	self
+sideways	form	side
+sigma	self
+silicon	self
+silly	self
+sine	self
+sinister	synonym	evil
+sir	self
+slag	synonym	waste
+slash	synonym	cut
+slogan	self
+smug	synonym	proud
+snag	synonym	problem
+snail	self
+snobbery	synonym	pride
+soap	self
+socket	self
+solo	synonym	alone
+somebody	form	some
+someplace	form	some place
+sometime	form	some time
+soundtrack	form	sound track
+spigot	synonym	tap
+spike	synonym	nail
+sponsor	self
+spoof	synonym	joke
+spool	self
+spout	self
+spy	self
+squad	synonym	team
+squash	synonym	crush
+standpoint	form	stand point
+stereo	self
+sterile	synonym	clean
+sterling	self
+stringent	synonym	strict
+studio	origin	study
+stunt	synonym	trick
+subroutine	form	routine
+subset	form	set
+suffix	self
+switch	self
+symphony	synonym	music
+syndicate	synonym	group
+synonym	synonym	word
+syntactic	synonym	grammar
+syntactically	synonym	grammar
+syntax	synonym	grammar
+tab	self
+tack	synonym	pin
+tactic	synonym	method
+tale	synonym	story
+tangent	self
+tank	self
+tape	self
+teapot	form	tea pot
+teenage	form	age
+telescope	origin	telephone
+thee	synonym	you
+thereabouts	form	there about
+thereafter	form	there after
+therein	form	there in
+thereof	form	there of
+thoroughfare	synonym	road
+thou	synonym	you
+throughput	form	through put
+thy	synonym	your
+tick	self
+till	synonym	until
+tire	self
+tobacco	self
+toggle	synonym	switch
+token	synonym	sign
+tome	synonym	book
+tragic	synonym	sad
+transcript	origin	describe
+trashcan	form	trash
+tread	synonym	step
+triangle	self
+trifle	self
+trilogy	synonym	three
+trinity	synonym	three
+trolley	synonym	cart
+trousers	self
+trumpet	self
+tune	synonym	song
+turntable	form	turn table
+twin	self
+ugh	self
+unable	form	able
+unaffected	form	affect
+unambiguous	form	ambiguous
+unattended	form	attend
+unavailable	form	available
+unavoidable	form	avoid
+unbalanced	form	balance
+unbiased	form	bias
+unchanged	form	change
+undefined	form	define
+underline	form	under line
+underneath	form	under
+undesirable	form	desire
+undocumented	form	document
+unemployed	form	employ
+unexplained	form	explain
+unfounded	origin	found_2
+unfriendly	form	friendly
+unhealthy	form	healthy
+unimportant	form	important
+uninteresting	form	interesting
+unjustified	form	justify
+unlike	form	like_2
+unload	form	load
+unlock	form	lock
+unnatural	form	natural
+unnecessary	form	necessary
+unobtainable	form	obtain
+unread	form	read
+unreadable	form	read
+unrealistic	form	realistic
+unreliable	form	reliable
+unsafe	form	safe
+unsatisfactory	form	satisfactory
+unseen	form	see
+unsolicited	form	solicit
+unsound	form	sound_2
+unspecified	form	specify
+unsupported	form	support
+unsuspecting	form	suspect
+unto	synonym	to
+unusable	form	use
+unused	form	use
+unwelcome	form	welcome
+unwise	form	wise
+unworkable	form	work
+upon	synonym	on
+upstairs	form	up
+vandalism	synonym	damage
+vat	synonym	tank
+vector	self
+venue	synonym	place
+verb	self
+vicar	synonym	priest
+vinyl	self
+virgin	synonym	pure
+vouch	synonym	guarantee
+vowel	origin	voice
+wade	synonym	walk
+waffle	self
+wallet	self
+warp	synonym	bend
+weasel	self
+wee	synonym	small
+whatever	form	what ever
+whatsoever	form	what ever
+whence	synonym	where
+whenever	form	when ever
+whereby	form	where by
+whereupon	form	where upon
+wherever	form	where ever
+whichever	form	which ever
+whim	synonym	idea
+whoever	form	who ever
+whoop	synonym	shout
+wicked	synonym	bad
+wine	self
+wolf	self
+wombat	self
+wow	self
+wren	self
+yard	self
+yeti	self
+yourselves	form	your
+zoom	self
+yard_2	self

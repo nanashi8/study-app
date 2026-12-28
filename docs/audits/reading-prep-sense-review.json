@@ -642,11 +642,6 @@
       "note": "名詞の sleep（睡眠）",
       "fp": "e21378058ab7"
     },
-    "p_pre2_later_school_start#1|teenager": {
-      "verdict": "form",
-      "note": "teenage（10代の）は teenager と同じ語の形",
-      "fp": "e21378058ab7"
-    },
     "p_pre2_later_school_start#5|few": {
       "verdict": "form",
       "note": "fewer は few の比較級",
@@ -687,11 +682,6 @@
     "p_pre2_later_school_start#16|demand": {
       "verdict": "same",
       "fp": "62b9daa64048"
-    },
-    "p_pre2_later_school_start#17|teenager": {
-      "verdict": "form",
-      "note": "teenage（10代の）は teenager と同じ語の形",
-      "fp": "4b0302f61167"
     },
     "p_pre2_later_school_start#18|community": {
       "verdict": "same",
@@ -1158,6 +1148,10 @@
       "verdict": "same",
       "fp": "ea26a68d87cb"
     },
+    "p_3_multilingual_town_guide#20|reader": {
+      "verdict": "same",
+      "fp": "58dc1326e84c"
+    },
     "p_pre2_phone_free_focus#0|student": {
       "verdict": "same",
       "fp": "4250f8826560"
@@ -1230,11 +1224,6 @@
       "verdict": "same",
       "fp": "de1bdabad5bd"
     },
-    "p_pre2_phone_free_focus#12|prove": {
-      "verdict": "form",
-      "note": "proof（証拠）は prove の名詞形",
-      "fp": "de1bdabad5bd"
-    },
     "p_pre2_phone_free_focus#12|learning": {
       "verdict": "same",
       "fp": "de1bdabad5bd"
@@ -1299,11 +1288,6 @@
     "p_pre2_phone_free_focus#19|replace": {
       "verdict": "same",
       "fp": "2c3228fc225f"
-    },
-    "p_pre2_phone_free_focus#20|review": {
-      "verdict": "pos",
-      "note": "動詞の review（見直す）",
-      "fp": "699799ba3a2d"
     },
     "p_pre2_phone_free_focus#21|student": {
       "verdict": "same",
@@ -1684,22 +1668,6 @@
       "verdict": "same",
       "fp": "c8cace8d1ee1"
     },
-    "p_1_choice_architecture#35|review": {
-      "verdict": "same",
-      "fp": "72fb7d5c7f57"
-    },
-    "p_1_choice_architecture#37|review": {
-      "verdict": "same",
-      "fp": "7a95bb102121"
-    },
-    "p_1_choice_architecture#38|review": {
-      "verdict": "same",
-      "fp": "41fa7f7c2b63"
-    },
-    "p_1_choice_architecture#39|review": {
-      "verdict": "same",
-      "fp": "1a206a3228d9"
-    },
     "p_1_choice_architecture#40|architecture": {
       "verdict": "same",
       "fp": "1fe04efc5ce1"
@@ -1746,11 +1714,6 @@
     },
     "p_5_hot_summer_school#2|stop": {
       "verdict": "same",
-      "fp": "8168d4ce2fd8"
-    },
-    "p_5_hot_summer_school#2|sun": {
-      "verdict": "form",
-      "note": "sunlight（日光）は sun を含む語",
       "fp": "8168d4ce2fd8"
     },
     "p_5_hot_summer_school#3|also": {
@@ -2334,11 +2297,6 @@
     "p_pre2_pond_comeback#4|temperature": {
       "verdict": "same",
       "fp": "1ae964d66637"
-    },
-    "p_pre2_pond_comeback#5|self": {
-      "verdict": "form",
-      "note": "itself（それ自体）は self の形",
-      "fp": "9a3c584033e7"
     },
     "p_pre2_pond_comeback#8|plant": {
       "verdict": "same",
@@ -3264,6 +3222,26 @@
     "p_pre2plus_homework_views#26|compare": {
       "fp": "ed4cfa4ebd9d",
       "verdict": "same"
+    },
+    "p_ext_1000_civic_decisions#56|purely": {
+      "verdict": "same",
+      "fp": "b5e3f4015df0"
+    },
+    "p_1_collective_memory#12|subtly": {
+      "verdict": "same",
+      "fp": "776245463bc9"
+    },
+    "p_pre2plus_clothing_second_life#15|unused": {
+      "verdict": "same",
+      "fp": "efd9d051a74f"
+    },
+    "p_5_hot_summer_school#2|sunlight": {
+      "verdict": "same",
+      "fp": "8168d4ce2fd8"
+    },
+    "p_ext_2000_customs_across_borders#99|unavoidable": {
+      "verdict": "same",
+      "fp": "efdc9a3e58d0"
     }
   }
 }

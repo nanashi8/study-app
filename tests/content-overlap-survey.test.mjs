@@ -106,7 +106,11 @@ test('項目の重複：候補1815組をすべて分けてあり、二重登録3
   assert.deepEqual(rows, [
     // 2026-12-18、英和辞書の抜けの見出し語で候補が5組増え、bacteria と bacterium を別の形に、4組を別の語にした（requests/2026-12-18-dictionary-basic-word-gaps.json）。
     // 2026-12-19、同じ依頼の d〜h で候補が8組増え、disc と disk・geographic と geographical を別の形に、6組を別の語にした。
-    ['英単語', 204 + 8, 0, 8 + 2, 0, 196 + 6],
+    // 2026-12-28、同じ依頼の i〜l で候補が4組増え、4組とも別の語にした（inverse と adverse・converse・reverse、baggage と luggage）。
+    // 同じ日、m〜o で3組増えた（optimal と optimum、optic と optical、同じつづりの別の語の mine）。
+    // 同じ日、p で4組増えた（present と presently、precedence と preference、merely と purely、同じつづりの別の語の pop）。
+    // 同じ日、s〜z で7組増え、7組とも別の語にした。
+    ['英単語', 204 + 8 + 4 + 3 + 4 + 7, 0, 8 + 2, 0, 196 + 6 + 4 + 3 + 4 + 7],
     ['熟語・構文', 23, 1, 3, 0, 19],
     ['英文法', 5, 2, 1, 0, 2],
     ['語源', 12, 0, 0, 0, 12],

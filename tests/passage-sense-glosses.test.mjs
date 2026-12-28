@@ -167,15 +167,21 @@ test('語義台帳の英文はすべて本文にあり、本文のタップが�
     }
   }
   // 2026-10-09：decreased・increased を動詞の decrease・increase と決めた文を足した（requests/2026-10-09-reading-prep-alignment.json）。
-  assert.equal(Object.keys(PASSAGE_SENSE_GLOSSES).length, 820 + 91)
-  assert.equal(words, 1306 + 203)
+  // 2026-12-28：listing が見出し語（一覧表）になったので、動詞 list の形（並べること）と決めた文を1つ足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  // 2026-12-28、同じ依頼の m〜o で 912 → 913。
+  // 2026-12-28、同じ依頼の q〜r で 913 → 914。
+  assert.equal(Object.keys(PASSAGE_SENSE_GLOSSES).length, 820 + 91 + 1 + 1 + 1)
+  // 2026-12-28、同じ依頼の m〜o で 1,510 → 1,512。
+  // 2026-12-28、同じ依頼の q〜r で 1,512 → 1,513。
+  assert.equal(words, 1306 + 203 + 1 + 2 + 1)
 })
 
 test('語尾を落とすと別の語（ad・rid・suite・us）に当たる活用形は、元の語へつなぐ', () => {
   const forms = [
     ['added', 'add'],
     ['adding', 'add'],
-    ['reader', 'read'],
+    // 2026-12-28、reader は見出し語になった（同じ依頼の q〜r）。
+    ['reader', 'reader'],
     ['rider', 'ride'],
     ['riding', 'ride'],
     ['suited', 'suit'],

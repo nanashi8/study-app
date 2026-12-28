@@ -2296,12 +2296,16 @@ function splitInternalClause(text) {
   ].filter(Boolean)
 }
 
+// is to rebuild the arrangements（p_1_synthetic_media_trust）の区切りと訳は、rebuild を見出し語にする前に読んで決めてあるので、
+// to rebuild の前では分けない（2026-12-28、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+const REVIEWED_UNSPLIT_INFINITIVES = new Set(['rebuild'])
+
 function findToInfinitiveSplit(text) {
   const body = bare(text)
   const matches = [...body.matchAll(/\bto\s+([A-Za-z][A-Za-z'’-]*)/gi)]
   for (const match of matches) {
     if (!match.index || match.index < 4) continue
-    if (!isVerb(match[1])) continue
+    if (!isVerb(match[1]) || REVIEWED_UNSPLIT_INFINITIVES.has(match[1])) continue
     const before = body.slice(0, match.index).trim()
     if (!hasFiniteVerb(before)) continue
     if (/\b(?:how|what|where|whether|which|who|why)\s*$/i.test(before)) continue
@@ -2334,7 +2338,11 @@ function splitGerundSubject(text) {
   const body = bare(text)
   const tokens = [...body.matchAll(/[A-Za-z][A-Za-z'’-]*/g)]
   if (!tokens[0] || !/ing$/i.test(tokens[0][0])) return [text]
-  if (wordRecord(tokens[0][0])?.pos === '名') return [text]
+  // reading は名詞の見出し語でもあるが、すぐ後ろに目的語（代名詞か、冠詞のついた名詞）があれば「〜を読むこと」の動名詞
+  // （Reading it carefully is …）。reading を見出し語にする前に決めた区切りを保つ（2026-12-28、requests/2026-12-18-dictionary-basic-word-gaps.json）。
+  // writing も同じで、Writing down how … works is … は「〜を書き留めること」の動名詞。
+  const takesObject = /^(?:reading (?:it|them|a|an|the)|writing down)\b/i.test(body)
+  if (!takesObject && wordRecord(tokens[0][0])?.pos === '名') return [text]
   for (let index = 2; index < tokens.length; index++) {
     if (!isVerb(tokens[index][0]) || /ing$/i.test(tokens[index][0])) continue
     const splitAt = tokens[index].index

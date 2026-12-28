@@ -29,7 +29,8 @@ test('1語ずつ決めた不規則な形・数えない名詞・比較変化し�
   assert.equal(W.criterion.名, 'C:criteria')
   assert.equal(W.information.名, 'U')
   assert.equal(W.sheep.名, 'C:sheep')
-  assert.match(W.people.名, /^PL/)
+  // 2026-12-28、people に「民族・国民」の意味（複数形 peoples）を足した（requests/2026-12-18-dictionary-basic-word-gaps.json）。「人々」は people のまま複数。
+  assert.match(W.people.名, /^C:peoples#「人々」の意味では people のまま複数/)
   assert.equal(W.japan.名, 'P')
   assert.equal(W.good.形, 'better|best')
   assert.equal(W.beautiful.形, 'more|most')

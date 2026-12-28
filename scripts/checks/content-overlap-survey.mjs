@@ -348,6 +348,10 @@ const same = (note) => D('same', 'same', note)
 
 // 拾った組の分け方（2026-10-02 に1組ずつ読んで決めた）。キーは「物差しの組の id:id|id」（id は文字の順）。
 export const OTHER_PAIRS = {
+  // 2026-12-28 英和辞書の基本語の抜けの p の見出し語（requests/2026-12-18-dictionary-basic-word-gaps.json）
+  'vocab:present|presently': diff('derived', 'present は「現在の」と名詞の前などで使う形容詞・名詞、presently は「まもなく・現在」と文にかける副詞'),
+  'vocab:precedence|preference': diff('similar', 'precedence は順番や大切さが先であること、preference は好み'),
+  'vocab:merely|purely': diff('similar', 'merely は「たったそれだけ」と軽く見る言い方、purely は「ほかの理由がまじらず、それだけ」'),
   // 2026-12-23 会話表現の、和訳が同じになる言い方の組（requests/2026-12-23-conversation-story.json）。使う相手・場面がちがうので、どれも別の表現として学ぶ
   "conversation:my-pleasure|youre-welcome": diff('similar', 'お礼への返事。My pleasure. は「お役に立ててうれしい」とていねい、You’re welcome. はふつうの返事'),
   'conversation:not-at-all|youre-welcome': diff('similar', 'お礼への返事。Not at all. は「とんでもない」と打ち消す言い方で、You’re welcome. はふつうの返事'),
@@ -373,6 +377,20 @@ export const OTHER_PAIRS = {
   'vocab:grateful|gratefully': diff('derived', 'gratefully（感謝して）は grateful（感謝している）の副詞で、品詞のちがう派生語'),
   'vocab:herd|horde': diff('similar', 'herd（家畜の群れ）と horde（人や動物の大群）は意味の近い別の語'),
   'vocab:horrible|terrible': diff('similar', 'horrible（ひどくいやな）と terrible（ひどい）は意味の近い別の語で、つづりの -rrible が似ている'),
+  // 2026-12-28 同じ依頼の i〜l の見出し語の組
+  'vocab:adverse|inverse': diff('similar', 'adverse（不利な・逆の）と inverse（逆の・反対の）は別の語で、訳語の「逆の」が重なるだけ。adverse は都合が悪いほうに働くこと、inverse は関係がひっくり返っていること'),
+  'vocab:baggage|luggage': diff('similar', 'baggage と luggage はどちらも「手荷物」を言う別の語。アメリカでは baggage、イギリスでは luggage をよく使う'),
+  'vocab:converse_2|inverse': diff('similar', 'converse（逆の）と inverse（逆の・反対の）は意味の近い別の語。どちらも関係がひっくり返っていることを言い、数学や論理では別の物を指す'),
+  'vocab:inverse|reverse': diff('similar', 'inverse（逆の・反対の）と reverse（逆にする・逆の）は意味の近い別の語。reverse は広く使い、inverse は数学などで言うかたい語'),
+  // 2026-12-28 同じ依頼の s〜z の見出し語の組
+  'vocab:they|thy': diff('similar', 'thy は your にあたる昔の英語。they（彼らは）とは別の語'),
+  'vocab:photo|shot': diff('similar', 'photo は「写真」を言うふつうの語。shot は「発射・シュート」がもとで、とった1枚の写真も言う'),
+  'vocab:shine|shiny': diff('derived', 'shine は「輝く」という動詞、shiny は「ぴかぴかの」という形容詞'),
+  'vocab:violence|virulence': diff('similar', 'violence は「暴力・激しさ」、virulence は毒や言葉の「激しさ・毒性の強さ」で別の語'),
+  'vocab:horribly|terribly': diff('similar', 'horribly と terribly はどちらも「ひどく」。terribly は「とても」とよい意味を強めるときにも使う'),
+  // 2026-12-28 同じ依頼の m〜o の見出し語の組
+  'vocab:optimal|optimum': diff('similar', 'optimal と optimum はどちらも「最適の・最もよい」。optimal のほうがよく使い、optimum は the optimum（最もよい状態）と名詞でも使う'),
+  'vocab:optic|optical': diff('similar', 'optic は the optic nerve（視神経）のように体の部分に、optical は optical illusion（目の錯覚）のように光学や見え方に使う'),
   // ── 英単語：同じ語の別の形 ──
   'vocab:acknowledgement|acknowledgment': form('つづりの違い（acknowledgement と acknowledgment）だけの同じ語を2つの見出しで登録。どちらも準1級・名詞で、意味も「承認・認めること・謝辞」で同じ'),
   'vocab:claim|claims': form('複数形 claims（準1級・名詞「主張・請求」）の見出し。claim（3級）が名詞の「主張」を持ち、「請求」も単数の claim の意味で、複数形だけの意味はない'),

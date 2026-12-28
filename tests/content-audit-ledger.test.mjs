@@ -177,11 +177,20 @@ test('問題別解説と選択肢別根拠を混同せず、記録済み台帳�
   // 2026-12-18、引けなかった基本語を見出し語にし（requests/2026-12-18-dictionary-basic-word-gaps.json）、本文に出る辞書の語が 1,940 から 1,942 に、
   // 合わせた数が 3,944 から 3,948 に、増えた語が 2,004 から 2,006 になった（割合は辞書の語 9,232 で割る）。
   // 2026-12-19、同じ依頼の d〜h で、本文に出る辞書の語が 1,942 から 1,948 に、合わせた数が 3,948 から 3,956 に、増えた語が 2,006 から 2,008 になった（割合は辞書の語 9,501 で割る）。
-  assert.equal(ledger.extendedReadingDetail.baselineCoveredVocabulary, 1_948)
-  assert.equal(ledger.extendedReadingDetail.baselineCoveragePercent, 20.5)
-  assert.equal(ledger.extendedReadingDetail.combinedCoveredVocabulary, 3_956)
-  assert.equal(ledger.extendedReadingDetail.combinedCoveragePercent, 41.64)
-  assert.equal(ledger.extendedReadingDetail.coverageGain, 2_008)
+  // 2026-12-28、同じ依頼の i〜l で、本文に出る辞書の語が 1,948 から 1,952 に（interpretation・interference・itself・inaccessible・inconvenient が見出し語につながり、
+  // itself が当たっていた self が外れた）、合わせた数が 3,956 から 3,961 に（語彙強化長文の largely）、増えた語が 2,008 から 2,009 になった（割合は辞書の語 9,631 で割る）。
+  // 2026-12-28、同じ依頼の m〜o で、本文に出る辞書の語が 1,952 から 1,953 に、合わせた数が 3,961 から 3,965 に、増えた語が 2,009 から 2,012 になった（割合は辞書の語 9,777 で割る）。
+  // 2026-12-28、同じ依頼の p で、本文に出る辞書の語が 1,953 から 1,957 に、合わせた数が 3,965 から 3,974 に、増えた語が 2,012 から 2,017 になった（割合は辞書の語 9,906 で割る）。
+  // 2026-12-28、同じ依頼の q〜r で 1,957 → 1,948。
+  // 2026-12-28、同じ依頼の q〜r（載せ直し） で 1,948 → 1,965。
+  // 2026-12-28、同じ依頼の i〜z で 1,965 → 1,981。
+  assert.equal(ledger.extendedReadingDetail.baselineCoveredVocabulary, 1_953 + 4 - 9 + 17 + 16)
+  assert.equal(ledger.extendedReadingDetail.baselineCoveragePercent, 19.18)
+  // 2026-12-28、同じ依頼の q〜r で 3,974 → 3,982。
+  // 2026-12-28、同じ依頼の i〜z で 3,982 → 4,006。
+  assert.equal(ledger.extendedReadingDetail.combinedCoveredVocabulary, 3_965 + 9 + 8 + 24)
+  assert.equal(ledger.extendedReadingDetail.combinedCoveragePercent, 38.78)
+  assert.equal(ledger.extendedReadingDetail.coverageGain, 2_012 + 5 + 8)
   assert.equal(ledger.extendedReadingDetail.unresolvedExtendedTokenCount, 0)
   assert.deepEqual(ledger.extendedReadingDetail.practiceTypeCounts, {
     'word-order': 4,
