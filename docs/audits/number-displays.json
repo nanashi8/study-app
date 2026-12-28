@@ -47,7 +47,7 @@
  ],
  "counts": {
   "record": 146,
-  "data-count": 398,
+  "data-count": 399,
   "session-position": 212,
   "result": 159,
   "selection": 44,
@@ -1865,6 +1865,14 @@
    "kindOverride": "not-shown",
    "verdict": "ok",
    "text": "{done ? <><Check size={18} /> 保存しました</> : <><Download size={18} /> 記録を保存</>}"
+  },
+  {
+   "id": "0f69c44124cf",
+   "file": "src/components/PronunciationGuide.jsx",
+   "line": 117,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<Legend beats={guide.beats}><span>{`${guide.beats.length}音節`}</span></Legend>"
   },
   {
    "id": "490443911dc8",

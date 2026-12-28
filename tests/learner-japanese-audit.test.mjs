@@ -256,7 +256,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // learningContentBuilders.js）、裏の先読み（catalogWarmup.js）、音の準備（useMarkSoundReady.js）で +5（requests/2026-12-22-catalog-response-regression.json）。
   // 2026-12-22、暗記の「10語を含む文章」の下線のない語も押すと意味が出るように、語を押す部品を長文と共通のファイルに分け
   // （src/components/TapWords.jsx）、意味を引く src/lib/wordSentenceGlosses.js を足して +2（requests/2026-12-22-passage-word-tap.json）。
-  assert.equal(result.learnerFiles, 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2
+  // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +1（requests/2026-12-16-pronunciation-guide-prototype.json）。
+  assert.equal(result.learnerFiles, 1 + 454 + 1 + 1 + 1 + 2 + 2 + 4 + 4 + 2 - 1 + 5 + 2
     // 2026-12-27、読み込み直しても途中から続ける仕組み（src/lib/sessionResume.js・useSessionResume.js）で +2（requests/2026-12-27-resume-after-update.json）。
     + 2
     // 2026-12-25、和英辞書の画面（src/screens/WaeiDictionary.jsx）と、見出しの切り出し・索引（src/lib/waeiHeads.js・waeiDictionary.js）で +3（requests/2026-12-25-waei-dictionary.json）。
@@ -464,7 +465,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、まちがえた語に添える基本の語の欄を全見出し語へ広げ、見出しを「土台の語」「同じ語源のやさしい語」「意味の近いやさしい語」に
   // 分け、共通の元の語の行（「どちらも…から来た語」）を足して +3（requests/2026-12-25-base-word-for-every-word.json）。
   // 2026-12-27（diagnostic-round-advice）：実力診断の区切りの終わりに、弱点・あやふやの単元と次に確かめる単元の見出し2つを足した：+ 2。
-  assert.equal(result.learnerJapaneseEntries, 19650 + 3 + 3 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1 + 2
+  // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +15（requests/2026-12-16-pronunciation-guide-prototype.json）。
+  assert.equal(result.learnerJapaneseEntries, 15 + 19650 + 3 + 3 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1 + 2
     // 2026-12-25、和英辞書の画面・ホーム・メニューの文言で +34（requests/2026-12-25-waei-dictionary.json）。
     + 34
     // 2026-12-18、②語句の段の道具「下線を消す」で 1、LayeredReadingText.jsx の消す処理の if の区切りでコードの断片が1つ多く分かれて 1、
@@ -652,7 +654,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、会話表現の題・進み具合・終わるを画面下部の枠の「会話」の欄へ移し、欄の名前と読み上げ名で +1（requests/2026-12-25-conversation-dock.json）。
   // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +3（requests/2026-12-25-base-word-for-every-word.json）。
   // 2026-12-27（diagnostic-round-advice）：実力診断の区切りの終わりに、弱点・あやふやの単元と次に確かめる単元の見出し2つを足した：+ 2。
-  assert.equal(result.learnerUniqueJapaneseEntries, 14479 + 3 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1 + 2
+  // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +12（requests/2026-12-16-pronunciation-guide-prototype.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, 12 + 14479 + 3 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1 + 2
     // 2026-12-25、上の文言のうち重複しないもので +23（requests/2026-12-25-waei-dictionary.json）。
     + 23
     // 2026-12-18、「下線を消す」とコードの断片の分かれで 2 増えた（requests/2026-12-18-reading-gloss-clear.json）。
@@ -789,7 +792,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-22、上と同じ5ファイルで +5（requests/2026-12-22-catalog-response-regression.json）。
   // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +1（requests/2026-12-25-base-word-for-every-word.json）。
   // 2026-12-27、選択肢の短い説明を書き足した表（src/data/subjects/noteExpansions.js）で +1（requests/2026-12-27-all-content-truth-and-explanations.json）。
-  assert.equal(result.sourceFiles, 1 + 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
+  // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +2（requests/2026-12-16-pronunciation-guide-prototype.json）。
+  assert.equal(result.sourceFiles, 2 + 1 + 1051 + 1 + 8 + 1 + 1 + 1 + 5 + 1 + 102 + 1 + 2 + 1 + 2 + 2 + 2 + 1 + 1 + 2 + 2
     // 2026-12-27、読み込み直しても途中から続ける仕組みの2ファイルで +2（requests/2026-12-27-resume-after-update.json）。
     + 2
     // 2026-12-25、上の3ファイルと、見出し・読みの台帳（src/data/waei-heads.js・waei-readings.js）と、使い分けの台帳（waei-choice-notes.js）で +6（requests/2026-12-25-waei-dictionary.json）。
@@ -1080,7 +1084,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-28、熟語の見出しの語（be 動詞・do not など）を熟語の語に入れ、熟語の意味に畳まれた語の意味が下線の意味の表から30行減り、
   // 取り違えで外した熟語の当たり6件の意味が熟語の表から減って -36（requests/2026-12-16-phrase-arc-be-and-gloss-translation.json）。
   // 2026-12-28、1文に2回ある熟語の2つ目22か所を熟語の当たりに足した・下線の意味の読み直しで +15（requests/2026-12-28-phrase-second-occurrence.json）。
-  assert.equal(result.sourceJapaneseEntries, 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
+  // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +98（requests/2026-12-16-pronunciation-guide-prototype.json）。
+  assert.equal(result.sourceJapaneseEntries, 98 + 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
     // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
     + 41879
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問（問題文・解き方・計算の経過のタイルの説明）を足して +5418（requests/2026-12-25-math-exam-expand.json）。

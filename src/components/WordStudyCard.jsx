@@ -9,6 +9,7 @@ import { PronunciationNote } from './PronunciationNote.jsx'
 import { MeaningText } from './MeaningText.jsx'
 import { ExplainedText, ExplanationScope } from './ExplainedText.jsx'
 import { UsageGuideSection } from './UsageGuideCards.jsx'
+import { PronunciationGuide } from './PronunciationGuide.jsx'
 import { WordUsageRule } from './WordUsageRule.jsx'
 import { UsageGuideProvider } from './UsageGuideLink.jsx'
 import {
@@ -136,6 +137,9 @@ export function WordStudyCard({
 
           {/* 使い方で発音が変わる語の読み分け */}
           <PronunciationNote word={word} />
+
+          {/* 発音のしくみ（強勢・言わない音節・読まない文字）。台帳に載せた語だけに出す。 */}
+          <PronunciationGuide key={`pronunciation-${word.id}`} word={word} onWord={openWord} />
 
           {/* 日本語に定着したカタカナ語。意味がずれる語は注意書きを添える。 */}
           <LoanwordHint hint={relations.loanword} />

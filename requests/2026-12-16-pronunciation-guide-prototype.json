@@ -1,0 +1,65 @@
+{
+  "id": "2026-12-16-pronunciation-guide-prototype",
+  "title": "アクセント（強勢）や子音の省略などの発音の詳細解説を、英単語のカードに試作する",
+  "asked": [
+    "アクセントや発音の子音の省略等の詳細解説を作るとしたら、どんなふうになるか試作しなさい。",
+    "試作してみなさい",
+    "（2026-12-28、試作の扱いの質問への答え：先に画像で見る）1",
+    "（2026-12-28、画像を見せて「3点を直して39語で公開する」をおすすめした答え）推奨される扱いで進めなさい。"
+  ],
+  "sessions": [
+    "9989f93c-cc5b-4978-a7b4-84cf8f4d2f6b",
+    "af2d81df-bd53-4f4b-b3ac-aee8b3b867a7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "prototype-ledger",
+      "text": "試作の台帳 src/data/pronunciation-guides.js に、型（強勢の移動・名前動後・カタカナ語と強勢がずれる・消える音節・黙字・書いてある子音が落ちる）ごとの解説と、語ごとの音節・強勢・その語の説明を人が書く。音節をつなぐとつづりに戻り、語はすべて見出し語にあり、同じ型の語もすべて見出し語にある",
+      "population": "試作の対象として選んだ見出し語 39語（全見出し語ではない。試作のため）",
+      "check": "node --test tests/pronunciation-guides.test.mjs",
+      "status": "done",
+      "progress": "39語中39語：見出し語にあり、[ ] を外すとつづり、音節をつなぐと言わない文字を消したつづり、強い音節が1つ、説明あり（6型すべてに2語以上）"
+    },
+    {
+      "id": "prototype-card-section",
+      "text": "英単語の暗記カードと辞書ページ（どちらも WordStudyCard）の開いた面に「発音のしくみ」の欄を出す。欄の置き場所はテストで、375px の画面で崩れないことは開発版の辞書ページで全39語を開いて確かめる",
+      "population": "試作の39語 × 単語カード（暗記カードと辞書ページは同じ部品）",
+      "check": "node --test tests/pronunciation-guides.test.mjs",
+      "status": "done",
+      "progress": "開発版の辞書ページ（375px）で39語中39語の欄が出て、はみ出し0・ページの例外0（scratchpad の screen.mjs で確認。代表4語の写真を利用者に送った）"
+    },
+    {
+      "id": "type-text-folded",
+      "text": "最初から見せるのは図とその語の説明だけにし、型の解説（何が起きるか・なぜ起きるか・コツ・同じ型の語）は押したときだけ開く",
+      "population": "試作の39語の欄",
+      "check": "node --test tests/pronunciation-guides.test.mjs",
+      "status": "done",
+      "progress": "39語中39語。型の解説・同じ型の語は「くわしい説明」を押すと開く。375px の画面で39語を開き、はみ出し0"
+    },
+    {
+      "id": "text-consistent",
+      "text": "説明の食い違いをなくす（39語の全文を読む。型の説明と語の説明、図の音節と説明の音節が合う）",
+      "population": "型の解説6件と語の説明39件の全文",
+      "check": "node --test tests/pronunciation-guides.test.mjs",
+      "status": "done",
+      "progress": "型の解説6件・語の説明39件を全部読み、8か所を直した（読まない文字の型の「いつも」と「昔は読んでいた」、名前動後の型、photographer・comfortable・event・volunteer・idea の説明）"
+    },
+    {
+      "id": "noun-verb-both",
+      "text": "品詞で強勢が変わる語は、名詞と動詞の両方の図を並べる",
+      "population": "品詞で強勢が変わる型の5語",
+      "check": "node --test tests/pronunciation-guides.test.mjs",
+      "status": "done",
+      "progress": "5語中5語（record・present・object・increase・export）"
+    },
+    {
+      "id": "shipped",
+      "text": "直した試作（39語）を、全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイルの全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "裏で流している公開が通るのを待つ。通ったら済みにして閉じる"
+    }
+  ]
+}
