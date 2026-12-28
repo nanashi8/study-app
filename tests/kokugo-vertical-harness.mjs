@@ -91,6 +91,35 @@ const pageTools = (store) => {
     }
     return { chars: rects.length, outside, overlap }
   }
+  // 右の列の項目が、中心・幅・間隔のそろった上下2組に並び、枠と地の色がないか。下の段が決めた高さに収まり、字が切れないか
+  // （requests/2026-12-29-vertical-menu-layout.json）。
+  const menuProblems = (rail, slot, dock, foot) => {
+    const found = []
+    const shown = (nodes) => [...nodes].filter((node) => node.getClientRects().length && !node.closest('[data-sound-panel]'))
+    const top = shown(document.querySelectorAll('[data-global-menu-bar] button'))
+    const low = shown(slot.querySelectorAll('nav button, header > button'))
+    if (top.length !== 4) found.push(`右の列の上の組が${top.length}個`)
+    for (const group of [top, low]) {
+      const rects = group.map((node) => node.getBoundingClientRect()).sort((a, b) => a.top - b.top)
+      const gaps = rects.slice(1).map((rect, index) => rect.top - rects[index].bottom)
+      if (gaps.some((gap) => gap < 0 || Math.abs(gap - gaps[0]) > 0.5)) found.push(`右の列の間隔がそろわない（${gaps.map((gap) => gap.toFixed(1))}）`)
+      for (const node of group) {
+        const rect = node.getBoundingClientRect()
+        const style = getComputedStyle(node)
+        const name = node.getAttribute('aria-label')
+        if (Math.abs((rect.left + rect.right) / 2 - (rail.left + 1 + rail.right) / 2) > 0.6 || Math.abs(rect.width - 52) > 0.5) found.push(`右の列の中心・幅がそろわない：${name}`)
+        if (style.backgroundColor !== 'rgba(0, 0, 0, 0)' || style.boxShadow !== 'none' || style.borderTopWidth !== '0px') found.push(`右の列の項目に枠・地の色がある：${name}`)
+        if (node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1) found.push(`右の列の項目の字がはみ出す：${name}`)
+      }
+      if (group === low && rects.length && Math.abs(rail.bottom - rects.at(-1).bottom) > 8) found.push('右の列の下の組が下に寄っていない')
+    }
+    if (dock && dock.height > 50) found.push(`下部メニューが高い（${dock.height}px）`)
+    if (foot && foot.height > 58) found.push(`ボタンの段が高い（${foot.height}px）`)
+    for (const node of shown(document.querySelectorAll('.study-app-foot-slot button, [data-study-dock] button'))) {
+      if (node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1) found.push(`下の段の字がはみ出す：${node.textContent}`)
+    }
+    return found
+  }
   // 枠の並び：上部メニューが右の列か上か、下部メニューとボタンの段が幅いっぱいか、列の中の操作が切れていないか。
   const layout = () => {
     const rect = (selector) => document.querySelector(selector)?.getBoundingClientRect()
@@ -114,6 +143,7 @@ const pageTools = (store) => {
       if (dock && dock.bottom > surface.bottom + 1) problems.push('下部メニューが画面の外')
       if (slot.scrollHeight > slot.clientHeight + 1) problems.push(`右の列が切れる（${slot.scrollHeight - slot.clientHeight}px）`)
       if (slot.scrollWidth > slot.clientWidth + 1) problems.push('右の列が横にはみ出す')
+      problems.push(...menuProblems(r, slot, dock, foot))
       const flipped = (svg) => new DOMMatrix(getComputedStyle(svg).transform).a === -1
       if (!flipped(document.querySelector('[data-global-back-button] svg'))) problems.push('戻るが〉でない')
       for (const path of document.querySelectorAll('.study-app-foot-slot path, .vt-text path, [data-question-next] path, [data-question-previous] path')) {

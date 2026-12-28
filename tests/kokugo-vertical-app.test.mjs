@@ -99,6 +99,36 @@ for (const kind of ['chromium', 'webkit']) {
     }
   })
 
+  test(`${kind}：下部メニューは、切り替え・押した直後・一覧から開いたときも同じ低さで、操作が全部押せる`, { timeout: 300_000 }, async () => {
+    const ids = VERTICAL_ITEMS.filter((item) => item.screen === 'kotenStudy').slice(0, 12).map((item) => item.item.id)
+    const passage = { passageId: first('gendaiLesson').params.passageId, readingView: 'svoc' }
+    for (const [width, height] of [[375, 740], [320, 568]]) {
+      const { page, errors, close } = await openVerticalPage(browsers[kind], server.base, { width, height })
+      const problems = []
+      for (const [screen, params, clicks, tabs] of [
+        ['gendaiLesson', passage, [], ['steps', 'marks']],
+        ['kotenStudy', { ids }, ['.study-app-foot-slot button', '[data-card-save-toggle]', '[data-reveal-answers-toggle]'], ['mix', 'book']],
+        ['kotenStudy', { ids, preserveOrder: true, catalogStudy: { listKey: 'x' } }, [], ['list', 'mix', 'book']],
+        ['kotenQuiz', { ids }, ['[data-correct-auto-advance-toggle]'], ['mix', 'book']],
+      ]) {
+        await page.evaluate(([name, value]) => window.__vt.open(name, value), [screen, params])
+        for (const selector of clicks) await page.locator(selector).first().click()
+        for (const tab of tabs) {
+          await page.click(`[data-study-dock-tab="${tab}"]`)
+          problems.push(...(await page.evaluate(() => window.__vt.layout())).problems.map((problem) => `${width} ${screen} ${tab}：${problem}`))
+          // 欄の操作は、どれも画面の中に出る（幅の足りないマークのボタンは横に送れば出る）。
+          for (const button of await page.locator(`[data-study-dock-panel="${tab}"] :is(button, input)`).all()) {
+            await button.scrollIntoViewIfNeeded()
+            const box = await button.boundingBox()
+            if (box.x < 0 || box.x + box.width > width + 0.5 || box.y + box.height > height + 0.5) problems.push(`${width} ${screen} ${tab}：画面の外 ${await button.textContent()}`)
+          }
+        }
+      }
+      assert.deepEqual([...problems, ...errors], [])
+      await close()
+    }
+  })
+
   test(`${kind}：横に送る・払って前後へ・段の切り替え・抜き出し・戻った位置`, { timeout: 300_000 }, async () => {
     const { page, errors, close } = await openVerticalPage(browsers[kind], server.base)
     const place = () => page.evaluate(() => { const area = window.__vt.area(); return Math.round(area.scrollWidth - area.clientWidth - area.scrollLeft) })
@@ -178,6 +208,23 @@ for (const kind of ['chromium', 'webkit']) {
     await close()
   })
 }
+
+// 列の折り返しの場所は画面の高さで変わる。WebKit が、折り返しの所で「、」を前の列の終わりにも描いた（高さ 664・700・740 で4・13・6件）。
+test('webkit：漢文の返り点と読解は、画面の高さを変えても字が重ならない', { timeout: 300_000 }, async () => {
+  const items = VERTICAL_ITEMS.filter((item) => ['kanbunKundokuQuiz', 'kanbunReadingQuiz'].includes(item.screen)).map(({ label, screen, params }) => ({ label, screen, params }))
+  assert.ok(items.length > 50, `${items.length}件`)
+  const heights = [600, 664, 700, 740, 780, 844]
+  const found = []
+  await Promise.all([0, 1].map(async () => {
+    for (let height = heights.shift(); height; height = heights.shift()) {
+      const { page, errors, close } = await openVerticalPage(browsers.webkit, server.base, { width: 375, height })
+      const { problems } = await page.evaluate((list) => window.__vt.sweep(list), items)
+      found.push(...problems.map((problem) => `${height}：${problem}`), ...errors)
+      await close()
+    }
+  }))
+  assert.deepEqual(found, [])
+})
 
 test('指（タッチ）で：途中では本文が横に送られ、読み終わりから右へ払うと次のカードへ移る', { timeout: 120_000 }, async () => {
   const { page, errors, close } = await openVerticalPage(browsers.chromium, server.base, { touch: true })

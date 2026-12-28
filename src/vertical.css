@@ -17,41 +17,94 @@
 /* 音の切り替えの欄は、右の列の左に開く。 */
 .study-app-surface[data-vertical] [data-sound-panel] { top: 0; right: calc(100% + 8px); margin: 0; }
 
-/* 右の列の上半分：上部バー（戻る・アプリの名前・音・メニュー） */
-.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] { padding: calc(var(--app-safe-top) + 4px) 0 4px; border-bottom: 1px solid #e2e8f0; }
-.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] > div { flex-direction: column; gap: 0; min-height: 0; }
-.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] :is([data-global-back-button], [data-global-home-button], [data-speech-mute-button], [data-global-menu-button]) { height: auto; min-height: 44px; width: 54px; padding: 4px 0; flex-direction: column; justify-content: center; gap: 1px; font-size: 11px; }
+/* 右の列は上下に分ける：上に上部バー（戻る・アプリの名前・音・メニュー）、下に画面ごとの操作。
+   どの項目も「絵を上、名前を下」の同じ大きさにし、枠と地の色を付けない（requests/2026-12-29-vertical-menu-layout.json）。 */
+.study-app-surface[data-vertical] .study-app-rail { --rail-item: 44px; }
+.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] { padding: calc(var(--app-safe-top) + 4px) 0 4px; border-bottom: 0; }
+.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] > div { flex-direction: column; gap: 2px; min-height: 0; }
+.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] > div > *,
+.study-app-surface[data-vertical] .study-app-rail-slot > nav > * { flex: none; }
+.study-app-surface[data-vertical] .study-app-rail :is([data-global-menu-bar] > div > button, [data-speech-mute-button]),
+.study-app-surface[data-vertical] .study-app-rail-slot :is(nav > button, header > button, [data-session-size-button], [data-correct-auto-advance-toggle]) {
+  display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  width: 52px; min-width: 0; height: var(--rail-item); min-height: 0; padding: 0; border-radius: 12px; box-shadow: none; background-color: transparent;
+  font-size: 10px; font-weight: 800; line-height: 1; letter-spacing: 0; white-space: nowrap; text-align: center; text-decoration: none;
+}
+.study-app-surface[data-vertical] .study-app-rail button > svg { width: 20px; height: 20px; flex: none; }
+.study-app-surface[data-vertical] .study-app-rail :is(button:active:not(:disabled)) { background-color: var(--color-brand-50); }
+/* 絵だけの2つにも、ほかと同じく名前を付ける。 */
+.study-app-surface[data-vertical] .study-app-rail [data-speech-mute-button]::after { content: "音"; }
+.study-app-surface[data-vertical] .study-app-rail-slot > header > button[aria-label="閉じる"]::after { content: "閉じる"; }
 /* 右の列にある「戻る」は、前の画面がある右を指す（〉） */
 .study-app-surface[data-vertical] .study-app-rail [data-global-back-button] svg { transform: scaleX(-1); }
-.study-app-surface[data-vertical] .study-app-rail [data-global-home-button] { writing-mode: vertical-rl; display: flex; align-items: center; flex: none; overflow: visible; font-size: 13px; letter-spacing: .1em; }
-/* 右の列の下半分：画面の見出し、または問題の操作（前へ・数・自動・次へ・単語帳） */
-.study-app-surface[data-vertical] .study-app-rail-slot > header, .study-app-surface[data-vertical] .study-app-rail-slot > nav { flex: 1 0 auto; flex-direction: column; justify-content: flex-start; align-items: center; padding: 4px 0; gap: 4px; border-bottom: 0; background: none !important; }
-.study-app-surface[data-vertical] .study-app-rail-slot > header > div { writing-mode: vertical-rl; flex: 0 1 auto; display: block; max-height: 270px; }
+/* 数字だけ・文字だけの項目は、絵の分だけ字を大きくし、高さを詰める。 */
+.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] > div > [data-global-home-button] { height: 28px; font-size: 13px; }
+.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-session-size-button] { height: 28px; font-size: 13px; }
+/* 下の組：問題の操作（前へ・数・自動・次へ・意味・単語帳）は下に寄せる。 */
+.study-app-surface[data-vertical] .study-app-rail-slot > nav {
+  margin-top: auto; flex: none; flex-direction: column; align-items: center; gap: 2px; min-height: 0; padding: 4px 0;
+  border-top: 1px solid #e2e8f0; border-bottom: 0; background: none;
+}
+.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-session-progress] { display: contents; }
+.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-correct-auto-advance-toggle] { flex-direction: column-reverse; }
+.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-correct-auto-advance-toggle] > span:last-child { padding: 4px 8px; }
+.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-reveal-answers-toggle] { color: var(--color-brand-700); }
+.study-app-surface[data-vertical] .study-app-rail-slot > nav > .absolute { display: none; }
+/* 画面の見出しは上部バーのすぐ下から読ませ、閉じる・ルールは下に寄せる。 */
+.study-app-surface[data-vertical] .study-app-rail-slot > header {
+  position: static; flex: 1 0 auto; flex-direction: column; align-items: center; gap: 2px; min-height: 0; padding: 4px 0;
+  border-top: 1px solid #e2e8f0; border-bottom: 0; background: none !important;
+}
+.study-app-surface[data-vertical] .study-app-rail-slot > header > div { writing-mode: vertical-rl; flex: 0 1 auto; display: block; max-height: 270px; margin: 6px 0 auto; }
+.study-app-surface[data-vertical] .study-app-rail-slot > header > button { order: 1; color: var(--color-brand-700); }
 .study-app-surface[data-vertical] .study-app-rail-slot > header h1 { font-size: 15px; line-height: 1.35; }
 .study-app-surface[data-vertical] .study-app-rail-slot > header p { font-size: 10px; line-height: 1.4; }
-.study-app-surface[data-vertical] .study-app-rail-slot > header > button:last-child { flex-direction: column; border-radius: 12px; padding: 6px 4px; gap: 2px; }
-.study-app-surface[data-vertical] .study-app-rail-slot > nav > * { flex: none; }
-.study-app-surface[data-vertical] .study-app-rail-slot > nav > button { width: 50px; min-width: 0; }
-.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-session-size-button] { width: 48px; min-width: 0; padding: 0; text-align: center; }
 /* 縦書きは左へ進むので、「次へ」は←、「前へ」は→の向きにする。下のボタンの矢印は、進む側（文字の左）に置く。 */
 .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-previous] svg, .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-next] svg,
 .study-app-surface[data-vertical] :is(.study-app-foot-slot, .vt-text) svg:has(> path:is([d="m13 6 6 6-6 6"], [d="m9 5 7 7-7 7"])) { transform: scaleX(-1); }
 .study-app-surface[data-vertical] .study-app-foot-slot button:has(path[d="m13 6 6 6-6 6"]) { flex-direction: row-reverse; }
-.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-session-progress] { flex: none; flex-direction: column; width: 50px; }
-.study-app-surface[data-vertical] .study-app-rail-slot > nav [data-correct-auto-advance-toggle] { flex: none; flex-direction: column; width: 48px; padding: 6px 0; gap: 3px; font-size: 10px; }
-.study-app-surface[data-vertical] .study-app-rail-slot > nav > .absolute { display: none; }
 
-/* 低い画面：右の列を詰め、下部メニューを削らずに操作を全部見せる。 */
-@media (max-height: 760px) {
+/* 低い画面：右の列の項目を詰め、操作を全部見せる。 */
+@media (max-height: 620px) {
+  .study-app-surface[data-vertical] .study-app-rail { --rail-item: 38px; }
   .study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] { padding: var(--app-safe-top) 0 0; }
-  .study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] :is([data-global-back-button], [data-global-home-button], [data-speech-mute-button], [data-global-menu-button]) { min-height: 38px; padding: 2px 0; }
-  .study-app-surface[data-vertical] .study-app-rail [data-global-home-button] { font-size: 12px; letter-spacing: 0; }
-  .study-app-surface[data-vertical] .study-app-rail-slot > header, .study-app-surface[data-vertical] .study-app-rail-slot > nav { padding: 2px 0; gap: 1px; }
-  .study-app-surface[data-vertical] .study-app-rail-slot > nav > button { min-height: 38px; }
-  .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-session-size-button] { height: 26px; min-height: 0; }
-  .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-session-progress] { min-height: 0; gap: 1px; }
-  .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-correct-auto-advance-toggle] { min-height: 40px; padding: 3px 0; gap: 1px; }
+  .study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] > div, .study-app-surface[data-vertical] .study-app-rail-slot > :is(nav, header) { gap: 0; padding-block: 2px; }
 }
+
+/* 本文の下のボタンの段：1段に並べ、余白を詰める（本文の高さを取る）。 */
+.study-app-surface[data-vertical] .study-app-foot-slot > div { display: flex; align-items: stretch; gap: 8px; padding: 6px 12px; }
+.study-app-surface[data-vertical] .study-app-foot-slot > div > * { flex: 1 1 0; min-width: 0; margin: 0; }
+.study-app-surface[data-vertical] .study-app-foot-slot button { height: auto; min-height: 44px; padding: 0 8px; font-size: 16px; white-space: nowrap; border-radius: 14px; }
+.study-app-surface[data-vertical] .study-app-foot-slot button[data-word-book-button] { font-size: 12px; line-height: 1.3; }
+.study-app-surface[data-vertical] .study-app-foot-slot button[data-word-book-button] > span { white-space: normal; text-align: start; max-height: 2.6em; }
+.study-app-surface[data-vertical] .study-app-foot-slot button[data-last-answered-return] { flex: 0 0 70px; padding: 0; white-space: normal; font-size: 11px; line-height: 1.4; }
+
+/* 下部メニュー：左の切り替えを横に並べ、見出しと操作を1段の高さ（48px）に収める。 */
+.study-app-surface[data-vertical] [data-study-dock-tabs] { flex-direction: row; width: auto; gap: 3px; padding: 4px 0 4px 4px; }
+.study-app-surface[data-vertical] [data-study-dock-tab] { flex: none; width: 38px; }
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 14px 30px; column-gap: 6px; padding: 2px 8px;
+}
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child { display: contents; }
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > span { display: none; }
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > p { grid-area: 1 / 1 / 2 / -1; font-size: 10px; line-height: 14px; }
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > button { grid-area: 2 / 2; align-self: center; height: 28px; }
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:last-child { grid-area: 2 / 1; min-height: 0; }
+.study-app-surface[data-vertical] [data-vocab-mix-range] { height: 30px; }
+.study-app-surface[data-vertical] [data-word-book-slot] { height: 28px; }
+/* 現代文のマークの出し入れ：案内1行＋ボタン1行を同じ高さに収める。幅の足りない画面では横に送れる。 */
+.study-app-surface[data-vertical] [data-gendai-marks-dock] { padding: 2px 4px 2px 6px; }
+.study-app-surface[data-vertical] [data-gendai-marks-hint] { display: block; min-height: 0; margin: 0; font-size: 10px; line-height: 14px; }
+.study-app-surface[data-vertical] [data-gendai-marks-tools] { min-height: 30px; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+.study-app-surface[data-vertical] [data-gendai-marks-tools] button { min-height: 26px; padding-inline: 5px; font-size: 10px; }
+.study-app-surface[data-vertical] [data-gendai-marks-tools] button:last-child { margin-right: 1px; }
+/* 一覧から開いた暗記の「一覧｜暗記」。 */
+.study-app-surface[data-vertical] [data-catalog-study-dock] { min-height: 0; height: 48px; }
+.study-app-surface[data-vertical] [data-catalog-study-dock] button { min-height: 32px; }
+/* 現代文の段の切り替え：番号と名前を横に並べる。 */
+.study-app-surface[data-vertical] [data-reading-step-bar] { padding: 4px; }
+.study-app-surface[data-vertical] [data-study-dock] [data-reading-step-tab] { flex-direction: row; gap: 2px; min-height: 40px; }
+.study-app-surface[data-vertical] [data-study-dock] [data-reading-step-tab] > span { font-size: 13px; }
 
 /* 本文：左へ続く縦書き。指で横に送る。送るのは外側の横書きの枠（理由は lib/verticalText.js）。 */
 .vt-scroll {
@@ -94,7 +147,8 @@
 
 /* 漢文の訓点：右に送り仮名、左下に返り点、左に再読文字の二度目の読み。1字の箱の中だけを横書きの升目で組む。 */
 .vt-kanbun { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; font-size: 21px; font-weight: 700; line-height: 2.5; }
-.vt-kanbun-g { white-space: nowrap; }
+/* 字と句読点のまとまりは、割れない1つの箱にする（行の中の字のままだと、WebKit が折り返しの所で「、」を前の列の終わりにも描いた）。 */
+.vt-kanbun-g { display: inline-block; white-space: nowrap; }
 .vt-kanbun-u {
   writing-mode: horizontal-tb; display: inline-grid; grid-template-columns: 0.62em 1em 0.62em; line-height: 1;
   vertical-align: middle; position: relative; min-height: 1.06em; align-items: start; text-align: center; text-indent: 0;
