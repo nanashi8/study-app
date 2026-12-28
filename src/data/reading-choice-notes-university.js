@@ -10,7 +10,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
     "Volunteers are expected to answer every question by themselves.": "第7文と合わない。答えが分からないこともあるので、そう認めて職員に助けを求めるよう教わっている。",
     "The work can be difficult when the building is crowded.": "第6文と合う。混んでいるときも、ていねいにやり取りしなければならないので、いつも楽ではない。",
     "Asking for help is better than giving wrong information.": "第8文と合う。職員に聞くやり方は、正しくないかもしれない情報を伝えるより役に立つ。",
-    "Students learn that the museum is linked to the community.": "第10文と合う。学校・店・公園など、地域の多くの部分とつながっていると気づく。",
+    "Students learn that the museum is closely linked to the local community.": "第10文と合う。学校・店・公園など、地域の多くの部分とつながっていると気づく。",
   },
   "p_pre2_later_school_start#5": {
     "Sports practice may end after dark in winter.": "第10文と一致する。スポーツの練習や音楽の活動が、特に冬は暗くなってから終わるかもしれない。",
@@ -219,7 +219,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   "p_2_space_debris#6": {
     "Removing a few large objects now may cost less than waiting.": "第19文と一致する。毎年大きな物をいくつか取りのぞくほうが、あとで何千もの破片を取りのぞくよりずっと安いかもしれない。",
     "One of the solutions is simple enough to start at once.": "第15文と逆。解決策はいくつか出ているが、簡単なものは1つもない。",
-    "A successful test shows that a method is ready for wide use.": "第18文と合わない。試験の成功は、役に立つ規模でその方法がうまくいくことまでは示さない。",
+    "A successful test shows that a method is ready for wide use today.": "第18文と合わない。試験の成功は、役に立つ規模でその方法がうまくいくことまでは示さない。",
     "Engineers want satellites to stay in orbit after their missions.": "第16文と逆。任務の終わりに軌道を離れられるだけの燃料を積むべきだ、と主張する技術者がいる。",
   },
   "p_2_space_debris#7": {
@@ -308,7 +308,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_pre1_dark_sky_policy#6": {
     "To show that a place that looks empty may still be needed.": "第21文と一致する。真夜中のだれもいない公園が、仕事帰りの看護師に必要な道かもしれない。",
-    "To argue that hospitals should use much less electricity.": "第21文の看護師は、仕事から帰る人として出てくる。病院の電気の話はしていない。",
+    "To argue that hospitals should use much less electricity at night.": "第21文の看護師は、仕事から帰る人として出てくる。病院の電気の話はしていない。",
     "To suggest that parks should be closed at midnight.": "第21文は、真夜中の公園が必要な道になるという話なので、閉める提案とは反対の向きになる。",
     "To prove that night workers prefer dark streets.": "第10文に、夜おそくに働く人には見える道が必要かもしれないとあり、暗さを好むとは言えない。",
   },
@@ -320,7 +320,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_pre1_ai_and_work#5": {
     "One job contains many tasks, and only some can be automated.": "第11文と一致する。医師は画像を見るだけでなく、説明し、不確かさを考え、次に何をするかを決める（第12文）。",
-    "Reading images is the most difficult part of a doctor’s job.": "第12文は、画像を読むことを医師の作業の1つとして挙げているだけで、難しさは比べていない。",
+    "Reading images is by far the most difficult part of a doctor’s job.": "第12文は、画像を読むことを医師の作業の1つとして挙げているだけで、難しさは比べていない。",
     "Doctors will lose their jobs sooner than office workers.": "第10文は、変化は職業全体ではなく作業ごとに起こるとしている。職を失う順番の話ではない。",
     "Other tasks lose value when one task becomes cheaper.": "第13文と逆。1つの作業が安くなると、残りの作業の価値はしばしば上がる。",
   },
@@ -364,7 +364,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
     "Why a measure is used, what it misses, and who can challenge it.": "第34文と一致する。選んだ理由、指標から抜けるもの、不確かさの扱い、使い方を問える人を説明する。",
     "How the screen was designed and how many people looked at it.": "第33文の画面は、公開しているように見えて、定義や抜けた事例についての決定をかくすことがある例。",
     "Which technical rules citizens are expected to follow.": "第35文と合わない。議論を技術的な規則を守ることに限らず、目標についての公の話し合いを可能にする。",
-    "How the largest possible amount of data can be published.": "第32文と合わない。より多くのデータを公表するだけでは十分ではない。",
+    "How the largest possible amount of data can be published every year.": "第32文と合わない。より多くのデータを公表するだけでは十分ではない。",
   },
   "p_1_metric_fixation#7": {
     "Those below supply data, while those above control its meaning.": "第38文と一致する。現場の働き手や弱い立場の市民がデータを出し、上の機関が数字の読み方を決める力を持ち続ける。",

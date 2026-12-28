@@ -125,7 +125,7 @@ export const EXPANDED_READING_QUESTIONS = Object.freeze({
     },
     {
       q: 'What exception did the school add to the phone-free rule?',
-      choices: ['Teachers could approve necessary learning tools.', 'Every student could answer messages at any time.', 'Only health messages were permanently blocked.', 'Assignments no longer required steady attention.'],
+      choices: ['Teachers could approve necessary learning tools.', 'Every student could answer messages at any time of the day.', 'Only health messages were permanently blocked.', 'Assignments no longer required steady attention in class.'],
       answer: 'Teachers could approve necessary learning tools.',
       explain: '第17文の ▷{therefore} の後ろが結果（先生が必要な学習の道具を認められるようにした）、▷ の前の第15・16文が原因です。第15文は ◁{because} の後ろ（家から健康の連絡が来る）、第16文の 〓{Others} は「ほかの生徒たち」で、翻訳や読むための道具が要る生徒。設問は「足した例外」＝結果を聞いているので、▷ の後ろで答えます。',
       paraphrase: [[["設","exception"],[17,"allowed teachers to approve necessary learning tools"],["選","Teachers could approve necessary learning tools"]],[[16,"translation or reading tools"],[17,"necessary learning tools"]]],

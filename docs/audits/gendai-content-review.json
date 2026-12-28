@@ -404,7 +404,7 @@
     },
     {
       "id": "gd_ib_kanna#q3",
-      "hash": "d35c230a9c0cde92",
+      "hash": "9753d4d745780348",
       "verdict": "ok"
     },
     {
@@ -422,7 +422,7 @@
     },
     {
       "id": "gd_ib_kanna#q6",
-      "hash": "19221bd16d1bfd9d",
+      "hash": "e3c57ac3f0d7708f",
       "verdict": "ok"
     },
     {
@@ -437,7 +437,7 @@
     },
     {
       "id": "gd_ib_bansou#q3",
-      "hash": "22b4d936656b9d87",
+      "hash": "0640fc0f7edf087d",
       "verdict": "ok"
     },
     {
@@ -457,7 +457,7 @@
     },
     {
       "id": "gd_ib_naosu#q1",
-      "hash": "8b929463ed2acaa0",
+      "hash": "196aee48361c2dd3",
       "verdict": "ok"
     },
     {
@@ -475,22 +475,22 @@
     },
     {
       "id": "gd_ib_naosu#q4",
-      "hash": "280de03bbdc07c98",
+      "hash": "95bfeb6ffbe73815",
       "verdict": "ok"
     },
     {
       "id": "gd_ib_naosu#q5",
-      "hash": "c11e924d28916434",
+      "hash": "924e35cee93e6b36",
       "verdict": "ok"
     },
     {
       "id": "gd_ib_naosu#q6",
-      "hash": "f0914d92243e6b98",
+      "hash": "88f5db06dee59a70",
       "verdict": "ok"
     },
     {
       "id": "gd_ib_hougen#q1",
-      "hash": "491939876cd1251c",
+      "hash": "d5cd03a5a6038670",
       "verdict": "ok"
     },
     {
@@ -505,7 +505,7 @@
     },
     {
       "id": "gd_ib_hougen#q4",
-      "hash": "44175baf26fd9738",
+      "hash": "724ad8e5bea33abf",
       "verdict": "ok"
     },
     {
@@ -525,7 +525,7 @@
     },
     {
       "id": "gd_waiting#repeated-claim",
-      "hash": "2b0924b53293c802",
+      "hash": "9b5e5dbd2f2b63d9",
       "verdict": "ok"
     },
     {
@@ -540,7 +540,7 @@
     },
     {
       "id": "gd_yohaku#contrast-one-side",
-      "hash": "5f8359a885d50a60",
+      "hash": "b7ba6b85f9ac22d4",
       "verdict": "ok"
     },
     {
@@ -555,7 +555,7 @@
     },
     {
       "id": "gd_kotoba_map#demonstratives",
-      "hash": "b5f0235578be4a78",
+      "hash": "12731b0086d859bb",
       "verdict": "ok"
     },
     {
@@ -578,7 +578,7 @@
     },
     {
       "id": "gd_failure#stacked-conclusions",
-      "hash": "e3d4703483ceeaea",
+      "hash": "dbb826a088e0f527",
       "verdict": "ok"
     },
     {
@@ -588,7 +588,7 @@
     },
     {
       "id": "gd_utsuroi#basis-in-text",
-      "hash": "16a61d9c982ab2cf",
+      "hash": "f350137d670abbb5",
       "verdict": "ok"
     },
     {
@@ -628,7 +628,7 @@
     },
     {
       "id": "gd_yudachi#feeling-evidence",
-      "hash": "a219d9f23f62782e",
+      "hash": "0c12b4c855771619",
       "verdict": "ok"
     },
     {
@@ -658,12 +658,12 @@
     },
     {
       "id": "gd_toi#between-sentences",
-      "hash": "dbfadc0139fa1467",
+      "hash": "0e3aae845d0fe496",
       "verdict": "ok"
     },
     {
       "id": "gd_toi#connectives",
-      "hash": "04623aeb2036056f",
+      "hash": "897a0ef98e010958",
       "verdict": "ok"
     },
     {
@@ -706,7 +706,7 @@
     },
     {
       "id": "gd_ct_kaku#q2",
-      "hash": "81b0acac3a322d89",
+      "hash": "b705499d756f161b",
       "verdict": "ok"
     },
     {
@@ -769,7 +769,7 @@
     },
     {
       "id": "gd_ct_ame#q3",
-      "hash": "73b291abc5ad5b3b",
+      "hash": "0498b9c60215468b",
       "verdict": "ok"
     },
     {
@@ -830,7 +830,7 @@
     },
     {
       "id": "gd_ct_gomi#q4",
-      "hash": "e76432e61f8f6bd9",
+      "hash": "4893a55931ce6ab3",
       "verdict": "ok"
     },
     {
@@ -871,12 +871,12 @@
     {
       "verdict": "ok",
       "id": "gd_ct_hoso#q2",
-      "hash": "31119c120556babb"
+      "hash": "184bb682db9e240a"
     },
     {
       "verdict": "ok",
       "id": "gd_ct_hoso#q3",
-      "hash": "fd15e6a74ecd1e49"
+      "hash": "62eef3ab49d1b789"
     },
     {
       "verdict": "ok",
@@ -896,7 +896,7 @@
     {
       "verdict": "ok",
       "id": "gd_ct_jitensha#q2",
-      "hash": "375b2f6aef451b41"
+      "hash": "9d7219f8fa1629ee"
     },
     {
       "verdict": "ok",
@@ -906,7 +906,7 @@
     {
       "verdict": "ok",
       "id": "gd_ct_jitensha#q4",
-      "hash": "4eb7ef6625a45847"
+      "hash": "d09a40e35b37bbdc"
     },
     {
       "verdict": "ok",
@@ -1009,12 +1009,12 @@
     {
       "verdict": "ok",
       "id": "gd_pv_dougu#q1",
-      "hash": "15704fec5ccf1ba2"
+      "hash": "024effdfb7c86af0"
     },
     {
       "verdict": "ok",
       "id": "gd_pv_dougu#q2",
-      "hash": "7e510e515c584959"
+      "hash": "a7d204065accbc7f"
     },
     {
       "verdict": "ok",
@@ -1034,7 +1034,7 @@
     {
       "verdict": "ok",
       "id": "gd_pv_dougu#q6",
-      "hash": "e1b1338ff38a5713"
+      "hash": "458f59c9c65dfa73"
     },
     {
       "verdict": "ok",
@@ -1049,7 +1049,7 @@
     {
       "verdict": "ok",
       "id": "gd_pv_kuji#q3",
-      "hash": "cbd3436b003bcbbe"
+      "hash": "cdd97496c1d9b832"
     },
     {
       "verdict": "ok",
@@ -1059,7 +1059,7 @@
     {
       "verdict": "ok",
       "id": "gd_pv_kuji#q5",
-      "hash": "fbf4c5738b53a93b"
+      "hash": "efb6d54fb781c7e7"
     },
     {
       "verdict": "ok",

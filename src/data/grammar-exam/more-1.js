@@ -52,7 +52,7 @@ r@cr-4 It is likely that prices will rise again this year.
 - 物価が上がりそうだという同じ内容になる / 上がりそうにないとなり、反対の内容になる / もう上がったことになり、先の見こみを表さない / めったに上がらないとなり、内容がちがう
 
 d@sk-4 A: How old is this temple? / B: ___
-> It believes to be over a thousand years old. / It’s believing to be over a thousand years old. / *It’s believed to be over a thousand years old. / It’s believed being over a thousand years old.
+> It believes to be over a thousand years old. / It’s believing to be over a thousand years old. / *It’s believed to be over a thousand years old. / It’s believed being well over a thousand years old.
 = A: このお寺はどのくらい古いのですか。 B: 1000年以上前のものだと考えられています。
 ~ 断定をさけて be believed to be で答える
 ! 「〜だと考えられている」は be believed to 〜 です。お寺は考えられる側なので受け身にします。
@@ -397,9 +397,9 @@ o@sk-3 It goes without saying that health comes first.
 ! It goes without saying that 〜 は「〜は言うまでもない」という決まった言い方です。that のうしろに文を続けます。
 
 w@ch-3 Please ___ in touch with me after you move. / You should always ___ your promises.
-> get / make / hold / *keep
+> get / break / hold / *keep
 = 引っ越したあとも連絡を取りつづけてください。 約束はいつも守るべきです。
 ~ keep in touch と keep a promise に共通の1語
 ! 「連絡を取りつづける」は keep in touch、「約束を守る」は keep one’s promise です。両方に keep が入ります。
-- get in touch とは言うが、約束を「守る」には使えない / make a promise は「約束する」で、in touch とも組まない / in touch とも組まず、約束を「守る」にも使わない / 2つの決まった言い方の両方に入る
+- get in touch とは言うが、約束を「守る」には使えない / break は約束を「破る」で、in touch とも組まない / in touch とも組まず、約束を「守る」にも使わない / 2つの決まった言い方の両方に入る
 `, 10)

@@ -1,6 +1,7 @@
 // 社会の問題文・語句の意味の文・図の見出しに、答えの一部が出ていないこと（requests/2026-12-10-social-answer-leak.json）。
 // 2026-12-10 利用者「社会の問題と答えの組み合わせの品質が悪い。問題文中に答えの一部が表示されているものがある。」
 // 全語句 5,470語と選ぶ問題 5,849問を検査で確かめる。手がかりにならないものは理由を台帳に書いたものだけ。
+import { lengthFixedChoice } from '../src/data/subjects/choiceLengthFixes.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { answerLeakReport, leakClues, leakItems, PARTS } from '../scripts/checks/social-answer-leak.mjs'
@@ -37,8 +38,10 @@ test('書き直しの表は、今のデータに当たっている', () => {
   for (const [id, [, caption]] of Object.entries(FIGURE_CAPTION_LEAK_FIXES)) assert.equal(byId.get(id)?.figure?.caption, caption, id)
   for (const [id, list] of Object.entries(CHOICE_LEAK_FIXES)) {
     for (const [, to, note] of list) {
-      assert.ok(byId.get(id).choices.includes(to), `${id}: ${to}`)
-      assert.equal(byId.get(id).notes[to], note)
+      // 2026-12-28、長さをそろえて言い直した選択肢（choiceLengthFixes.js）は、説明はそのまま。
+      const shown = lengthFixedChoice(id, to)
+      assert.ok(byId.get(id).choices.includes(shown), `${id}: ${shown}`)
+      assert.equal(byId.get(id).notes[shown], note)
     }
   }
   assert.equal(PARTS.length, 3)

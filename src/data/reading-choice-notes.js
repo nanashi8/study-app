@@ -36,7 +36,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   "p_4_library_event#2": {
     "Build a paper model of the old station.": "第6文 After the talk, children will work in small groups to build a paper model of the station. と一致する。",
     "Walk to the river with their parents.": "川まで歩くとは書かれていない。川は、古い駅があった場所として出てくる（第5文）。",
-    "Write a story about a brand-new train.": "物語を書くとは書かれていない。書くのは模型に付ける名前（第8文）で、作るのは古い駅の模型（第6文）。",
+    "Write a short story about a brand-new train.": "物語を書くとは書かれていない。書くのは模型に付ける名前（第8文）で、作るのは古い駅の模型（第6文）。",
     "Clean the library before lunch.": "掃除は本文に出てこない。昼食前にはイベントが終わる（第9文）。",
   },
   "p_4_library_event#3": {
@@ -66,7 +66,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   "p_3_school_garden#2": {
     "Make a schedule and record the weather.": "第5文 asked each group to make a schedule and write short notes about the weather と一致する。write short notes about the weather を record the weather と言い換えている。",
     "Move the garden inside the school.": "菜園を校舎の中へ移すとは書かれていない。菜園は学校の裏にある（第1文）。",
-    "Buy vegetables from a community center.": "コミュニティセンターは、収穫した野菜を分け合った相手（第12文）で、野菜を買ってはいない。",
+    "Buy vegetables from a nearby community center.": "コミュニティセンターは、収穫した野菜を分け合った相手（第12文）で、野菜を買ってはいない。",
     "Use a chemical spray every morning.": "強い薬品のスプレーを使いたがったのは一部の生徒で、先生はまず安全な方法を調べるよう求めた（第9文）。",
   },
   "p_3_school_garden#3": {
@@ -77,7 +77,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   },
   "p_3_school_garden#4": {
     "They shared recipes and suggested autumn vegetables.": "第14文 The older residents shared recipes and suggested vegetables that the class could plant in autumn. と一致する。",
-    "They asked the students to sell all the food.": "売るよう頼んではいない。生徒たちは野菜を分け合い、育て方を説明した（第12・13文）。",
+    "They asked the students to sell all the food at the market.": "売るよう頼んではいない。生徒たちは野菜を分け合い、育て方を説明した（第12・13文）。",
     "They built a new garden behind the school.": "二つ目の菜園を計画したのは生徒たち（第15文）で、住民が作ったのではない。",
     "They taught the class how to use chemical sprays.": "住民が教えたのはレシピと秋に植える野菜（第14文）。薬品のスプレーは第9文で避けた方法。",
   },
@@ -300,7 +300,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   "p_pre2_later_school_start#1": {
     "Their body clock often changes during the teenage years.": "第2文 the body clock often changes during the teenage years と一致する。第3文で、脳が夜のより遅い時間に眠気を感じ始めると説明している。",
     "Their schools always hold sports practice at night.": "練習が暗くなってから終わるかもしれないのは、始業を遅らせた場合の問題（第10文）で、早く眠れない理由ではない。",
-    "Their teachers ask them to wake during the night.": "先生が夜中に起こすとは書かれていない。先生は朝の授業で注意力が高まったことを確認した人（第6文）。",
+    "Their teachers often ask them to wake up during the night.": "先生が夜中に起こすとは書かれていない。先生は朝の授業で注意力が高まったことを確認した人（第6文）。",
     "Their buses arrive after morning classes begin.": "バスの時刻は、始業を遅らせると変更が必要になるという問題（第9文）で、早く眠れない理由ではない。",
   },
   "p_pre2_later_school_start#2": {
@@ -378,7 +378,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   "p_2_online_health_claims#5": {
     "Strong conclusions require strong and repeated support.": "第24文で、責任ある読み手は証拠の質に確信の強さを合わせる人だと述べている。研究を繰り返すと効果を確かめやすくなる（第17文）ので、強い結論には強く繰り返された裏付けが要る。",
     "Readers should doubt every health statement equally.": "第24文で、責任ある読み手はすべてを疑う人ではないと書かれている。",
-    "A popular claim is more reliable than a careful review.": "何千人に共有されても信頼できるとは限らず（第1・3文）、多くの研究を検討したレビューと区別すべきだとしている（第16文）。",
+    "A popular claim is more reliable than a careful scientific review.": "何千人に共有されても信頼できるとは限らず（第1・3文）、多くの研究を検討したレビューと区別すべきだとしている（第16文）。",
     "Uncertainty means that research has no value.": "1つの実験も可能性を示せ（第17文）、こうした問いは結論の強さを判断する助けになる（第22文）。研究に価値がないとは言っていない。",
   },
   "p_pre1_cashless_inclusion#1": {
@@ -521,9 +521,9 @@ export const READING_CHOICE_NOTES = freezeNotes({
   },
   "p_pre2_phone_free_focus#3": {
     "Teachers could approve necessary learning tools.": "スマートフォンの翻訳のツールや読むのを助けるツールが必要な生徒がいたので（第16文）、必要な学習ツールを先生が許可できるようにした（第17文）と書かれている。",
-    "Every student could answer messages at any time.": "いつでも返信してよいとは書かれていない。例外は、先生が許可した学習ツール（第17文）。",
+    "Every student could answer messages at any time of the day.": "いつでも返信してよいとは書かれていない。例外は、先生が許可した学習ツール（第17文）。",
     "Only health messages were permanently blocked.": "健康の連絡は、家庭から受けるため不安になる生徒がいたという話（第15文）で、遮断したとは書かれていない。",
-    "Assignments no longer required steady attention.": "課題の性質は変えていない。この時間は、継続的な集中が必要な問題などに使った（第6文）。",
+    "Assignments no longer required steady attention in class.": "課題の性質は変えていない。この時間は、継続的な集中が必要な問題などに使った（第6文）。",
   },
   "p_pre2_phone_free_focus#4": {
     "Reducing interruptions can help, but clear tasks and thoughtful choices are also necessary.": "メッセージを減らせば集中を支えることはできたが、分かりやすい指導の代わりにはなれず（第20文）、機器を使う時を生徒が判断するよう教え（第22文）、集中を守る習慣を作ることが目標だ（第24文）とまとめている。",
@@ -647,7 +647,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   },
   "p_5_hot_summer_school#2": {
     "The temperature in the gym.": "第6文 Every morning, a teacher checks the temperature in the gym. と一致する。",
-    "The number of green plants.": "緑の植物は窓のそばに置いている物（第4文）で、毎朝数えるとは書かれていない。",
+    "The number of green plants outside.": "緑の植物は窓のそばに置いている物（第4文）で、毎朝数えるとは書かれていない。",
     "The water in every bottle.": "水筒は生徒が毎日持ち歩く物（第9文）で、先生が確認するとは書かれていない。",
     "The books in the library.": "図書室は暑い日に勉強する場所（第8文）で、本を確認するとは書かれていない。",
   },
@@ -659,7 +659,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   },
   "p_4_school_solar_roof#1": {
     "The power that the school makes each day.": "第3文 A screen near the office reports the power that the school makes each day. と一致する。",
-    "The names of students who clean the roof.": "屋根を掃除する話は出てこない。屋根にパネルを付けたのは作業員（第1文）。",
+    "The names of students who clean the roof every week.": "屋根を掃除する話は出てこない。屋根にパネルを付けたのは作業員（第1文）。",
     "The time of the next science class.": "理科の先生は、数値を確認するよう頼んだ人（第4文）。画面が授業の時刻を示すとは書かれていない。",
     "The price of electricity in the town.": "電気料金は出てこない。学校が電力会社から電気を買っているとあるだけ（第14文）。",
   },
@@ -763,7 +763,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "Some residents could not use the app or disliked booking.": "予想していなかった困難として（第17文）、予約を嫌う高齢者（第18文）と、電波が弱くアプリを使えない人（第19文）を挙げている。",
     "The small bus was too large for narrow roads.": "小型バスが大きすぎたとは書かれていない。車両が小さいので費用が下がった（第15文）。",
     "The taxi companies refused to carry passengers.": "隣町はタクシー会社に乗客を運ぶ費用を払った（第21文）。断られたとは書かれていない。",
-    "The prefecture stopped paying for driver training.": "第24文で、県は運転手の養成費用の一部を負担し始めたと書かれている。逆の内容。",
+    "The prefecture suddenly stopped paying for the driver training.": "第24文で、県は運転手の養成費用の一部を負担し始めたと書かれている。逆の内容。",
   },
   "p_pre2plus_rural_bus_future#5": {
     "Neither can succeed if no one is willing to drive.": "第23文 Neither approach can succeed if no one is willing to drive. と一致する。",
@@ -793,7 +793,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "They show that the problem is understood, not that it is solved.": "第29文 These measures show that the problem is understood, not that it is solved. と一致する。",
     "They prove that the crowded orbits are now safe.": "決まりを守らせる力は弱いままで（第28文）、問題は解決されていない（第29文）と書かれている。",
     "They remove the need for international agreement.": "第23文で、規則には国際的な合意が必要だと書かれている。",
-    "They show that removal technology already works at scale.": "第18文で、実験の成功は実用的な規模で働くことを示さないと書かれている。",
+    "They show that removal technology already works well at a large scale.": "第18文で、実験の成功は実用的な規模で働くことを示さないと書かれている。",
   },
   "p_2_space_debris#5": {
     "They are a shared resource that fails when each user acts alone.": "最後の第30文 The orbits around the Earth are a shared resource, and shared resources fail when each user acts alone. と一致する。",
@@ -970,7 +970,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "The two groups had almost the same scores.": "第13文と逆。二つの集まりの差は大きくなった。",
   },
   "p_pre2plus_homework_views#3": {
-    "Students with more homework made fewer mistakes.": "本文にない。第16文では、量より時期のほうが大切だと言っている。",
+    "Students with more homework made far fewer mistakes.": "本文にない。第16文では、量より時期のほうが大切だと言っている。",
     "Careful students never lost sleep over deadlines.": "第19文と逆。締め切りが重なると、注意深い生徒でさえ睡眠が減った。",
     "Students at small schools slept the longest.": "本文にない。第17文に4つの学校とあるが、大きさはくらべていない。",
     "Students with more time for a task slept longer.": "第18文と一致する。1つの課題に2日もらった生徒は、より長く眠った。",
@@ -988,7 +988,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "He wants to use homework to decide the final grades.": "本文にない。第14文は宿題を残したいというだけで、成績の付け方の話はない。",
   },
   "p_pre2_morning_market#1": {
-    "The name of the town station.": "駅は市場が開く場所（第1文）。生産者が書くのは農場の名前（第7文）で、客が尋ねるのは土や水や収穫（第8文）。",
+    "The name and the age of the town station.": "駅は市場が開く場所（第1文）。生産者が書くのは農場の名前（第7文）で、客が尋ねるのは土や水や収穫（第8文）。",
     "The soil, the water and the harvest.": "農場の名前をカードに書くので（第7文）、Customers can therefore ask about the soil, the water and the harvest.（第8文）と書かれている。",
     "The salary of each volunteer.": "ボランティアの給料は出てこない。ボランティアは温度と水分を確認する人（第15文）。",
     "The price of the trucks.": "トラックは、農家が品物を運ぶ手段（第2文）として出てくるだけ。",
@@ -997,7 +997,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "Because visitors want a warmer market.": "来場者が暖かさを求めるとは書かれていない。確認は、生鮮食品の規則に従うため（第14・15文）。",
     "Because the trucks need a cool engine.": "トラックのエンジンの話は出てこない。確認するのは食品の温度と水分（第15文）。",
     "Because local rules regulate the handling of fresh food.": "地元の規則が生鮮食品の取り扱いを規制し、市場はその規則に厳密に従う（第14文）ので、ボランティアが温度と水分を確かめ（第15文）、記録を役所へ報告する（第16文）。",
-    "Because the club uses the numbers in a cooking workshop.": "高校のクラブは料理の講習会を開き、毎回の訪問を課題にしている（第24・25文）が、確認した数値を使うとは書かれていない。記録は役所へ報告する（第16文）。",
+    "Because the club uses the numbers in its monthly cooking workshop.": "高校のクラブは料理の講習会を開き、毎回の訪問を課題にしている（第24・25文）が、確認した数値を使うとは書かれていない。記録は役所へ報告する（第16文）。",
   },
   "p_pre2_morning_market#3": {
     "They carry the loss themselves.": "第20文 In a wet climate, few households come, and the sellers carry the loss themselves. と一致する。",
@@ -1008,7 +1008,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
   "p_pre2_morning_market#4": {
     "A large profit in a single season.": "第28文で、着実な成長のほうが大きな利益よりよいと書かれている。",
     "A longer list of requirements.": "守るべき条件の一覧は町役場と共有しているもの（第13文）で、長くしたいとは書かれていない。",
-    "A wider road in front of the station.": "道路を広くする話は出てこない。生産者が大切にするのは着実な成長と人が集まる場（第28・29文）。",
+    "A much wider road in front of the station.": "道路を広くする話は出てこない。生産者が大切にするのは着実な成長と人が集まる場（第28・29文）。",
     "Steady growth and a place for people.": "着実な成長のほうが大きな利益よりよく（第28文）、市場は人々を集める場所で商品は二の次だ（第29文）と書かれている。",
   },
   "p_2_injury_free_practice#1": {
@@ -1021,7 +1021,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "Because the teacher wanted a shorter practice.": "先生が短い練習を望んだとは書かれていない。先生は、けがを不運だと言った人（第2文）。",
     "Because the school council asked for the change.": "評議会が頼んだのは、方法をほかのチームと共有すること（第29文）。切り離しを求めたのではない。",
     "Because students had hidden pains out of anxiety.": "多くの生徒が小さな痛みを隠し（第19文）、チームでの座を失う不安を感じていた（第20文）ので、指導者は報告を選考から切り離した（第21文）。",
-    "Because the budget did not cover a second device.": "予算は装置と講習をまかなった（第30文）。2台目の話は出てこない。",
+    "Because the budget did not cover the cost of a second device.": "予算は装置と講習をまかなった（第30文）。2台目の話は出てこない。",
   },
   "p_2_injury_free_practice#3": {
     "It records the distance of every member.": "距離は部員がカードに書く記録（第5文）。装置が示すのは気温と湿度（第16文）。",
@@ -1060,7 +1060,7 @@ export const READING_CHOICE_NOTES = freezeNotes({
     "By a higher price for each of the museum tickets.": "入場料の話は出てこない。収入は工房の家賃から得る（第19文）。",
   },
   "p_2_factory_museum#4": {
-    "They clean the machines every morning.": "機械を掃除したのはボランティア（第23文）。",
+    "They clean and repair the machines every morning.": "機械を掃除したのはボランティア（第23文）。",
     "They pay a part of the public money.": "公的な資金は博物館が費用の一部を頼っているもの（第34文）で、元の働き手が払うのではない。",
     "They decide the plan of each project.": "計画を難しい問いから始めるのは市民団体（第36・37文）。",
     "They lead the tours and explain each machine.": "第27文 Former workers lead the tours and explain each machine. と一致する。",

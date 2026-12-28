@@ -45,19 +45,49 @@ export function choiceLength(choice) {
 }
 
 // 見せる誤答2つの選び方。正解は説明が要るぶん長くなりやすく、でたらめに2つ選ぶと「いちばん長いもの」を押すだけで
-// 半分ほど当たっていた（2026-12-28、requests/2026-12-28-subject-junior-combined.json）。正解より長い誤答があれば必ず1つは見せ、
-// 2つ以上あれば、半分の問題では2つとも長いもの（正解がいちばん短い）、残りは長いものと短いもの（正解が中くらい）にする。
-function orderByLength(list, answerIndex, wrongIndexes, bothLonger) {
+// 半分ほど当たっていた（2026-12-28、requests/2026-12-28-subject-junior-combined.json）。
+// 問題ごとに、正解を3択の中で「いちばん長い・中くらい・いちばん短い」のどれにするかを種（問題ID）で決め、それに近くなる
+// 誤答の組を選ぶ。その割合は教材ごとに決める（requests/2026-12-28-choice-bias-remaining.json）。true は、正解が長くなりやすい
+// 教材で、できるだけ短い側・中くらいにする。ほかの教材は、測った長さの分布に合わせて下の表の割合にする。
+export const LENGTH_MIX = Object.freeze({
+  kanjiWrite: Object.freeze({ long: 0.1, mid: 0 }),
+  kanjiRead: Object.freeze({ long: 0.7, mid: 0 }),
+  yoji: Object.freeze({ long: 0.3, mid: 0.35 }),
+  kotowaza: Object.freeze({ long: 0.55, mid: 0.3 }),
+  abstract: Object.freeze({ long: 0.5, mid: 0.3 }),
+  kotenGrammar: Object.freeze({ long: 0, mid: 0.25 }),
+  kanbunReading: Object.freeze({ long: 0.25, mid: 0 }),
+  form: Object.freeze({ long: 0.35, mid: 0.45 }),
+  error: Object.freeze({ long: 0.1, mid: 0.6 }),
+  usage: Object.freeze({ long: 0.35, mid: 0.3 }),
+  'common-word': Object.freeze({ long: 0.6, mid: 0 }),
+})
+
+/** 英文法の形式ごとの balanceLength。 */
+export const grammarLengthBalance = (type) => LENGTH_MIX[type] ?? SENTENCE_GRAMMAR_TYPES.has(type)
+
+// 目標（長い・中くらい・短い）ごとの点。目標どおりにできないときは、次に近い形を選ぶ。
+const LENGTH_TARGET_SCORES = [[1, 0.5, 0], [0, 1, 0.5], [0, 0.5, 1]]
+
+function pickByLengthMix(list, answerIndex, wrongIndexes, mix, seed) {
   const size = choiceLength(list[answerIndex])
-  const longer = wrongIndexes.filter((index) => choiceLength(list[index]) > size)
-  const same = wrongIndexes.filter((index) => choiceLength(list[index]) === size)
-  const shorter = wrongIndexes.filter((index) => choiceLength(list[index]) < size)
-  if (longer.length >= 2 && !bothLonger) return [longer[0], ...shorter, ...same, ...longer.slice(1)]
-  return [...longer, ...same, ...shorter]
+  const point = (hashSeed(`length:${seed}`) % 1000) / 1000
+  const { long, mid } = mix === true ? { long: 0, mid: 0 } : mix
+  const [atLong, atMid, atShort] = LENGTH_TARGET_SCORES[point < long ? 0 : point < long + mid ? 1 : 2]
+  let best = null
+  wrongIndexes.forEach((first, step) => wrongIndexes.slice(step + 1).forEach((second) => {
+    const sizes = [size, choiceLength(list[first]), choiceLength(list[second])]
+    const share = (target) => (size === target ? 1 / sizes.filter((value) => value === target).length : 0)
+    const longest = share(Math.max(...sizes))
+    const shortest = share(Math.min(...sizes))
+    const score = longest * atLong + (1 - longest - shortest) * atMid + shortest * atShort
+    if (!best || score > best.score + 1e-9) best = { score, pair: [first, second] }
+  }))
+  return best.pair
 }
 
 // 教材から、正解を必ず残して3択へ絞り、並びを混ぜて返す。
-// 正解が長くなりやすい教材（文の選択肢）は balanceLength を渡し、長さで正解が分からないように誤答を選ぶ（orderByLength）。残す誤答も並びも seed（問題ID）だけで決まるため、同じ問題はいつ解いても同じ3択・同じ並びになる。
+// 正解が長くなりやすい教材（文の選択肢）は balanceLength に true か LENGTH_MIX の割合を渡し、長さで正解が分からないように誤答を選ぶ（pickByLengthMix）。残す誤答も並びも seed（問題ID）だけで決まるため、同じ問題はいつ解いても同じ3択・同じ並びになる。
 // 教材は正解を先頭に書くものが多い。混ぜるのを画面任せにすると、忘れた画面で正解がいつも1番目に出るので、
 // ここで必ず混ぜる（2026-12-27、requests/2026-12-27-answer-position.json）。
 // 添字で正解を持つ教材は、元の添字を付けた選択肢を渡す（LiteratureReader.jsx）。
@@ -77,7 +107,7 @@ export function limitQuizChoices(choices, isAnswer, { seed = '', count = QUIZ_CH
   const offset = wrongIndexes.length ? hashSeed(seed) % wrongIndexes.length : 0
   const rotated = wrongIndexes.map((_, step) => wrongIndexes[(offset + step) % wrongIndexes.length])
   const ordered = balanceLength && answerIndexes.length === 1 && count - keep.size === 2
-    ? orderByLength(list, answerIndexes[0], rotated, hashSeed(`length:${seed}`) % 2 === 0)
+    ? pickByLengthMix(list, answerIndexes[0], rotated, balanceLength, seed)
     : rotated
   for (const index of ordered) if (keep.size < count) keep.add(index)
   return shuffleBySeed(list.filter((_, index) => keep.has(index)), seed)

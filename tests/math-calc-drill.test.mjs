@@ -83,7 +83,7 @@ test('全420問の式（問題・答え・段の式）と文の中の数式が K
   for (const problem of MATH_CALC_PROBLEMS) {
     const formulas = [problem.q, problem.answer, ...inlineMath(problem.text), ...inlineMath(mathCalcPrompt(problem))]
     for (const step of problem.steps) {
-      formulas.push(step.tex, ...inlineMath(step.move), ...inlineMath(step.why))
+      formulas.push(step.tex, ...inlineMath(step.move), ...inlineMath(step.pick ?? ''), ...inlineMath(step.why))
       for (const item of step.wrong) formulas.push(...inlineMath(item.label), ...inlineMath(item.note))
     }
     for (const tex of formulas.filter(Boolean)) {

@@ -88,7 +88,7 @@ r@cr-4 No one was to be seen on the street.
 - 見たい人がいなかったとなり、内容がちがう / だれも見えなかったという同じ内容になる / 見ることを禁じられたとなり、内容がちがう / だれかが見えたとなり、反対の内容になる
 
 d@sk-4 A: Are there any rules in this library? / B: Yes. ___
-> Drinks are not to bring inside. / Drinks are to not bringing inside here. / *Drinks are not to be brought inside. / Drinks do not to be brought inside.
+> Drinks are not to bring inside. / Drinks are to not bringing inside here. / *Drinks are not to be brought inside. / Drinks do not to be brought inside here.
 = A: この図書館には何か決まりがありますか。 B: はい。飲み物は中に持ちこんではいけません。
 ~ 禁止を are not to be＋過去分詞で言う
 ! be not to 〜 は「〜してはいけない」という決まりを表します。飲み物は持ちこまれる側なので to be brought です。
@@ -223,7 +223,7 @@ r@cr-4 He was listening to music, and his eyes were closed.
 - 聞いたあとで目を閉じたことになり、同時ではない / 目を閉じるために聞いたことになり、内容がちがう / 目を閉じた状態で聞いていたという同じ内容になる / 目を閉じなかったことになり、反対の内容になる
 
 d@sk-4 A: Why did you stop the car? / B: ___
-> *I couldn’t drive with the baby crying so loudly. / I couldn’t drive with the baby cried so loudly. / I couldn’t drive with crying the baby so loudly. / I couldn’t drive with the baby was crying so loudly.
+> *I couldn’t drive with the baby crying so loudly. / I couldn’t drive with the baby cried so loudly. / I couldn’t drive with crying the baby so very loudly. / I couldn’t drive with the baby was crying so loudly.
 = A: どうして車を止めたの？ B: 赤ちゃんがあんなに大声で泣いていては運転できなかったんだ。
 ~ 運転できない事情を with＋人＋〜ing で言う
 ! 赤ちゃんは「泣いている」側なので、with the baby crying とします。
@@ -256,7 +256,7 @@ r@cr-4 I met a woman. I thought she was a famous singer.
 - who に変えた she がうしろに残っている / she を who に変えて正しくつないでいる / 歌手だと思われたのが私になってしまう / 有名なのが歌だという内容になってしまう
 
 d@sk-4 A: Which of these books should I read first? / B: ___
-> Read the one you think it is the most interesting. / Read you think the one is the most interesting. / *Read the one you think is the most interesting. / Read the one is you think the most interesting.
+> Read the one you think it is the most interesting. / Read you think the one is the most interesting of all. / *Read the one you think is the most interesting. / Read the one is you think the most interesting.
 = A: この中のどの本を最初に読んだらいいかな。 B: いちばんおもしろいと思うものを読んでごらん。
 ~ you think をはさんで本を説明する
 ! the one を (which) you think is 〜 が説明しています。is の主語は the one なので、it は置きません。
@@ -447,7 +447,7 @@ c@kd-2 Little ___ that he would meet her again so soon.
 - 否定の語が前に出たのに、ふつうの語順のままになっている / 一般動詞をそのまま主語の前に出すことはできない / 疑問文と同じ順になっていて正しい / did は入っているが、主語の前に出ていない
 
 r@cr-4 He not only writes books but also paints pictures.
-> He writes books, but he doesn’t paint pictures. / Neither does he write books, nor does he paint pictures. / Not only does he sell books, but he also buys pictures. / *Not only does he write books, but he also paints pictures.
+> He writes books, but he doesn’t paint pictures. / Neither does he write any books, nor does he paint pictures. / Not only does he sell books, but he also buys pictures. / *Not only does he write books, but he also paints pictures.
 = 彼は本を書くだけでなく、絵もかきます。
 ~ Not only を文の始めに出した倒置
 ! Not only を文の始めに出すと does he write と倒置になります。両方をするという内容は変わりません。
@@ -480,7 +480,7 @@ c@kd-2 It was ___ she began to speak that I realized how nervous she was.
 - 「〜すること」となり、うしろの文に欠けた所もない / 物を受ける語で、前にその名詞もない / 人を表す語で、うしろの she と重なる / 時を表す文を作り、それを強めている
 
 r@cr-4 Nothing but hard work will bring you success.
-> Hard work will not bring you success. / *Only hard work will bring you success. / Anything will bring you success. / Success will bring you hard work.
+> Hard work will not bring you any success. / *Only hard work will bring you success. / Anything will bring you success. / Success will bring you hard work.
 = 努力だけが、あなたに成功をもたらすでしょう。
 ~ nothing but を only で言いかえる
 ! nothing but 〜 は「〜のほかは何も…ない」、つまり「〜だけ」です。only で言いかえられます。
@@ -612,7 +612,7 @@ c@kd-2 I am no ___ a genius than you are.
 - than と組む比較級になっていない / than と組み、両方を否定する形になる / 最上級なので than と組めない / as と than はいっしょに使えない
 
 r@cr-4 The repair took no less than three hours.
-> The repair took only three hours. / The repair took less than three hours. / *The repair took as long as three hours. / The repair ended three hours ago.
+> The repair took only three hours. / The repair took much less than three hours. / *The repair took as long as three hours. / The repair ended three hours ago.
 = 修理には3時間もかかりました。
 ~ no less than を as long as で言う
 ! no less than 〜 は「〜も」と多さや長さを強めます。as long as three hours も「3時間も」です。

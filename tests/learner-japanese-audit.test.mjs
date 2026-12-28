@@ -544,6 +544,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
     + 1
+    // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
+    + 1
   )
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
@@ -717,6 +719,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-28、中学総合の表示名と、選択肢の長さ・正誤の組み合わせの偏りの直しで +1（requests/2026-12-28-subject-junior-combined.json）。
     + 1
     // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
+    + 1
+    // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
     + 1
   )
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
@@ -961,6 +965,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 8
     // 2026-12-28、中学総合の表示名と、選択肢の長さ・正誤の組み合わせの偏りの直しで +2（requests/2026-12-28-subject-junior-combined.json）。
     + 2
+    // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
+    + 1
   )
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
@@ -1360,6 +1366,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     // 2026-12-28、長文②の下線の意味1,599件を直して、意味の表（reading-context-glosses.js）と印の表（reading-role-labels.js）の行が増えた分と、
     // 国語の語彙の説明の型の書き直し（requests/2026-12-28-reread-leftovers.json）。
     + 400
+    // 2026-12-28、選択肢に残っていた長さ・正誤・言い方の偏りの直し（requests/2026-12-28-choice-bias-remaining.json）。
+    + 2141
   )
   assert.equal(result.issues.length, 0)
 })

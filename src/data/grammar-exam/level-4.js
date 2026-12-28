@@ -126,7 +126,7 @@ r@tg25-2 During my walk in the park, I found this key. => I found this key when 
 - found と時が合わず、途中の動作も表せない / 今の動作を表す形で、found と時が合わない / 見つけた時に途中だった動作を表す / 今までのことを表す形で、過去の時に合わない
 
 d@ue8-4 A: You didn’t answer the phone last night. / B: Sorry. ___
-> I’m taking a bath. / I will take a bath. / I take a bath every day. / *I was taking a bath.
+> I’m taking a bath. / I will take a bath soon. / I take a bath every day. / *I was taking a bath.
 = A: 昨夜は電話に出ませんでしたね。 B: ごめんなさい。おふろに入っていました。
 ~ 過去の時の理由を過去進行形で言う
 ! 昨夜電話に出られなかった理由を言う場面です。そのときしていたことを表す過去進行形が合います。
@@ -194,7 +194,7 @@ r@tg25-2 Shall we meet at six? => ___ meet at six.
 - 「私たちはふだん会う」という意味になる / いっしょに〜しようとさそう文になる / 疑問文になるので、ピリオドで終わらない / 相手だけに頼む文で、さそう意味にならない
 
 d@mi7-1 A: The phone is ringing. / B: ___
-> I got it yesterday. / I’m calling you. / *OK, I’ll answer it. / I don’t have a phone.
+> I got a new one yesterday. / I’m calling you. / *OK, I’ll answer it. / I don’t have a phone.
 = A: 電話が鳴っています。 B: 分かりました、私が出ます。
 ~ その場で引き受けるときの I’ll
 ! 電話が鳴っていると聞いて、その場で出ると決めた返事です。その場で引き受けることは I’ll で言います。
@@ -398,7 +398,7 @@ r@hk8-3 Our city has a famous castle. => There ___ a famous castle in our city.
 - There のうしろに has は続けない / 城は1つなので are は合わない / 主語に合わせて形を変える必要がある / 1つの城に合い「〜がある」を表す
 
 d@mi7-1 A: Excuse me. Is there a bank around here? / B: ___ It’s next to the station.
-> Yes, it is. / No, there isn’t. / *Yes, there is. / Yes, they are.
+> Yes, it is. / No, there isn’t. / *Yes, there is. / Yes, they are there.
 = A: すみません。この辺りに銀行はありますか。 B: はい、あります。駅のとなりです。
 ~ Is there 〜? には there で答える
 ! Is there 〜? には there を使って答えます。あとに場所を教えているので、あるという答えの Yes, there is. です。
@@ -739,7 +739,7 @@ r@hk8-3 I didn’t eat anything this morning. => I ate ___ this morning.
 - 「何かを食べた」となり、反対の意味になる / 肯定文では「何も〜ない」を表せない / 「全部食べた」となり、意味が変わる / 1語で「何も〜ない」を表している
 
 d@ue8-4 A: Did you go to the concert with someone? / B: No, ___
-> I went with Yumi. / *I went by myself. / everyone went there. / I didn’t like it.
+> I went there with Yumi. / *I went by myself. / everyone went there. / I didn’t like it.
 = A: だれかとコンサートに行きましたか。 B: いいえ、1人で行きました。
 ~ 「1人で」は by myself
 ! No と答えているので、だれとも行っていません。「1人で」は by myself で表します。
@@ -943,7 +943,7 @@ r@tg25-2 How well Emi sings! => What a good ___ Emi is!
 - 動詞なので a good のうしろに置けない / 「エミはよい歌だ」という意味になってしまう / 「歌う人」を表し、エミの説明になる / 「歌うこと」の意味で、エミの説明にならない
 
 d@ue8-4 A: Look! I made this cake for you. / B: ___ Thank you so much.
-> What time is it? / How do you make it? / That’s too bad. / *How nice of you!
+> What time is it now? / How do you make it? / That’s too bad. / *How nice of you!
 = A: 見て。あなたのためにこのケーキを作ったの。 B: なんて親切なの。どうもありがとう。
 ~ 親切に感動したときの How nice of you!
 ! お礼を言っているので、相手の親切に感動する言葉が合います。How nice of you! は「なんて親切なの」です。

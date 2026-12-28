@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-28-choice-bias-remaining",
+  "title": "選択肢に残っている偏り（長さ・a と b の正誤・数学の言い方・共通して入る語）を直す",
+  "asked": [
+    "残っている偏りも改善しなさい。"
+  ],
+  "sessions": [
+    "3ffb1a05-7d23-4b05-b9a9-79e15e43c041"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "length-near-chance",
+      "text": "いちばん長い・いちばん短い選択肢を選んで当たる割合を、でたらめに近い値まで下げ、上限も40%から下げて止める",
+      "population": "選択肢を出す全教材の55区分の全問題",
+      "check": "node --test tests/choice-bias.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "pair-answers-even",
+      "text": "a・b の正誤の組み合わせ問題で、4つの組み合わせの正解がほぼ同じ数になる",
+      "population": "正誤の組み合わせの全406問",
+      "check": "node --test tests/choice-bias.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "math-wording",
+      "text": "数学の入試の計算で、言い方（「…にする」など）だけで誤りの札と分からない",
+      "population": "数学の入試の計算の全1,181手",
+      "check": "node --test tests/choice-bias.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "common-word",
+      "text": "英文法の「共通して入る語」で、同じ誤りがくり返し出ず、例外なしで検査を通る",
+      "population": "共通して入る語の全11問",
+      "check": "node --test tests/choice-bias.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "全教材監査の全段と、公開の全ワークフロー",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

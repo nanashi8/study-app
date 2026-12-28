@@ -40,7 +40,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
         question: 'この文章を読むときに注目するとよい点として、もっとも合うものはどれですか。',
         choices: [
           ['職場体験の期間・申しこみ方・期限などの条件', '先生から生徒への連絡なので、いつ・何を・いつまでにするかという条件に注目します。'],
-          ['山田先生の気持ちが、文章の中でどう変わるか', '物語の読み方です。この文章は連絡で、気持ちの変化を描いていません。'],
+          ['山田先生の気持ちが、文章の中でどのように変わるか', '物語の読み方です。この文章は連絡で、気持ちの変化を描いていません。'],
           ['病院やパン屋の仕事の仕組み', '仕組みの説明は説明文の読み方で、この文章では場所の名前を挙げているだけです。'],
           ['職場体験に賛成か反対かという筆者の主張と根拠', '論説文の読み方で、この連絡は意見を述べていません。'],
         ],
@@ -319,7 +319,7 @@ export const BASIC_READING_LEVEL_PRE2 = Object.freeze([
         choices: [
           ['Washi has a history of more than 1,300 years.', '補足を外すと、主語 Washi と動詞 has がそろった骨組みが残ります。'],
           ['Paper made by hand in Japan.', '動詞のない語句で、文になりません。'],
-          ['Japan has a history of more than 1,300 years.', '補足の中の Japan を主語にしてしまい、意味が変わっています。'],
+          ['Japan itself has a history of more than 1,300 years.', '補足の中の Japan を主語にしてしまい、意味が変わっています。'],
           ['Washi, a kind of paper.', '動詞 has がないので文になりません。'],
         ],
         answer: 0,

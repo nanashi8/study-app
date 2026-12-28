@@ -674,7 +674,7 @@ r@hk8-3 Look! It’s raining. => Look! Rain is ___ down.
 - is のうしろに原形の come は続けられない / is coming down で「落ちてきている」になる / is のうしろに s の付いた動詞は続けられない / is のうしろに過去形は続けられない
 
 d@ke8-2 A: Can you help me now? / B: Sorry, ___
-> I help you every day. / I can help you. / *I’m doing my homework. / I did it yesterday evening.
+> I help you nearly every day. / I can help you. / *I’m doing my homework. / I did it yesterday evening.
 = A: 今、手伝ってくれますか。 B: ごめんなさい、宿題をしているところです。
 ~ 断る理由を進行形で言う
 ! Sorry と断っているので、あとには今できない理由が来ます。今していることを進行形で言った文が合います。

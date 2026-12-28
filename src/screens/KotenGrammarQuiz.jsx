@@ -12,7 +12,7 @@ import {
   KOTEN_GRAMMAR_QUESTION_FORMATS,
   pickKotenGrammarQuestions,
 } from '../data/koten-grammar-questions.js'
-import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
+import { LENGTH_MIX, limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { ExamReference } from '../components/ExamReference.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { CardSaveToggle } from '../components/CardStudyControls.jsx'
@@ -85,7 +85,7 @@ export function KotenGrammarQuizScreen() {
   const question = deck[index]
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
   const choices = question
-    ? limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
+    ? limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: LENGTH_MIX.kotenGrammar })
     : []
   const relatedGrammar = question
     ? question.grammarIds.map(getKotenGrammar).filter(Boolean)

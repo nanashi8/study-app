@@ -60,7 +60,7 @@ const RAW_READING_QUESTIONS = {
       choices: [
         'Build a paper model of the old station.',
         'Walk to the river with their parents.',
-        'Write a story about a brand-new train.',
+        'Write a short story about a brand-new train.',
         'Clean the library before lunch.',
       ],
       answer: 'Build a paper model of the old station.',
@@ -118,7 +118,7 @@ const RAW_READING_QUESTIONS = {
       choices: [
         'Make a schedule and record the weather.',
         'Move the garden inside the school.',
-        'Buy vegetables from a community center.',
+        'Buy vegetables from a nearby community center.',
         'Use a chemical spray every morning.',
       ],
       answer: 'Make a schedule and record the weather.',
@@ -141,7 +141,7 @@ const RAW_READING_QUESTIONS = {
       q: 'What did the older residents do when the students visited them?',
       choices: [
         'They shared recipes and suggested autumn vegetables.',
-        'They asked the students to sell all the food.',
+        'They asked the students to sell all the food at the market.',
         'They built a new garden behind the school.',
         'They taught the class how to use chemical sprays.',
       ],

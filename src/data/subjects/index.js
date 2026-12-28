@@ -3,7 +3,7 @@
 import { pointNotesFor } from './pointNotes.js'
 import { CHOICE_REWRITES } from './choiceRewrites.js'
 import { fixPairAnswer } from './pairAnswerFixes.js'
-import { CHOICE_LENGTH_FIXES } from './choiceLengthFixes.js'
+import { CHOICE_LENGTH_FIXES, choiceLengthPairs } from './choiceLengthFixes.js'
 import { NOTE_REWRITES } from './noteRewrites.js'
 import { NOTE_EXPANSIONS } from './noteExpansions.js'
 import { GEOGRAPHY_UNITS } from './geography.js'
@@ -241,8 +241,7 @@ function rewriteChoices(id, choices) {
     next[at] = [choice, to]
   }
   // 正解だけがいちばん長くならないように、誤りの選択肢の長さをそろえる（choiceLengthFixes.js）。説明は変えない。
-  if (lengthFix) {
-    const [from, to] = lengthFix
+  for (const [from, to] of choiceLengthPairs(id)) {
     const at = next.findIndex(([text]) => text === from)
     if (at < 0) throw new Error(`${id}: 長さをそろえる選択肢「${from}」がない（choiceLengthFixes.js）`)
     if (at === 0) throw new Error(`${id}: 正解「${from}」は書き直さない（choiceLengthFixes.js）`)

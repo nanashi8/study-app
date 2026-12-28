@@ -119,7 +119,7 @@ r@cr-4 He has been writing the report since this morning.
 - 書き終えたことになり、続いていることに合わない / 今朝始めてまだ続いているので同じ内容になる / これから書くことになり、時がちがう / いくつも書き終えたことになり、内容がちがう
 
 d@c5-2 A: Sorry I’m late. / B: No problem. ___
-> I’ve just been waiting since yesterday. / *I’ve only been waiting for five minutes. / I waited for you tomorrow. / I’ll have waited last night.
+> I’ve just been waiting here since yesterday. / *I’ve only been waiting for five minutes. / I waited for you tomorrow. / I’ll have waited for you there all last night.
 = A: 遅れてごめんなさい。 B: だいじょうぶ。まだ5分しか待っていないよ。
 ~ 待っている時間を軽く言う
 ! No problem. と気づかっているので、待った時間は短いと言うのが自然です。only が「たった」を表します。
@@ -707,7 +707,7 @@ r@cr-4 I found the window broken.
 - 私が割ったことになり、内容がちがう / 窓が割れていると気づいたので同じ内容になる / 割っている人を見たことになり、内容がちがう / なくした窓を見つけたことになり、意味が通らない
 
 d@cg-3 A: How was the lecture? / B: ___ I almost fell asleep.
-> I was boring. / It was bored. / *It was boring. / I was interested.
+> I was very boring. / It was bored. / *It was boring. / I was interested.
 = A: 講義はどうでしたか。 B: 退屈でした。もう少しで寝るところでした。
 ~ boring と bored を会話で使い分ける
 ! 寝そうになったので、講義は退屈でした。物事が人を退屈させるときは boring を使います。
@@ -837,7 +837,7 @@ r@cr-4 This is the reason why she left the company.
 - 理由を探すためにやめたことになり、内容がちがう / このためにやめたとなり、同じ内容になる / 原因と結果が反対になってしまう / 理由を知らないことになり、内容がちがう
 
 d@se-4 A: Why did you choose this town? / B: ___
-> It’s a town which I can relax. / *It’s a place where I can relax. / It’s when I can relax. / It’s how the town is relaxing in.
+> It’s a quiet town which I can relax. / *It’s a place where I can relax. / It’s when I can relax. / It’s how the town is relaxing in.
 = A: どうしてこの町を選んだのですか。 B: ゆっくりできる場所だからです。
 ~ a place where で理由になる場所を言う
 ! 「ゆっくりできる場所」は a place where I can relax です。うしろが完全な文なので where を使います。
@@ -1416,7 +1416,7 @@ e@gk-5 He {had} {*such=>so} {little money} that he {couldn’t} even buy bread.
 - 過去の話なので過去形で正しい / 量を表す little の前なので so にする必要がある / 数えられない名詞に合う形で正しい / that の中も過去にそろえて正しい
 
 r@cr-4 The lecture was so boring that I fell asleep.
-> The lecture was too boring to miss. / I was so sleepy that I missed the lecture. / *It was such a boring lecture that I fell asleep. / I fell asleep before the lecture became boring.
+> The lecture was too boring to miss. / I was so sleepy that I missed the boring lecture. / *It was such a boring lecture that I fell asleep. / I fell asleep long before the lecture became boring.
 = 講義がとても退屈だったので、私は寝てしまいました。
 ~ so＋形容詞を such a＋名詞に言いかえる
 ! 主語の lecture を名詞としてうしろに置くと such a boring lecture となります。原因と結果の関係は同じです。
@@ -1553,7 +1553,7 @@ r@cr-4 None of my friends have been to Europe.
 - 行ったことがある人がいることになり、内容がちがう / 全員が行ったことがないので同じ内容になる / 行った人もいることになり、内容がちがう / 1人は行ったことになり、内容がちがう
 
 d@cg-3 A: Which of these two seats do you want? / B: ___ They’re both fine.
-> Neither. / *Either is OK. / None of them. / Another one, please.
+> Neither. / *Either is OK. / None of them, please. / Another one, please.
 = A: この2つの席のどちらがいいですか。 B: どちらでもいいですよ。両方ともよさそうです。
 ~ 「どちらでもよい」の Either
 ! 両方ともよいと言っているので「どちらでもよい」です。2つのうちどちらでも、は Either で表します。
@@ -1676,11 +1676,11 @@ e@ch-6 I {*reached to=>reached} {the top} of the mountain {after} walking {for f
 - reach は前置詞なしで使うので to を取る必要がある / 着いた場所を表す語句として正しい / うしろに ing 形を置く前置詞で正しい / 時間の長さを表す語句として正しい
 
 w@ch-3 She turned ___ the light and went to sleep. / The meeting was put ___ until next week.
-> on / out / *off / up
+> on / down / *off / up
 = 彼女は明かりを消して寝ました。会議は来週まで延期されました。
 ~ turn off と put off に共通の1語
 ! 「明かりを消す」は turn off、「延期する」は put off です。どちらにも入る1語は off になります。
-- turn on は「つける」で、寝る話に合わない / turn out は「消す」もあるが、put out は「延期する」にならない / 「消す」と「延期する」の両方を作れる / turn up は「音を大きくする」などの意味で合わない
+- turn on は「つける」で、寝る話に合わない / turn down は「弱くする」で、put down は「下に置く」 / 「消す」と「延期する」の両方を作れる / turn up は「音を大きくする」などの意味で合わない
 
 d@se-4 A: What’s wrong? You don’t look well. / B: ___
 > I’m suffering with my mother. / *I’ve been suffering from a headache. / I’m good at a headache. / I’m full of the hospital.

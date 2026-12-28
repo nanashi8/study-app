@@ -191,7 +191,7 @@ r@cr-4 The dentist pulled out my bad tooth yesterday.
 - 自分で抜いたことになり、した人がちがう / 歯医者さんの歯を抜いてもらったことになる / 歯を抜いてもらったという同じ内容になる / 歯を悪くしたという別の話になる
 
 d@sk-4 A: Did you hear Tom come in last night? / B: No, ___
-> *I didn’t hear him come in at all. / I heard him to come in. / I wasn’t heard by him coming. / I let him to come in.
+> *I didn’t hear him come in at all. / I heard him to come in late at night. / I wasn’t heard by him coming in at all. / I let him to come in.
 = A: 昨日の夜、トムが帰ってきたのが聞こえた？ B: いや、帰ってきたのは全然聞こえなかったよ。
 ~ hear＋人＋原形を否定の答えに使う
 ! No と答えたので「聞こえなかった」と続けます。hear＋人＋原形で hear him come in とします。
@@ -295,7 +295,7 @@ r@cr-4 He whispered so as not to wake the baby.
 - 赤ちゃんが起きていたことになり、内容がちがう / 小声で起こしたことになり、目的と反対になる / 起きてしまったという結果の話になる / 起こしたくなかったからという同じ内容になる
 
 d@sk-4 A: Why did you move closer to the screen? / B: ___
-> To see it more clear was. / So I can’t read the words. / *So I could read the subtitles. / For read the subtitles.
+> To see the words more clear was. / So I can’t read the words at all. / *So I could read the subtitles. / For read the subtitles.
 = A: どうしてスクリーンの近くに移ったの。 B: 字幕が読めるようにだよ。
 ~ So＋主語＋could で目的を答える
 ! 近くに移った目的を答えます。So I could read 〜 は So that の that を省いた形で「読めるように」です。
@@ -322,7 +322,7 @@ c@kd-2 The students were busy ___ the stage for the concert.
 - be busy のうしろに to は使わない / be busy のうしろに過去分詞は置けない / be busy のうしろに原形は置けない / 「〜するのに忙しい」の正しい形になる
 
 r@cr-4 It is useless to try to change his mind.
-> *It is no use trying to change his mind. / It is easy to change his mind. / He is trying to change his mind. / It is worth trying to change his mind.
+> *It is no use trying to change his mind. / It is easy to change his mind. / He is trying to change his mind. / It is well worth trying to change his mind.
 = 彼の考えを変えようとしてもむだです。
 ~ It is useless to と It is no use 〜ing
 ! 「〜してもむだだ」は It is no use 〜ing でも表せます。trying to change で同じ内容になります。
@@ -363,7 +363,7 @@ r@cr-4 The letter that was written in French surprised her.
 - 「書いている手紙」となり、手紙が書くことになる / フランス語で書かれた手紙という同じ内容になる / 彼女が手紙を書いたことになり、内容がちがう / 彼女が書くことに驚いたとなり、内容がちがう
 
 d@sk-4 A: You don’t look well. Didn’t you like the meal? / B: I did, but ___
-> I’m satisfying with it. / the meal was tired. / *I’m still tired from the flight. / I was exciting on the plane.
+> I’m satisfying with the whole meal. / the meal was tired. / *I’m still tired from the flight. / I was exciting on the plane today.
 = A: 元気がなさそうだね。食事が気に入らなかった？ B: 食事は良かったけど、飛行機の疲れがまだ残っているんだ。
 ~ 自分のようすの理由を tired で言う
 ! I did（気に入った）, but のあとなので、食事とは別の理由を言います。人が疲れているときは tired です。
@@ -465,7 +465,7 @@ r@cr-4 Ms. Kato, who used to be a nurse, now runs a cafe.
 - 今も看護師だとなり、昔の話に合わない / カフェがこれからの予定になり、今の話に合わない / 昔と今が反対になっている / 昔は看護師、今はカフェの経営という同じ内容になる
 
 d@sk-4 A: Did your sister pass the exam? / B: Yes, ___
-> it which made us happy. / *which made all of us happy. / what made us happy. / who made us happy it.
+> it which made all of us happy. / *which made all of us happy. / what made us happy. / who made all of us happy it.
 = A: 妹さんは試験に受かったの。 B: うん、それで家族みんな喜んだよ。
 ~ 相手の話の内容を which で受けて続ける
 ! 「試験に受かった」こと全体を受けて「それが私たちを喜ばせた」と続けるので、which made 〜 とします。
@@ -704,7 +704,7 @@ r@cr-4 He is good at math, and he is also good at music.
 - どちらも得意でないとなり、内容が反対になる / 両方得意だという同じ内容になる / どちらか1つとなり、両方という内容に合わない / 数学は得意でないとなり、内容がちがう
 
 d@sk-4 A: Was it Ken or Yuta that broke the window? / B: ___ It was the wind.
-> Both of them did it well. / Either of them did. / *Neither of them did. / One of them did.
+> Both of them did it well. / Either of them did that. / *Neither of them did. / One of them did.
 = A: 窓を割ったのはケンとユウタのどっち？ B: どちらでもないよ。風のせいだよ。
 ~ 2人とも否定する Neither of them
 ! It was the wind. と言っているので、2人とも割っていません。Neither of them did. で「どちらもしていない」です。
@@ -837,7 +837,7 @@ r@cr-4 She lives by herself in a small apartment.
 - 1人で住んでいるという同じ内容になる / アパートを建てたという別の話になる / アパートの近くに住むとなり、内容がちがう / 家族と住んでいるとなり、内容が反対になる
 
 d@sk-4 A: I failed the test because of my mistake. / B: ___ Everyone makes mistakes.
-> Help yourself. / Enjoy yourself. / Introduce yourself. / *Don’t blame yourself.
+> Help yourself. / Enjoy yourself tonight. / Please introduce yourself. / *Don’t blame yourself.
 = A: 自分のミスで試験に落ちちゃった。 B: 自分を責めないで。だれでもまちがえるよ。
 ~ なぐさめる Don’t blame yourself.
 ! 落ちこんでいる相手をなぐさめる場面です。blame yourself は「自分を責める」で、Don’t を付けて止めています。
@@ -877,11 +877,11 @@ d@sk-4 A: When do you need this report? / B: ___
 - until は続く動作の終わりを表し、しめ切りには使わない / 遅くとも金曜日までにというしめ切りを答えている / 「先週の金曜日から」となり、しめ切りの答えにならない / 語のつながりが正しくなく、時も過去になっている
 
 w@ch-3 We looked ___ the lost cat all day. / She has been waiting ___ your reply since eight.
-> at / to / *for / on
+> at / to / *for / after
 = 私たちは一日中、いなくなった猫をさがしました。 彼女は8時からあなたの返事を待っています。
 ~ look for と wait for に共通の1語
 ! 「〜をさがす」は look for、「〜を待つ」は wait for です。両方に入るのは for です。
-- look at は「〜を見る」で、wait at はうしろに場所が来る / look to は「〜にたよる」で、wait to はうしろに動詞が来る / 「さがす」と「待つ」の両方に入る / look on は「見物する」、wait on は「給仕する」で合わない
+- look at は「〜を見る」で、wait at はうしろに場所が来る / look to は「〜にたよる」で、wait to はうしろに動詞が来る / 「さがす」と「待つ」の両方に入る / look after は「世話をする」で、wait after とも組まない
 
 s@ai-5 She cut the cake {with} a long knife.
 > I went to the zoo with my cousin. / He has a dog with short legs. / *Write your name with a pen. / She was sick in bed with a cold.

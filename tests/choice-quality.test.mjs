@@ -13,7 +13,7 @@ import {
   stemEchoes,
 } from '../scripts/checks/choice-quality.mjs'
 import { CHOICE_REWRITES } from '../src/data/subjects/choiceRewrites.js'
-import { CHOICE_LENGTH_FIXES } from '../src/data/subjects/choiceLengthFixes.js'
+import { lengthFixedChoice } from '../src/data/subjects/choiceLengthFixes.js'
 import { NOTE_EXPANSIONS } from '../src/data/subjects/noteExpansions.js'
 
 test('正解だけが目立って長い問題がなく、正解がいちばん長い問題は32%以下で、問題文の言葉が正解にだけ入る問題はすべて読んである', () => {
@@ -61,7 +61,7 @@ test('書き直した誤りの選択肢は、どれも説明があり、正解�
       rows += 1
       assert.notEqual(from, to, `${id}: 「${from}」が同じ文に書き直されている`)
       // 2026-12-28、長さをそろえるためにもう一度言い直したもの（choiceLengthFixes.js。説明は同じ）。
-      const shown = CHOICE_LENGTH_FIXES[id]?.[0] === to ? CHOICE_LENGTH_FIXES[id][1] : to
+      const shown = lengthFixedChoice(id, to)
       assert.ok(question.choices.includes(shown), `${id}: 書き直した「${shown}」が選択肢にない`)
       assert.notEqual(to, question.answer, `${id}: 正解を書き直している`)
       // 2026-12-27、短すぎる説明は noteExpansions.js で書き足した（requests/2026-12-27-all-content-truth-and-explanations.json）。

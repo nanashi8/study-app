@@ -38,6 +38,7 @@ import { MATH_CALC_SEQ } from './math-calc/seq.js'
 import { MATH_CALC_LIMIT } from './math-calc/limit.js'
 import { MATH_CALC_DIFF3 } from './math-calc/diff3.js'
 import { MATH_CALC_INTEG3 } from './math-calc/integ3.js'
+import { MATH_CALC_PICKS } from './math-calc/picks.js'
 
 import { MATH_CALC_UNIT_IDS } from '../lib/mathCalc.js'
 
@@ -69,8 +70,10 @@ const SOURCES = {
 }
 
 
-const toStep = ([move, why, tex, wrong, v]) => Object.freeze({
+// pick は一手を選ぶときの札の文（手順の名前と違うときだけ。src/data/math-calc/picks.js）。
+const toStep = (id) => ([move, why, tex, wrong, v], index) => Object.freeze({
   move,
+  ...(MATH_CALC_PICKS[`${id}#${index + 1}`] ? { pick: MATH_CALC_PICKS[`${id}#${index + 1}`] } : {}),
   why,
   tex,
   wrong: Object.freeze((wrong ?? []).map(([label, note]) => Object.freeze({ label, note }))),
@@ -86,7 +89,7 @@ export const MATH_CALC_PROBLEMS = Object.freeze(
     .flatMap((unitId) => SOURCES[unitId].map((problem) => Object.freeze({
       ...problem,
       unit: unitId,
-      steps: Object.freeze(problem.steps.map(toStep)),
+      steps: Object.freeze(problem.steps.map(toStep(problem.id))),
     }))),
 )
 

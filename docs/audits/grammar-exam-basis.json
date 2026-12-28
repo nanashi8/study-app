@@ -995,7 +995,7 @@
   "gr_nyushi_5_progressive_09": {
    "exam": "ke8-2",
    "format": "dialogue",
-   "read": "7600c2bbb882"
+   "read": "c93dd251a0d9"
   },
   "gr_nyushi_5_progressive_10": {
    "exam": "kt7-1",
@@ -1195,7 +1195,7 @@
   "gr_nyushi_4_pastprog_09": {
    "exam": "ue8-4",
    "format": "dialogue",
-   "read": "fa609191f924"
+   "read": "80b0bfd6448d"
   },
   "gr_nyushi_4_pastprog_10": {
    "exam": "na8-2",
@@ -1245,7 +1245,7 @@
   "gr_nyushi_4_future_09": {
    "exam": "mi7-1",
    "format": "dialogue",
-   "read": "e22a3dccea43"
+   "read": "8bbb9bc42716"
   },
   "gr_nyushi_4_future_10": {
    "exam": "na8-2",
@@ -1395,7 +1395,7 @@
   "gr_nyushi_4_there_09": {
    "exam": "mi7-1",
    "format": "dialogue",
-   "read": "72b7869e49b0"
+   "read": "af46d18a1ec7"
   },
   "gr_nyushi_4_there_10": {
    "exam": "na8-2",
@@ -1645,7 +1645,7 @@
   "gr_nyushi_4_pronoun_09": {
    "exam": "ue8-4",
    "format": "dialogue",
-   "read": "75b84fb04c6f"
+   "read": "fa601df2690c"
   },
   "gr_nyushi_4_pronoun_10": {
    "exam": "kt7-1",
@@ -1795,7 +1795,7 @@
   "gr_nyushi_4_exclamation_09": {
    "exam": "ue8-4",
    "format": "dialogue",
-   "read": "a60ec8692bfe"
+   "read": "820151e43e9f"
   },
   "gr_nyushi_4_exclamation_10": {
    "exam": "na8-2",
@@ -2190,7 +2190,7 @@
   "gr_nyushi_3_verbforms_08": {
    "exam": "ke8-2",
    "format": "dialogue",
-   "read": "89d8dab8b617"
+   "read": "17df2d3a7e7e"
   },
   "gr_nyushi_3_verbforms_09": {
    "exam": "kt7-1",
@@ -2745,7 +2745,7 @@
   "gr_nyushi_pre2_perfprog_09": {
    "exam": "c5-2",
    "format": "dialogue",
-   "read": "a2f0ecc3ebc2"
+   "read": "2ea7f6769c1c"
   },
   "gr_nyushi_pre2_perfprog_10": {
    "exam": "ai-4",
@@ -3195,7 +3195,7 @@
   "gr_nyushi_pre2_participle_09": {
    "exam": "cg-3",
    "format": "dialogue",
-   "read": "af585774b3d9"
+   "read": "75b3172baf45"
   },
   "gr_nyushi_pre2_participle_10": {
    "exam": "ai-4",
@@ -3295,7 +3295,7 @@
   "gr_nyushi_pre2_reladv_09": {
    "exam": "se-4",
    "format": "dialogue",
-   "read": "42b94f28b0b4"
+   "read": "e9f00967ee66"
   },
   "gr_nyushi_pre2_reladv_10": {
    "exam": "ai-4",
@@ -3740,7 +3740,7 @@
   "gr_nyushi_pre2_suchthat_08": {
    "exam": "cr-4",
    "format": "rewrite",
-   "read": "382da0d7df42"
+   "read": "1a1fab1252ef"
   },
   "gr_nyushi_pre2_suchthat_09": {
    "exam": "se-4",
@@ -3845,7 +3845,7 @@
   "gr_nyushi_pre2_pronoun_09": {
    "exam": "cg-3",
    "format": "dialogue",
-   "read": "a4555956aad4"
+   "read": "68d22b8405e0"
   },
   "gr_nyushi_pre2_pronoun_10": {
    "exam": "ai-4",
@@ -3940,7 +3940,7 @@
   "gr_nyushi_pre2_prep_08": {
    "exam": "ch-3",
    "format": "common-word",
-   "read": "1409d89088c1"
+   "read": "d7a8ed069e6e"
   },
   "gr_nyushi_pre2_prep_09": {
    "exam": "se-4",
@@ -4595,7 +4595,7 @@
   "gr_nyushi_2_subjunctive_09": {
    "exam": "se-4",
    "format": "dialogue",
-   "read": "213a046152f1"
+   "read": "0082c90fb1d7"
   },
   "gr_nyushi_2_subjunctive_10": {
    "exam": "ai-4",
@@ -5240,7 +5240,7 @@
   "gr_nyushi_2_prep_08": {
    "exam": "ch-3",
    "format": "common-word",
-   "read": "16d5ab8e20ef"
+   "read": "df8b1d6b6437"
   },
   "gr_nyushi_2_prep_09": {
    "exam": "ka-2",
@@ -5740,7 +5740,7 @@
   "gr_nyushi_pre1_whatever_08": {
    "exam": "cr-4",
    "format": "rewrite",
-   "read": "428429a0a1e9"
+   "read": "43289f374c9c"
   },
   "gr_nyushi_pre1_whatever_09": {
    "exam": "c5-2",
@@ -6145,7 +6145,7 @@
   "gr_nyushi_pre1_comparison_09": {
    "exam": "se-4",
    "format": "dialogue",
-   "read": "1d6ef5feed08"
+   "read": "7a558eb178be"
   },
   "gr_nyushi_pre1_comparison_10": {
    "exam": "ai-4",
@@ -6240,7 +6240,7 @@
   "gr_nyushi_pre1_prep_08": {
    "exam": "ch-3",
    "format": "common-word",
-   "read": "c085c3b804c5"
+   "read": "9191b785824c"
   },
   "gr_nyushi_pre1_prep_09": {
    "exam": "se-4",
@@ -6990,7 +6990,7 @@
   "gr_nyushi_pre2_causative_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "d6eb7fa99fde"
+   "read": "b033ffcbc210"
   },
   "gr_nyushi_pre2_causative_14": {
    "exam": "ai-4",
@@ -7065,7 +7065,7 @@
   "gr_nyushi_pre2_purpose_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "05c51f9d84e6"
+   "read": "73740fbd2bda"
   },
   "gr_nyushi_pre2_purpose_14": {
    "exam": "sk-3",
@@ -7085,7 +7085,7 @@
   "gr_nyushi_pre2_gerundidiom_12": {
    "exam": "cr-4",
    "format": "rewrite",
-   "read": "a720201a9080"
+   "read": "48917227d3ba"
   },
   "gr_nyushi_pre2_gerundidiom_13": {
    "exam": "sk-4",
@@ -7115,7 +7115,7 @@
   "gr_nyushi_pre2_participle_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "13e0ac853979"
+   "read": "c5c9580f70b7"
   },
   "gr_nyushi_pre2_participle_14": {
    "exam": "ch-6",
@@ -7190,7 +7190,7 @@
   "gr_nyushi_pre2_nonrestrictive_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "0e5d66797288"
+   "read": "b068e6bb9148"
   },
   "gr_nyushi_pre2_nonrestrictive_14": {
    "exam": "sk-3",
@@ -7365,7 +7365,7 @@
   "gr_nyushi_pre2_correlative_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "8e8e15a0425c"
+   "read": "cd9cd2a86f38"
   },
   "gr_nyushi_pre2_correlative_14": {
    "exam": "sk-3",
@@ -7465,7 +7465,7 @@
   "gr_nyushi_pre2_reflexive_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "8681f283ec5c"
+   "read": "0b84e923c4da"
   },
   "gr_nyushi_pre2_reflexive_14": {
    "exam": "sk-3",
@@ -7495,7 +7495,7 @@
   "gr_nyushi_pre2_prep_14": {
    "exam": "ch-3",
    "format": "common-word",
-   "read": "f6d81db68a15"
+   "read": "b529382e8e4f"
   },
   "gr_nyushi_pre2_prep_15": {
    "exam": "ai-5",
@@ -7560,7 +7560,7 @@
   "gr_nyushi_2_obligation_12": {
    "exam": "cr-4",
    "format": "rewrite",
-   "read": "7b323c61f162"
+   "read": "880cc3b16eb5"
   },
   "gr_nyushi_2_obligation_13": {
    "exam": "sk-4",
@@ -7570,7 +7570,7 @@
   "gr_nyushi_2_obligation_14": {
    "exam": "ai-5",
    "format": "same-usage",
-   "read": "4a45919ab9f8"
+   "read": "f50541db72e2"
   },
   "gr_nyushi_2_obligation_15": {
    "exam": "cb-3",
@@ -7915,7 +7915,7 @@
   "gr_nyushi_2_inanimate_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "31d141342548"
+   "read": "1667fa0920ff"
   },
   "gr_nyushi_2_inanimate_14": {
    "exam": "sk-3",
@@ -8040,7 +8040,7 @@
   "gr_nyushi_2_partialneg_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "6549d7c524a5"
+   "read": "e29a7d670d6f"
   },
   "gr_nyushi_2_partialneg_14": {
    "exam": "sk-3",
@@ -8145,7 +8145,7 @@
   "gr_nyushi_2_prep_14": {
    "exam": "ch-3",
    "format": "common-word",
-   "read": "07280d72013e"
+   "read": "82667e7bfb30"
   },
   "gr_nyushi_2_prep_15": {
    "exam": "ai-5",
@@ -8215,7 +8215,7 @@
   "gr_nyushi_pre1_beto_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "6a926e7f3c9e"
+   "read": "37ef2ff1c160"
   },
   "gr_nyushi_pre1_beto_14": {
    "exam": "sk-3",
@@ -8315,7 +8315,7 @@
   "gr_nyushi_pre1_with_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "51a0d0c86707"
+   "read": "07cf20d69f1d"
   },
   "gr_nyushi_pre1_with_14": {
    "exam": "sk-3",
@@ -8340,7 +8340,7 @@
   "gr_nyushi_pre1_chainrel_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "ad2793362ead"
+   "read": "f8ed4448689d"
   },
   "gr_nyushi_pre1_chainrel_14": {
    "exam": "sk-3",
@@ -8485,7 +8485,7 @@
   "gr_nyushi_pre1_inversion_12": {
    "exam": "cr-4",
    "format": "rewrite",
-   "read": "d21c2b46a223"
+   "read": "a9a3680b09b7"
   },
   "gr_nyushi_pre1_inversion_13": {
    "exam": "sk-4",
@@ -8510,7 +8510,7 @@
   "gr_nyushi_pre1_emphasis_12": {
    "exam": "cr-4",
    "format": "rewrite",
-   "read": "5d589a08ba4e"
+   "read": "eeb143d8e8a6"
   },
   "gr_nyushi_pre1_emphasis_13": {
    "exam": "sk-4",
@@ -8610,7 +8610,7 @@
   "gr_nyushi_pre1_whale_12": {
    "exam": "cr-4",
    "format": "rewrite",
-   "read": "f4e166f235e8"
+   "read": "38b93c591d09"
   },
   "gr_nyushi_pre1_whale_13": {
    "exam": "sk-4",
@@ -8690,7 +8690,7 @@
   "gr_nyushi_1_hedging_13": {
    "exam": "sk-4",
    "format": "dialogue",
-   "read": "e4c041a259ca"
+   "read": "48e0a98d8056"
   },
   "gr_nyushi_1_hedging_14": {
    "exam": "sk-3",
@@ -8950,7 +8950,7 @@
   "gr_nyushi_1_usage_15": {
    "exam": "ch-3",
    "format": "common-word",
-   "read": "3000763c8d9e"
+   "read": "d3aa0cdb09c1"
   }
  }
 }

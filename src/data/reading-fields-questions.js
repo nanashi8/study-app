@@ -254,7 +254,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
     {
       q: "What did Dr. Lee's research show?",
       choices: [
-        'Students with more homework made fewer mistakes.',
+        'Students with more homework made far fewer mistakes.',
         'Careful students never lost sleep over deadlines.',
         'Students at small schools slept the longest.',
         'Students with more time for a task slept longer.',
@@ -292,7 +292,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
     {
       q: 'What can customers ask the producers about?',
       choices: [
-        'The name of the town station.',
+        'The name and the age of the town station.',
         'The soil, the water and the harvest.',
         'The salary of each volunteer.',
         'The price of the trucks.',
@@ -307,7 +307,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because visitors want a warmer market.',
         'Because the trucks need a cool engine.',
         'Because local rules regulate the handling of fresh food.',
-        'Because the club uses the numbers in a cooking workshop.',
+        'Because the club uses the numbers in its monthly cooking workshop.',
       ],
       answer: 'Because local rules regulate the handling of fresh food.',
       explain: 'Why の設問ですが、理由のマークがないので、前の文をさかのぼります。第15文（ボランティアが温度と湿り気を確かめる）のすぐ前、第14文に Local rules regulate the handling of fresh food, ◯{and} the market follows 〓{them} closely（地元の決まりが生の食品のあつかいを定め、市場はそれにきちんと従う）とあります。〓{them} は Local rules を指します。決まりに従うための点検です。',
@@ -330,7 +330,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       choices: [
         'A large profit in a single season.',
         'A longer list of requirements.',
-        'A wider road in front of the station.',
+        'A much wider road in front of the station.',
         'Steady growth and a place for people.',
       ],
       answer: 'Steady growth and a place for people.',
@@ -357,7 +357,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because the teacher wanted a shorter practice.',
         'Because the school council asked for the change.',
         'Because students had hidden pains out of anxiety.',
-        'Because the budget did not cover a second device.',
+        'Because the budget did not cover the cost of a second device.',
       ],
       answer: 'Because students had hidden pains out of anxiety.',
       explain: '第21文の ▷{therefore} は結果のマークで、▷ の後ろが「痛みの報告と、メンバー選びを切りはなした」です。理由は ▷ の前の2文。第19文（多くの生徒が小さな痛みを先生にかくしていた）、第20文の 〓{They} はその生徒たちを指し、felt anxiety about losing a place in the team（チームでの場所を失う不安を感じていた）。Why の答えは ▷ の前です。',
@@ -440,7 +440,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
     {
       q: 'What do former workers do at the museum?',
       choices: [
-        'They clean the machines every morning.',
+        'They clean and repair the machines every morning.',
         'They pay a part of the public money.',
         'They decide the plan of each project.',
         'They lead the tours and explain each machine.',

@@ -292,7 +292,7 @@ test('選択肢がいちばん場所をとる問題でも、横にはみ出さ�
       assert.ok(first(worst.problem))
     }
   }
-  const longest = MATH_CALC_PROBLEMS.flatMap((problem) => problem.steps.map((item, step) => ({ problem, step, size: [item.move, ...item.wrong.map((wrong) => wrong.label)].reduce((sum, label) => sum + plain(label), 0) }))).sort((a, b) => b.size - a.size)[0]
+  const longest = MATH_CALC_PROBLEMS.flatMap((problem) => problem.steps.map((item, step) => ({ problem, step, size: [item.pick ?? item.move, ...item.wrong.map((wrong) => wrong.label)].reduce((sum, label) => sum + plain(label), 0) }))).sort((a, b) => b.size - a.size)[0]
   await open('mathCalcSolve', { ids: [longest.problem.id], preserveOrder: true, title: '確かめ' }, `[data-math-calc-question="${longest.problem.id}"]`)
   for (let step = 0; step < longest.step; step += 1) {
     await page.locator('[data-math-calc-choice="ok"]').click()

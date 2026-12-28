@@ -835,7 +835,7 @@ r@cr-4 Without your advice, I would have failed.
 - 助言がなくて失敗したことになり、事実と反対になる / 助言のおかげで失敗しなかったという事実になる / 失敗したことになり、事実と反対になる / これからの話になり、時がちがう
 
 d@se-4 A: Are you coming to the beach with us? / B: ___ I have to work.
-> I hope I went. / I wish I can. / *I wish I could. / I would if I can’t.
+> I hope I went there. / I wish I can. / *I wish I could. / I would if I can’t.
 = A: いっしょに海へ行きますか。 B: 行けたらいいのですが。仕事があるんです。
 ~ 残念な気持ちで断る I wish I could
 ! 仕事で行けないので、さそいを断っています。I wish I could. は「できたらいいのですが」とやわらかく断る言い方です。
@@ -1673,11 +1673,11 @@ e@ch-6 She {*married with=>married} {a doctor} {she met} {in college}.
 - marry は前置詞なしで使うので with を取る必要がある / 初めて話に出る1人の医者を表して正しい / 医者を説明する文で正しい / 「大学で」を表す語句で正しい
 
 w@ch-3 Please hand ___ your report by Friday. / She is dressed ___ white.
-> on / out / *in / with
+> over / out / *in / with
 = 金曜日までにレポートを提出してください。彼女は白い服を着ています。
 ~ hand in と be dressed in に共通の1語
 ! hand in は「提出する」、be dressed in は「〜を着ている」です。両方に入る1語は in になります。
-- hand on は「次へ渡す」で、dressed on とも言わない / hand out は「配る」で、dressed out white とも言わない / 「提出する」と「〜を着ている」の両方を作れる / dressed のうしろの服や色は with では表さない
+- hand over は「引き渡す」で、dressed over とも言わない / hand out は「配る」で、dressed out white とも言わない / 「提出する」と「〜を着ている」の両方を作れる / dressed のうしろの服や色は with では表さない
 
 d@ka-2 A: What do you think of my plan? / B: Well, ___
 > I agree the half of you to. / *I’m in favor of it, but we need more money. / I’m against for it. / I’m for against your plan.

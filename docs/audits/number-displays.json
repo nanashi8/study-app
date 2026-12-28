@@ -1569,12 +1569,12 @@
    "text": "<MathText>{item.wrong[choice].note}</MathText>"
   },
   {
-   "id": "a3891de665a8",
+   "id": "d24722c9df33",
    "file": "src/components/MathCalcMoves.jsx",
    "line": 117,
    "kind": "figure",
    "verdict": "ok",
-   "text": "<span className=\"min-w-0 flex-1\"><MathText>{choice === 'ok' ? item.move : item.wrong[choice].label}</MathText></span>"
+   "text": "<span className=\"min-w-0 flex-1\"><MathText>{choice === 'ok' ? (item.pick ?? item.move) : item.wrong[choice].label}</MathText></span>"
   },
   {
    "id": "4713aa0c76ad",

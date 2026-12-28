@@ -98,14 +98,15 @@ export function calcProblemIssues(problem) {
     if (!explained(step.why)) say(`${at}: 考え方が短い（数式を除いて10字・全体で20字に足りない）`)
     if (!step.tex) say(`${at}: その一手を当てた式がない`)
     if ((step.wrong?.length ?? 0) < 2) say(`${at}: 誤りの一手が2つに足りない`)
-    const labels = new Set([step.move])
+    if (step.pick !== undefined && plainLength(step.pick) < 3) say(`${at}: 正しい一手の札が短い`)
+    const labels = new Set([step.move, ...(step.pick ? [step.pick] : [])])
     step.wrong?.forEach((item, wrongIndex) => {
       if (plainLength(item.label) < 3) say(`${at}: 誤りの一手${wrongIndex + 1}の文が短い`)
       if (!explained(item.note)) say(`${at}: 誤りの一手${wrongIndex + 1}の説明が短い（数式を除いて10字・全体で20字に足りない）`)
       if (labels.has(item.label)) say(`${at}: 同じ文の一手が2つある`)
       labels.add(item.label)
     })
-    for (const text of [step.move, step.why, ...(step.wrong ?? []).flatMap((item) => [item.label, item.note])]) {
+    for (const text of [step.move, step.pick ?? '', step.why, ...(step.wrong ?? []).flatMap((item) => [item.label, item.note])]) {
       if (!dollarsBalanced(text)) say(`${at}: $ の数が奇数「${text}」`)
       if (/[\u0000-\u0009\u000b-\u001f]/.test(String(text))) say(`${at}: 制御文字がある（\\t などの書きまちがい）`)
     }

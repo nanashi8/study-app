@@ -55,7 +55,7 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'It attracts people with a force compared to magnetism.',
       'It is dangerous because every compass is broken.',
       'It separates people arriving from different directions.',
-      'It matters only to those who work on ships.',
+      'It matters only to those who spend their lives working on ships.',
     ], 0, '羅針盤の magnetic virtue を持ち出し、海の引力を磁力になぞらえています。'),
   ]),
   lit_en_pride_prejudice_netherfield: Object.freeze([
@@ -75,14 +75,14 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'She asks whether the house has a garden.',
       'She repeats that Bingley came from northern England.',
       'She calls his arrival a fine thing for their girls.',
-      'She objects to hearing any more details.',
+      'She objects to hearing any more details about the new neighbour.',
     ], 2, '夫人の言葉 What a fine thing for our girls! が、娘たちの結婚を期待する夫人の狙いを直接示します。'),
   ]),
   lit_en_tale_two_cities_times: Object.freeze([
     question('cities-q1', 'How does the narrator first describe the period?', [
       'By giving only a list of its achievements.',
       'By pairing opposite descriptions of the same time.',
-      'By comparing England with ancient Greece.',
+      'By comparing England with ancient Greece and ancient Rome.',
       'By explaining the most private thoughts of one ruler.',
     ], 1, 'best / worst、wisdom / foolishness など正反対の語を同じ時代へ重ねています。'),
     question('cities-q2', 'What attitude does the phrase “superlative degree ... only” criticize?', [
@@ -115,7 +115,7 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'How she would get out again.',
       'Whether the Rabbit could speak.',
       'Where her sister had gone.',
-      'How late it had become.',
+      'How late in the day it had become.',
     ], 0, '穴に飛びこむ場面の never once considering 以下が、出口を考えなかったことを明示します。'),
   ]),
   lit_en_happy_prince_statue: Object.freeze([

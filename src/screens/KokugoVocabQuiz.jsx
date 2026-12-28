@@ -9,7 +9,7 @@ import {
   KOKUGO_VOCAB_QUIZ_DOMAIN,
   pickKokugoVocabQuestions,
 } from '../data/kokugo-vocab/index.js'
-import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
+import { LENGTH_MIX, limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
 import { CardSaveToggle } from '../components/CardStudyControls.jsx'
 import { ChoiceExplanations } from '../components/ChoiceExplanations.jsx'
@@ -84,7 +84,7 @@ export function KokugoVocabQuizScreen() {
   const question = deck[index]
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
   const choices = question
-    ? limitQuizChoices(question.choices, question.answer, { seed: question.id })
+    ? limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: LENGTH_MIX[question.domain] })
     : []
   const primary = question ? getKokugoVocab(question.itemId) : null
   const domain = KOKUGO_VOCAB_DOMAIN_BY_ID[primary?.domain ?? params.domain] ?? KOKUGO_VOCAB_DOMAIN_BY_ID.kanjiWrite

@@ -114,7 +114,7 @@ export function MathCalcChoices({ problem, state, onPick, unknown = null }) {
                 missed ? 'bg-rose-50 text-rose-800/70 line-through decoration-rose-300' : 'bg-white text-ink shadow-card ring-1 ring-violet-200 active:scale-[0.98]',
               )}
             >
-              <span className="min-w-0 flex-1"><MathText>{choice === 'ok' ? item.move : item.wrong[choice].label}</MathText></span>
+              <span className="min-w-0 flex-1"><MathText>{choice === 'ok' ? (item.pick ?? item.move) : item.wrong[choice].label}</MathText></span>
               {!missed && <Check size={16} className="shrink-0 text-violet-300" />}
             </button>
             {/* 「わからない」は最後の候補の右に並べ、段を増やさない（2026-12-25）。 */}

@@ -81,7 +81,7 @@ c@kd-2 The museum is free, so visitors ___ buy tickets.
 - 「買ってはいけない」という禁止になり、無料の理由と合わない / 無料だから買う必要がないという流れに合う / 「買わないほうがよい」という忠告になり、理由と合わない / 「買うことを許されていない」となり、無料の理由と合わない
 
 r@cr-4 You are not supposed to park here.
-> You need not park here. / *You should not park here. / You used to park here. / You may park here.
+> You do not need to park here. / *You should not park here. / You used to park here. / You may park here.
 = ここに車を止めてはいけないことになっています。
 ~ be not supposed to は「〜してはいけない」
 ! be supposed to は「〜することになっている」です。否定にすると「してはいけない」なので should not と同じ内容です。
@@ -95,7 +95,7 @@ d@sk-4 A: Can I hand in the form tomorrow? / B: I’m afraid not. ___
 - 出さなくてよいとなり、断る理由にならない / 明日持っているはずだとなり、しめ切りの話にならない / 今日の5時までという、明日ではだめな理由になる / 今日出してはいけないとなり、明日を断る話に合わない
 
 s@ai-5 All passengers {must} show their tickets at the gate.
-> You must be tired after the long trip. / *We must finish the work by noon. / He must have missed the train. / There must be a mistake.
+> You must be tired after the long trip. / *We must finish the work by noon. / He must have missed the last train home. / There must be a mistake.
 = 乗客は全員、改札口で切符を見せなければなりません。
 ~ 義務の must と推量の must を見分ける
 ! 下線の must は「〜しなければならない」という義務です。正午までに終えなければならない、の must が同じ使い方です。
@@ -558,7 +558,7 @@ r@cr-4 Because of the heavy snow, we couldn’t go out.
 - 外出できるようにしたとなり、内容が反対になる / 大雪のせいで外出できなかったという同じ内容になる / 外出させたとなり、内容が反対になる / 外出したとなり、内容がちがう
 
 d@sk-4 A: ___ / B: I missed the train because I overslept.
-> What reason you late? / *What made you so late? / Why did it make late? / What did you make late?
+> What reason you so late? / *What made you so late? / Why did it make late? / What did you make late?
 = A: どうしてそんなにおくれたの。 B: 寝坊して電車に乗りおくれたんだ。
 ~ おくれた理由を What made you でたずねる
 ! B は理由を答えています。What made you so late? は「何があなたをおくれさせたか」から「なぜおくれたか」となります。
@@ -727,7 +727,7 @@ r@cr-4 Every rule has some exceptions.
 - 例外のある規則はないとなり、内容が反対になる / 例外のない規則はないという同じ内容になる / 例外のない規則もあるとなり、「すべて」に合わない / 例外のない規則があるとなり、「すべて」に合わない
 
 d@sk-4 A: Are expensive shoes always better? / B: ___ These cheap ones have lasted five years.
-> Yes, always. / No, they never exist. / *Not necessarily. / Neither of them.
+> Yes, always. / No, they never exist. / *Not necessarily. / Neither of them is.
 = A: 高い靴のほうがいつもいいのかな。 B: そうとはかぎらないよ。この安い靴は5年ももっているよ。
 ~ always の問いに Not necessarily で答える
 ! 安い靴でも長もちしているので、「いつもそうとはかぎらない」と答えます。
@@ -867,11 +867,11 @@ d@sk-4 A: Is Mr. Hill still in charge of the project? / B: No, ___
 - 上田さんが彼に料金を請求するという意味になる / 担当しているとなり、No に合わない / 「担当して」は in charge で、on her charge とは言わない / 担当が変わったことを正しく答えている
 
 w@ch-3 The flight was delayed due ___ the storm. / He dedicated his life ___ helping others.
-> for / of / with / *to
+> for / of / by / *to
 = その便は嵐のためにおくれました。 彼は人を助けることに一生をささげました。
 ~ due to と dedicate A to に共通の1語
 ! 「〜のために」は due to、「A を〜にささげる」は dedicate A to です。両方に to が入ります。
-- due とも dedicate とも組まない / because of の of で、due や dedicate とは組まない / due とも dedicate とも組まない語である / 2つの決まった言い方の両方に入る
+- due とも dedicate とも組まない / because of の of で、due や dedicate とは組まない / due by は「〜までに」と期限を表し、dedicate とも組まない / 2つの決まった言い方の両方に入る
 
 s@ai-5 The meeting will be over {by} five o’clock.
 > She was sitting by the window. / *Please return the book by Friday. / This picture was taken by my uncle. / I go to school by bus.

@@ -162,7 +162,7 @@ export const EXAM_READING_QUESTIONS = {
       choices: [
         'Their body clock often changes during the teenage years.',
         'Their schools always hold sports practice at night.',
-        'Their teachers ask them to wake during the night.',
+        'Their teachers often ask them to wake up during the night.',
         'Their buses arrive after morning classes begin.',
       ],
       answer: 'Their body clock often changes during the teenage years.',
@@ -324,7 +324,7 @@ export const EXAM_READING_QUESTIONS = {
       choices: [
         'Strong conclusions require strong and repeated support.',
         'Readers should doubt every health statement equally.',
-        'A popular claim is more reliable than a careful review.',
+        'A popular claim is more reliable than a careful scientific review.',
         'Uncertainty means that research has no value.',
       ],
       answer: 'Strong conclusions require strong and repeated support.',

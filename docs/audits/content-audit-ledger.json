@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-28T03:33:49.285Z",
+  "auditedAt": "2026-12-28T04:35:45.054Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 46952,
     "storedAndGeneratedQuestionPathCount": 28412,
     "storedAndGeneratedChoicePathCount": 111666,
-    "overallContentSha256": "2df0f8907ca2e6a8d7b078effc61857342dbd51c73ea759a5fff9b52aee36a95"
+    "overallContentSha256": "eb14c45947ddac97e82a0349950fa96b2dffddee09e17b93423c384cc5ef8fdf"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "6ff9f749cae477baa959fadafe1839e345786e83b16a0d1829e1898462a76f6d",
+    "sha256": "010a7dc7d9a7af2d79cd2b838bb46d48f7b3e593226cd2c8b5effd68e62f5366",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -812,7 +812,7 @@
       "quizItemCount": 6177,
       "learningIdOrderSha256": "dd3577ba4d60f9243ba92d2374d89a1f36a0641741006a861082a56c6c8f1eb0",
       "quizIdOrderSha256": "dd3577ba4d60f9243ba92d2374d89a1f36a0641741006a861082a56c6c8f1eb0",
-      "contentSha256": "40661b922025dd01dd941067a2d064dabd694edccd103e08fcfd60568f9e92e2",
+      "contentSha256": "bd190556e50c2040ac8cf36a81752e889f3ea6a9db687a67e602a03213b2b96c",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -837,7 +837,7 @@
       "quizItemCount": 210,
       "learningIdOrderSha256": "8387d88f2e4c4a35013195d3840a6b0ec0a51bb4b2f6d3374f7be829d9911bda",
       "quizIdOrderSha256": "8387d88f2e4c4a35013195d3840a6b0ec0a51bb4b2f6d3374f7be829d9911bda",
-      "contentSha256": "ad7f518ceb5ede5052fb432a8e13c849c8a865dc12215f7b95f8ccb5a9df5c87",
+      "contentSha256": "9366edc4df4213fabe82ea1bb6b9908a7962e045e23da38d115d6129f932ab83",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -932,7 +932,7 @@
       "quizItemCount": 150,
       "learningIdOrderSha256": "a23b635e58417276ffc536d0098b73135e34dd5bef19042e5496eedc8a75d58a",
       "quizIdOrderSha256": "c9f34a4224b78c40809acf8548dd9bfa3e6f05970f0d01f19bc5dea3d10633be",
-      "contentSha256": "2557db7f9483f37d1ccad15e58963a6134817cf33a21a1198ad3e28ab7188178",
+      "contentSha256": "8b10561356ffa5e9371569223df2c65de75bceea6b6c1fe33f2d9357efda659f",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1047,7 +1047,7 @@
       "quizItemCount": 168,
       "learningIdOrderSha256": "fa80c9eb6acc5becc7ebc1e05a8d1d8e26aa9083300899ffdd1688374ebda1fc",
       "quizIdOrderSha256": "85d81ab6c6d54839239ece3b122f52903e321d99bdb50ead6f67536aa56556e8",
-      "contentSha256": "88a7c3c065f6b0a2d5161d20ba7eef7bb4e5ce3eed6c807dd86b8bbe63061eb0",
+      "contentSha256": "adac058a044cb4ca4a2e0891f967f9b478c796b4a7c829b30f18ace7234ddbda",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1070,7 +1070,7 @@
       "quizItemCount": 96,
       "learningIdOrderSha256": "b53da0de7c9634f67048a12ae9bba1f833041518591f2461d92d081ebbf293b5",
       "quizIdOrderSha256": "b53da0de7c9634f67048a12ae9bba1f833041518591f2461d92d081ebbf293b5",
-      "contentSha256": "9fa20be3a158e96e8ba5a461f42e2c3aab5140f7689b42272b0301c085225de1",
+      "contentSha256": "cee23758bb7848b40a9b7742b69205aff4c8a996f02a305a9364301baa12948a",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1323,7 +1323,7 @@
       "quizItemCount": 131,
       "learningIdOrderSha256": "81ff389987a6a5317361e9fdab112bd8ffc0dcf0a5a22306d714e7583a12a8f6",
       "quizIdOrderSha256": "af8b45ee8672d840ff0c351fb612fc3fd44f7e08926da1242c742f8bf2f9effb",
-      "contentSha256": "d50ea57ee22501faf574dcfc36f7750d46e0535694a3f02efa85583acb2edc0d",
+      "contentSha256": "ce87540320057119d91393cddce76d2523c4d664073d148f5ec1765b8a8ef530",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1438,7 +1438,7 @@
       "quizItemCount": 420,
       "learningIdOrderSha256": "dc4eea75ae8387fa3126d836957c3139903d0d6812be32db9beda282548c8842",
       "quizIdOrderSha256": "dc4eea75ae8387fa3126d836957c3139903d0d6812be32db9beda282548c8842",
-      "contentSha256": "9ecc76b9ab984e1aafc71bf73cb7c82955bd06ecbc64a13e41e185ab3b7b570b",
+      "contentSha256": "df3cfdff8c520262995ba2830deef4016f075ee12d64fb16a73fc3dff10503aa",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1484,7 +1484,7 @@
       "quizItemCount": 7577,
       "learningIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
       "quizIdOrderSha256": "1d3076b818bc12e8ff5276723e6324a4bb8291deb469187e18416ca2e03ccd90",
-      "contentSha256": "4cd6b3ab09b61c377ec9e11dd07d7f0a9cda8d7df0ab2a48e97627a0f196ae75",
+      "contentSha256": "076787caa9340fd619879a95d320e9bb2200105011a7a94047efd073935550cb",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1530,7 +1530,7 @@
       "quizItemCount": 3174,
       "learningIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
       "quizIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
-      "contentSha256": "621efbf8a77b344be88691fd9ec38daccb91651f8e5e177ce63f46895e4a5a83",
+      "contentSha256": "f9e05bc7151b9b012fddd80ce97d2213586a9c7feb015040c275c9de3ef14e79",
       "auditGateIds": [
         "inventory",
         "coreData",
@@ -1564,7 +1564,7 @@
       "choiceCount": 1016,
       "generalRationaleCount": 254,
       "choiceSpecificRationaleCount": 1016,
-      "questionSetSha256": "b123bedd04b9d707ee3ea76628e1de25599d6b740195cfb3f1efba8a63fe516c",
+      "questionSetSha256": "8f17d1522146eb7ee73f47e3b446bf566c42a9c737b7f9b30ae39eaef5928446",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1612,7 +1612,7 @@
       "choiceCount": 672,
       "generalRationaleCount": 168,
       "choiceSpecificRationaleCount": 672,
-      "questionSetSha256": "1cc946285714ac31c9e2ad05877c5cc8884717e4b976428b36cdecbdbc07c506",
+      "questionSetSha256": "68c361f03ddf07adad2f3fe47544ea835b6f730122d34b54087022ed28fea22a",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1624,7 +1624,7 @@
       "choiceCount": 384,
       "generalRationaleCount": 96,
       "choiceSpecificRationaleCount": 384,
-      "questionSetSha256": "44c7b03dbddfd3c1d855d5ce1edd3840fd271f1c647e3b20f916e2dce7753dcc",
+      "questionSetSha256": "00feccaf439d99706f64aafd3d8e5e43bdd8949291c83954c45f018c62175b47",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1636,7 +1636,7 @@
       "choiceCount": 84,
       "generalRationaleCount": 21,
       "choiceSpecificRationaleCount": 84,
-      "questionSetSha256": "7929eefaafec13fdad8b5702c774734c4ea4cc2a3c9dde0c5a0dac327f4b154f",
+      "questionSetSha256": "2bb05d38d1cab444be4d2ce4f7dd4ba69b2a4c8262912ad20d6177d1169806ce",
       "result": "pass",
       "failureCount": 0,
       "failures": []
@@ -1708,7 +1708,7 @@
       "choiceCount": 31812,
       "generalRationaleCount": 7953,
       "choiceSpecificRationaleCount": 31812,
-      "questionSetSha256": "ae32a93f59f83da48fd66ec1ca05c6dd35196e2c75501c2a4ac3eafd6f246582",
+      "questionSetSha256": "259198b3591cc9143644d7c046889839e7a30957724ea80e9ea1713cfb37dc9f",
       "result": "pass",
       "failureCount": 0,
       "failures": []

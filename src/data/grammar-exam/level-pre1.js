@@ -641,7 +641,7 @@ e@ch-6 {Whatever} {*may the result be=>the result may be}, I {will not} {regret}
 - 「何が〜でも」を表す語で正しい / 主語を前に置いて the result may be にする必要がある / これからの意志の否定で正しい / 助動詞のうしろの原形で正しい
 
 r@cr-4 However rich he is, he is not satisfied.
-> He is not satisfied because he is not rich. / *He is not satisfied no matter how rich he is. / He will be satisfied if he becomes rich. / He is so rich that he is satisfied.
+> He is not satisfied because he is not very rich. / *He is not satisfied no matter how rich he is. / He will be satisfied if he becomes rich. / He is so rich that he is satisfied.
 = どんなに金持ちでも、彼は満足していません。
 ~ however を no matter how に言いかえる
 ! However＋形容詞は no matter how＋形容詞と同じ意味です。「どんなに金持ちでも満足していない」となります。
@@ -1176,7 +1176,7 @@ r@cr-4 He is no less busy than you are.
 - 彼のほうが忙しくないとなり、内容がちがう / 彼が忙しくないとなり、内容が反対になる / 同じくらい忙しいとなり、同じ内容になる / 2人とも忙しくないとなり、内容が反対になる
 
 d@se-4 A: How was the exam? / B: ___
-> It was easier as I thought. / It was easy more than I thought it. / It was the easiest than ever. / *It was much easier than I had expected.
+> It was easier as I thought. / It was easy more than I thought it would be. / It was the easiest than any other exam before. / *It was much easier than I had expected.
 = A: 試験はどうでしたか。 B: 思っていたよりずっと簡単でした。
 ~ 予想と比べて感想を言う
 ! 「思っていたよりずっと簡単」は much easier than I had expected です。予想したのは試験の前なので had を使います。
@@ -1301,11 +1301,11 @@ e@ch-6 She {accused} {him} {*for=>of} {stealing} her purse.
 - 「責めた」の過去形で正しい / 責めた相手を表す目的語で正しい / accuse と組む前置詞なので of にする必要がある / 前置詞のうしろの ing 形で正しい
 
 w@ch-3 The rumor turned ___ to be true. / We have run ___ of milk.
-> on / up / *out / off
+> around / away / *out / into
 = そのうわさは本当だと分かりました。牛乳を切らしてしまいました。
 ~ turn out と run out に共通の1語
 ! turn out to be は「〜だと分かる」、run out of は「〜を切らす」です。両方に入る1語は out になります。
-- turn on は「つける」で、run on of とも言わない / turn up は「現れる」で、run up of とも言わない / 「〜だと分かる」と「切らす」の両方を作れる / turn off は「消す」で、run off には「切らす」の意味がない
+- turn around は「向きを変える」で、run around of とも言わない / turn away は「顔をそむける」で、run away of とも言わない / 「〜だと分かる」と「切らす」の両方を作れる / turn into は「〜に変わる」で、run into は「〜にぶつかる」
 
 d@se-4 A: Why was the event so successful? / B: ___
 > It was thanks for everyone helping us. / *It was thanks to all the volunteers. / Because of everyone helped. / It was due for the volunteers.

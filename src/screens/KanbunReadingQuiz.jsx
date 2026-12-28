@@ -22,7 +22,7 @@ import {
   Close,
 } from '../components/Icons.jsx'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
-import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
+import { LENGTH_MIX, limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '../components/StudyMix.jsx'
 import {
@@ -85,7 +85,7 @@ export function KanbunReadingQuizScreen() {
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
   const choices = useSessionMemo(
     'choices',
-    () => (item ? shuffle(limitQuizChoices(item.choices, item.answer, { seed: item.id })) : []),
+    () => (item ? shuffle(limitQuizChoices(item.choices, item.answer, { seed: item.id, balanceLength: LENGTH_MIX.kanbunReading })) : []),
     `${run}:${item?.id}`,
   )
   const answered = selected !== null

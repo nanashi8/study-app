@@ -458,7 +458,7 @@ r@tg25-2 Let’s go swimming this weekend. => How about ___ swimming this weeken
 - How about のうしろに原形は置かない / How about のうしろに to＋原形は置けない / How about 〜ing でさそう言い方になる / to のうしろに swimming を続けても「泳ぎに行く」にならない
 
 d@ke8-2 A: Did you bring the book? / B: Oh, no! ___
-> I remembered to bring it. / I enjoyed reading it. / *I forgot to bring it. / I hope to bring it.
+> I remembered to bring it. / I really enjoyed reading it. / *I forgot to bring it. / I hope to bring it.
 = A: 本を持ってきましたか。 B: しまった。持ってくるのを忘れました。
 ~ forget to で「し忘れた」を言う
 ! Oh, no! と言っているので、持ってきていません。「〜し忘れる」は forget to 〜 で表します。

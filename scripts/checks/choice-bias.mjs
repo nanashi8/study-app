@@ -6,7 +6,7 @@
 //   node scripts/checks/choice-bias.mjs
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { choiceLength, limitQuizChoices } from '../../src/lib/quizChoices.js'
+import { LENGTH_MIX, choiceLength, grammarLengthBalance, limitQuizChoices } from '../../src/lib/quizChoices.js'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_TERMS, SUBJECTS, termQuestion } from '../../src/data/subjects/index.js'
 import { KOKUGO_VOCAB_QUESTIONS } from '../../src/data/kokugo-vocab/index.js'
 import { KOTEN_CULTURE_QUESTIONS } from '../../src/data/koten-culture.js'
@@ -23,7 +23,6 @@ import { PUBLIC_DOMAIN_LITERATURE } from '../../src/data/public-domain-literatur
 import { getLiteratureReadingQuestions } from '../../src/data/literature-reading.js'
 import { GENDAI_PASSAGES, gendaiChoiceOrder } from '../../src/data/gendai/index.js'
 import { GRAMMAR_PRACTICE } from '../../src/data/grammar.js'
-import { SENTENCE_GRAMMAR_TYPES } from '../../src/lib/quizChoices.js'
 import { LISTENING_ITEMS, shuffledListeningChoices } from '../../src/data/listening.js'
 import { ALL_WORDS, ETYMOLOGY_PACKS, pickDistractors } from '../../src/data/vocab.js'
 import { PHRASES } from '../../src/data/phrases.js'
@@ -117,11 +116,11 @@ export function choiceBiasGroups() {
       add(`${meta.label} 語句 ${book.label}`, fixed(ALL_SUBJECT_TERMS.filter((term) => term.subject === subject && term.book === book.id).map(termQuestion)))
     }
   }
-  for (const domain of new Set(KOKUGO_VOCAB_QUESTIONS.map((question) => question.domain))) add(`国語の語彙 ${domain}`, fixed(KOKUGO_VOCAB_QUESTIONS.filter((question) => question.domain === domain)))
+  for (const domain of new Set(KOKUGO_VOCAB_QUESTIONS.map((question) => question.domain))) add(`国語の語彙 ${domain}`, fixed(KOKUGO_VOCAB_QUESTIONS.filter((question) => question.domain === domain), LENGTH_MIX[domain]))
   add('古典常識', fixed(KOTEN_CULTURE_QUESTIONS, true))
-  add('古典文法', fixed(KOTEN_GRAMMAR_QUESTIONS, true))
+  add('古典文法', fixed(KOTEN_GRAMMAR_QUESTIONS, LENGTH_MIX.kotenGrammar))
   add('古文の解釈', fixed(KOTEN_INTERPRETATIONS, true), false)
-  add('漢文の読解', fixed(KANBUN_READINGS), false)
+  add('漢文の読解', fixed(KANBUN_READINGS, LENGTH_MIX.kanbunReading), false)
   for (const domain of Object.keys(KANBUN_COLLECTIONS)) {
     add(`漢文 ${domain}`, pickKanbunQuestions(domain, null, { size: 9999, rng }).map((question) => {
       const label = (choice) => choice?.label ?? choice?.text ?? choice
@@ -137,7 +136,7 @@ export function choiceBiasGroups() {
     const order = gendaiChoiceOrder(passage, lesson)
     return row(`${passage.id}-${lesson.id}`, order.map((index) => lesson.choices[index]?.text ?? lesson.choices[index]), order.indexOf(lesson.answer))
   })))
-  for (const type of new Set(GRAMMAR_PRACTICE.filter((item) => item.choices?.length).map((item) => item.questionType))) add(`英文法 ${type ?? '空所'}`, fixed(GRAMMAR_PRACTICE.filter((item) => item.questionType === type && item.choices?.length), SENTENCE_GRAMMAR_TYPES.has(type)), false)
+  for (const type of new Set(GRAMMAR_PRACTICE.filter((item) => item.choices?.length).map((item) => item.questionType))) add(`英文法 ${type ?? '空所'}`, fixed(GRAMMAR_PRACTICE.filter((item) => item.questionType === type && item.choices?.length), grammarLengthBalance(type)), false)
   add('リスニング', LISTENING_ITEMS.map((item) => {
     const shown = shuffledListeningChoices(item, rng)
     return row(item.id, shown.map((choice) => choice?.text ?? choice), shown.findIndex((choice) => choice.id === item.answer))
@@ -150,7 +149,7 @@ export function choiceBiasGroups() {
   }).filter(Boolean), false)
   add('数学の入試の計算', MATH_CALC_PROBLEMS.flatMap((problem) => problem.steps.map((step, index) => {
     const order = moveOrder(problem.id, index, step.wrong.length)
-    return row(`${problem.id}#${index}`, order.map((key) => (key === 'ok' ? step.move : step.wrong[key].label)), order.indexOf('ok'))
+    return row(`${problem.id}#${index}`, order.map((key) => (key === 'ok' ? (step.pick ?? step.move) : step.wrong[key].label)), order.indexOf('ok'))
   })), true, mathWidth)
   return groups
 }
@@ -170,16 +169,29 @@ export function pickByLength({ shown, at }, longest, size = choiceLength) {
   return sizes[at] === target ? 1 / sizes.filter((size) => size === target).length : 0
 }
 
+const sum = (values) => values.reduce((total, value) => total + value, 0)
+
+/** 長さで選んだときに当たってよい割合の上限：でたらめの1.08倍（3択なら36%）。問題が少ない区分は、でたらめに選んでもゆれる幅（標準誤差1つぶん）まで。 */
+export const lengthLimit = (chance, total) => Math.max(chance * 1.08, chance + Math.sqrt((chance * (1 - chance)) / total))
+
+/** ある形の選択肢（計算の結果まで書いた札など）を選んだときに当たる見込み。その形がない問題は全部から選ぶ。 */
+export function pickByForm({ shown, at }, matches) {
+  const picked = shown.map((_, index) => index).filter((index) => matches(shown[index]))
+  const pool = picked.length ? picked : shown.map((_, index) => index)
+  return pool.includes(at) ? 1 / pool.length : 0
+}
+
 export function measureChoiceBias(group) {
   const { rows } = group
-  const sum = (values) => values.reduce((total, value) => total + value, 0)
   return {
     name: group.name,
     total: rows.length,
     lost: rows.filter((item) => item.at < 0).length,
     chance: sum(rows.map((item) => 1 / item.shown.length)) / rows.length,
+    middleChance: sum(rows.map((item) => (item.shown.length - 2) / item.shown.length)) / rows.length,
     places: group.position ? [0, 1, 2, 3].map((place) => rows.filter((item) => item.at === place).length) : null,
     longest: sum(rows.map((item) => pickByLength(item, true, group.size))) / rows.length,
+    middle: sum(rows.map((item) => 1 - pickByLength(item, true, group.size) - pickByLength(item, false, group.size))) / rows.length,
     shortest: sum(rows.map((item) => pickByLength(item, false, group.size))) / rows.length,
   }
 }
@@ -188,7 +200,7 @@ function main() {
   const percent = (value) => `${(value * 100).toFixed(1)}%`
   for (const group of choiceBiasGroups()) {
     const result = measureChoiceBias(group)
-    console.log([result.name, `${result.total}問`, `でたらめ ${percent(result.chance)}`, `長い ${percent(result.longest)}`, `短い ${percent(result.shortest)}`, result.places ? `位置 ${result.places.join('・')}` : '位置は毎回混ぜる', `同じ誤り 最多${mostRepeatedWrong(group).count}問「${mostRepeatedWrong(group).choice.slice(0, 20)}」`, result.lost ? `❌正解なし ${result.lost}` : ''].join('\t'))
+    console.log([result.name, `${result.total}問`, `でたらめ ${percent(result.chance)}`, `長い ${percent(result.longest)}`, `中くらい ${percent(result.middle)}`, `短い ${percent(result.shortest)}`, result.places ? `位置 ${result.places.join('・')}` : '位置は毎回混ぜる', `同じ誤り 最多${mostRepeatedWrong(group).count}問「${mostRepeatedWrong(group).choice.slice(0, 20)}」`, result.lost ? `❌正解なし ${result.lost}` : ''].join('\t'))
   }
 }
 
