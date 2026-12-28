@@ -49,11 +49,11 @@
   "record": 146,
   "data-count": 398,
   "session-position": 212,
-  "result": 158,
+  "result": 159,
   "selection": 44,
   "list-count": 59,
   "figure": 169,
-  "not-shown": 63
+  "not-shown": 64
  },
  "sites": [
   {
@@ -4141,7 +4141,7 @@
   {
    "id": "58d57d099ed8",
    "file": "src/screens/Conversation.jsx",
-   "line": 127,
+   "line": 128,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4151,7 +4151,7 @@
   {
    "id": "d5ae9849704d",
    "file": "src/screens/Conversation.jsx",
-   "line": 148,
+   "line": 150,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4161,7 +4161,7 @@
   {
    "id": "e6e5feadb1ae",
    "file": "src/screens/Conversation.jsx",
-   "line": 240,
+   "line": 252,
    "kind": "record",
    "kindOverride": "record",
    "verdict": "ok",
@@ -4171,7 +4171,7 @@
   {
    "id": "78bbecf9fa2e",
    "file": "src/screens/Conversation.jsx",
-   "line": 283,
+   "line": 295,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4181,7 +4181,7 @@
   {
    "id": "ab221a910d06",
    "file": "src/screens/Conversation.jsx",
-   "line": 289,
+   "line": 301,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4191,7 +4191,7 @@
   {
    "id": "64274153319d",
    "file": "src/screens/Conversation.jsx",
-   "line": 293,
+   "line": 305,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4201,7 +4201,7 @@
   {
    "id": "6412b5f2d7f9",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 217,
+   "line": 219,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4211,7 +4211,7 @@
   {
    "id": "11f98689b79d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 246,
+   "line": 248,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4221,7 +4221,7 @@
   {
    "id": "049a880796e1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 250,
+   "line": 252,
    "kind": "data-count",
    "kindOverride": "data-count",
    "verdict": "ok",
@@ -4231,17 +4231,17 @@
   {
    "id": "c2daf60b806e",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 354,
+   "line": 356,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
-   "note": "結果の一覧（相手の気持ち・使った表現）の件数。並べている配列から数える",
+   "note": "まとめの一覧（学んだ表現・言い直したい言い方・ぴったりに答えた会話・相手の気持ち）の件数。並べている配列から数える",
    "text": "<span className=\"text-[11px] font-bold text-ink/50\">{rows.length}</span>"
   },
   {
    "id": "63d1375255b1",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 359,
+   "line": 361,
    "kind": "list-count",
    "kindOverride": "list-count",
    "verdict": "ok",
@@ -4249,9 +4249,29 @@
    "text": "<LoadMoreButton count={shown} onMore={() => setShown((value) => value + PAGE)}>{`残り${rows.length - shown}件を表示`}</LoadMoreButton>"
   },
   {
+   "id": "679c21141470",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 423,
+   "kind": "not-shown",
+   "kindOverride": "not-shown",
+   "verdict": "ok",
+   "note": "ぴったりの言い方が1つか複数かで題を変える判定で、数は画面に出ない",
+   "text": "<Wordings title={best.length > 1 ? 'どれもぴったりの言い方' : 'ぴったりの言い方'} rows={best} />"
+  },
+  {
+   "id": "2c30829a0f87",
+   "file": "src/screens/ConversationPlay.jsx",
+   "line": 436,
+   "kind": "result",
+   "kindOverride": "result",
+   "verdict": "ok",
+   "note": "まとめに入れた会話の数（続けた会話の記録の数）と、下の「学んだ表現」に並べる表現の数。同じ配列から数え、同じ表現は1つと数える（tests/conversation-story-summary.test.mjs）",
+   "text": "{`${practice ? '選んだ表現の練習' : `${report.talks}つの会話`}${report.expressions.length ? `で、${report.expressions.length}の表現を学んだ` : 'をした'}`}"
+  },
+  {
    "id": "5d338d1a4852",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 404,
+   "line": 484,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
@@ -4261,7 +4281,7 @@
   {
    "id": "b146eb6f7e46",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 495,
+   "line": 577,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",
@@ -4271,7 +4291,7 @@
   {
    "id": "736603c16df8",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 561,
+   "line": 643,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4281,7 +4301,7 @@
   {
    "id": "c8b0c7a2468d",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 608,
+   "line": 690,
    "kind": "not-shown",
    "kindOverride": "not-shown",
    "verdict": "ok",
@@ -4291,7 +4311,7 @@
   {
    "id": "2cfec7a43626",
    "file": "src/screens/ConversationPlay.jsx",
-   "line": 692,
+   "line": 774,
    "kind": "session-position",
    "kindOverride": "session-position",
    "verdict": "ok",

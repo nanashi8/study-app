@@ -24,6 +24,7 @@ import {
   startTalk,
   startVisit,
   startWalk,
+  trailSoFar,
   visitablePeople,
 } from '../lib/conversationStory.js'
 import { CONVERSATION_QUIZ_DOMAIN } from '../lib/conversationStoryState.js'
@@ -139,6 +140,7 @@ export function ConversationScreen() {
   const setStory = useStore((state) => state.setConversationStory)
   const [openGroup, setOpenGroup] = useScreenParam('group', (value) => (typeof value === 'string' ? value : ''))
   const level = levelOf(story)
+  const talked = trailSoFar(story).length
   const session = story.session && sessionPlayable(story.session) ? story.session : null
 
   const view = useMemo(() => {
@@ -221,6 +223,16 @@ export function ConversationScreen() {
                 onClick={() => begin((state) => startAnywhere(state, { seed: newSeed() }))}
                 data-conversation-start
               />
+              {talked > 0 && (
+                <TodayRow
+                  icon={<Book size={18} />}
+                  iconClassName="bg-sky-100 text-sky-600"
+                  title="ここまでのまとめ"
+                  detail={`続けている${talked}つの会話で学んだ表現と、言い直したい言い方を見る。`}
+                  onClick={() => navigate('conversationPlay', { summary: true })}
+                  data-conversation-summary
+                />
+              )}
               {view.review > 0 && (
                 <TodayRow
                   icon={<Refresh size={20} />}

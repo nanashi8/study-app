@@ -3,6 +3,7 @@
 // 画面は 375px の Chromium で、英語アプリのホームから入り、範囲選び・答え・解説・気持ちの選択・つなぎ3つ・続きから・終わる・結果・
 // 町を歩く・会いに行く・話題・表現の一覧・読み上げを順に使う。前の版で保存した記録も続きから使う。
 // 長い文は代表（いちばん長い問題・気持ちの選択・つなぎ）だけを開き、横にはみ出さず、選ぶ言い方が、欄の中を送れば全部見えることを見る。
+// 中断したときのまとめは、「終わる」と、押さずに離れたときの入口からの両方で開く（requests/2026-12-28-conversation-stop-summary.json）。
 // 選ぶ欄は、どの状態でも同じ場所・同じ高さのまま残る。せりふの和訳は、押したせりふにだけ出る（requests/2026-12-25-conversation-fixed-answer-tap-ja.json）。
 import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
@@ -26,6 +27,8 @@ import {
   startTalk,
   startTopic,
   topicPeople,
+  trailReport,
+  trailSoFar,
   visitablePeople,
 } from '../src/lib/conversationStory.js'
 import { emptyConversationStory } from '../src/lib/conversationStoryState.js'
@@ -366,12 +369,41 @@ test('英語アプリのホームから入り、範囲を選んで場面を始�
 
   // 会話の途中で終わると、続けた会話がまとまって出る
   await answer('best').catch(() => {})
+  // 「終わる」を押さずに離れても、入口の「ここまでのまとめ」から見られ、会話はそのまま続けられる
+  const going = (await story()).session
+  const summary = trailReport(trailSoFar(await story()))
+  await go('conversation')
+  await checkLayout('途中の会話がある入口')
+  await page.locator('[data-conversation-summary]').click()
+  await waitScreen('conversationPlay')
+  await page.waitForSelector('[data-conversation-report="paused"]')
+  assert.equal(await page.locator('[data-conversation-correction]').count(), summary.corrections.length, 'ここまでのまとめに、言い直したい言い方が全部出ない')
+  assert.deepEqual((await story()).session, going, 'まとめを見ただけで、会話が終わっている')
+  await checkLayout('ここまでのまとめ')
+  await page.locator('[data-conversation-resume]').click()
+  await flow()
+  assert.equal(await page.locator('[data-conversation-play]').count(), 1)
+  assert.deepEqual((await story()).session, going, '続きが変わっている')
   await page.locator('[data-conversation-stop]').click()
   await page.waitForSelector('[data-conversation-report="trail"]')
   assert.match(await page.locator('[data-conversation-talks]').innerText(), /[34]/u)
   const report = await page.locator('[data-conversation-report]').innerText()
   assert.ok(report.includes(said.thought), '結果に相手の気持ちが出ない')
   assert.ok(report.includes('空港'), '結果に行った場所が出ない')
+  // 学んだ表現は、押すと使い方と会話に出てきた文が開く。ぴったりでなかった問いは、自分の言い方とぴったりの言い方が並ぶ。
+  // 途中の復習でぴったりに言えた問いは言い直しから外れるので、終わる前の記録から作ったまとめ（summary）と比べる
+  for (const { en, ja } of summary.expressions) assert.ok(report.includes(en) && report.includes(ja), `まとめに「${en}」が出ない`)
+  const taught = summary.expressions.find((item) => item.example)
+  const learned = page.locator(`[data-conversation-learned="${taught.id}"]`)
+  await learned.locator('button[aria-expanded]').click()
+  const usage = await learned.locator('[data-conversation-usage]').innerText()
+  for (const text of [taught.note, taught.example.en, taught.example.ja]) assert.ok(usage.includes(text), `使い方に「${text}」が出ない`)
+  assert.ok(summary.corrections.length > 0)
+  assert.equal(await page.locator('[data-conversation-correction]').count(), summary.corrections.length)
+  for (const { id, cue, grade, said: mine, best: wordings } of summary.corrections) {
+    const card = await page.locator(`[data-conversation-correction="${id}"]`).innerText()
+    for (const text of [cue.en, ...(mine ? [mine.en, mine.why] : []), ...(grade === 'unknown' ? ['わからない'] : []), ...wordings.map(({ en }) => en)]) assert.ok(card.includes(text), `${id}: 言い直したい言い方に「${text}」が出ない`)
+  }
   await checkLayout('結果')
   const { stays, session, trail } = await story()
   assert.deepEqual([session, trail], [null, []])
@@ -622,6 +654,9 @@ test('会話を重ねた入口は、した会話・行った場所・会った�
   await page.locator('[data-conversation-stop]').click()
   await page.waitForSelector('[data-conversation-report="trail"]')
   assert.match(await page.locator('[data-conversation-talks]').innerText(), /60/u)
+  await page.evaluate(() => { for (const button of document.querySelectorAll('[data-conversation-learned] button[aria-expanded="false"]')) button.click() })
+  await settle()
+  await checkLayout('長い結果（使い方を開いた所）')
   await page.locator('[data-conversation-list="feelings"] button').first().click()
   await settle()
   await checkLayout('長い結果')

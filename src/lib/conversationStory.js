@@ -29,6 +29,7 @@ import {
   conversationTurn,
 } from '../data/conversation/index.js'
 import { CONVERSATION_PEOPLE } from '../data/conversation/people.js'
+import { CONVERSATION_FUNCTIONS } from '../data/conversation/functions.js'
 import { CONVERSATION_SIDES, conversationSide } from '../data/conversation/sides.js'
 import { CONVERSATION_NOT_VISITED } from '../data/conversation/stays.js'
 import { inTone, speaksCasually, talkedToCasually } from '../data/conversation/build-topic.js'
@@ -791,7 +792,7 @@ const speakersOfSide = (side) => [...new Set(side.steps.flatMap((step) => step.c
 export function sessionEntry(current) {
   const entry = {
     kind: current.kind, id: current.episode ?? current.side ?? current.topic ?? current.person ?? '', person: current.person,
-    used: [], best: 0, okay: 0, miss: 0, again: [], picks: [],
+    said: [], used: [], best: 0, okay: 0, miss: 0, again: [], picks: [],
   }
   current.answers.forEach((answer, index) => {
     const item = current.items[index]
@@ -799,6 +800,7 @@ export function sessionEntry(current) {
     if (item.type === 'retry') return
     const grade = answer === 'unknown' ? 'miss' : answerGrade(answer)
     entry[grade] += 1
+    entry.said.push([item.type, item.id, answer])
     if (grade !== 'best' && !item.id.endsWith(':f')) entry.again.push(item.id)
     if (item.type !== 'talk') entry.used.push(item.id)
   })
@@ -851,15 +853,80 @@ export function finishSession(story, current, { stopped = false } = {}) {
   }
 }
 
-/** 「ここで終わる」までに続けた会話の全部を、結果にまとめる。 */
+/** まだ終えていない会話も入れた、ここまでの会話。「終わる」を押さずに離れたときのまとめに使う。 */
+export function trailSoFar(story) {
+  const { session: current, trail } = story
+  const going = current && sessionPlayable(current) && current.answers.length + current.picks.length > 0
+  return going ? [...trail, sessionEntry(current)] : trail
+}
+
+// 表現の型（~ing など）の語尾は、語として数えない。
+const wordsOf = (text) => text.toLowerCase().replaceAll('’', "'").replace(/~(?:ing|ed)?/g, ' ').match(/[a-z']+/g) ?? []
+/** その表現がいちばん形どおりに出ている文。表現の語が半分より多く出ていない文は選ばない。同じなら先の文。 */
+function exampleOf(expression, lines) {
+  const words = wordsOf(expression.en)
+  let found = null
+  let most = 0.5
+  for (const line of lines) {
+    const has = new Set(wordsOf(line.en))
+    const share = words.filter((word) => has.has(word)).length / words.length
+    if (share > most) [found, most] = [line, share]
+  }
+  return found
+}
+
+/** 答えた問いを、まとめに出す形にする。前の版の記録は選んだ答えを持たないので、言い直しを待つ問いは said が null になる。 */
+function lessonsOf(entry) {
+  const rows = entry.said?.length ? entry.said : entry.used.map((id) => ['turn', id, entry.again.includes(id) ? null : 'best'])
+  return rows.flatMap(([type, id, answer]) => {
+    if (!(type === 'talk' ? conversationTalk(id) : conversationTurn(id))) return []
+    const { turn, cue, goal, choices } = contentOf({ type, id }, { kind: entry.kind, person: entry.person, taken: [] })
+    const said = choices.find((choice) => choice.key === answer) ?? null
+    if (answer && answer !== 'unknown' && !said) return []
+    return [{
+      id, goal, said,
+      grade: answer === null ? 'miss' : answer === 'unknown' ? 'unknown' : answerGrade(answer),
+      cue: cue.findLast((line) => line.who !== 'you' && line.who !== 'scene'),
+      lines: cue.filter((line) => line.en),
+      best: choices.filter((choice) => choice.grade === 'best'),
+      expressions: turn.expressions.map(conversationExpression).filter(Boolean),
+    }]
+  })
+}
+
+const FUNCTION_ORDER = Object.keys(CONVERSATION_FUNCTIONS)
+
+/** 学んだ表現を働きの順に並べ、会話に出てきた文（example）と、言い直しを待つか（waiting）を付ける。 */
+function learnedIn(lessons, feelings) {
+  const found = new Map()
+  const add = (expression, lines, waiting) => {
+    const example = exampleOf(expression, lines)
+    const before = found.get(expression.id)
+    found.set(expression.id, { ...expression, example: example ? { en: example.en, ja: example.ja } : before?.example ?? null, waiting: waiting || Boolean(before?.waiting) })
+  }
+  for (const { said } of feelings) for (const id of said.uses ?? []) if (conversationExpression(id)) add(conversationExpression(id), [said], false)
+  for (const lesson of lessons) {
+    const lines = [...lesson.best, ...lesson.lines, ...lesson.best.flatMap(({ reply }) => (reply ? [reply] : []))]
+    for (const expression of lesson.expressions) add(expression, lines, lesson.grade !== 'best')
+  }
+  return [...found.values()].sort((a, b) => FUNCTION_ORDER.indexOf(a.fn) - FUNCTION_ORDER.indexOf(b.fn))
+}
+
+/** 「終わる」までに続けた会話の全部を、結果にまとめる。 */
 export function trailReport(trail) {
   const sum = (key) => trail.reduce((total, entry) => total + entry[key], 0)
   const unique = (rows) => [...new Set(rows)]
   const scenes = trail.filter((entry) => entry.kind === 'scene' || entry.kind === 'side')
   const placeOf = (entry) => (entry.kind === 'side' ? conversationSide(entry.id) : conversationEpisode(entry.id))?.place
   const steps = trail.flatMap((entry) => entry.picks).map(([key, pick]) => ({ key, step: heartStep(key), pick })).filter(({ step, pick }) => step?.says[pick])
-  const turns = trail.flatMap((entry) => entry.used).map(conversationTurn).filter(Boolean)
   const said = steps.map(({ key, step, pick }) => ({ key, partner: step.partner, said: step.says[pick] }))
+  // 同じ問いにもう一度答えたら、最後の答えだけを見る。
+  const lessons = new Map()
+  for (const lesson of trail.flatMap(lessonsOf)) {
+    lessons.delete(lesson.id)
+    lessons.set(lesson.id, lesson)
+  }
+  const answered = [...lessons.values()]
   const last = new Map()
   // 同じ問いは、最後に答えた結果だけを言い直しに出す。
   trail.forEach((entry) => {
@@ -874,7 +941,10 @@ export function trailReport(trail) {
     okay: sum('okay'),
     miss: sum('miss'),
     feelings: said,
-    expressions: unique([...turns.flatMap((turn) => turn.expressions), ...said.flatMap(({ said: { uses = [] } }) => uses)]).map(conversationExpression).filter(Boolean),
+    expressions: learnedIn(answered, said),
+    // ぴったりでなかった問い（自分の言い方と、ぴったりの言い方）と、ぴったりに答えた、表現を教えない問い
+    corrections: answered.filter((lesson) => lesson.grade !== 'best').map(({ id, goal, grade, cue, said: mine, best }) => ({ id, goal, grade, cue, said: mine, best })),
+    replies: answered.filter((lesson) => lesson.grade === 'best' && !lesson.expressions.length).map(({ id, cue, said: mine }) => ({ id, cue, said: mine })),
     missed: [...last.keys()].filter((id) => conversationTurn(id) || conversationTalk(id)),
   }
 }

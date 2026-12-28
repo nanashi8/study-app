@@ -30,6 +30,7 @@ import {
   shownChoices,
   startPractice,
   trailReport,
+  trailSoFar,
 } from '../lib/conversationStory.js'
 import { registerConversation } from '../lib/studyDock.js'
 import { playAnswerSound, playResultSound } from '../lib/soundEffects.js'
@@ -52,7 +53,8 @@ import { CONVERSATION_REFERENCES } from '../data/exam-references/english.js'
 // 和訳は、せりふの吹き出しを押したときだけ、そのせりふに出る。
 // 会話が終わると、相手が「このあと、どうするの？」とたずねる。選んだ答えのとおりに次の会話が始まり、「終わる」を押すまで続く。
 // 会話の題・進み具合・「終わる」は、画面下部の枠の「会話」の欄に出す。
-// 結果は、終わったときに、それまでの会話の全部をまとめて見せる。
+// 「終わる」で中断すると、それまでの会話の全部で学んだこと（表現・言い直したい言い方・ぴったりに答えた会話・相手の気持ち）をまとめて見せる。
+// 「終わる」を押さずに離れたときは、入口の「ここまでのまとめ」（params.summary）から同じまとめを見て、会話の続きへ戻れる。
 
 // 自分の応答の色：正しい＝緑、どちらとも言えない＝黄、誤り＝赤。label は、うすい地の上に書く出来の名前の色。
 const TONES = Object.freeze({
@@ -342,9 +344,9 @@ function linkLabel({ how, next }) {
   return place === 'phone' || place === 'message' ? `${CONVERSATION_PLACES[place]}をする` : `場所を変える（${CONVERSATION_PLACES[place]}）`
 }
 
-/** 結果の中の一覧。長いときは閉じておき、押すと開く。 */
-function ReportList({ id, title, rows, children }) {
-  const [open, setOpen] = useState(rows.length <= OPEN_ROWS)
+/** 結果の中の一覧。長いときは閉じておき、押すと開く。main は、長くても最初から開く一覧。 */
+function ReportList({ id, title, rows, main = false, children }) {
+  const [open, setOpen] = useState(main || rows.length <= OPEN_ROWS)
   const [shown, setShown] = useState(PAGE)
   if (!rows.length) return null
   return (
@@ -362,14 +364,76 @@ function ReportList({ id, title, rows, children }) {
   )
 }
 
-/** 終わったときの結果：続けた会話の全部のまとめ。 */
-function Report({ report, practice, onLeave, onRetry }) {
+/** 英文と和訳と読み上げ。 */
+function ReportLine({ line, className }) {
+  return (
+    <div className={cx('flex items-start gap-2', className)} data-speech-group>
+      <SpeakButton text={line.en} size="sm" title="会話の読み上げ" />
+      <p className="min-w-0 flex-1">
+        <span className="block text-english font-bold leading-snug text-ink" lang="en">{line.en}</span>
+        <span className="block text-xs font-bold leading-relaxed text-ink/60">{line.ja}</span>
+      </p>
+    </div>
+  )
+}
+
+/** 学んだ表現の1行。押すと、使い方と、会話に出てきた文が開く。 */
+function LearnedRow({ item }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="rounded-2xl bg-white px-3 py-2.5 shadow-sm" data-conversation-learned={item.id}>
+      <div className="flex items-start gap-2" data-speech-group>
+        <SpeakButton text={item.en.replaceAll('~', '…')} size="sm" title="表現の読み上げ" />
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-11 min-w-0 flex-1 items-start gap-2 text-left">
+          <span className="min-w-0 flex-1">
+            <span className="block text-english font-extrabold leading-snug text-ink" lang="en">{item.en}</span>
+            <span className="block text-xs font-bold text-ink/60">{item.ja}</span>
+          </span>
+          {item.waiting && <span className="shrink-0 pt-1 text-[11px] font-extrabold text-amber-700">言い直す</span>}
+          <ChevronDown size={16} className={cx('mt-1 shrink-0 text-ink/40 transition-transform', open && 'rotate-180')} />
+        </button>
+      </div>
+      {open && (
+        <div className="mt-2 space-y-2 rounded-xl bg-slate-100 p-2.5" data-conversation-usage>
+          <p className="text-xs font-bold leading-relaxed text-ink/80">{item.note}</p>
+          {item.example && <ReportLine line={item.example} />}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** ぴったりでなかった問い：相手のせりふ・自分の言い方・ぴったりの言い方と、その理由。 */
+function CorrectionCard({ item }) {
+  const { goal, grade, cue, said, best } = item
+  return (
+    <div className="space-y-2 rounded-2xl bg-white px-3 py-3 shadow-sm" data-conversation-correction={item.id}>
+      <p className="text-sm font-extrabold leading-snug text-ink">{goal}</p>
+      <ReportLine line={cue} />
+      {said ? (
+        <div className="rounded-xl bg-slate-100 px-2.5 py-2">
+          <p className="text-xs font-extrabold" style={{ color: TONES[grade].label }}>{`あなた：${TONES[grade].text}`}</p>
+          <p className="text-english font-bold leading-snug text-ink" lang="en">{said.en}</p>
+          <p className="text-xs font-bold leading-relaxed text-ink/60">{said.ja}</p>
+          {said.why && <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{said.why}</p>}
+        </div>
+      ) : grade === 'unknown' && (
+        <p className="rounded-xl bg-slate-100 px-2.5 py-2 text-xs font-extrabold text-ink/60">あなた：わからない</p>
+      )}
+      <Wordings title={best.length > 1 ? 'どれもぴったりの言い方' : 'ぴったりの言い方'} rows={best} />
+    </div>
+  )
+}
+
+/** 中断したときのまとめ：続けた会話の全部で学んだこと。paused は、「終わる」を押さずに離れた会話のここまでのまとめ。 */
+function Report({ report, practice, paused, onLeave, onRetry, onContinue }) {
   const retry = report.missed.slice(-RETRY_LIMIT)
   return (
-    <div className="space-y-4 px-4 pb-6 pt-4" data-conversation-report={practice ? 'practice' : 'trail'}>
+    <div className="space-y-4 px-4 pb-6 pt-4" data-conversation-report={practice ? 'practice' : paused ? 'paused' : 'trail'}>
       <section className="rounded-3xl bg-white p-5 text-center shadow-card">
-        <p className="font-display text-2xl font-extrabold text-ink" data-conversation-talks={report.talks}>
-          {practice ? '選んだ表現の練習' : `${report.talks}つの会話をした`}
+        <h1 className="font-display text-xl font-extrabold text-ink">{paused ? 'ここまでに学んだこと' : '学んだことのまとめ'}</h1>
+        <p className="mt-1 text-sm font-extrabold text-brand-700" data-conversation-talks={report.talks}>
+          {`${practice ? '選んだ表現の練習' : `${report.talks}つの会話`}${report.expressions.length ? `で、${report.expressions.length}の表現を学んだ` : 'をした'}`}
         </p>
         {report.best + report.okay + report.miss > 0 && (
           <p className="mt-1 text-xs font-bold text-ink/60" data-conversation-counts>{`ぴったり ${report.best}・惜しい ${report.okay}・言い直し ${report.miss}`}</p>
@@ -381,6 +445,28 @@ function Report({ report, practice, onLeave, onRetry }) {
         )}
       </section>
 
+      <ReportList id="expressions" title="学んだ表現" rows={report.expressions} main>
+        {(item, index) => (
+          <div key={item.id} className="space-y-1.5">
+            {report.expressions[index - 1]?.fn !== item.fn && <h2 className="px-1 pt-1 text-xs font-extrabold text-brand-700">{CONVERSATION_FUNCTIONS[item.fn].label}</h2>}
+            <LearnedRow item={item} />
+          </div>
+        )}
+      </ReportList>
+
+      <ReportList id="corrections" title="言い直したい言い方" rows={report.corrections} main>
+        {(item) => <CorrectionCard key={item.id} item={item} />}
+      </ReportList>
+
+      <ReportList id="replies" title="ぴったりに答えた会話" rows={report.replies}>
+        {(item) => (
+          <div key={item.id} className="space-y-2 rounded-2xl bg-white px-3 py-2.5 shadow-sm" data-conversation-reply={item.id}>
+            <ReportLine line={item.cue} />
+            <ReportLine line={item.said} className="border-t border-slate-100 pt-2" />
+          </div>
+        )}
+      </ReportList>
+
       <ReportList id="feelings" title="相手の気持ち" rows={report.feelings}>
         {(item, index) => (
           <div key={`${item.key}-${index}`} className="rounded-2xl bg-white py-1.5 shadow-sm">
@@ -390,19 +476,14 @@ function Report({ report, practice, onLeave, onRetry }) {
         )}
       </ReportList>
 
-      <ReportList id="expressions" title="使った表現" rows={report.expressions}>
-        {(item) => (
-          <div key={item.id} className="rounded-2xl bg-white px-3.5 py-2.5 shadow-sm">
-            <span className="block text-english font-extrabold text-ink" lang="en">{item.en}</span>
-            <span className="block text-xs font-bold text-ink/60">{item.ja}</span>
-          </div>
-        )}
-      </ReportList>
-
       <div className="grid grid-cols-2 gap-2.5">
-        <Button variant="secondary" disabled={!retry.length} onClick={() => onRetry(retry)} data-conversation-retry>
-          {retry.length ? `言い直す（${retry.length}問）` : '言い直しなし'}
-        </Button>
+        {paused ? (
+          <Button variant="secondary" disabled={!onContinue} onClick={onContinue} data-conversation-resume>会話を続ける</Button>
+        ) : (
+          <Button variant="secondary" disabled={!retry.length} onClick={() => onRetry(retry)} data-conversation-retry>
+            {retry.length ? `言い直す（${retry.length}問）` : '言い直しなし'}
+          </Button>
+        )}
         <Button onClick={onLeave} data-conversation-leave>戻る</Button>
       </div>
     </div>
@@ -418,7 +499,7 @@ export function ConversationPlayScreen() {
   const settings = useContentSettings()
   // 一覧で選んだ表現の練習は、途中の会話を消さないように、この画面だけで持つ。
   const [practice, setPractice] = useSessionState('practice', () => (Array.isArray(params.ids) && params.ids.length ? startPractice(params.ids, { seed: newSeed() }) : null))
-  const [finished, setFinished] = useSessionState('finished', null) // { report, practice }
+  const [finished, setFinished] = useSessionState('finished', () => (params.summary ? { report: trailReport(trailSoFar(story)), paused: true } : null)) // { report, practice, paused }
   const [openRows, setOpenRows] = useSessionState('openRows', {}) // 押して開いた吹き出し（和訳・解説）と、ほかの言い方の欄
   const [meaning, setMeaning] = useState(null)
   const [thinking, setThinking] = useState(null)
@@ -463,10 +544,11 @@ export function ConversationPlayScreen() {
   if (finished) {
     return (
       <div className="h-full overflow-y-auto" data-return-scroll="conversation-report">
-        <CompletionSound />
+        {!finished.paused && <CompletionSound />}
         <Report
           {...finished}
           onLeave={leave}
+          onContinue={saved ? () => setFinished(null) : undefined}
           onRetry={(ids) => {
             setPractice(startPractice(ids, { seed: newSeed() }))
             setOpenRows({})

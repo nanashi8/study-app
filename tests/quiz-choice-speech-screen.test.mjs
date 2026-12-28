@@ -58,6 +58,13 @@ async function checkReview(label, expectedText) {
   }
   // 押すと、その行の英語だけを読む（ほかの選択肢を続けて読まない）。
   const target = buttons.at(-1)
+  // 誤答は毎回変わるので、まれに全部の選択肢が「発音が変わる語」になる。上の確認でどの行もボタンがないのが正しいと分かっているので、
+  // 押す確認はしない（2026-12-28、押すボタンがある前提で落ちていた）。ふつうの語の問題では、正解の行に必ずボタンがある。
+  if (!target) {
+    assert.ok(rows.every((id) => isAmbiguousSpeechText(expectedText(id))), `${label}: 押す発音ボタンがない`)
+    await ui.checkWidth(`${label}の答え合わせ`)
+    return
+  }
   await ui.page.evaluate(() => { window.__spoken = [] })
   await ui.page.locator(`[data-choice-explanation="${target.row}"] button[data-speech-text]`).click()
   await ui.page.waitForFunction(() => window.__spoken.length > 0)

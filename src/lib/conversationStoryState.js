@@ -32,7 +32,7 @@
 //     cursor … いま見ている所。問題の番号で、問題のあとは気持ちの選択、つなぎの順に続く
 //
 //   続けた会話（trail）は、「ここで終わる」を押したときの結果に使う
-//     { kind, id, person, used: 答えた場面の問題, best・okay・miss: 数, again: 言い直しを待つ問い, picks: [[鍵, 番号]] }
+//     { kind, id, person, said: 答えた問い [[種類, 問い, 選んだ答え]]（2026-12-28 より前の記録では空）, used: 答えた場面の問題, best・okay・miss: 数, again: 言い直しを待つ問い, picks: [[鍵, 番号]] }
 export const CONVERSATION_QUIZ_DOMAIN = 'conversation'
 export const CONVERSATION_GRADES = Object.freeze(['best', 'okay', 'miss'])
 
@@ -154,6 +154,10 @@ function normalizeTrail(value) {
       kind: row.kind,
       id: row.id ?? '',
       person: PERSON.test(row.person ?? '') ? row.person : null,
+      said: list(row.said)
+        .filter((said) => Array.isArray(said) && said.every((part) => typeof part === 'string')
+          && Object.hasOwn(ITEM_ID, said[0] ?? '') && ITEM_ID[said[0]].test(said[1] ?? '') && ANSWER.test(said[2] ?? ''))
+        .map(([type, id, answer]) => [type, id, answer]),
       used: ids(row.used, TURN),
       best: count(row.best),
       okay: count(row.okay),
