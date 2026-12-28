@@ -114,7 +114,8 @@ export function stallWatcher({ pick, idleMs, maxMs, waiting = () => waitingPids(
 /**
  * コマンドを流して終わるのを待つ。timeoutMs を過ぎたら、残っていたプロセスを出して子・孫ごと止め、status 124 を返す。
  * watch（stallWatcher）が固まった子を見つけたら、その子だけを止める（コマンドはその子の失敗として続く）。
- * 返り値は { status, timedOut, stalled }。stalled は止めた子の名前。
+ * 返り値は { status, timedOut, stalled, linedMs }。stalled は止めた子の名前。linedMs は順番・メモリの枠を待って並んでいた時間
+ * （時間切れに数えなかった分。続けて流す側が、残りの時間を出すのに使う）。
  */
 export function runWithDeadline(command, args, { label = command, timeoutMs, watch, pollMs = POLL_MS, log = (line) => console.error(line), ...options } = {}) {
   return new Promise((done, fail) => {
@@ -151,7 +152,7 @@ export function runWithDeadline(command, args, { label = command, timeoutMs, wat
     })
     child.on('exit', (code) => {
       clearInterval(timer)
-      done({ status: timedOut ? TIMED_OUT_STATUS : (code ?? 1), timedOut, stalled })
+      done({ status: timedOut ? TIMED_OUT_STATUS : (code ?? 1), timedOut, stalled, linedMs: lined })
     })
   })
 }

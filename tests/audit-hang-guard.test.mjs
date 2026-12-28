@@ -156,7 +156,7 @@ test('時間切れになったコマンドは、子・孫ごと止めて 124 を
   assert.match(lines.join('\n'), /❌ 止まる段 が \d+(?:分|秒) たっても終わらない（固まった）ので止めた。残っていたプロセス：\n\s+pid \d+・CPU [\d.]+秒・sleep 600/)
 
   const fine = await runWithDeadline(process.execPath, ['-e', 'process.exitCode = 3'], { timeoutMs: 60_000, pollMs: 300, env: { ...process.env, NODE_OPTIONS: '' } })
-  assert.deepEqual(fine, { status: 3, timedOut: false, stalled: [] })
+  assert.deepEqual(fine, { status: 3, timedOut: false, stalled: [], linedMs: 0 })
 })
 
 test('全教材監査の全工程に時間切れがあり、固まった段で中止して順番を手放す', () => {

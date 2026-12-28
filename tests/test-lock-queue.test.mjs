@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { AUDIT_STEPS } from '../scripts/record-content-audit.mjs'
-import { liveTickets, queueDir, statsKind, waitLine } from '../scripts/test-cache/lock.mjs'
+import { heavyEstimateMs, liveTickets, needsTestLock, queueDir, SMALL_HEAVY_MS, statsKind, UNKNOWN_HEAVY_MS, waitLine } from '../scripts/test-cache/lock.mjs'
 
 const made = []
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
@@ -127,12 +127,12 @@ const tmpFor = (dir) => {
   mkdirSync(path, { recursive: true })
   return path
 }
-const runTests = (dir, timeout) => spawnSync(process.execPath, ['scripts/run-tests.mjs'], {
+const runTests = (dir, timeout, extraEnv = {}) => spawnSync(process.execPath, ['scripts/run-tests.mjs'], {
   cwd: dir,
   encoding: 'utf8',
   timeout,
   // 時間切れで止めた run-tests は、自分の一時フォルダ（記録）を消せない。使い捨てのフォルダの中を一時フォルダにする。
-  env: cleanEnv({ AUDIT_TEST_CACHE_DIR: join(dir, '..', 'cache'), STUDY_APP_TEST_LOCK_DIR: join(dir, '..', 'lock'), TMPDIR: `${tmpFor(dir)}/` }),
+  env: cleanEnv({ AUDIT_TEST_CACHE_DIR: join(dir, '..', 'cache'), STUDY_APP_TEST_LOCK_DIR: join(dir, '..', 'lock'), TMPDIR: `${tmpFor(dir)}/`, ...extraEnv }),
 })
 const LIGHT = `import { test } from 'node:test'; test('軽い', () => {})`
 // 重いテストの印（vite の build の呼び出し）。読んだものが分からないので、git のリポジトリでなければ毎回流す。
@@ -148,10 +148,55 @@ test('A：ほかの処理が順番を持っていても、軽いテストだけ�
   assert.doesNotMatch(result.stderr, /順番待ち/)
 })
 
-test('A：重いテストを実際に流すときは、軽いテストを流してから順番を待つ', () => {
+// 2026-12-28：順番は重いテストの組の全部（1回 最長35分）を持ち主が流し終えるまで渡らないので、重いテストを数本流すだけの
+// 公開が、ほかのセッションの組を並んだ順に待っていた（残っていた公開の記録で、6〜40本を流した実行14回の 12,142秒のうち
+// 8,984秒・74%が順番待ち。最長 1,626秒。requests/2026-12-28-queue-wait-defects.json）。順番を待つのは、流す重いテストの見込みの
+// 合計が大きい（10分をこえる）実行だけ。
+test('A：流す重いテストが少ないときは、ほかの処理が順番を持っていても待たずに流れる（メモリの枠だけで流す）', () => {
   const dir = makeRepo({ 'light-a.test.mjs': LIGHT, 'heavy.test.mjs': HEAVY })
   holdLock(join(dir, '..', 'lock'))
+  const result = runTests(dir, 60_000)
+  assert.equal(result.status, 0, result.stdout + result.stderr)
+  assert.match(result.stdout, /✔ 軽い/)
+  assert.match(result.stdout, /✔ 重い/)
+  // 前回の時間の控えがない重いテストは、1本2分と見込む。
+  assert.match(result.stderr, /⏩ 重いテスト 1本（見込み 約120秒）は少ないので、機械全体の順番を待たずに流す（メモリの枠は取る）/)
+  assert.doesNotMatch(result.stderr, /順番待ち/)
+  // ほかの処理が持っている順番には触れていない。
+  assert.equal(JSON.parse(readFileSync(join(dir, '..', 'lock', 'owner.json'), 'utf8')).label, 'ほかのセッションの重いテスト')
+})
+
+test('A：流す重いテストの見込みの合計が大きいときは、軽いテストを流してから順番を待つ（控えのない6本は 12分の見込み）', () => {
+  const dir = makeRepo({ 'light-a.test.mjs': LIGHT, ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`heavy-${n}.test.mjs`, HEAVY])) })
+  holdLock(join(dir, '..', 'lock'))
   const result = runTests(dir, 8000)
+  assert.equal(result.status, null, result.stdout + result.stderr)
+  assert.match(result.stdout, /✔ 軽い/)
+  assert.doesNotMatch(result.stdout, /✔ 重い/)
+  assert.match(result.stderr, /⏳ 順番待ち：1番目（前に 1件）・いま持っている処理：ほかのセッションの重いテスト/)
+  assert.doesNotMatch(result.stderr, /⏩ 重いテスト/)
+})
+
+test('順番を待つかどうかは、実際に流す重いテストの前回の時間の合計で決める（控えのないテストは2分・10分ちょうどまでは待たない）', () => {
+  assert.equal(SMALL_HEAVY_MS, 10 * 60 * 1000)
+  assert.equal(UNKNOWN_HEAVY_MS, 2 * 60 * 1000)
+  assert.equal(heavyEstimateMs([30_000, null, undefined, 0, 45_000]), 30_000 + 3 * UNKNOWN_HEAVY_MS + 45_000)
+  // 流す重いテストがなければ待たない。
+  assert.equal(needsTestLock([], SMALL_HEAVY_MS), false)
+  assert.equal(needsTestLock([33_000, 69_000, 86_000], SMALL_HEAVY_MS), false)
+  assert.equal(needsTestLock([null, null, null, null, null], SMALL_HEAVY_MS), false, '控えのない5本は10分ちょうど')
+  assert.equal(needsTestLock([null, null, null, null, null, 1], SMALL_HEAVY_MS), true)
+  assert.equal(needsTestLock(Array.from({ length: 147 }, () => 12_000), SMALL_HEAVY_MS), true, '全部流す監査は待つ')
+  // 0 にすると、重いテストを1本でも流す実行は待つ。
+  assert.equal(needsTestLock([1], 0), true)
+  const source = readFileSync('scripts/run-tests.mjs', 'utf8')
+  assert.match(source, /const running = heavyToRun\(heavy, full\)\n\s+const durations = running\.map\(\(file\) => lastDurationMs\(CACHE_DIR, file\)\)\n\s+const wait = needsTestLock\(durations\)\n[\s\S]{0,400}const release = wait \? acquireTestLock\('重いテスト'\) : \(\) => \{\}/)
+})
+
+test('A：重いテストを1本でも流す実行を待たせる設定（0）では、軽いテストを流してから順番を待つ', () => {
+  const dir = makeRepo({ 'light-a.test.mjs': LIGHT, 'heavy.test.mjs': HEAVY })
+  holdLock(join(dir, '..', 'lock'))
+  const result = runTests(dir, 8000, { STUDY_APP_TEST_SMALL_HEAVY_MS: '0' })
   // 順番を持つ処理が手放さないので、時間切れで止める。その前に軽いテストは流れていて、重いテストの順番を待っていた。
   assert.equal(result.status, null, result.stdout + result.stderr)
   assert.match(result.stdout, /✔ 軽い/)

@@ -329,11 +329,13 @@ test('持ち主の処理が消えた順番は取り上げる', async () => {
 // commit と push の前の確認は、最初に順番を取らず、確認のテストが控えで済まずに流れるときだけ、そのテストが順番を取る
 // （2026-12-08、控えで済む確認がほかのセッションの全教材監査を最長54分待っていた。requests/2026-12-08-audit-commit-speed.json）。
 // 2026-12-10、全監査も最初に順番を取らない。テストの道具が重いテストを実際に流すときだけ取る（requests/2026-12-10-audit-lock-queue.json）。
-test('全監査は段ごとの時間を出し、最初に順番を取らない。テストは重いテストを実際に流すときだけ、commit と push の前の確認で実際に流す重いテストは順番を待つ', () => {
+// 2026-12-28、テストの道具が取るのは、流す重いテストの見込みの合計が大きいときだけ
+// （重いテストを数本流すだけの公開が、ほかのセッションの重いテストの組を10〜27分待っていた。requests/2026-12-28-queue-wait-defects.json）。
+test('全監査は段ごとの時間を出し、最初に順番を取らない。順番を取るのは、テストの道具が重いテストをたくさん流すときと、commit と push の前の確認で重いテストを実際に流すときだけ', () => {
   const audit = readFileSync('scripts/record-content-audit.mjs', 'utf8')
   assert.match(audit, /⏱ 全教材監査の時間/)
   assert.doesNotMatch(audit, /acquireTestLock\(/)
-  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /let status = await run\('light'[\s\S]*heavyWillRun\(heavy, full\) \? acquireTestLock\('重いテスト'\)/)
+  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /let status = await run\('light'[\s\S]*const wait = needsTestLock\(durations\)[\s\S]*const release = wait \? acquireTestLock\('重いテスト'\)/)
   assert.doesNotMatch(readFileSync('scripts/check-requests.mjs', 'utf8'), /acquireTestLock\(/)
   assert.match(readFileSync('scripts/test-cache/preload.mjs', 'utf8'), /appendMiss\(MISS_LOG, owner, verdict\.reason\)\n    \}\n[\s\S]{0,600}const heavy = isHeavyTest\(process\.argv\[1\], source\)\n\s+if \(!process\.env\[LOCK_HELD_ENV\] && heavy\) acquireTestLock\(/)
 })

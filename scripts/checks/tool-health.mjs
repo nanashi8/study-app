@@ -21,7 +21,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'n
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { acquireTestLock, isHeavyTest } from '../test-cache/lock.mjs'
+import { acquireTestLock, isHeavyTest, needsTestLock } from '../test-cache/lock.mjs'
 import { acquireMemory, LIGHT_MB, testMemoryMb } from '../test-cache/memory.mjs'
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)))
@@ -169,9 +169,9 @@ export function originCheck(logText, { cwd = process.cwd(), run = spawnSync, awa
     return { verdict: 'change', step, failed: files, reason: '落ちたテストは、どれも写す前の origin にない（新しく足したテスト）' }
   }
   const command = tests ? [process.execPath, ['--test', ...onOrigin]] : ['npm', ['run', 'check:content']]
-  // 重いテストは、ほかのセッションの重いテストと重ねない（順番は並んだ順。lock.mjs）。
+  // 重いテストをたくさん流し直すときだけ、機械全体の順番を待つ（数本なら待たずにメモリの枠だけで流す。lock.mjs の needsTestLock）。
   const heavyFiles = onOrigin.filter((file) => isHeavyTest(join(cwd, file)))
-  const release = heavyFiles.length ? acquireTestLock('main の確かめ') : () => {}
+  const release = needsTestLock(heavyFiles.map(() => null)) ? acquireTestLock('main の確かめ') : () => {}
   // 流し直すテストが使う見込みのメモリの分だけ、機械全体の枠を取る（scripts/test-cache/memory.mjs）。ここで流す node --test は
   // テストの道具の環境を渡さないので、子は自分では枠を取らない。check:content は node 1つ分。
   const releaseMemory = acquireMemory('main の確かめ', tests

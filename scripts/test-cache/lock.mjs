@@ -5,6 +5,8 @@
 // 待っている側は、先に流しているもの（何をしているか・いつからか）を表示する。
 // 2026-12-10、全教材監査が最初から最後まで順番を持ち、軽いテストや check:content まで待たせていた（62回の待ちで合計755分・
 // 最長78分）。全監査は最初に順番を取らず、テストの道具（run-tests.mjs）が重いテストを実際に流すときだけ取る。
+// 2026-12-28 から、取るのは流す重いテストの見込みの合計が大きい実行だけ（下の SMALL_HEAVY_MS）。commit・push の前の確認の
+// テストは1本ずつなので取らない。
 // 順番は並んだ順に渡す（前は2秒ごとに取りに行く早い者勝ちで、後から来たものが追い越せた）。並んだ処理は札（<順番>.queue/）を置き、
 // いちばん古い生きている札の処理だけが順番を取りに行く。待っている側には何番目か・前に並ぶもの・見込みの待ち時間を出す。
 // 見込みは、順番を持った時間の控え（<順番>.stats.json。種類ごとに最近の5回）の平均から出す。
@@ -12,9 +14,28 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync }
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 
-// ブラウザや開発サーバーを使う重いテスト（scripts/run-tests.mjs が本数をしぼる組）。メモリを多く使うのはこれなので、
-// commit・push の前の確認で流すテストのうち、順番を待つのはこれだけ（scripts/test-cache/preload.mjs）。
+// ブラウザや開発サーバーを使う重いテスト（scripts/run-tests.mjs が本数をしぼる組）。メモリを多く使うのはこれ。
 export const HEAVY_TEST = /playwright|createServer\(\{|startCustomCardBrowser|preview\(\{|\bbuild\(\{/
+
+// 機械全体の順番を待つのは、重いテストを流す見込みの合計がこれをこえる実行だけ。それ以下の実行は順番を待たず、メモリの枠
+// （memory.mjs）だけで流す。2026-12-28、順番は重いテストの組の全部（1回 最長35分）を持ち主が流し終えるまで渡らないので、
+// 重いテストを数本（1〜3分）流すだけの公開が、ほかのセッションの組を並んだ順に待っていた（残っていた公開の記録で、
+// 6〜40本を流した実行14回の 12,142秒のうち 8,984秒・74%が順番待ち。最長 1,626秒。requests/2026-12-28-queue-wait-defects.json）。
+// メモリは 12-27 から枠が機械全体で数えるので、順番に残る役目は「大きい組どうしを並べない」ことだけ
+// （大きい組を交互に流すと、どちらも遅く終わる）。小さい実行を先に通しても、大きい組はほとんど遅れない。
+export const SMALL_HEAVY_MS = 10 * 60 * 1000
+// 前回の時間の控えがない重いテスト（新しいテスト・落ちたあとのテスト）の見込み。
+export const UNKNOWN_HEAVY_MS = 2 * 60 * 1000
+// テストでは短くする（STUDY_APP_TEST_SMALL_HEAVY_MS。0 なら、重いテストを1本でも流す実行は順番を待つ）。
+export const smallHeavyMs = () => {
+  const raw = process.env.STUDY_APP_TEST_SMALL_HEAVY_MS
+  const value = Number(raw)
+  return raw !== undefined && raw !== '' && Number.isFinite(value) && value >= 0 ? value : SMALL_HEAVY_MS
+}
+/** 実際に流す重いテストの見込みの合計（ms）。durations はテストごとの前回の時間（分からなければ null）。 */
+export const heavyEstimateMs = (durations) => durations.reduce((sum, ms) => sum + (Number.isFinite(ms) && ms > 0 ? ms : UNKNOWN_HEAVY_MS), 0)
+/** 機械全体の順番を待つ実行か（実際に流す重いテストの見込みの合計が、決めた時間をこえる）。 */
+export const needsTestLock = (durations, limit = smallHeavyMs()) => durations.length > 0 && heavyEstimateMs(durations) > limit
 
 // テストが tests/ の中の部品（tests/subject-screen-harness.mjs など）を読み込み、その部品がブラウザや開発サーバーを使うなら、
 // そのテストも重いテスト。2026-12-27、部品経由でブラウザや開発サーバーを使うテスト17本（ブラウザを開く画面テスト7本・

@@ -7,7 +7,7 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher, withoutSystemCa } from './test-cache/deadline.mjs'
-import { acquireTestLock, isHeavyTest, LOCK_HELD_ENV } from './test-cache/lock.mjs'
+import { acquireTestLock, heavyEstimateMs, isHeavyTest, LOCK_HELD_ENV, needsTestLock } from './test-cache/lock.mjs'
 import { capacityMb, HEAVY_MB, testMemoryMb } from './test-cache/memory.mjs'
 import { currentRecord, envSignature, evaluateRecord, lastDurationMs, missSummary } from './test-cache/store.mjs'
 import { treeStates } from './test-cache/tree.mjs'
@@ -84,8 +84,8 @@ const TEST_FILE = /(?:^|\s)(tests\/[^\s/]+\.test\.mjs)\s*$/
 
 const groupTimeoutMs = (group) => envMs('STUDY_APP_TEST_GROUP_TIMEOUT_MS', GROUP_TIMEOUT_MS[group])
 
-async function runFiles(group, label, files, concurrency, env, timeoutMs = groupTimeoutMs(group)) {
-  const { status, timedOut, stalled } = await runWithDeadline(process.execPath, ['--test', `--test-concurrency=${concurrency}`, ...files], {
+async function runFiles(group, label, files, concurrency, env, timeoutMs = groupTimeoutMs(group), waited = null) {
+  const { status, timedOut, stalled, linedMs } = await runWithDeadline(process.execPath, ['--test', `--test-concurrency=${concurrency}`, ...files], {
     cwd: ROOT,
     env,
     label,
@@ -98,19 +98,30 @@ async function runFiles(group, label, files, concurrency, env, timeoutMs = group
       maxMs: envMs('STUDY_APP_TEST_FILE_MAX_MS', FILE_MAX_MS),
     }),
   })
+  // 順番・メモリの枠を待って並んでいた時間（時間切れに数えない分）を、呼んだ側へ知らせる。
+  if (waited) waited.ms += linedMs
   // 固まった子を止めても node --test が失敗にしなかったときのために、ここでも失敗にする。
   return (timedOut || stalled.length) && status === 0 ? 1 : status
 }
+
+/**
+ * 重いテストの組の時間切れのうち、先に流す分（大きいテスト）のあとに残る時間。先に流す分が実際に動いていた時間だけを引く。
+ * 2026-12-28、ここを時計の時刻で引いていて、大きいテストがメモリの枠を待って並んでいた時間まで、残りのレーンの時間切れから
+ * 引いていた（機械が混んで大きいテスト4本が合わせて10分並ぶと、レーンは35分でなく25分で「固まった」と止められる。
+ * 待って並んでいる時間は固まりではない。scripts/test-cache/deadline.mjs）。
+ */
+export const leftAfterBig = (limitMs, elapsedMs, waitedMs) => limitMs - Math.max(0, elapsedMs - waitedMs)
 
 async function run(group, files, concurrency, env) {
   if (!files.length) return 0
   if (group === 'light') return runFiles(group, '軽いテストの組', files, concurrency, env)
   // 重いテストの組の時間切れ（35分）は、先に流す分とレーンを合わせて数える（分けて数えると、テストの段の60分をこえる）。
-  const deadline = Date.now() + groupTimeoutMs(group)
+  const startedAt = Date.now()
+  const waited = { ms: 0 }
   const { big, rest } = bigFirst(files, (file) => heavyMemoryMb(file), capacityMb())
   // ふつうの重いテストと並んで枠に入らない大きいテストを、先に1本ずつ流す（bigFirst の説明）。落ちても、残りは流す（落ちたテストを1回で全部出す）。
-  const first = big.length ? await runFiles(group, '重いテストの組（大きいテスト）', big, 1, env) : 0
-  const left = deadline - Date.now()
+  const first = big.length ? await runFiles(group, '重いテストの組（大きいテスト）', big, 1, env, groupTimeoutMs(group), waited) : 0
+  const left = leftAfterBig(groupTimeoutMs(group), Date.now() - startedAt, waited.ms)
   // 先に流す分だけで時間切れになったら、残りは始めない（始めても、すぐ時間切れで止まる）。
   if (left <= 0) return first || 124
   return [first, ...(await runLanes(group, rest, concurrency, env, left))].find((status) => status !== 0) ?? 0
@@ -123,13 +134,13 @@ async function runLanes(group, files, concurrency, env, timeoutMs) {
   return Promise.all(split.map((laneFiles, index) => runFiles(group, `重いテストの組（レーン${index + 1}）`, laneFiles, 1, env, timeoutMs)))
 }
 
-/** 重いテストのうち、控えで済まずに実際に流すものがあるか（--full なら必ず流す）。 */
-export function heavyWillRun(files, full, root = ROOT, cacheDir = CACHE_DIR) {
-  if (full) return true
+/** 重いテストのうち、控えで済まずに実際に流すもの（--full なら全部）。 */
+export function heavyToRun(files, full, root = ROOT, cacheDir = CACHE_DIR) {
+  if (full) return [...files]
   const signature = envSignature(root)
   const now = Date.now()
   const state = treeStates(root)
-  return files.some((file) => !evaluateRecord({ root, record: currentRecord(cacheDir, file), signature, now, state }).hit)
+  return files.filter((file) => !evaluateRecord({ root, record: currentRecord(cacheDir, file), signature, now, state }).hit)
 }
 
 async function main() {
@@ -152,12 +163,18 @@ async function main() {
   // 2026-12-10、全監査が最初から順番を持ち、軽いテストまで待たせていた（62回の待ちで合計755分。scripts/test-cache/lock.mjs）。
   let status = await run('light', light, LIGHT_CONCURRENCY, env)
   if (status === 0 && heavy.length) {
-    // 重いテストの組は、実際に流すものがあるときだけ順番を取る（ほかのセッションの重いテストと重ねない）。全部が控えで済むなら待たない。
-    // 順番を取ったら、子の重いテストは同じ順番の中で動く（LOCK_HELD_ENV）。取らなかったときに途中で控えが外れたテストは、
-    // そのテストが自分で順番を取る（scripts/test-cache/preload.mjs）。
-    const release = heavyWillRun(heavy, full) ? acquireTestLock('重いテスト') : () => {}
+    // 機械全体の順番を取るのは、実際に流す重いテストの見込みの合計が大きいとき（10分をこえる。lock.mjs の needsTestLock）だけ。
+    // 大きい組どうしを並べて流すと、どちらも遅くなる。全部が控えで済むとき・流す重いテストが少ないときは、順番を待たずに
+    // メモリの枠（memory.mjs）だけで流す。2026-12-28、重いテストを数本流すだけの公開が、ほかのセッションの重いテストの組
+    // （1回 最長35分）を並んだ順に待っていた（6〜40本を流した実行14回で、時間の74%が順番待ち・最長1,626秒）。
+    const running = heavyToRun(heavy, full)
+    const durations = running.map((file) => lastDurationMs(CACHE_DIR, file))
+    const wait = needsTestLock(durations)
+    if (running.length && !wait) console.error(`⏩ 重いテスト ${running.length}本（見込み 約${Math.round(heavyEstimateMs(durations) / 1000)}秒）は少ないので、機械全体の順番を待たずに流す（メモリの枠は取る）`)
+    const release = wait ? acquireTestLock('重いテスト') : () => {}
     try {
-      status = await run('heavy', heavy, HEAVY_CONCURRENCY, { ...env, ...(process.env[LOCK_HELD_ENV] ? { [LOCK_HELD_ENV]: '1' } : {}) })
+      // 子のテストは、自分では順番を取らない（順番を取ったときは同じ順番の中で動き、取らなかったときはメモリの枠だけで流れる）。
+      status = await run('heavy', heavy, HEAVY_CONCURRENCY, { ...env, [LOCK_HELD_ENV]: '1' })
     } finally {
       release()
     }

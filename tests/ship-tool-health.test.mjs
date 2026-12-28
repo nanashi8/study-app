@@ -208,9 +208,12 @@ test('順番待ちの列にいた時間は、時間切れに数えない（並�
     const env = { ...process.env, STUDY_APP_TEST_LOCK_POLL_MS: '100', STUDY_APP_TEST_LOCK_HELD: '' }
     const result = await runWithDeadline(process.execPath, ['--input-type=module', '-e', script], { env, timeoutMs: 1200, pollMs: 100, log: () => {} })
     assert.deepEqual([result.status, result.timedOut], [0, false])
+    // 並んでいた時間を返す（続けて流す側が、残りの時間切れから引かないために使う。scripts/run-tests.mjs の leftAfterBig）。
+    assert.ok(result.linedMs >= 1500 && result.linedMs < 6000, `並んでいた時間 ${result.linedMs}ms`)
     // 並んでいない処理は、ふつうに時間切れになる。
     const slow = await runWithDeadline(process.execPath, ['-e', 'setTimeout(() => {}, 5000)'], { timeoutMs: 600, pollMs: 100, log: () => {} })
     assert.equal(slow.timedOut, true)
+    assert.equal(slow.linedMs, 0)
   } finally {
     if (before === undefined) delete process.env.STUDY_APP_TEST_LOCK_DIR
     else process.env.STUDY_APP_TEST_LOCK_DIR = before

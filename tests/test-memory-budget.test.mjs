@@ -20,7 +20,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFile
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { bigFirst, GROUP_TIMEOUT_MS, HEAVY_CONCURRENCY, heavyMemoryMb, LIGHT_CONCURRENCY, testGroups } from '../scripts/run-tests.mjs'
+import { bigFirst, GROUP_TIMEOUT_MS, HEAVY_CONCURRENCY, heavyMemoryMb, leftAfterBig, LIGHT_CONCURRENCY, testGroups } from '../scripts/run-tests.mjs'
 import { HEAVY_TEST, isHeavyTest } from '../scripts/test-cache/lock.mjs'
 import {
   capacityMb, fromMeasured, grantable, HEAVY_MB, holders, LIGHT_MB, MAX_WAIT_MS, MEASURED_FILE, MEASURED_MARGIN, measuredMb, measuredTable,
@@ -590,12 +590,22 @@ test('ふつうの重いテストと並んで枠に入らない大きいテス�
   for (const file of rest) assert.ok(heavyMemoryMb(file) + HEAVY_MB <= capacity, file)
   // 道具：先に流す分を1本ずつ流してから、残りをレーンで流す。時間切れ（35分）は合わせて数える。
   const source = read('scripts/run-tests.mjs')
-  assert.match(source, /const deadline = Date\.now\(\) \+ groupTimeoutMs\(group\)/)
+  assert.match(source, /const startedAt = Date\.now\(\)\n\s+const waited = \{ ms: 0 \}/)
   assert.match(source, /const \{ big, rest \} = bigFirst\(files, \(file\) => heavyMemoryMb\(file\), capacityMb\(\)\)/)
-  const first = source.indexOf("await runFiles(group, '重いテストの組（大きいテスト）', big, 1, env)")
+  const first = source.indexOf("await runFiles(group, '重いテストの組（大きいテスト）', big, 1, env, groupTimeoutMs(group), waited)")
   const lanes = source.indexOf('runLanes(group, rest, concurrency, env, left)')
   assert.ok(first > 0 && lanes > first, '先に流す分のあとに、残りをレーンで流す')
-  assert.match(source, /const left = deadline - Date\.now\(\)\n[^\n]*\n\s+if \(left <= 0\) return first \|\| 124/)
+  assert.match(source, /const left = leftAfterBig\(groupTimeoutMs\(group\), Date\.now\(\) - startedAt, waited\.ms\)\n[^\n]*\n\s+if \(left <= 0\) return first \|\| 124/)
+  // 残りの時間は、先に流す分が実際に動いていた時間だけを引く。メモリの枠を待って並んでいた時間は引かない（2026-12-28、
+  // 時計の時刻で引いていて、機械が混んで大きいテストが合わせて10分並ぶと、レーンは35分でなく25分で「固まった」と止められた）。
+  const minute = 60 * 1000
+  assert.equal(leftAfterBig(35 * minute, 12 * minute, 10 * minute), 33 * minute)
+  assert.equal(leftAfterBig(35 * minute, 4 * minute, 0), 31 * minute)
+  assert.equal(leftAfterBig(35 * minute, 50 * minute, 20 * minute), 5 * minute)
+  assert.ok(leftAfterBig(35 * minute, 40 * minute, 0) <= 0, '動いていた時間だけで時間切れなら、残りは始めない')
+  // 並んでいた時間が、たった時間より大きく出ても（測る間隔のずれ）、決めた時間より長くはしない。
+  assert.equal(leftAfterBig(35 * minute, 1 * minute, 2 * minute), 35 * minute)
+  assert.match(source, /if \(waited\) waited\.ms \+= linedMs/)
   assert.ok(GROUP_TIMEOUT_MS.light + GROUP_TIMEOUT_MS.heavy < 60 * 60 * 1000, '軽い組と重い組の時間切れの合計が、テストの段の60分より短い')
 })
 
