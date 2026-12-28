@@ -1357,6 +1357,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 647
     // 2026-12-28、単語画面の副題を、単語帳の入口がないときの文に分けて +1（requests/2026-12-28-word-book-tile-when-content.json）。
     + 1
+    // 2026-12-28、長文②の下線の意味1,599件を直して、意味の表（reading-context-glosses.js）と印の表（reading-role-labels.js）の行が増えた分と、
+    // 国語の語彙の説明の型の書き直し（requests/2026-12-28-reread-leftovers.json）。
+    + 400
   )
   assert.equal(result.issues.length, 0)
 })

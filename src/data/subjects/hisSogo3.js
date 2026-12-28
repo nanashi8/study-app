@@ -1186,7 +1186,7 @@ export const HIS_SOGO_P3 = [
               view: { lon: [100, 150], lat: [15, 52] },
               hideLegend: true,
               points: [
-                { lon: 123, lat: 39.5, label: 'A', text: '遼東半島' },
+                { lon: 122.5, lat: 40, label: 'A', text: '遼東半島' },
                 { lon: 121, lat: 23.7, label: 'B', text: '台湾' },
                 { lon: 126.98, lat: 37.57, label: 'C', text: 'ソウル' },
               ],

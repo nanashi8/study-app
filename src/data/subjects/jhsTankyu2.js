@@ -946,7 +946,7 @@ export const JHS_TANKYU_P2 = [
               points: [
                 { lon: 140.99, lat: 38.31, label: 'A' },
                 { lon: 141.13, lat: 39.11, label: 'B' },
-                { lon: 141.17, lat: 39.69, label: 'C' },
+                { lon: 141.11, lat: 39.69, label: 'C' },
               ],
               caption: '図1 東北地方の城柵（A 多賀城、B 胆沢城、C 志波城）',
             },
@@ -1163,7 +1163,7 @@ export const JHS_TANKYU_P2 = [
           points: [
             { lon: 140.99, lat: 38.31, label: 'A' },
             { lon: 141.13, lat: 39.11, label: 'B' },
-            { lon: 141.17, lat: 39.69, label: 'C' },
+            { lon: 141.11, lat: 39.69, label: 'C' },
           ],
         },
         read: [

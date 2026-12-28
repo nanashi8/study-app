@@ -7,6 +7,7 @@
 //   - 意味が2つ以上（・ ／ ; 区切り）：③直訳の語句の訳（熟語は熟語の語を含む語句の訳）に、意味の1つだけが出ていれば、その意味（auto）。
 //   - それ以外：人が⑤和訳と③直訳を読んで決めた台帳 scripts/data/reading-context-gloss-decisions.tsv の意味。
 //     台帳の行は、決めたときの辞書の意味と直訳の訳を持ち、どちらかが変わると「読み直し」として止める。
+//     8列目が「そのまま」の行は、最後の「⑤和訳に合わせる」段で辞書の別の意味へ変えない（受け身「期待される」を「期待する」に戻さない）。
 // 使い方：
 //   node scripts/reading-context-glosses.mjs            表 src/data/reading-context-glosses.js を書き直す
 //   node scripts/reading-context-glosses.mjs --check    表が今の本文・辞書・台帳と合うか、決まっていない語がないかだけを確かめる
@@ -158,8 +159,8 @@ export function readDecisions() {
   try { text = readFileSync(DECISIONS_PATH, 'utf8') } catch { return decisions }
   for (const line of text.split('\n')) {
     if (!line || line.startsWith('#')) continue
-    const [id, n, slot, word, meaning, unitJa, gloss] = line.split('\t')
-    decisions.set(`${id}\t${n}\t${slot}`, { word, meaning, unitJa, gloss })
+    const [id, n, slot, word, meaning, unitJa, gloss, keep] = line.split('\t')
+    decisions.set(`${id}\t${n}\t${slot}`, { word, meaning, unitJa, gloss, keep: keep === 'そのまま' })
   }
   return decisions
 }
@@ -188,7 +189,7 @@ export function buildContextGlosses() {
         stale.push(`${target.key}（${target.word}）：決めたときの辞書の意味・直訳と今が違う`)
       }
       if (!decision.gloss || /[／;；・]/.test(decision.gloss) || /。/.test(decision.gloss)) stale.push(`${target.key}（${target.word}）：意味が空か2つ以上`)
-      glosses.set(target.key, { gloss: decision.gloss, how: 'read', meaning: target.meaning })
+      glosses.set(target.key, { gloss: decision.gloss, how: 'read', meaning: target.meaning, keep: decision.keep })
       continue
     }
     const hit = [...new Set(sensesInTranslation(target.senses, target.unitJa))]
@@ -211,7 +212,7 @@ export function buildContextGlosses() {
   for (const list of bySentence.values()) {
     for (const target of list) {
       const decided = glosses.get(target.key)
-      if (!decided || decided.how === 'one' || target.senses.length < 2 || FUNCTION_WORDS.has(target.word.toLowerCase())) continue
+      if (!decided || decided.keep || decided.how === 'one' || target.senses.length < 2 || FUNCTION_WORDS.has(target.word.toLowerCase())) continue
       const current = plainCore(decided.gloss)
       if (!current || /^（/.test(decided.gloss) || target.sentenceJa.includes(current)) continue
       const hit = target.senses.filter((sense) => core(sense).length >= 2 && target.sentenceJa.includes(core(sense)))

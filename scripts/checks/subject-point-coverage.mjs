@@ -57,7 +57,7 @@ export const coverageFingerprint = (question, line) => createHash('sha256')
   .update(JSON.stringify([questionCore(question), line.text, line.marks])).digest('hex')
 
 // 答えが短い語句の選ぶ問題（文でない答え）は、答えが文の中で隠れていることを機械でも確かめる。
-const shortAnswer = (question) => {
+export const shortAnswer = (question) => {
   if (question.kind !== 'choice') return null
   // 図の記号で区切った組み合わせ（「ア 徳川吉宗　イ 田沼意次　ウ 松平定信」など）は、語句の答えとして見ない。
   if ((String(question.answer).match(/(?:^|[\s　])[ア-オA-Z](?=[\s　]|$)/g) ?? []).length >= 2) return null
@@ -66,8 +66,9 @@ const shortAnswer = (question) => {
   if (/^a[正誤]b[正誤]$/.test(answer)) return null
   // 組み合わせ（「：」「＝」）や、文の言い切り（〜した・〜する・〜い）は、語句の答えとして見ない。
   // 図の記号だけの答え（ウ・F、並べた「イ→エ→ア→ウ」・「AとB」など）は、要点のページに図がないので、記号でなく中身を書いた文に結ぶ。
-  // 「B国」のような、図の中だけの仮の国の名前も同じ（2026-12-27、要点の本文に、図のない「B国」が書かれていた）。
-  const symbol = '(?:[A-Za-zア-オ①-⑨]国?|I{1,3}|IV|V)'
+  // 「B国」のような仮の国の名前は、その問題の図にその名前が書かれているときだけ同じに扱う（要点のページには、その図がない）。
+  if (/^[A-Z]国$/.test(answer) && normalize(JSON.stringify(question.figure ?? '')).includes(answer)) return null
+  const symbol = '(?:[A-Za-zア-オ①-⑨]|I{1,3}|IV|V)'
   if (new RegExp(`^${symbol}(?:[→・と]${symbol})*$`).test(answer.replace(/\([^)]*\)/g, ''))) return null
   return answer && [...answer].length <= 16 && !/[、。:=]/.test(answer) && !/[たるいすだ]$/.test(answer) ? answer : null
 }

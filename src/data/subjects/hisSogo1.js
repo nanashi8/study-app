@@ -30,11 +30,11 @@ export const HIS_SOGO_P1 = [
               type: 'worldOverview',
               west: -100,
               arrows: [
-                { path: [[-60, 12], [-30, 25], [-10, 40], [0, 48]], color: '#b45309' },
+                { path: [[-68, 15], [-30, 25], [-10, 40], [0, 48]], color: '#b45309' },
                 { path: [[121, 23.5], [135, 33], [139.7, 35.7]], color: '#047857' },
               ],
               points: [
-                { lon: -60, lat: 12, text: 'カリブ海', side: 'right' },
+                { lon: -68, lat: 15, text: 'カリブ海', side: 'below' },
                 { lon: 0, lat: 48, text: 'ヨーロッパ', side: 'right' },
                 { lon: 121, lat: 23.5, text: '台湾', side: 'left' },
                 { lon: 139.7, lat: 35.7, text: '東京', side: 'right' },

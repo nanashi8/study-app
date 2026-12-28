@@ -41208,15 +41208,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "さつまいもの畑",
-          "資料では、表にある。"
+          "表の「利用」の行に「さつまいも」がある。"
         ],
         [
           "茶の畑",
-          "資料では、表にある。"
+          "表の「利用」の行に「茶」がある。"
         ],
         [
           "豚の飼育",
-          "資料では、表にある。"
+          "表の「利用」の行に「豚」の飼育がある。"
         ]
       ],
       "explanation": "シラス台地では、かんがいの設備を整えて畑作が広げられた。",
@@ -41626,13 +41626,13 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "倉敷市水島"
           },
           {
-            "lon": 132,
+            "lon": 131.81,
             "lat": 34.05,
             "text": "周南"
           },
           {
-            "lon": 133,
-            "lat": 33.95,
+            "lon": 133.28,
+            "lat": 33.96,
             "text": "新居浜",
             "side": "left"
           }
@@ -41762,13 +41762,13 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "倉敷市水島"
           },
           {
-            "lon": 132,
+            "lon": 131.81,
             "lat": 34.05,
             "text": "周南"
           },
           {
-            "lon": 133,
-            "lat": 33.95,
+            "lon": 133.28,
+            "lat": 33.96,
             "text": "新居浜",
             "side": "left"
           }
@@ -42226,13 +42226,13 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "倉敷市水島"
           },
           {
-            "lon": 132,
+            "lon": 131.81,
             "lat": 34.05,
             "text": "周南"
           },
           {
-            "lon": 133,
-            "lat": 33.95,
+            "lon": 133.28,
+            "lat": 33.96,
             "text": "新居浜",
             "side": "left"
           }
@@ -42723,13 +42723,13 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "text": "倉敷市水島"
           },
           {
-            "lon": 132,
+            "lon": 131.81,
             "lat": 34.05,
             "text": "周南"
           },
           {
-            "lon": 133,
-            "lat": 33.95,
+            "lon": 133.28,
+            "lat": 33.96,
             "text": "新居浜",
             "side": "left"
           }
@@ -43566,7 +43566,7 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "砂丘",
-          "資料では、鳥取県のこと。"
+          "砂丘の広がる鳥取県のことで、表にはない。"
         ],
         [
           "山の頂上",
@@ -43663,11 +43663,11 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "平野にビニールハウスが並ぶ",
-          "資料では、高知県のこと。"
+          "高知県の野菜づくりのことで、表にはない。"
         ],
         [
           "砂地が広がる",
-          "資料では、鳥取県のこと。"
+          "鳥取県の砂丘のことで、表にはない。"
         ]
       ],
       "explanation": "愛媛県は、かんきつ類の生産が全国有数である。",
@@ -44908,8 +44908,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "side": "left"
           },
           {
-            "lon": 135.67,
-            "lat": 34.62,
+            "lon": 135.73,
+            "lat": 34.61,
             "text": "法隆寺",
             "side": "left"
           },
@@ -45968,8 +45968,8 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
             "side": "left"
           },
           {
-            "lon": 135.67,
-            "lat": 34.62,
+            "lon": 135.73,
+            "lat": 34.61,
             "text": "法隆寺",
             "side": "left"
           },
@@ -48255,11 +48255,11 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "冬に雪が多い",
-          "資料では、北陸の気候。"
+          "北陸の気候で、表にはない。"
         ],
         [
           "夏もすずしい",
-          "資料では、高原の気候。"
+          "高原の気候で、表にはない。"
         ]
       ],
       "explanation": "静岡県は、鹿児島県とならんで茶の生産量が全国有数である。",
@@ -52989,15 +52989,15 @@ export const GEOGRAPHY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "かき",
-          "資料では、表にある。"
+          "表の「主な養殖」の行に「かき」がある。"
         ],
         [
           "わかめ",
-          "資料では、表にある。"
+          "表の「主な養殖」の行に「わかめ」がある。"
         ],
         [
           "ほたて",
-          "資料では、表にある。"
+          "表の「主な養殖」の行に「ほたて」がある。"
         ]
       ],
       "explanation": "リアス海岸の湾は、波がおだやかで養殖に向いている。",

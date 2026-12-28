@@ -34,7 +34,7 @@ import { MATH_INTROS } from '../../src/data/math-intros.js'
 import { MATH_UNIT_ARTICLES } from '../../src/data/math-unit-articles.js'
 import { MATH_UNIT_GUIDE } from '../../src/data/math-unit-guide.js'
 import { MATH_UNIT_TOOLS } from '../../src/data/math-unit-tools.js'
-import { KOKUGO_VOCAB, KOKUGO_VOCAB_QUESTIONS } from '../../src/data/kokugo-vocab/index.js'
+import { KOKUGO_VOCAB, KOKUGO_VOCAB_BY_ID, KOKUGO_VOCAB_QUESTIONS } from '../../src/data/kokugo-vocab/index.js'
 import { ALL_USAGE_GUIDES } from '../../src/data/usage-guides.js'
 import { WORD_USAGE_NOTES } from '../../src/data/word-usage-notes.js'
 import { WORD_USAGE_JUNIOR } from '../../src/data/word-usage-junior.js'
@@ -44,6 +44,7 @@ import { MARK_GUIDE_KINDS } from '../../src/data/mark-guide.js'
 import { CONVERSATION_EPISODES, CONVERSATION_EXPRESSIONS, CONVERSATION_TOPICS } from '../../src/data/conversation/index.js'
 import { READING_PHRASE_EXPLANATIONS } from '../../src/data/reading-phrase-explanations.js'
 import { RULE_INSTRUCTOR_NOTES, SENTENCE_ROLES } from '../../src/data/reading-instructor-guide.js'
+import { shownGlossTargets } from '../reading-gloss-translation-read.mjs'
 
 export const REREAD_LEDGER_PATH = new URL('../../docs/audits/explanation-reread.json', import.meta.url)
 
@@ -79,7 +80,37 @@ const subjectGroups = Object.fromEntries(books.flatMap((book) => [
 
 const withNotes = (questions, noteFor) => () => questions.map((question) => [question.id, `${text({ ...question, notes: undefined })}\n ${(question.choices ?? []).map((choice) => `${typeof choice === 'string' ? choice : choice.text}＝${noteFor(question, choice) ?? ''}`).join('\n ')}`])
 
+// 長文②の下線の下に出る意味を、1文ずつ、英文と和訳にならべる（requests/2026-12-28-reread-leftovers.json）
+function readingGlossItems() {
+  const sentences = new Map()
+  for (const target of shownGlossTargets()) {
+    const id = `${target.id}:${target.n}`
+    if (!sentences.has(id)) sentences.set(id, [`${target.en}\n ${target.sentenceJa}`])
+    sentences.get(id).push(`${target.slot} ${target.word}＝${target.gloss}`)
+  }
+  return [...sentences].map(([id, lines]) => [id, lines.join('\n ')])
+}
+
+// 国語の語彙の説明から、見出し・読み・意味・選択肢・引用を記号に置きかえた「文の型」（同じ依頼）
+export function kokugoNoteTemplates() {
+  const templates = new Map()
+  for (const question of KOKUGO_VOCAB_QUESTIONS) {
+    const item = KOKUGO_VOCAB_BY_ID[question.itemId]
+    for (const [choice, note] of Object.entries(question.notes)) {
+      const parts = [[item.title, 'T'], [item.yomi, 'Y'], [item.meaning, 'M'], [choice, 'C']].filter(([part]) => part).sort(([a], [b]) => b.length - a.length)
+      const filled = parts.reduce((body, [part, mark]) => body.split(part).join(mark), note)
+        .replace(/「[^」]*」/g, (quote) => (/^「[TYMC]+」$/.test(quote) ? quote : '「…」'))
+        .replace(/（[^）]*）/g, (quote) => (/^（[TYMC]+）$/.test(quote) ? quote : '（…）'))
+      const key = `${question.domain}|${choice === question.answer ? '正' : '誤'}|${filled}`
+      if (!templates.has(key)) templates.set(key, `${item.title}：${choice}＝${note}`)
+    }
+  }
+  return templates
+}
+
 export const REREAD_GROUPS = {
+  'reading-glosses': { items: readingGlossItems },
+  'kokugo-note-templates': { items: () => [...kokugoNoteTemplates()].map(([key]) => [createHash('sha256').update(key).digest('hex').slice(0, 10), key]) },
   ...READ_GROUPS,
   ...subjectGroups,
   grammar: { items: withNotes(GRAMMAR_PRACTICE, grammarChoiceNoteFor) },

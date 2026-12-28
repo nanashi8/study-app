@@ -1817,7 +1817,7 @@ export const WORD_INFLECTIONS = Object.freeze({
   cowardly: { 形: 'more|most' },
   criterion: { 名: 'C:criteria' },
   variable: { 名: 'C:variables', 形: 'more|most' },
-  spectrum: { 名: 'C:spectrums' },
+  spectrum: { 名: 'C:spectra/spectrums' },
   entity: { 名: 'C:entities' },
   ideology: { 名: 'C:ideologies' },
   norm: { 名: 'C:norms' },

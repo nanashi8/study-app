@@ -11,6 +11,7 @@ import {
   juniorTerms,
   juniorUnits,
   pointCoverageProblems,
+  shortAnswer,
 } from '../scripts/checks/subject-point-coverage.mjs'
 
 test('中学の社会・理科の全問題の答えと全重要語句が、同じ単元の要点の文に書かれ、黒塗りで隠れる', () => {
@@ -26,4 +27,12 @@ test('黒塗りは〖 〗の出題箇所と、2字以上の重要語句を長い
     ['低気圧', true, 'mark'], ['の中心から、', false, null], ['高気圧', true, 'term'], ['へ向かう', false, null], ['気圧', true, 'term'], ['の差', false, null],
   ])
   assert.deepEqual(maskSegments('鉄は磁石につく', { terms: ['鉄'] }).filter((segment) => segment.hidden), [])
+})
+
+test('仮の国の名前の答えを見ないのは、その問題の図にその名前があるときだけで、本物の国名は必ず見る', () => {
+  const figure = { type: 'ratio', rows: [{ label: 'A国' }, { label: 'B国' }] }
+  assert.equal(shortAnswer({ kind: 'choice', answer: 'B国', figure }), null)
+  assert.equal(shortAnswer({ kind: 'choice', answer: 'C国', figure }), 'C国')
+  assert.equal(shortAnswer({ kind: 'choice', answer: 'B国' }), 'B国')
+  for (const answer of ['中国', '韓国', '米国', '英国']) assert.equal(shortAnswer({ kind: 'choice', answer, figure }), answer)
 })

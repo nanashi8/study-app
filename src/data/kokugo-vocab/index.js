@@ -188,17 +188,35 @@ export function kokugoVocabWrongChoices(item) {
   })
 }
 
+// 短く書いた説明の型を、初めて読む人にも分かる言い方にする（2026-12-28、組み立てた説明の型401種類を全部読んで決めた）。
+export function plainWrongNote(note, choice) {
+  return note
+    .replace(/^「[^」]」は(今はふつう|今は)?「([^」]+)」とは?書かない$/u, (_, now, kana) => `「${kana}」は${now ?? ''}「${choice.text}」とは書かない`)
+    .replace(/^今はふつう「[^」]」を「([^」]+)」とは書かない$/u, (_, kana) => `「${kana}」は今はふつう「${choice.text}」とは書かない`)
+    .replace(/^(「[^」]」は「[^」]+」と読(?:む字で|み)、「[^」]+」)とは書かない$/u, '$1とは読まない')
+    .replace(/^(「[^」]+」)とにごらない$/u, '$1と、にごらずに読む')
+    .replace(/^(「[^」]+」)とにごる$/u, '$1と、にごって読む')
+    .replace(/^(「[^」]+」)と詰まる$/u, '$1と、つまる音（っ）で読む')
+    .replace(/^(「[^」]+」)と詰まり、にごらない$/u, '$1と、つまる音（っ）で、にごらずに読む')
+    .replace(/^詰まらない$/u, 'つまる音（っ）にしない')
+    .replace(/^延ばしを落とした誤り$/u, 'のばす音を落とした誤り')
+    .replace(/^音の変化をしない誤り/u, '音の変わり方を落とした誤り')
+}
+
 // 誤りの説明を、それだけ読んで分かる文にする。どの語の意味・読みかだけでなく、この問題の語の正しい書き方・読み方・意味とのちがいまで書く。
 function fullWrongNote(item, choice) {
-  const note = String(choice.note ?? '').replace(/。$/u, '')
+  const note = plainWrongNote(String(choice.note ?? '').replace(/。$/u, ''), choice)
   if (!note) return ''
   if (item.domain === 'kanjiWrite') {
     if (note.includes(`「${item.title}」と書く`)) return `${note}。`
     if (/[はが]誤り|字の順番が逆/u.test(note) && !/と書く$/u.test(note)) return `${note}。正しくは「${item.title}」と書く。`
     // 意味ではなく、字の読みや使い方のちがいを書いた説明。
-    if (/と書く$|書かない$|別の語|この語ではない|ここは|^「[^」]*」は/u.test(note)) return `${note}。この文では「${item.title}」と書く。`
+    if (/と書く$|書かない$|とは読まない$|別の語|この語ではない|ここは|^「[^」]*」は/u.test(note)) return `${note}。この文では「${item.title}」と書く。`
     return `「${choice.text}」の意味は「${note}」で、この文には合わない。`
   }
+  if (item.domain === 'kanjiRead' && note === `「${item.yomi}」と読む`) return `「${choice.text}」とは読まない。「${item.title}」は「${item.yomi}」と読む。`
+  // 読み方の決まりを書いた説明は、正しい読みと1文にまとめる（同じ読みを2度くり返さない）。
+  if (item.domain === 'kanjiRead' && note.startsWith(`「${item.yomi}」と、`)) return `「${item.title}」は${note}。`
   if (item.domain === 'kanjiRead') return note.includes(`「${item.title}」は「${item.yomi}」`) ? `${note}。` : `${note}。「${item.title}」は「${item.yomi}」と読む。`
   return /の意味$/u.test(note) ? `${note}で、「${item.title}」の意味ではない。` : `${note}。`
 }

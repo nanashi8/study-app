@@ -9622,7 +9622,7 @@
    "verdict": "ok",
    "how": "eye"
   },
-  "11cae8e3ec7878a5": {
+  "807b09856de46a25": {
    "where": "geo-13-q37",
    "type": "japanMap",
    "verdict": "ok",
@@ -9940,7 +9940,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "e56528c9a81e768e": {
+  "27eb7f7c4330e551": {
    "where": "geo-14-q53",
    "type": "japanMap",
    "verdict": "ok",
@@ -11104,7 +11104,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "0f691a64d45cb5dc": {
+  "387aec59e1abb1ba": {
    "where": "gso-02-p1.1",
    "type": "worldMap",
    "verdict": "ok",
@@ -16480,7 +16480,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "ae520fd4ee969c92": {
+  "1f96e8251e4ea99c": {
    "where": "his-07-p1.1",
    "type": "worldMap",
    "verdict": "ok",
@@ -16786,7 +16786,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "b086a3c5a589545a": {
+  "4e095d53f761a93b": {
    "where": "his-08-q37",
    "type": "worldMap",
    "verdict": "ok",
@@ -17680,7 +17680,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "745a33446ebd8da9": {
+  "df53d813e620583f": {
    "where": "his-12-q39",
    "type": "japanMap",
    "verdict": "ok",
@@ -17788,7 +17788,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "5737ca9b4b676ca0": {
+  "b06668f93cbdfd86": {
    "where": "his-12-q59",
    "type": "japanMap",
    "verdict": "ok",
@@ -19684,7 +19684,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "d02d48f46539e7ad": {
+  "de8698b26ad7d9af": {
    "where": "hso-01-p1.2",
    "type": "worldOverview",
    "verdict": "ok",
@@ -20668,7 +20668,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "0103247e9613788e": {
+  "1cd3dc913b4a14a4": {
    "where": "hso-12-p2.1",
    "type": "worldMap",
    "verdict": "ok",
@@ -20770,7 +20770,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "aa9602ba4d100dfc": {
+  "a684997a0d56a17c": {
    "where": "hso-13-p3.1",
    "type": "worldMap",
    "verdict": "ok",
@@ -23152,7 +23152,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "972c748bf3e55949": {
+  "e9cd139b72962bde": {
    "where": "jtk-01-p1.1",
    "type": "japanMap",
    "verdict": "ok",
@@ -23650,7 +23650,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "c6b712045ed8bffa": {
+  "08f044b03d7d2347": {
    "where": "jtk-08-p2.1",
    "type": "japanMap",
    "verdict": "ok",
@@ -23680,7 +23680,7 @@
    "verdict": "ok",
    "how": "machine"
   },
-  "79a785f67e80ab8e": {
+  "ee4341cc11a739a4": {
    "where": "jtk-08-q10",
    "type": "japanMap",
    "verdict": "ok",

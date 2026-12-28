@@ -1501,7 +1501,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
       "choices": [
         [
           "1868年",
-          "資料では、明治維新の年。"
+          "表の「明治」の行に、1868年と書かれている。"
         ],
         [
           "645年",
@@ -6158,11 +6158,11 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "シルクロード",
-          "資料では、東西の交易路。"
+          "中国と西方を結んだ交易路で、表にはない。"
         ],
         [
           "コロッセオ",
-          "資料では、ローマの建物。"
+          "古代ローマの闘技場で、表にはない。"
         ]
       ],
       "explanation": "始皇帝は、中国を統一し、さまざまな基準を統一した。",
@@ -8037,15 +8037,15 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "金印",
-          "資料では、史料にある。"
+          "史料に書かれている。"
         ],
         [
           "銅鏡",
-          "資料では、史料にある。"
+          "史料に書かれている。"
         ],
         [
           "「親魏倭王」の称号",
-          "資料では、史料にある。"
+          "史料に書かれている。"
         ]
       ],
       "explanation": "中国の皇帝の力を借りて、国内での地位を高めようとした。",
@@ -13219,15 +13219,23 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
                 38
               ],
               [
-                -20,
-                10
+                -22,
+                14
               ],
               [
-                15,
-                -35
+                -5,
+                -20
               ],
               [
-                40,
+                16,
+                -36
+              ],
+              [
+                32,
+                -32
+              ],
+              [
+                42,
                 -15
               ],
               [
@@ -13249,12 +13257,32 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
                 37
               ],
               [
-                -40,
-                0
+                -28,
+                15
               ],
               [
-                -68,
-                -54
+                -30,
+                -8
+              ],
+              [
+                -38,
+                -25
+              ],
+              [
+                -52,
+                -42
+              ],
+              [
+                -66,
+                -52.5
+              ],
+              [
+                -76,
+                -52
+              ],
+              [
+                -95,
+                -35
               ],
               [
                 -120,
@@ -14091,15 +14119,23 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
                 38
               ],
               [
-                -20,
-                10
+                -22,
+                14
               ],
               [
-                15,
-                -35
+                -5,
+                -20
               ],
               [
-                40,
+                16,
+                -36
+              ],
+              [
+                32,
+                -32
+              ],
+              [
+                42,
                 -15
               ],
               [
@@ -14121,12 +14157,32 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
                 37
               ],
               [
-                -40,
-                0
+                -28,
+                15
               ],
               [
-                -68,
-                -54
+                -30,
+                -8
+              ],
+              [
+                -38,
+                -25
+              ],
+              [
+                -52,
+                -42
+              ],
+              [
+                -66,
+                -52.5
+              ],
+              [
+                -76,
+                -52
+              ],
+              [
+                -95,
+                -35
               ],
               [
                 -120,
@@ -14643,11 +14699,11 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "対馬",
-          "資料では、九州の北の島。"
+          "九州の北にある島で、Aではない。"
         ],
         [
           "佐渡島",
-          "資料では、新潟県の島。"
+          "新潟県の島で、Aではない。"
         ]
       ],
       "explanation": "鉄砲は、その後、堺などで大量につくられるようになった。",
@@ -14741,11 +14797,11 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "楽市・楽座を行った",
-          "資料では、商工業の政策。"
+          "表では「商工業」の行にある。"
         ],
         [
           "室町幕府をほろぼした",
-          "室町幕府についてのこと。"
+          "表では「室町幕府」の行にある。"
         ],
         [
           "仏教を保護した",
@@ -15760,7 +15816,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ]
       },
       "read": [
-        "年表から、幕府はキリスト教を禁止し、島原・天草一揆のあと、取りしまりを強めたことが分かる。",
+        "年表から、幕府はキリスト教を禁止し、日本人の海外への渡航や、外国人の住む場所も制限していったことが分かる。",
         "キリスト教の信者は、神を将軍より大切にした。"
       ],
       "model": "キリスト教の信者が団結して、幕府の命令に従わなくなることや、ヨーロッパの国が侵略してくることをおそれたから。",
@@ -18159,7 +18215,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "京都",
-          "資料では、天皇がいた都。"
+          "天皇がいた都で、Aの場所ではない。"
         ],
         [
           "大阪",
@@ -19436,7 +19492,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ]
       },
       "read": [
-        "年表から、イギリスが植民地に新しい税をかけたことが分かる。",
+        "年表から、植民地が本国の課税に反対して独立戦争を始めたことが分かる。",
         "植民地の人々は、イギリスの議会に代表を送れなかった。"
       ],
       "model": "イギリスが植民地の人々の同意なしに税をかけたことに反発し、自分たちで国をつくろうとしたから。",
@@ -19516,7 +19572,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ]
       },
       "read": [
-        "表から、権利章典で議会の承認なしの課税などを禁止したことが分かる。",
+        "表から、権利章典で、議会の権利を国王に認めさせたことが分かる。",
         "それまでは、国王が議会を無視して政治を行うことがあった。"
       ],
       "model": "国王が議会の承認なしに税を取ったり法律を止めたりできなくなり、議会を中心とする政治が確立した。",
@@ -19892,7 +19948,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "開港した港",
         "points": [
           {
-            "lon": 141,
+            "lon": 140.73,
             "lat": 41.77,
             "text": "函館"
           },
@@ -20428,7 +20484,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "開港した港",
         "points": [
           {
-            "lon": 141,
+            "lon": 140.73,
             "lat": 41.77,
             "text": "函館"
           },
@@ -20829,7 +20885,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "開港した港",
         "points": [
           {
-            "lon": 141,
+            "lon": 140.73,
             "lat": 41.77,
             "text": "函館"
           },
@@ -20929,7 +20985,7 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         "caption": "開国後に開かれた港",
         "points": [
           {
-            "lon": 141,
+            "lon": 140.73,
             "lat": 41.77,
             "text": "函館"
           },
@@ -21346,15 +21402,15 @@ export const HISTORY_MATERIAL_QUESTIONS = Object.freeze({
         ],
         [
           "オランダ",
-          "資料では、表にある。"
+          "表の2行目に「オランダ」がある。"
         ],
         [
           "ロシア",
-          "資料では、表にある。"
+          "表の2行目に「ロシア」がある。"
         ],
         [
           "フランス",
-          "資料では、表にある。"
+          "表の2行目に「フランス」がある。"
         ]
       ],
       "explanation": "これらの条約をまとめて、安政の五か国条約という。",

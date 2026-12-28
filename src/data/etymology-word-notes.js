@@ -303,7 +303,7 @@ const HAND_WRITTEN_WORD_NOTES = Object.freeze({
   dictionary: renote('中世ラテン語 dictiōnārium「ことばを集めたもの」から。ラテン語 dictiō「言うこと・ことば」（dīcere「言う」から）にさかのぼる→「辞書」。', 'f53bff2caef41598cc592c885c74a42408930a14126cbec87fe4528598271e37'),
   disposition: renote('ラテン語 dispositiō「配置」（dispōnere「あちこちに置く・整える」、dis-「別々に」＋ pōnere「置く」）から。心の配置→「気質・性質」。', '152542b937c0dec5180c25ea96d23db77307da8e7c3d00be1793a37810c427c9'),
   divert: renote('ラテン語 dīvertere「わきへ向きを変える」（dis-「離れて」＋ vertere「向ける」）から→「そらす・転換する」、心を仕事や心配からそらす→「気晴らしさせる」。', '22ba6435dab472334ac0cd86c974014fba7210cdbbe273df9243cabadafd9751'),
-  edict: renote('ラテン語 ēdictum「公に言い渡されたこと」（ēdīcere「布告する」、ex-「外へ」＋ dīcere「言う」）から→「王の命令・勅令」。', '41d78cd125bca60e88c8570a4533bfe9a9bd47f24ee085fb8ec1686b0f8318a8'),
+  edict: renote('ラテン語 ēdictum「公に言い渡されたこと」（ēdīcere「布告する」、ex-「外へ」＋ dīcere「言う」）から→「王の命令・公式の発表」。', 'f77c0c3dfe3ee368d50899d0ac52df854c35984a089fefbda0a9c09774d4fe52'),
   eject: renote('ラテン語 ēicere「外へ投げ出す」（ex-「外へ」＋ iacere「投げる」）から→「追い出す・放出する」。', '83b1ce40b5455679768b950361e1b6c51f4add8e5ffffd49c4741d645ffc8561'),
   entertain: renote('古フランス語 entretenir「間を保つ・もてなす」（ラテン語 inter「間に」＋ tenēre「保つ」にあたる）から→「楽しませる・もてなす」。', '6db9d674cced3e9b39edb18e0b9e8ae3d4128fac8f00f9213c97248fc7b8b6b4'),
   envision: renote('en-「〜の中に」＋ vision「像・見ること」→心の中に像を描く→「思い描く」。vision はラテン語 vīsiō「見ること」（vidēre「見る」から）から。', 'bb971b5c0739504e158d2cf78528363f472ba8b6b0052df6e15c5680914b677b'),

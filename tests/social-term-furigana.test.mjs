@@ -12,7 +12,8 @@ import {
   socialTermFuriganaProblems,
   uncoveredKanji,
 } from '../scripts/checks/social-term-furigana.mjs'
-import { tokenizeSubjectText } from '../src/lib/subjectText.js'
+import { tokenizeFigureText, tokenizeSubjectText } from '../src/lib/subjectText.js'
+import { subjectFigures } from '../scripts/checks/subject-figure-clarity.mjs'
 
 test('学年別漢字配当表は第1〜6学年で 80・160・200・202・193・191 字、あわせて1,026字で重ならない', () => {
   assert.deepEqual(GAKUNEN_KANJI.map((grade) => [...grade].length), [80, 160, 200, 202, 193, 191])
@@ -49,4 +50,29 @@ test('有珠山などの例と、読みを取り違えやすい所', () => {
   assert.equal(read('還元'), '還元')
   assert.equal(read('アレクサンドロス大王'), 'アレクサンドロス大王')
   assert.equal(read('大王'), '大王(おおきみ)')
+})
+
+// 図の中の文字は短い辞書だけを当てるので、長い語の一部を別の読みで読むことがあった
+// （新居浜＝あらい・木下順庵と緒方洪庵＝いおり・蝦夷ヶ島＝えみし。requests/2026-12-28-reread-leftovers.json）。
+test('社会・理科の全部の図で、図の中の読みがなが、本文に付ける読みがなと食いちがわない', () => {
+  const texts = new Set()
+  const collect = (value) => {
+    if (typeof value === 'string') texts.add(value)
+    else if (value && typeof value === 'object') Object.values(value).forEach(collect)
+  }
+  for (const item of subjectFigures()) collect(item.figure)
+  assert.ok(texts.size > 20000)
+  const spans = (segments) => {
+    let at = 0
+    return segments.map((segment) => ({ ...segment, start: at, end: (at += segment.text.length) })).filter((segment) => segment.reading)
+  }
+  const wrong = new Set()
+  for (const text of texts) {
+    const full = spans(tokenizeSubjectText(text))
+    for (const part of spans(tokenizeFigureText(text))) {
+      const over = full.filter((segment) => segment.start < part.end && segment.end > part.start)
+      if (!over.map((segment) => segment.reading).join('').includes(part.reading)) wrong.add(`${part.text}＝${part.reading}（本文は ${over.map((segment) => `${segment.text}＝${segment.reading}`).join('・')}）`)
+    }
+  }
+  assert.deepEqual([...wrong], [])
 })

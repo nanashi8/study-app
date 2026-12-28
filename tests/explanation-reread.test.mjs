@@ -18,3 +18,11 @@ test('読んだ記録は、今ある組と、ひとつずつの指紋だけを�
     for (const [id, mark] of Object.entries(read)) assert.match(mark, /^[0-9a-f]{12}$/, `${name} ${id}`)
   }
 })
+
+// requests/2026-12-28-reread-leftovers.json：下線の意味・国語の説明の型は、変えたら読み直すまで通さない。
+test('長文の下線の意味と、国語の語彙の説明の型は、全件読んである', () => {
+  const rows = rereadReport().filter((row) => ['reading-glosses', 'kokugo-note-templates'].includes(row.name))
+  assert.deepEqual(rows.map((row) => [row.name, row.unread, row.changed]), [['reading-glosses', [], []], ['kokugo-note-templates', [], []]])
+  const glosses = REREAD_GROUPS['reading-glosses'].items()
+  assert.ok(glosses.reduce((sum, [, value]) => sum + value.split('\n ').length - 2, 0) >= 47636, '下線の意味の数')
+})

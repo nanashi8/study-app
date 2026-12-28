@@ -361,7 +361,7 @@ export const GEO_SOGO_CH1 = [
               hideLegend: true,
               grid: 10,
               points: [
-                { lon: 148, lat: 45.2, label: '北', text: '択捉島' },
+                { lon: 148.75, lat: 45.55, label: '北', text: '択捉島' },
                 { lon: 153.98, lat: 24.28, label: '東', text: '南鳥島' },
                 { lon: 136.08, lat: 20.42, label: '南', text: '沖ノ鳥島' },
                 { lon: 122.93, lat: 24.45, label: '西', text: '与那国島' },

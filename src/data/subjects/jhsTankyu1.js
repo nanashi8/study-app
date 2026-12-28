@@ -20,7 +20,7 @@ export const JHS_TANKYU_P1 = [
               points: [
                 { lon: 139.29, lat: 36.38, label: 'A' },
                 { lon: 127.75, lat: 26.14, label: 'B' },
-                { lon: 138.08, lat: 36.7, label: 'C' },
+                { lon: 138.22, lat: 36.83, label: 'C' },
               ],
               caption: '図1 旧石器時代のおもな遺跡（A 岩宿遺跡、B 港川（化石人骨）、C 野尻湖）',
             },

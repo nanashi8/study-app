@@ -405,7 +405,7 @@ export const CLARITY_FIX_TABLE = Object.freeze({
   // 承久の乱：「鎌倉（幕府）」に大軍の矢印が重なった
   'his-06-p4.1': { from: '10dcd6624d8d5d', fix: (figure) => ({ ...figure, points: figure.points.map((point) => (point.text === '鎌倉（幕府）' ? { ...point, side: 'below' } : point)) }) },
   // 元軍の道すじ：「中国の南部から（2度目）」に点線が通り、対馬・壱岐が矢印と詰まった
-  'his-07-p1.1': { from: '16873ae8cb92a', fix: (figure) => ({ ...figure, arrows: figure.arrows.map((arrow) => (arrow.text?.startsWith('中国の南部') ? { ...arrow, textAt: [123.6, 29.6] } : arrow)), labels: [{ lon: 128.75, lat: 34.75, text: '対馬', size: 8.5 }, { lon: 129.4, lat: 33.45, text: '壱岐', size: 8.5 }] }) },
+  'his-07-p1.1': { from: '16873ae8cb92a', fix: (figure) => ({ ...figure, arrows: figure.arrows.map((arrow) => (arrow.text?.startsWith('中国の南部') ? { ...arrow, textAt: [123.6, 29.6] } : arrow)), labels: [{ lon: 130.1, lat: 34.75, text: '対馬', size: 8.5 }, { lon: 129.4, lat: 33.45, text: '壱岐', size: 8.5 }] }) },
   // シベリア出兵：文字に矢印が通った
   'his-15-p3.1': { from: 'b7192f6b31838', fix: (figure) => ({ ...figure, arrows: figure.arrows.map((arrow) => ({ ...arrow, textAt: [118, 58] })) }) },
   // ドイツの侵攻：「1940年」「ドイツ」の文字に矢印が重なった
@@ -413,7 +413,7 @@ export const CLARITY_FIX_TABLE = Object.freeze({
   // 冷戦のヨーロッパ：「東ドイツ」「東西の境」に点線が通った
   'his-19-p4.3': { from: '1bc07e8bcc8270', fix: (figure) => ({ ...figure, labels: figure.labels.map((label) => ({ 東ドイツ: { ...label, lon: 15.2, lat: 53.8 }, 西ドイツ: { ...label, lon: 6.5, lat: 51.8 }, '東西の境（およそ）': { ...label, lon: 21, lat: 44.2 } })[label.text] ?? label) }) },
   // 下関条約：遼東半島とソウルの丸と名前が重なった
-  'hso-12-p2.1': { from: '18e28bac3199ab', fix: (figure) => ({ ...figure, points: figure.points.map((point) => ({ A: { ...point, side: 'left' }, C: { ...point, side: 'right' } })[point.label] ?? point) }) },
+  'hso-12-p2.1': { from: '163be7e1df6f19', fix: (figure) => ({ ...figure, points: figure.points.map((point) => ({ A: { ...point, side: 'left' }, C: { ...point, side: 'right' } })[point.label] ?? point) }) },
   // 2つの陣営：東ドイツ・西ドイツの名前が重なった
   'hso-29-p2.1': { from: '2a8b2f72e7ea3', fix: (figure) => ({ ...figure, labels: [{ lon: 4.2, lat: 49.3, text: '西ドイツ', color: '#1d4ed8', size: 8.5 }, { lon: 15.6, lat: 54.6, text: '東ドイツ', color: '#b91c1c', size: 8.5 }] }) },
   // 火山灰：「火山」が丸の記号に入らずはみ出した。三角の印と名前に
@@ -472,14 +472,14 @@ export const CLARITY_FIX_TABLE = Object.freeze({
   'hso-04-p5.1': { from: '1ae0ba2ac0c09b', fix: nameSymbols({"A":"広州","B":"長崎","C":"対馬","D":"琉球"}, { key: true }) },
   'hso-09-p5.1': { from: '1b25d9305e31de', fix: nameSymbols({"A":"ウラジヴォストーク","B":"黒竜江","C":"択捉島"}) },
   'hso-13-p6.1': { from: '4444209af3338', fix: nameSymbols({"A":"アドワ","B":"南アフリカ","C":"南西アフリカ"}) },
-  'jtk-01-p1.1': { from: 'bb11ae2824096', fix: nameSymbols({"A":"岩宿遺跡","B":"港川","C":"野尻湖"}, { key: true }) },
+  'jtk-01-p1.1': { from: 'f7ee157b2dc28', fix: nameSymbols({"A":"岩宿遺跡","B":"港川","C":"野尻湖"}, { key: true }) },
   'jtk-01-p3.1': { from: 'b60576f15992d', fix: nameSymbols({"A":"三内丸山遺跡","B":"大森貝塚","C":"和田峠（黒曜石）","D":"姫川（ひすい）"}, { key: true }) },
   'jtk-02-p2.2': { from: 'f81d1eed6346a', fix: nameSymbols({"A":"銅鐸の中心","B":"銅矛・銅戈の中心","C":"荒神谷遺跡"}) },
   'jtk-03-p2.1': { from: '1e531d5c619605', fix: nameSymbols({"A":"稲荷山古墳","B":"江田船山古墳","C":"大仙陵古墳"}) },
   'jtk-04-p5.1': { from: '1ddc7f1da4e8dd', fix: (figure) => ({ ...nameSymbols({"A":"飛鳥寺","B":"法隆寺"})(figure), view: { lon: [134.9, 136.3], lat: [34.1, 35.0] }, labels: [{ lon: 135.2, lat: 34.45, text: '大阪湾', color: '#1d4ed8', italic: true }, { lon: 136.05, lat: 34.25, text: '奈良県', color: '#475569' }] }) },
   'jtk-05-p2.1': { from: '18f499cda23ab5', fix: nameSymbols({"A":"白村江","B":"大宰府","C":"近江大津宮"}) },
   'jtk-06-p2.1': { from: 'aa6c90583b408', fix: nameSymbols({"A":"平城京","B":"多賀城","C":"大宰府"}) },
-  'jtk-08-p2.1': { from: '135b4094af0f4d', fix: nameSymbols({"A":"多賀城","B":"胆沢城","C":"志波城"}) },
+  'jtk-08-p2.1': { from: '75405a03acc07', fix: nameSymbols({"A":"多賀城","B":"胆沢城","C":"志波城"}) },
   'jtk-16-p1.2': { from: '1e05695ada81ed', fix: nameSymbols({"A":"大都","B":"高麗","C":"博多"}, { key: true }) },
   'jtk-18-p5.1': { from: '5782fa1c5dba', fix: nameSymbols({"A":"寧波","B":"対馬","C":"首里","D":"十三湊"}) },
   'jtk-22-p1.1': { from: '1537619e5bc5a6', fix: nameSymbols({"A":"ゴア","B":"マカオ","C":"マニラ","D":"種子島"}) },

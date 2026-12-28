@@ -99,7 +99,7 @@ export const HIS_SOGO_P4 = [
               view: { lon: [100, 135], lat: [18, 48] },
               hideLegend: true,
               points: [
-                { lon: 119, lat: 36.1, label: 'A', text: '膠州湾（ドイツ）' },
+                { lon: 120.25, lat: 36.1, label: 'A', text: '膠州湾（ドイツ）' },
                 { lon: 121.6, lat: 38.9, label: 'B', text: '旅順・大連（ロシア）' },
                 { lon: 114.2, lat: 22.3, label: 'C', text: '九龍半島（イギリス）' },
               ],

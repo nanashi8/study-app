@@ -72,7 +72,7 @@ br2_dolphins	1	1,2,3	are known as	受	〜として知られている	ef7144bfff
 br2_dolphins	1	6,7,8,9	the most intelligent animals	定冠	最も知能の高い動物	ef7144bfff
 br2_dolphins	2	3,4	have found	現完	見つけてきた	9749555106
 br2_dolphins	4	5,6	a mark	不冠	しるし	d8c86697eb
-br2_dolphins	4	8,9	a dolphin's	不冠	イルカの体	d8c86697eb	8,9,10
+br2_dolphins	4	8,9,10	a dolphin's body	不冠	イルカの体	d8c86697eb
 br2_dolphins	4	13,14	a mirror	不冠	鏡	d8c86697eb
 br2_dolphins	5	0,1	the dolphin	定冠	イルカ	fc1870577e
 br2_dolphins	5	4,5	the mirror	定冠	鏡	fc1870577e
@@ -163,7 +163,7 @@ br2_homework	14	13,14	are learning	進	学んでいる	dd0f54fb03
 br2_homework	15	2,3,4	the main aim	定冠	主な目的	6a16254fc6
 br2_homework	15	9,10	to foster	不補	育てること	6a16254fc6
 br2_homework	15	11,12	a love	不冠	好きな気持ち	6a16254fc6
-br2_renewable_energy	1	6,7	the world's	定冠	世界の電気	4009ececf2	6,7,8
+br2_renewable_energy	1	6,7,8	the world's electricity	定冠	世界の電気	4009ececf2
 br2_renewable_energy	1	9,10,11	has been produced	現完受	（ずっと）作られてきた	4009ececf2
 br2_renewable_energy	2	13,14,15	the main causes	定冠	主な原因	f54c0b97f4
 br2_renewable_energy	3	0,1,2	to deal with	不副	対応するために	7551f9d182
@@ -281,7 +281,7 @@ br3_koalas	3	12,13	a day	不冠	1日	46674aa3b1
 br3_koalas	4	2,3	the leaves	定冠	葉	e0a6f2d288
 br3_koalas	5	5,6	to digest	不副	消化するのが	9ce7b51669
 br3_koalas	6	5,6,7	a long time	不冠	長い時間	e9046f575b
-br3_koalas	6	9,10	a koala's	不冠	コアラの胃	e9046f575b	9,10,11
+br3_koalas	6	9,10,11	a koala's stomach	不冠	コアラの胃	e9046f575b
 br3_koalas	7	0,1	the leaves	定冠	葉	5606530a5d
 br3_koalas	7	15,16	to save	不副	節約するために	5606530a5d
 br3_koalas	9	4,5,6	a smart way	不冠	かしこいやり方	01bd2fce90
@@ -1248,7 +1248,7 @@ lit_en_happy_prince_statue	54	20,21	a seamstress	不冠	お針子	afe71d3060
 lit_en_happy_prince_statue	55	1,2	is embroidering	進	刺繍している	d24d57f3cf
 lit_en_happy_prince_statue	55	5,6,7	a satin gown	不冠	サテンのドレス	d24d57f3cf
 lit_en_happy_prince_statue	55	9,10	the loveliest	定冠	いちばん美しい人	d24d57f3cf
-lit_en_happy_prince_statue	55	12,13	the queen's	定冠	女王の侍女	d24d57f3cf	12,13,14
+lit_en_happy_prince_statue	55	12,13,14	the queen's maids-of-honour	定冠	女王の侍女	d24d57f3cf
 lit_en_happy_prince_statue	55	15,16	to wear	不形	着る	d24d57f3cf
 lit_en_happy_prince_statue	55	18,19,20	the next court-ball	定冠	次の宮廷舞踏会	d24d57f3cf
 lit_en_happy_prince_statue	56	1,2	a bed	不冠	ベッド	b85ce65399
@@ -1288,7 +1288,7 @@ lit_en_happy_prince_statue	72	8,9,10	the little swallow	定冠	小さなツバ�
 lit_en_happy_prince_statue	74	5,6	the prince	定冠	王子	47b6b61bc9
 lit_en_happy_prince_statue	75	1,2	the swallow	定冠	ツバメ	8e075b1328
 lit_en_happy_prince_statue	75	5,6,7	the great ruby	定冠	大きなルビー	8e075b1328
-lit_en_happy_prince_statue	75	9,10	the prince's	定冠	王子の剣	8e075b1328	9,10,11
+lit_en_happy_prince_statue	75	9,10,11	the prince's sword	定冠	王子の剣	8e075b1328
 lit_en_happy_prince_statue	75	21,22	the roofs	定冠	屋根	8e075b1328
 lit_en_happy_prince_statue	75	24,25	the town	定冠	町	8e075b1328
 lit_en_happy_prince_statue	76	3,4,5	the cathedral tower	定冠	大聖堂の塔	6d5da47123
@@ -1318,9 +1318,9 @@ lit_en_happy_prince_statue	84	11,12	had fallen	過完	（その時までに）�
 lit_en_happy_prince_statue	84	15,17	was tired	受	疲れていた	13dda3cca1
 lit_en_happy_prince_statue	85	5,6,7	the great ruby	定冠	大きなルビー	a88df8d28e
 lit_en_happy_prince_statue	85	9,10	the table	定冠	テーブル	a88df8d28e
-lit_en_happy_prince_statue	85	12,13	the woman's	定冠	女の人の指ぬき	a88df8d28e	12,13,14
+lit_en_happy_prince_statue	85	12,13,14	the woman's thimble	定冠	女の人の指ぬき	a88df8d28e
 lit_en_happy_prince_statue	86	5,6	the bed	定冠	ベッド	f3a6383c33
-lit_en_happy_prince_statue	86	8,9	the boy's	定冠	男の子のひたい	f3a6383c33	8,9,10
+lit_en_happy_prince_statue	86	8,9,10	the boy's forehead	定冠	男の子のひたい	f3a6383c33
 lit_en_happy_prince_statue	87	5,6	the boy	定冠	男の子	6975ce9351
 lit_en_happy_prince_statue	87	9,10,11	be getting better	進	よくなってきている	6975ce9351
 lit_en_happy_prince_statue	87	16,17,18	a delicious slumber	不冠	気持ちのよい眠り	6975ce9351
@@ -1359,7 +1359,7 @@ lit_en_happy_prince_statue	106	14,15,16	the god memnon	定冠	メムノンの神
 lit_en_happy_prince_statue	107	5,6	the stars	定冠	星	65c7d63f16
 lit_en_happy_prince_statue	107	9,10,11	the morning star	定冠	明けの明星	65c7d63f16
 lit_en_happy_prince_statue	108	2,3,4	the yellow lions	定冠	黄色いライオン	63efb6e2b4
-lit_en_happy_prince_statue	108	8,9	the water's	定冠	水ぎわ	63efb6e2b4	8,9,10
+lit_en_happy_prince_statue	108	8,9,10	the water's edge	定冠	水ぎわ	63efb6e2b4
 lit_en_happy_prince_statue	108	11,12	to drink	不副	飲むために	63efb6e2b4
 lit_en_happy_prince_statue	109	12,13	the roar	定冠	ほえ声	83f7c791f4
 lit_en_happy_prince_statue	109	15,16	the cataract	定冠	滝	83f7c791f4
@@ -1391,8 +1391,8 @@ lit_en_happy_prince_statue	121	5,6	the jeweller	定冠	宝石屋	d6296d7f35
 lit_en_happy_prince_statue	122	3,4	the swallow	定冠	ツバメ	3b0aa3a5ac
 lit_en_happy_prince_statue	123	5,6	the prince	定冠	王子	0b61628cbb
 lit_en_happy_prince_statue	124	1,2	the swallow	定冠	ツバメ	12c92ce32c
-lit_en_happy_prince_statue	124	5,6	the prince's	定冠	王子の目	12c92ce32c	5,6,7
-lit_en_happy_prince_statue	124	12,13	the student's	定冠	学生の屋根裏部屋	12c92ce32c	12,13,14
+lit_en_happy_prince_statue	124	5,6,7	the prince's eye	定冠	王子の目	12c92ce32c
+lit_en_happy_prince_statue	124	12,13,14	the student's garret	定冠	学生の屋根裏部屋	12c92ce32c
 lit_en_happy_prince_statue	125	8	there	誘	〜があった	f6a884bdab	8,9
 lit_en_happy_prince_statue	125	10,11	a hole	不冠	穴	f6a884bdab
 lit_en_happy_prince_statue	125	13,14	the roof	定冠	屋根	f6a884bdab
@@ -1400,7 +1400,7 @@ lit_en_happy_prince_statue	126	7,8	the room	定冠	部屋	9ef4aa0d78
 lit_en_happy_prince_statue	127	0,1,2	the young man	定冠	若者	345ce57236
 lit_en_happy_prince_statue	127	12,13,14	did not hear	否	聞かなかった	345ce57236
 lit_en_happy_prince_statue	127	15,16	the flutter	定冠	羽ばたき	345ce57236
-lit_en_happy_prince_statue	127	18,19	the bird's	定冠	鳥の羽	345ce57236	18,19,20
+lit_en_happy_prince_statue	127	18,19,20	the bird's wings	定冠	鳥の羽	345ce57236
 lit_en_happy_prince_statue	127	28,29,30	the beautiful sapphire	定冠	美しいサファイア	345ce57236
 lit_en_happy_prince_statue	127	33,34,35	the withered violets	定冠	しおれたスミレ	345ce57236
 lit_en_happy_prince_statue	128	1,2,3	am beginning to	進	〜し始めている	847f0ad963
@@ -1444,7 +1444,7 @@ lit_en_happy_prince_statue	143	7,8,9	does not bring	否	持ってこない	26956
 lit_en_happy_prince_statue	143	15,16	is crying	進	泣いている	26956200ff
 lit_en_happy_prince_statue	146	9,10	the swallow	定冠	ツバメ	f9063de1b2
 lit_en_happy_prince_statue	148	5,6	the prince	定冠	王子	0b61628cbb
-lit_en_happy_prince_statue	149	4,5	the prince's	定冠	王子のもう一方の目	647b53f5bb	4,5,6,7
+lit_en_happy_prince_statue	149	4,5,6,7	the prince's other eye	定冠	王子のもう一方の目	647b53f5bb
 lit_en_happy_prince_statue	150	3,4	the match-girl	定冠	マッチ売りの少女	8cee779543
 lit_en_happy_prince_statue	150	7,8	the jewel	定冠	宝石	8cee779543
 lit_en_happy_prince_statue	150	10,11	the palm	定冠	手のひら	8cee779543
@@ -1453,8 +1453,8 @@ lit_en_happy_prince_statue	152	1,2	the swallow	定冠	ツバメ	c286389eb0
 lit_en_happy_prince_statue	152	6,7	the prince	定冠	王子	c286389eb0
 lit_en_happy_prince_statue	154	4,5,6	the poor prince	定冠	かわいそうな王子	165189e498
 lit_en_happy_prince_statue	155	7,8	the swallow	定冠	ツバメ	cae90466ab
-lit_en_happy_prince_statue	155	13,14	the prince's	定冠	王子の足	cae90466ab	13,14,15
-lit_en_happy_prince_statue	156	7,8	the prince's	定冠	王子の肩	62c548c2f6	7,8,9
+lit_en_happy_prince_statue	155	13,14,15	the prince's feet	定冠	王子の足	cae90466ab
+lit_en_happy_prince_statue	156	7,8,9	the prince's shoulder	定冠	王子の肩	62c548c2f6
 lit_en_happy_prince_statue	156	17,18	had seen	過完	（それまでに）見てきた	62c548c2f6
 lit_en_happy_prince_statue	157	4,5,6	the red ibises	定冠	赤いトキ	b93d30ee64
 lit_en_happy_prince_statue	157	13,14	the banks	定冠	岸	b93d30ee64
@@ -1514,11 +1514,11 @@ lit_en_happy_prince_statue	177	35,36,37	the little boys	定冠	小さな男の�
 lit_en_happy_prince_statue	177	44,45	the ice	定冠	氷	71618664c5
 lit_en_happy_prince_statue	178	0,1,2,3	the poor little swallow	定冠	かわいそうな小さなツバメ	fd9e39dd72
 lit_en_happy_prince_statue	178	13,14	the prince	定冠	王子	fd9e39dd72
-lit_en_happy_prince_statue	179	5,6	the baker's	定冠	パン屋の戸口	7fc895b15a	5,6,7
+lit_en_happy_prince_statue	179	5,6,7	the baker's door	定冠	パン屋の戸口	7fc895b15a
 lit_en_happy_prince_statue	179	9,10	the baker	定冠	パン屋	7fc895b15a
 lit_en_happy_prince_statue	179	11,12,13	was not looking	否進	見ていなかった	7fc895b15a
 lit_en_happy_prince_statue	181	4,5,6	to fly up	不形	〜まで飛び上がる	d2f5e0230c
-lit_en_happy_prince_statue	181	8,9	the prince's	定冠	王子の肩	d2f5e0230c	8,9,10
+lit_en_happy_prince_statue	181	8,9,10	the prince's shoulder	定冠	王子の肩	d2f5e0230c
 lit_en_happy_prince_statue	183	5,6,7	are going to	進	〜へ行くところだ	5a71faae8c
 lit_en_happy_prince_statue	183	14,15	the prince	定冠	王子	5a71faae8c
 lit_en_happy_prince_statue	183	17,18	have stayed	現完	（もう）長くいすぎた	5a71faae8c
@@ -1808,7 +1808,7 @@ lit_en_moby_dick_water_gazers	96	26,27	a thousand	不冠	数えきれないパ�
 lit_en_moby_dick_water_gazers	96	33,34	to sway	不名	動かすのを	a60d4ee7a3
 lit_en_moby_dick_water_gazers	97	8,9	have been	仮完	〜であった（だろう）	7667d10b58
 lit_en_moby_dick_water_gazers	97	16,17	am tormented	受	苦しめられている	7667d10b58
-lit_en_moby_dick_water_gazers	97	19,20	an everlasting	不冠	いつまでも消えないうずき	7667d10b58	19,20,21
+lit_en_moby_dick_water_gazers	97	19,20,21	an everlasting itch	不冠	いつまでも消えないうずき	7667d10b58
 lit_en_moby_dick_water_gazers	98	2,3	to sail	不名	航海すること	20a53ade38
 lit_en_moby_dick_water_gazers	99	8,9	to perceive	不副	気づくのが	7985cfaa3b
 lit_en_moby_dick_water_gazers	99	10,11	a horror	不冠	恐ろしいもの	7985cfaa3b
@@ -1931,7 +1931,7 @@ lit_en_ryecroft_spring	21	6,7	the force	定冠	力	8fe1dc7d7f
 lit_en_ryecroft_spring	22	0,1	the world	定冠	世間	e288a23775
 lit_en_ryecroft_spring	22	2,3	has done	現完	（これまで）してこなかった	e288a23775
 lit_en_ryecroft_spring	22	10,11	have grown	現完	〜になった	e288a23775
-lit_en_ryecroft_spring	23	16,17	the world's	定冠	世間の無関心	4d23963ce7	16,17,18
+lit_en_ryecroft_spring	23	16,17,18	the world's neglect	定冠	世間の無関心	4d23963ce7
 lit_en_ryecroft_spring	25	3,4	a hearing	不冠	聞いてもらう機会	2f4136e20b
 lit_en_ryecroft_spring	26	1,2	has broken	現完	破ってしまったのか	ce84afe2c8
 lit_en_ryecroft_spring	27	6,7,8	an excellent pair	不冠	上等な一足	179784ffd6
@@ -2168,9 +2168,9 @@ lit_en_tale_two_cities_times	24	61,62	the life	定冠	命	a071cce2de
 lit_en_tale_two_cities_times	24	64,65,66	an atrocious murderer	不冠	凶悪な殺人犯	a071cce2de
 lit_en_tale_two_cities_times	24	70,71,72	a wretched pilferer	不冠	哀れなこそどろ	a071cce2de
 lit_en_tale_two_cities_times	24	74,75,79	had robbed of	過完	（それより前に）〜から奪っていた	a071cce2de
-lit_en_tale_two_cities_times	24	76,77	a farmer's	不冠	農家の少年	a071cce2de	76,77,78
+lit_en_tale_two_cities_times	24	76,77,78	a farmer's boy	不冠	農家の少年	a071cce2de
 lit_en_tale_two_cities_times	25	4,5	a thousand	不冠	数えきれないもの	eb402e1697
-lit_en_tale_two_cities_times	25	15,16	the dear	定冠	なつかしい年	eb402e1697	15,16,17,18
+lit_en_tale_two_cities_times	25	15,16,17,18	the dear old year	定冠	なつかしい年	eb402e1697
 lit_en_tale_two_cities_times	26	4,5	the woodman	定冠	木こり	86409f7046
 lit_en_tale_two_cities_times	26	7,8	the farmer	定冠	農夫	86409f7046
 lit_en_tale_two_cities_times	26	14,15,16	the large jaws	定冠	大きなあご	86409f7046
@@ -2205,7 +2205,7 @@ p_1_choice_architecture	15	0,1	the person	定冠	人	1bb7da80aa
 p_1_choice_architecture	15	6,7	a default	不冠	初期設定	1bb7da80aa
 p_1_choice_architecture	15	9,10	a judgment	不冠	判断	1bb7da80aa
 p_1_choice_architecture	16	7,8,9,10	a legitimate public goal	不冠	正当な公の目標	dcb3f6fe69
-p_1_choice_architecture	16	16,17	the designer's	定冠	設計者の利益	dcb3f6fe69	16,17,18
+p_1_choice_architecture	16	16,17,18	the designer's interests	定冠	設計者の利益	dcb3f6fe69
 p_1_choice_architecture	17	0,1,2	a subscription company	不冠	定期購読の会社	bc70caf817
 p_1_choice_architecture	18	3,4	a choice	不冠	選択	e4d9a5f00f
 p_1_choice_architecture	18	7,8,9	has been distributed	現完受	割り振られている	e4d9a5f00f
@@ -2319,7 +2319,7 @@ p_1_collective_memory	34	13,14	the capacity	定冠	能力	c2c15d16b9
 p_1_collective_memory	34	15,16,19	to distinguish from	不形	〜から区別する	c2c15d16b9
 p_1_collective_memory	35	14,15	a group	不冠	集団	5c219ee774
 p_1_collective_memory	36	0,1	a rumor	不冠	うわさ	44da0aa338
-p_1_collective_memory	36	4,5	a community's	不冠	ある共同体の自己像	44da0aa338	4,5,6
+p_1_collective_memory	36	4,5,6	a community's self-image	不冠	ある共同体の自己像	44da0aa338
 p_1_collective_memory	36	11,12,13	a well-documented study	不冠	十分な記録に基づく研究	44da0aa338
 p_1_collective_memory	39	0,1	the alternative	定冠	代案	df86685290
 p_1_collective_memory	39	4,5	to abandon	不名	やめること	df86685290
@@ -2337,7 +2337,7 @@ p_1_collective_memory	46	15,16,17	to learn from	不形	学ぶ	e252dc99ea
 p_1_metric_fixation	3	4,5,6	a common language	不冠	共通の言葉	840868a292
 p_1_metric_fixation	5	0,1	the difficulty	定冠	困難	b4c82158b6
 p_1_metric_fixation	5	4,5,6	a useful measure	不冠	役に立つ測定値	b4c82158b6
-p_1_metric_fixation	5	8,9	the institution's	定冠	機関の事実上の定義	b4c82158b6	8,9,10,11
+p_1_metric_fixation	5	8,9,10,11	the institution's practical definition	定冠	機関の事実上の定義	b4c82158b6
 p_1_metric_fixation	6	0,1	an indicator	不冠	指標	27ea042234
 p_1_metric_fixation	6	4,5,6	a simplified representation	不冠	単純化された表現	27ea042234
 p_1_metric_fixation	6	8,9,10	a broader objective	不冠	より広い目的	27ea042234
@@ -3031,7 +3031,7 @@ p_4_emergency_map	13	6,7,8	the town website	定冠	町のウェブサイト	49a9
 p_4_emergency_map	14	5,6	the class	定冠	クラス	2220a17de4
 p_4_library_event	1	4,5,6	a special event	不冠	特別なイベント	bf3a0cf5d4
 p_4_library_event	1	8,9,10	the first saturday	定冠	第一土曜日	bf3a0cf5d4
-p_4_library_event	2	12,13	the month's	定冠	その月のテーマ	604ec97e71	12,13,14
+p_4_library_event	2	12,13,14	the month's topic	定冠	その月のテーマ	604ec97e71
 p_4_library_event	3	2,3	the topic	定冠	テーマ	ca45a5c4f2
 p_4_library_event	4	4,5	the librarians	定冠	司書	0579caa736
 p_4_library_event	4	11,12	the town	定冠	町	0579caa736
@@ -3642,7 +3642,7 @@ p_ext_3000_shared_watershed	28	3,4,5	a river bank	不冠	川岸	bfb9fef8c2
 p_ext_3000_shared_watershed	29	2,3	the soil	定冠	土	051fc764c6
 p_ext_3000_shared_watershed	29	8,9	the water	定冠	水	051fc764c6
 p_ext_3000_shared_watershed	29	14,15	the insects	定冠	虫	051fc764c6
-p_ext_3000_shared_watershed	30	10,11	the same	定冠	同じ働き	c098e71714	10,11,12
+p_ext_3000_shared_watershed	30	10,11,12	the same function	定冠	同じ働き	c098e71714
 p_ext_3000_shared_watershed	31	8,9,10,11,12	the single most important fact	定冠	いちばん大事な事実	eac4b534b7
 p_ext_3000_shared_watershed	32	5,6	are described	受	言われる	7f93c5c747
 p_ext_3000_shared_watershed	32	12,14	have spread	現完	（すでに）広がってしまった	7f93c5c747
@@ -3687,7 +3687,7 @@ p_ext_3000_shared_watershed	48	17,18	was spread	受	まかれた	57157c500c
 p_ext_3000_shared_watershed	49	3,4,5,6	the next heavy rain	定冠	次の大雨	0a6bc6a8cf
 p_ext_3000_shared_watershed	49	8,9	a ditch	不冠	用水路	0a6bc6a8cf
 p_ext_3000_shared_watershed	49	12,13	a stream	不冠	小川	0a6bc6a8cf
-p_ext_3000_shared_watershed	50	1,2,3	the very same	定冠	まさに同じ化学物質	c7a5a38e83	1,2,3,4
+p_ext_3000_shared_watershed	50	1,2,3,4	the very same chemical	定冠	まさに同じ化学物質	c7a5a38e83
 p_ext_3000_shared_watershed	50	7,8	a yield	不冠	収量	c7a5a38e83
 p_ext_3000_shared_watershed	50	11,12,13	an enormous growth	不冠	膨大な繁殖	c7a5a38e83
 p_ext_3000_shared_watershed	51	8,9	the oxygen	定冠	酸素	5079b1c15a
@@ -3881,7 +3881,7 @@ p_ext_3000_shared_watershed	130	13,14,15	a welcome recovery	不冠	うれしい�
 p_ext_3000_shared_watershed	131	3,4	the baseline	定冠	基準線	f166380a6a
 p_ext_3000_shared_watershed	131	7,8	a reader	不冠	読者	f166380a6a
 p_ext_3000_shared_watershed	131	13,14	the claims	定冠	主張	f166380a6a
-p_ext_3000_shared_watershed	132	14,15	the same	定冠	同じ数十年	0295690eca	14,15,16
+p_ext_3000_shared_watershed	132	14,15,16	the same decades	定冠	同じ数十年	0295690eca
 p_ext_3000_shared_watershed	133	2,3	a mechanism	不冠	仕組み	149c502dc1
 p_ext_3000_shared_watershed	133	4,5,6	a clear sequence	不冠	はっきりした順序	149c502dc1
 p_ext_3000_shared_watershed	133	10,11	a case	不冠	事例	149c502dc1
@@ -4514,7 +4514,7 @@ p_pre1_cashless_inclusion	17	4,5	an envelope	不冠	封筒	a254872635
 p_pre1_cashless_inclusion	17	12,13	be divided	受	分けられている	a254872635
 p_pre1_cashless_inclusion	18	1,2,3	does not make	否	〜にするわけではない	9761c6aa24
 p_pre1_cashless_inclusion	18	11,12,13	a preferred tool	不冠	好まれる道具	9761c6aa24
-p_pre1_cashless_inclusion	18	17,18	a person's	不冠	人の状況	9761c6aa24	17,18,19
+p_pre1_cashless_inclusion	18	17,18,19	a person's circumstances	不冠	人の状況	9761c6aa24
 p_pre1_cashless_inclusion	19	6,7	to accept	不補	受けつけるように	d10a0bd14a
 p_pre1_cashless_inclusion	22	3,4	the burden	定冠	負担	4c75b50b37
 p_pre1_cashless_inclusion	23	0,1,2	the broader lesson	定冠	より広い教訓	9a436116a5
@@ -4740,7 +4740,7 @@ p_pre2_museum_volunteers	2	13,14,15	are interested in	受	〜に興味を持っ�
 p_pre2_museum_volunteers	3	1,2	the museum	定冠	博物館	8c31726e57
 p_pre2_museum_volunteers	3	6,7	the students	定冠	生徒たち	8c31726e57
 p_pre2_museum_volunteers	3	9,10,11	a staff member	不冠	職員	8c31726e57
-p_pre2_museum_volunteers	3	15,16	the day's	定冠	その日の展示	8c31726e57	15,16,17
+p_pre2_museum_volunteers	3	15,16,17	the day's exhibition	定冠	その日の展示	8c31726e57
 p_pre2_museum_volunteers	4	9,10	the displays	定冠	展示	a387d24248
 p_pre2_museum_volunteers	5	1,2	the afternoon	定冠	午後	6da64eccfa
 p_pre2_museum_volunteers	5	13,14,15	are not used	否受	〜に慣れていない	6da64eccfa
@@ -5120,7 +5120,7 @@ writing:wt_2_inbound_tourism	17	16,18	were followed	受	つけまわされた	b3
 writing:wt_2_inbound_tourism	18	8,9,10	a railroad crossing	不冠	踏切	0dc34358b6
 writing:wt_2_inbound_tourism	18	11,12	have blocked	現完	さまたげてきた	0dc34358b6
 writing:wt_2_inbound_tourism	18	21,22	to get	不名	行くこと	0dc34358b6
-writing:wt_2_inbound_tourism	19	3,4	a country's	不冠	国の経済	90886ca67d	3,4,5
+writing:wt_2_inbound_tourism	19	3,4,5	a country's economy	不冠	国の経済	90886ca67d
 writing:wt_2_inbound_tourism	19	8,9	the pandemic	定冠	流行	90886ca67d
 writing:wt_2_inbound_tourism	20	2,3	the government	定冠	政府	b352ea655a
 writing:wt_2_inbound_tourism	20	6,7	a balance	不冠	つりあい	b352ea655a
@@ -5176,7 +5176,7 @@ writing:wt_3_packages	10	2,3	the problem	定冠	問題	c77007e610
 writing:wt_3_packages	11	6,7	are making	進	〜にしている	815a0edbb9
 writing:wt_3_packages	14	3,4,5	the japanese government	定冠	日本の政府	a2fba52fbe
 writing:wt_3_packages	14	8,9	the rate	定冠	割合	a2fba52fbe
-writing:wt_3_packages	16	0,1	the government's	定冠	政府の目標	7f703904bb	0,1,2
+writing:wt_3_packages	16	0,1,2	the government's goal	定冠	政府の目標	7f703904bb
 writing:wt_3_packages	16	4,5	a rate	不冠	割合	7f703904bb
 writing:wt_3_packages	17	0,1	the rate	定冠	割合	044e18a6a2
 writing:wt_3_packages	17	7,9	is going	進	上がっている	044e18a6a2
@@ -5235,7 +5235,7 @@ writing:wt_3_tour_choice	16	0,1	the building	定冠	建物	dda0cef053
 writing:wt_3_tour_choice	16	10,11,12	a beautiful sight	不冠	美しい眺め	dda0cef053
 writing:wt_3_tour_choice	17	2,3	the shrine	定冠	神社	6d1d4a49ab
 writing:wt_3_tour_choice	17	5,6,7	a pleasant experience	不冠	楽しい体験	6d1d4a49ab
-writing:wt_3_tour_choice	18	1,2	the shrine's	定冠	神社の案内板	ecf9976244	1,2,3,4
+writing:wt_3_tour_choice	18	1,2,3,4	the shrine's information board	定冠	神社の案内板	ecf9976244
 writing:wt_3_tour_choice	18	5,6	was written	受	書かれていた	ecf9976244
 writing:wt_3_tour_choice	19	3,4	the shrine	定冠	神社	205fa4aaf5
 writing:wt_3_tour_choice	20	3,4	the history	定冠	歴史	61cf1b4fac
@@ -5433,7 +5433,7 @@ writing:wt_pre2_sustainable_travel	2	4,5,6	the great joys	定冠	大きな楽し
 writing:wt_pre2_sustainable_travel	2	12,13	a cost	不冠	負担	bf0a7d4a62
 writing:wt_pre2_sustainable_travel	2	15,16	the planet	定冠	地球	bf0a7d4a62
 writing:wt_pre2_sustainable_travel	3	0,1	a study	不冠	研究	d55ebbc430
-writing:wt_pre2_sustainable_travel	3	12,13	the world's	定冠	世界の温室効果ガスの排出	d55ebbc430	12,13,14,15,16
+writing:wt_pre2_sustainable_travel	3	12,13,14,15,16	the world's greenhouse gas emissions	定冠	世界の温室効果ガスの排出	d55ebbc430
 writing:wt_pre2_sustainable_travel	3	23,25	are counted	受	数えられる	d55ebbc430
 writing:wt_pre2_sustainable_travel	4	5,6	to live	不名	送ること	f1d8f9dab9
 writing:wt_pre2_sustainable_travel	4	17,18	the moment	定冠	とたん	f1d8f9dab9
@@ -5697,7 +5697,7 @@ p_pre2plus_library_draft	23	10,11,12	the two sentences	定冠	2つの文	5a70baa
 p_pre2plus_library_draft	24	5,6,7	the last paragraph	定冠	最後の段落	e29c4bad05
 p_pre2plus_library_draft	24	9,10	the opinion	定冠	意見	e29c4bad05
 p_pre2plus_library_draft	24	14,15,16	the three reasons	定冠	3つの理由	e29c4bad05
-p_pre2plus_library_draft	25	0,1,2,3	a strong ending helps	不冠	よい結び	09cee1f6c3	0,1,2
+p_pre2plus_library_draft	25	0,1,2	a strong ending	不冠	よい結び	09cee1f6c3
 p_pre2plus_library_draft	25	6,7	the evidence	定冠	根拠	09cee1f6c3
 p_pre2plus_library_draft	25	9,11	have read	現完	読んだところだ	09cee1f6c3	9,10,11
 p_pre2plus_library_draft	26	2,3	to correct	不名	直すこと	20aaf76017

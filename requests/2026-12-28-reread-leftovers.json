@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-28-reread-leftovers",
+  "title": "解説の読み直しで確かめていないこと・残したことを全部やる",
+  "asked": [
+    "確かめていないこと・残したことをやりなさい。",
+    "手動で入念に確認しなさい。"
+  ],
+  "sessions": [
+    "1b6d1715-7526-429e-9e59-d0697223b532"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "glosses",
+      "text": "長文②の下線の下に出る意味を、英文と和訳にならべて1件ずつ読み、誤りを直す",
+      "population": "長文②の下線の意味 全47,636件（機械で和訳に出ると判定したもの・働きの印のものも含む）",
+      "check": "node --test tests/explanation-reread.test.mjs",
+      "status": "done",
+      "progress": "長文②の下線の意味 47,636件中47,636件を読んだ。直した意味 1,599件（読み直しの記録 docs/audits/explanation-reread.json の reading-glosses、3,345文）"
+    },
+    {
+      "id": "kokugo-templates",
+      "text": "国語の語彙で自動で組み立てる説明の型の文を読み、誤りを直す",
+      "population": "説明の型 全401種類（前回見ていない309種類を含む。依頼を受けたときの見積もりは369種類）",
+      "check": "node --test tests/explanation-reread.test.mjs",
+      "status": "done",
+      "progress": "説明の型 401種類中401種類を読んだ（直したあとは399種類）。直した説明 189項目・192件"
+    },
+    {
+      "id": "map-points",
+      "text": "社会の地図に置いた点・線・範囲の座標が、名前の場所と合っているかを確かめ、誤りを直す",
+      "population": "社会の全冊の地図にある座標つきの点・線・範囲の全件",
+      "check": "node --test tests/map-point-truth.test.mjs",
+      "status": "done",
+      "progress": "地図の座標 1,760か所・1,643種を全部読み、名前のある243か所は105地名の表と照らした。直した場所 13か所（函館・周南・新居浜・法隆寺・膠州湾・遼東半島・カリブ海・志波城・野尻湖・択捉島・航路B・C・対馬の名前の置き方）"
+    },
+    {
+      "id": "wording",
+      "text": "前回、少し不自然なだけ・判断が分かれるとして直さなかった言い回し（和訳2文など）を直す",
+      "population": "前回の読み直しで直さずに残した箇所の全件",
+      "check": "node --test tests/explanation-reread.test.mjs",
+      "status": "done",
+      "progress": "記録に場所が残っていた箇所は全部直した。「和訳2文」は場所の記録がなく、下線の意味を読むときに全3,345文の和訳も並べて見たが、該当する箇所を特定できなかった"
+    },
+    {
+      "id": "blackout-check",
+      "text": "前回1か所ゆるめた黒塗りの検査を、本物の国名などの抜けを見逃さない形にする",
+      "population": "黒塗りの検査で仮の名前として扱う語の全件",
+      "check": "node --test tests/subject-point-coverage.test.mjs",
+      "status": "done",
+      "progress": "仮の名前（A国・B国など）だけを外し、本物の国名の抜けは止まる形にした"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更 全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "軽いテスト全部（3組に分けて裏で流している）が終わったら、公開の道具を流す"
+    }
+  ]
+}
