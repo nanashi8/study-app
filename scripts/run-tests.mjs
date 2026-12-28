@@ -7,7 +7,7 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { envMs, runWithDeadline, stallWatcher, withoutSystemCa } from './test-cache/deadline.mjs'
-import { acquireTestLock, heavyEstimateMs, isHeavyTest, LOCK_HELD_ENV, needsTestLock } from './test-cache/lock.mjs'
+import { acquireTestLock, heavyEstimateMs, isHeavyTest, LOCK_HELD_ENV, LOCK_SINCE_ENV, needsTestLock } from './test-cache/lock.mjs'
 import { capacityMb, HEAVY_MB, testMemoryMb } from './test-cache/memory.mjs'
 import { currentRecord, envSignature, evaluateRecord, lastDurationMs, missSummary } from './test-cache/store.mjs'
 import { treeStates } from './test-cache/tree.mjs'
@@ -158,6 +158,9 @@ async function main() {
     AUDIT_TEST_HIT_LOG: hitLog,
     AUDIT_TEST_MISS_LOG: missLog,
   }
+  // 列に並ぶ時刻（やり直しの公開の印）は、順番を取るこの道具だけが使う。テストの子には渡さない
+  // （道具のテストが使い捨ての列で並び順を確かめるときに、全部が同じ時刻で並んでしまう）。
+  delete env[LOCK_SINCE_ENV]
   const startedAt = Date.now()
   // 軽いテストの組は、機械全体の順番を待たずに流す（ほかのセッションの全監査と並べて流してよい。メモリを多く使うのは重いテスト）。
   // 2026-12-10、全監査が最初から順番を持ち、軽いテストまで待たせていた（62回の待ちで合計755分。scripts/test-cache/lock.mjs）。

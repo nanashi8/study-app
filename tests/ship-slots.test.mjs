@@ -7,7 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { enter, givePriority, leave, liveSlots, pushAhead, pushTurn, SLOTS } from '../scripts/checks/ship-slots.mjs'
+import { PUSH_WAIT_MS, enter, givePriority, leave, liveSlots, pushAhead, pushTurn, SLOTS } from '../scripts/checks/ship-slots.mjs'
 
 const made = []
 const children = []
@@ -141,6 +141,9 @@ test('公開の道具は、clone を作る前に並び、終わったら札を�
   // push は1か所で、その輪の先頭で番を待つ。
   assert.equal(source.match(/git push /g)?.length, 1)
   assert.match(source, /for try in 1 2 3 4 5; do\n\s+#[^\n]*\n\s+node "\$SLOTS" --push-turn \$\$\n\s+git fetch -q origin main/)
+  // もうやり直しと決まっている公開は、push の番を待たない。番は、やり直しの監査（重いテストの組の時間切れ35分）より長く続く（2026-12-28）。
+  assert.match(source, /\n {2}commit\n[^\n]*\n {2}if origin_moved; then\n[^\n]*\n {4}continue\n {2}fi\n {2}for try in/)
+  if (!process.env.STUDY_APP_SHIP_PUSH_WAIT_MS) assert.ok(PUSH_WAIT_MS() >= 60 * 60 * 1000)
   // 同時に3つまでなら、番を持ってから先に push されるのは多くて2回。やり直しは5回まで。
   assert.match(source, /\nATTEMPTS=5\nfor attempt in \$\(seq 1 \$ATTEMPTS\); do/)
   assert.match(source, /fail "\$\{ATTEMPTS\}回やり直しても push できない/)

@@ -80,6 +80,12 @@ export function isHeavyTest(path, source) {
 
 // 順番を持っている処理の子は、同じ順番の中で動く（持っている処理から呼ばれたテストが自分を待たない）。
 export const LOCK_HELD_ENV = 'STUDY_APP_TEST_LOCK_HELD'
+// やり直しになった公開（scripts/ship-from-clone.sh の2回目からの監査）は、並んだ時刻ではなく、公開を始めた時刻で並ぶ。
+// 2026-12-28、全教材監査を一度通した公開が、待つ間に origin の中身が進んでやり直しになり、重いテストの順番の列の
+// いちばん後ろ（あとから始まった公開2つの後ろ・見込み約50分）に並び直した。やり直しの公開が持つ「先に push する番」は
+// 20分で切れるので、並んでいる間にまた別の公開が先に入り、やり直しが続く（12-28 は成功11回のうち5回がやり直し）。
+// 公開を始めた時刻（ミリ秒）を、この環境変数で渡す。
+export const LOCK_SINCE_ENV = 'STUDY_APP_TEST_LOCK_SINCE'
 export const lockDir = () => process.env.STUDY_APP_TEST_LOCK_DIR ?? join(homedir(), '.cache', 'study-app-test-lock')
 // 持ち主の処理が消えていたら（強制終了など）、順番を取り上げる。念のため、これより古い順番も取り上げる。
 export const STALE_MS = 3 * 60 * 60 * 1000
@@ -113,6 +119,14 @@ const readOwner = (dir) => {
 }
 
 export const queueDir = (dir = lockDir()) => `${dir}.queue`
+/**
+ * 列に並ぶ順を決める時刻。ふつうは並んだ時刻。やり直しの公開は、公開を始めた時刻（LOCK_SINCE_ENV）。
+ * 並んだ時刻より前で、古すぎない（STALE_MS 以内）ときだけ使う（先の時刻・でたらめな値で列の先頭を取らせない）。
+ */
+export function queueKeyTime(arrivedAt, env = process.env) {
+  const since = Number(env[LOCK_SINCE_ENV])
+  return Number.isFinite(since) && since > 0 && since < arrivedAt && arrivedAt - since <= STALE_MS ? since : arrivedAt
+}
 export const statsPath = (dir = lockDir()) => `${dir}.stats.json`
 
 // 見込みの種類。「確認のテスト tests/x.test.mjs」のようにファイルごとに違う名前は、前半（種類）でまとめる。
@@ -193,8 +207,8 @@ export function acquireTestLock(label, { log = (line) => console.error(line) } =
   mkdirSync(join(dir, '..'), { recursive: true })
   const startedAt = Date.now()
   mkdirSync(queueDir(dir), { recursive: true })
-  // 札の名前は並んだ時刻の順に並ぶ（同じミリ秒でも pid で区別する）。
-  const ticketName = `${String(startedAt).padStart(15, '0')}-${String(process.pid).padStart(8, '0')}.json`
+  // 札の名前は並んだ時刻の順に並ぶ（同じミリ秒でも pid で区別する）。やり直しの公開は、公開を始めた時刻で並ぶ（queueKeyTime）。
+  const ticketName = `${String(queueKeyTime(startedAt)).padStart(15, '0')}-${String(process.pid).padStart(8, '0')}.json`
   const ticketPath = join(queueDir(dir), ticketName)
   // 札を置く。列のフォルダは消さないが、外から消されても置けるように、置くたびに作る。
   const putTicket = () => {

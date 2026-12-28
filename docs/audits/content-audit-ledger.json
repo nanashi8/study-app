@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-28T08:56:28.159Z",
+  "auditedAt": "2026-12-28T10:25:38.738Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "e75e7907383751122de9d450f751c1b3397d96c3be495f738ab1a9404251a685",
+    "sha256": "48d6a3837bcb6826290e6205792676bf4c5df6dd80e993fb5545ea7df6c0ea63",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -527,6 +527,7 @@
       "tests/ocr-forms-phrases.test.mjs",
       "tests/ocr-models-fetch-retry.test.mjs",
       "tests/ocr-pipeline.test.mjs",
+      "tests/open-requests.test.mjs",
       "tests/page-memory.test.mjs",
       "tests/passage-sense-glosses.test.mjs",
       "tests/passage-walkthrough.test.mjs",
@@ -547,6 +548,7 @@
       "tests/public-data-security.test.mjs",
       "tests/public-secrets-audit.test.mjs",
       "tests/question-session-controls.test.mjs",
+      "tests/queue-wait-defects.test.mjs",
       "tests/quiz-choice-count.test.mjs",
       "tests/quiz-choice-speech-screen.test.mjs",
       "tests/quiz-choice-speech.test.mjs",
@@ -678,6 +680,7 @@
       "tests/svoc-modifier-kinds.test.mjs",
       "tests/svoc-split-verb-arc.test.mjs",
       "tests/swipe-drag-no-rerender.test.mjs",
+      "tests/sync-working-tree.test.mjs",
       "tests/syntax-families.test.mjs",
       "tests/teacher-school-life.test.mjs",
       "tests/test-lock-queue.test.mjs",

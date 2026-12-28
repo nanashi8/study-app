@@ -45,7 +45,8 @@ function makeRepo() {
   copyFileSync('scripts/run-tests.mjs', join(dir, 'scripts/run-tests.mjs'))
   for (const name of readdirSync('scripts/test-cache')) copyFileSync(`scripts/test-cache/${name}`, join(dir, 'scripts/test-cache', name))
   // 使い捨てのリポジトリの申告の表。
-  writeFileSync(join(dir, 'scripts/test-cache/scopes.mjs'), `export const TEST_SCOPES = { 'tests/scoped-git.test.mjs': ['data', 'tests'] }\nexport const scopeOf = (owner) => TEST_SCOPES[owner] ?? null\n`)
+  // 申告しない理由の表（UNSCOPED_REASONS）に載せたテストは、作業ツリー全体の指紋で控える。どちらの表にもないテストは落ちる。
+  writeFileSync(join(dir, 'scripts/test-cache/scopes.mjs'), `export const TEST_SCOPES = { 'tests/scoped-git.test.mjs': ['data', 'tests'] }\nexport const UNSCOPED_REASONS = { 'tests/unscoped-git.test.mjs': '申告しないテストの例', 'tests/heavy-excused.test.mjs': '重いテストは理由では済まない例' }\nexport const scopeOf = (owner) => TEST_SCOPES[owner] ?? null\n`)
   for (const [name, body] of Object.entries(TESTS)) writeFileSync(join(dir, 'tests', name), body)
   writeFileSync(join(dir, 'package-lock.json'), '{}')
   writeFileSync(join(dir, 'data/a.txt'), 'a')
@@ -58,12 +59,16 @@ function makeRepo() {
   return dir
 }
 
-function run(dir) {
+function runRaw(dir) {
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(AUDIT_TEST_|NODE_OPTIONS$|NODE_TEST_|GIT_)/.test(key)))
   env.AUDIT_TEST_CACHE_DIR = `${dir}-cache`
   env.STUDY_APP_TEST_LOCK_DIR = `${dir}-lock`
   delete env.STUDY_APP_TEST_LOCK_HELD
-  const result = spawnSync(process.execPath, ['scripts/run-tests.mjs'], { cwd: dir, env, encoding: 'utf8', timeout: 120_000 })
+  return spawnSync(process.execPath, ['scripts/run-tests.mjs'], { cwd: dir, env, encoding: 'utf8', timeout: 120_000 })
+}
+
+function run(dir) {
+  const result = runRaw(dir)
   const summary = result.stdout.match(/(\d+) ファイルのうち (\d+) ファイルを流した/)
   assert.ok(summary, result.stdout + result.stderr)
   assert.equal(result.status, 0, result.stdout + result.stderr)
@@ -113,7 +118,60 @@ test('機械の様子を見るだけのコマンドは、読んだものが分�
   const commands = pattern[1].split('|')
   // リポジトリの中身を読むコマンドを足さない。
   for (const command of ['git', 'bash', 'sh', 'tar', 'find', 'node', 'cat', 'grep']) assert.ok(!commands.includes(command), `${command} はリポジトリを読む`)
-  assert.deepEqual(commands.sort(), ['footprint', 'launchctl', 'notifyutil', 'ps', 'sleep', 'which'])
+  assert.deepEqual(commands.sort(), ['footprint', 'launchctl', 'notifyutil', 'ps', 'sleep', 'sw_vers', 'sysctl', 'uname', 'vm_stat', 'which'])
+})
+
+// 2026-12-28：ブラウザを起こす部品が中で sw_vers（macOS の版を見るだけ）を動かし、写真の読み取りの重いテスト
+// （tests/ocr-pipeline.test.mjs・33秒）と tests/page-memory.test.mjs が、申告のないまま作業ツリー全体の指紋で控えられていた。
+// 依頼台帳だけの公開でも毎回流れ直し、重いテストなので、そのたびに機械全体の順番を10〜27分待っていた
+// （requests/2026-12-28-queue-wait-defects.json）。下の「書いてある語を探す」テストには、部品やライブラリの中のコマンドは見えない。
+// 道具が、流したその場で、実際に動いたコマンドで止める。
+test('部品の中で OS の版を見るだけのコマンド（sw_vers）を動かすテストは、読んだファイルで控え、ほかのファイルが変わっても流れ直さない', () => {
+  const dir = makeRepo()
+  // テストの本体にはコマンドの語がない。動かすのは部品（ない機械では動かないだけ。動かそうとした時点で道具は見ている）。
+  writeFileSync(join(dir, 'tests/os-helper.mjs'), `import { execFileSync } from 'node:child_process'\nexport const osVersion = () => { try { return execFileSync('sw_vers', ['-productVersion'], { encoding: 'utf8' }) } catch { return '' } }\n`)
+  writeFileSync(join(dir, 'tests/os-version.test.mjs'), `import { readFileSync } from 'node:fs'; import { test } from 'node:test'; import { osVersion } from './os-helper.mjs'; test('d', () => { osVersion(); readFileSync('data/a.txt') })`)
+  settle(dir)
+  assert.equal(run(dir).ran, 4, '最初は全部流れる')
+  change(dir, 'outside/unread.txt', 'changed outside again')
+  const outside = run(dir)
+  assert.doesNotMatch(outside.output.split('流し直した理由')[1] ?? '', /os-version/, outside.output)
+  change(dir, 'data/a.txt', 'changed inside, read by the test')
+  assert.match(run(dir).output, /data\/a\.txt が変わった：[^\n]*os-version/)
+})
+
+test('範囲の申告も申告しない理由もないテストが、部品の中でコマンドを動かすと、流したその場で落ちて、何を書けばよいかが出る', () => {
+  const dir = makeRepo()
+  writeFileSync(join(dir, 'tests/hidden-helper.mjs'), `import { execFileSync } from 'node:child_process'\nexport const hidden = () => execFileSync('true')\n`)
+  writeFileSync(join(dir, 'tests/hidden-command.test.mjs'), `import { test } from 'node:test'; import { hidden } from './hidden-helper.mjs'; test('e', () => { hidden() })`)
+  settle(dir)
+  const result = runRaw(dir)
+  assert.equal(result.status, 1, result.stdout + result.stderr)
+  assert.match(result.stdout + result.stderr, /❌ tests\/hidden-command\.test\.mjs は読んだものが分からない（command true）のに、範囲の申告も、申告しない理由もない。[^\n]*scripts\/test-cache\/scopes\.mjs の TEST_SCOPES[^\n]*UNSCOPED_REASONS/)
+  // 申告した・理由を書いた・機械を見るだけのテストは、同じ実行で通っている。
+  assert.doesNotMatch(result.stdout + result.stderr, /❌ tests\/(scoped-git|unscoped-git|system-command)/)
+})
+
+test('重いテストは、申告しない理由を書いても落ちる（範囲を申告しないと、どこが変わっても流れ直して重いテストの順番を取らせる）', () => {
+  const dir = makeRepo()
+  writeFileSync(join(dir, 'tests/heavy-excused.test.mjs'), `// playwright を使う重いテストの代わり\nimport { execFileSync } from 'node:child_process'; import { test } from 'node:test'; test('f', () => { execFileSync('git', ['--version']) })`)
+  settle(dir)
+  const result = runRaw(dir)
+  assert.equal(result.status, 1, result.stdout + result.stderr)
+  assert.match(result.stdout + result.stderr, /❌ tests\/heavy-excused\.test\.mjs は重いテストなのに、読んだものが分からない（command git）まま範囲の申告がない/)
+})
+
+test('申告のないテストを止めるのは、範囲の表がその作業ツリーのテストを指しているときだけ（道具を写した使い捨てのフォルダの小さなテストは止めない）', () => {
+  const source = readFileSync('scripts/test-cache/preload.mjs', 'utf8')
+  assert.match(source, /const undeclared = undeclaredReason\(owner, scope, heavy, \[\.\.\.merged\.uncacheable\]\)\n\s+if \(undeclared\) \{\n\s+console\.error\(`\\n❌ \$\{undeclared\}`\)\n\s+process\.exitCode = 1/)
+  assert.match(source, /if \(!declared\.some\(\(file\) => fs\.existsSync\(join\(ROOT, file\)\)\)\) return null/)
+  // 本物の表が指すテストは全部ある（見張りが本物の作業ツリーで働く）。
+  for (const file of Object.keys(TEST_SCOPES)) assert.ok(existsSync(file), file)
+  // 2026-12-28 に見つかった2本は、sw_vers を機械を見るだけのコマンドに入れたので、どちらの表にも要らない。
+  for (const file of ['tests/ocr-pipeline.test.mjs', 'tests/page-memory.test.mjs']) {
+    assert.ok(existsSync(file), file)
+    assert.ok(!TEST_SCOPES[file] && !UNSCOPED_REASONS[file], file)
+  }
 })
 
 test('コマンドやビルドを使うテストは、範囲を申告するか、申告しない理由を書く', () => {

@@ -35,6 +35,11 @@ bash scripts/ship-from-clone.sh -w <セッションの scratchpad> -m "コミッ
 
 ## 作業ツリーの main が origin からずれたとき
 
+公開版より古いだけのファイル（手元の中身が、公開版の過去の版と一字も違わないもの）は、公開が通るたびに道具がそろえる
+（`scripts/sync-working-tree.mjs`。手元だけの変更・手元で消したファイルには触らない。git の基準と index は動かさない）。
+手でそろえるときは `git fetch origin main` のあと `node scripts/sync-working-tree.mjs`（`--dry-run` で、何をするかだけ出す）。
+下の手順は、git の基準（HEAD）そのものを付け替えるときだけ使う。
+
 clone から push していると、作業ツリーの main（HEAD）は古いまま残り、手元だけのコミットや「変わったファイル」が増えて見える（2026-12-09、手元だけのコミット4つ・差95ファイル）。そろえる前に必ず次を調べる。
 
 1. 手元だけのコミット（`git cherry -v origin/main HEAD`）の中身が origin にあるか。`-` は同じ中身がある。`+` は同じ題のコミット（`git log origin/main --grep=<題> -F`）を探し、なければ push されていない作業なので、そろえずに持ち主に知らせる。

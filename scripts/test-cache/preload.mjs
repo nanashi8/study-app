@@ -10,9 +10,9 @@ import {
   appendHit, appendMiss, currentRecord, envSignature, evaluateRecord, GENERATED, loadTraces, removeRecord, saveRecord, saveTrace,
   usesTemp,
 } from './store.mjs'
-import { scopeOf } from './scopes.mjs'
+import * as scopes from './scopes.mjs'
 import { treeState } from './tree.mjs'
-import { acquireTestLock, isHeavyTest, LOCK_HELD_ENV } from './lock.mjs'
+import { isHeavyTest } from './lock.mjs'
 import { acquireMemory, testMemoryMb } from './memory.mjs'
 
 const require = createRequire(import.meta.url)
@@ -43,7 +43,7 @@ function start() {
     const signature = envSignature(ROOT)
     let before
     // 範囲を申告したテスト（scopes.mjs）は、範囲の中だけの指紋で比べる。
-    const scope = scopeOf(owner)
+    const scope = scopes.scopeOf(owner)
     const state = () => (before ??= treeState(ROOT, rawSpawnSync, scope))
     if (USE_CACHE) {
       const verdict = evaluateRecord({ root: ROOT, record: currentRecord(CACHE_DIR, owner), signature, now: startedAt, state })
@@ -58,16 +58,14 @@ function start() {
       appendMiss(MISS_LOG, owner, verdict.reason)
     }
     const source = fs.readFileSync(process.argv[1], 'utf8')
-    // 重いテスト（ブラウザ・開発サーバー）を実際に流すときだけ、機械全体の順番を取る（ほかのセッションの重いテストと
-    // 重ねない。scripts/test-cache/lock.mjs）。全監査・run-tests の中では、もう順番を持っているので待たない（LOCK_HELD_ENV）。
-    // commit・push の前の確認は最初に順番を取らず、ここで取る。控えで済むテストと軽いテストは、ほかのセッションの
-    // 全教材監査を待たない（2026-12-08、数秒の確認が約14分待った）。
+    // テスト1本は、機械全体の順番（scripts/test-cache/lock.mjs）を取らない。順番は、重いテストをたくさん流すテストの道具
+    // （run-tests.mjs）が、大きい組どうしを並べないために取る。commit・push の前の確認のテストは1本ずつなので、重いテストを
+    // 実際に流すときも、ほかのセッションの重いテストの組（1回 最長35分）を待たない（2026-12-28。前はここで順番を取っていた）。
     // 部品（tests/ の .mjs）経由でブラウザを使うテストも重いテスト（lock.mjs の isHeavyTest）。
     const heavy = isHeavyTest(process.argv[1], source)
-    if (!process.env[LOCK_HELD_ENV] && heavy) acquireTestLock(`確認のテスト ${owner}`)
     // 実際に流すテストは、軽いテストも重いテストも、使う見込みのメモリの分だけ機械全体の枠を取る（足りなければ並んで待つ。
-    // scripts/test-cache/memory.mjs）。順番は重いテストどうしを重ねないためのもので、軽いテストや、ほかのセッションの
-    // 軽い組との合計は数えない（2026-12-27、合計が物理メモリをこえてスワップ 5GB になった）。控えで済むテストは取らない。
+    // scripts/test-cache/memory.mjs）。同時に流れるテストの合計を数えるのは、この枠（2026-12-27、合計が物理メモリをこえて
+    // スワップ 5GB になった）。控えで済むテストは取らない。
     acquireMemory(owner, testMemoryMb(owner, source, heavy))
     // かかった時間の控えは、順番と枠を待ったあとから数える（store.mjs の saveRecord）。
     const ranAt = Date.now()
@@ -100,6 +98,13 @@ function start() {
         removeRecord(CACHE_DIR, owner)
         return
       }
+      const undeclared = undeclaredReason(owner, scope, heavy, [...merged.uncacheable])
+      if (undeclared) {
+        console.error(`\n❌ ${undeclared}`)
+        process.exitCode = 1
+        removeRecord(CACHE_DIR, owner)
+        return
+      }
       saveRecord({
         root: ROOT, cacheDir: CACHE_DIR, owner, signature, trace: merged, startedAt, ranAt,
         state: { before, after: () => treeState(ROOT, rawSpawnSync, scope) },
@@ -110,6 +115,29 @@ function start() {
   }
   const trace = installTrace()
   process.on('exit', () => saveTrace(process.env.AUDIT_TEST_TRACE_DIR, trace))
+}
+
+/**
+ * 読んだものが分からないテスト（node 以外のコマンド・vite の build を使った）なのに、範囲の申告（scopes.mjs の TEST_SCOPES）も
+ * 申告しない理由（UNSCOPED_REASONS）もないとき、その説明を返す。申告があれば null。重いテストは、範囲の申告だけを認める。
+ * 申告のないテストは作業ツリー全体の指紋で控えるので、どこか1ファイルが変わるたびに流れ直す。前は書いてある語を探すテスト
+ * （tests/test-scope.test.mjs）だけが見張っていて、部品やライブラリの中で動くコマンドは見えなかった。2026-12-28、ブラウザを
+ * 起こす部品が中で sw_vers（macOS の版を見るだけ）を動かし、写真の読み取りの重いテスト（tests/ocr-pipeline.test.mjs・33秒）が
+ * 依頼台帳だけの公開でも毎回流れ直して、そのたびに機械全体の順番を10〜27分待っていた。流したその場で、実際に動いた
+ * コマンドで止める。
+ * 見るのは、範囲の表がこの作業ツリーのテストを指しているときだけ（道具のテストが使い捨てのフォルダへ道具を写して小さな
+ * テストを流すときは、表はそのフォルダのテストの表ではない）。
+ */
+function undeclaredReason(owner, scope, heavy, reasons) {
+  if (!reasons.length || scope) return null
+  const declared = Object.keys(scopes.TEST_SCOPES ?? {})
+  if (!declared.some((file) => fs.existsSync(join(ROOT, file)))) return null
+  const excused = Boolean((scopes.UNSCOPED_REASONS ?? {})[owner])
+  if (excused && !heavy) return null
+  const what = reasons.join('・')
+  return excused
+    ? `${owner} は重いテストなのに、読んだものが分からない（${what}）まま範囲の申告がない。どこか1ファイルが変わるたびに流れ直して、重いテストの順番を取らせる。scripts/test-cache/scopes.mjs の TEST_SCOPES に、結果を決める範囲を書く`
+    : `${owner} は読んだものが分からない（${what}）のに、範囲の申告も、申告しない理由もない。どこか1ファイルが変わるたびに流れ直す。scripts/test-cache/scopes.mjs の TEST_SCOPES に結果を決める範囲を書くか、UNSCOPED_REASONS に理由を書く（機械の様子を見るだけのコマンドなら、preload.mjs の readsNoFiles に足す）`
 }
 
 /** テストの本体（最初に読むファイル）を空のモジュールに差し替える。前回の合格を使うときに、流さずにふつうに終わらせる。 */
@@ -188,8 +216,9 @@ function installTrace() {
   // node 以外のコマンドは読んだものが分からない。ブラウザの本体だけはリポジトリを読まない（画面は開発サーバー経由で traced）。
   const isBrowser = (command) => /ms-playwright|chrome|chromium|webkit|firefox/i.test(command)
   const isNode = (command) => command === process.execPath || /^node(\s|$)/.test(command)
-  // 機械の様子を見るだけのコマンドは、リポジトリを読まない（処理の一覧・メモリの測り方・コマンドの場所・待つだけ）。
-  const readsNoFiles = (command) => /^(which|ps|notifyutil|footprint|launchctl|sleep)$/.test(command.split(/\s+/)[0])
+  // 機械の様子を見るだけのコマンドは、リポジトリを読まない（処理の一覧・メモリの測り方・コマンドの場所・待つだけ・OS の版や
+  // 機械の作り）。sw_vers は、ブラウザを起こす部品が中で動かす（2026-12-28、undeclaredReason の説明）。
+  const readsNoFiles = (command) => /^(which|ps|notifyutil|footprint|launchctl|sleep|sw_vers|uname|sysctl|vm_stat)$/.test(command.split(/\s+/)[0].split('/').pop())
   const noteSpawn = (command, options) => {
     const text = String(command ?? '')
     if (isBrowser(text) || readsNoFiles(text)) return

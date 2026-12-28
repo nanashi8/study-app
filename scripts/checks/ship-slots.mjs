@@ -19,7 +19,9 @@ export const slotsDir = () => process.env.STUDY_APP_SHIP_SLOTS_DIR ?? join(homed
 const envNumber = (name, fallback) => (Number.isFinite(Number(process.env[name])) && process.env[name] !== undefined && process.env[name] !== '' ? Number(process.env[name]) : fallback)
 export const SLOTS = () => Math.max(1, envNumber('STUDY_APP_SHIP_SLOTS', 3))
 export const STALE_MS = 3 * 60 * 60 * 1000
-export const PUSH_WAIT_MS = () => envNumber('STUDY_APP_SHIP_PUSH_WAIT_MS', 20 * 60 * 1000)
+// やり直しの監査（重いテストの組は約30分）が終わるより長く待つ。2026-12-28、20分で待つのをやめていたので、やり直しの監査が
+// 終わる前にほかの公開が push し、同じ公開が2回・3回とやり直しになった。消えた処理の番は札ごと外れるので、待ち続けることはない。
+export const PUSH_WAIT_MS = () => envNumber('STUDY_APP_SHIP_PUSH_WAIT_MS', 60 * 60 * 1000)
 const POLL_MS = () => envNumber('STUDY_APP_SHIP_SLOTS_POLL_MS', 2000)
 
 const alive = (pid) => {

@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { AUDIT_STEPS } from '../scripts/record-content-audit.mjs'
-import { heavyEstimateMs, liveTickets, needsTestLock, queueDir, SMALL_HEAVY_MS, statsKind, UNKNOWN_HEAVY_MS, waitLine } from '../scripts/test-cache/lock.mjs'
+import { heavyEstimateMs, liveTickets, needsTestLock, queueDir, queueKeyTime, SMALL_HEAVY_MS, statsKind, UNKNOWN_HEAVY_MS, waitLine } from '../scripts/test-cache/lock.mjs'
 
 const made = []
 after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
@@ -24,11 +24,13 @@ const LOCK = pathToFileURL('scripts/test-cache/lock.mjs').href
 const cleanEnv = (extra) => {
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(AUDIT_TEST_|NODE_OPTIONS$|NODE_TEST_)/.test(key)))
   delete env.STUDY_APP_TEST_LOCK_HELD
+  // このテストが、やり直しの公開の監査の中で流れていても、使い捨ての列は並んだ時刻で並べる。
+  delete env.STUDY_APP_TEST_LOCK_SINCE
   return { ...env, STUDY_APP_TEST_LOCK_POLL_MS: '100', ...extra }
 }
 
 // 順番を取って holdMs 持つ処理。取った時刻と手放した時刻を出す。until を渡すと、そのファイルができるまでは手放さない。
-const holder = (lockDir, label, holdMs, until = '') => new Promise((resolve) => {
+const holder = (lockDir, label, holdMs, until = '', extraEnv = {}) => new Promise((resolve) => {
   const child = spawn(process.execPath, ['--input-type=module', '-e', `
 import { existsSync } from 'node:fs'
 import { acquireTestLock } from ${JSON.stringify(LOCK)}
@@ -38,7 +40,7 @@ await new Promise((done) => setTimeout(done, ${holdMs}))
 while (${JSON.stringify(until)} && !existsSync(${JSON.stringify(until)})) await new Promise((done) => setTimeout(done, 20))
 console.log('end', Date.now())
 release()
-`], { env: cleanEnv({ STUDY_APP_TEST_LOCK_DIR: lockDir }) })
+`], { env: cleanEnv({ STUDY_APP_TEST_LOCK_DIR: lockDir, ...extraEnv }) })
   let out = ''
   let err = ''
   child.stdout.on('data', (chunk) => { out += chunk })
@@ -80,6 +82,39 @@ test('B：順番は並んだ順に渡る（後から並んだ処理が追い越�
   // 持った時間の控えが、種類ごとに残る（次に待つ処理の見込みに使う）。
   const stats = JSON.parse(readFileSync(`${lockDir}.stats.json`, 'utf8'))
   assert.ok(stats['先に持つ']?.[0] >= 1000, JSON.stringify(stats))
+})
+
+// 2026-12-28：全教材監査を一度通した公開が、待つ間に origin が進んでやり直しになると、重いテストの順番の列のいちばん後ろに
+// 並び直していた（あとから始まった公開2つの後ろ・見込み約50分）。やり直しの公開は、公開を始めた時刻で並ぶ。
+test('B：やり直しの公開は、公開を始めた時刻で並ぶ（あとから始まった公開の後ろに並び直さない。いま持っている処理は追い出さない）', async () => {
+  const lockDir = join(temp(), 'lock')
+  const allQueued = join(temp(), 'all-queued')
+  const shipStarted = Date.now() - 60 * 60 * 1000
+  const first = holder(lockDir, '先に持つ', 300, allQueued)
+  await waitFor('先に持つ処理が順番を取るの', () => existsSync(join(lockDir, 'owner.json')) && liveTickets(lockDir).length === 0)
+  const waiting = []
+  for (const [label, env] of [['あとから始まった公開1', {}], ['あとから始まった公開2', {}], ['やり直しの公開', { STUDY_APP_TEST_LOCK_SINCE: String(shipStarted) }]]) {
+    waiting.push(holder(lockDir, label, 80, '', env))
+    await waitFor(`${label}が並ぶの`, () => liveTickets(lockDir).some((ticket) => ticket.label === label))
+  }
+  // 列は、やり直しの公開が先頭。並んだ時刻（札の中身）は、並んだときのまま。
+  const line = liveTickets(lockDir)
+  assert.deepEqual(line.map((ticket) => ticket.label), ['やり直しの公開', 'あとから始まった公開1', 'あとから始まった公開2'])
+  assert.ok(line[0].at > shipStarted + 59 * 60 * 1000, '並んだ時刻が書き換わっている')
+  writeFileSync(allQueued, '')
+  const [held, later1, later2, retried] = [await first, ...(await Promise.all(waiting))]
+  assert.ok(retried.start >= held.end, 'いま持っている処理を追い出した')
+  assert.ok(later1.start >= retried.end && later2.start >= later1.end, JSON.stringify({ held, retried, later1, later2 }))
+  // 並ぶ時刻に使うのは、並んだ時刻より前で、古すぎない値だけ。
+  const now = Date.now()
+  assert.equal(queueKeyTime(now, {}), now)
+  assert.equal(queueKeyTime(now, { STUDY_APP_TEST_LOCK_SINCE: String(now - 5000) }), now - 5000)
+  assert.equal(queueKeyTime(now, { STUDY_APP_TEST_LOCK_SINCE: String(now + 5000) }), now, '先の時刻')
+  assert.equal(queueKeyTime(now, { STUDY_APP_TEST_LOCK_SINCE: '1' }), now, '古すぎる時刻')
+  assert.equal(queueKeyTime(now, { STUDY_APP_TEST_LOCK_SINCE: 'abc' }), now)
+  // 公開の道具は、やり直しの監査の前に、公開を始めた時刻を渡す。テストの道具は、それをテストの子へ渡さない。
+  assert.match(readFileSync('scripts/ship-from-clone.sh', 'utf8'), /\n {2}\[ "\$attempt" = 1 \] \|\| export STUDY_APP_TEST_LOCK_SINCE=\$\(\( STARTED \* 1000 \)\)\n {2}audit\n/)
+  assert.match(readFileSync('scripts/run-tests.mjs', 'utf8'), /delete env\[LOCK_SINCE_ENV\]/)
 })
 
 test('B：消えた処理の札は取り除き、その札を待たない', async () => {
@@ -207,11 +242,12 @@ test('A：重いテストを1本でも流す実行を待たせる設定（0）�
 test('A：全教材監査は最初に順番を取らず、テスト以外の段（check:content・ビルド・台帳）は順番を待たない', () => {
   const source = readFileSync('scripts/record-content-audit.mjs', 'utf8')
   assert.doesNotMatch(source, /acquireTestLock/)
-  // 全7段のうち、順番を取りうるのはテストの段（run-tests.mjs と、その子のテストに読み込む preload.mjs）だけ。
+  // 全7段のうち、順番を取りうるのはテストの段（run-tests.mjs）だけ。テスト1本（その子に読み込む preload.mjs）は取らない。
   // check:content・audit:dist・台帳の段が呼ぶ scripts/ の道具は、どれも順番を取らない。
   assert.equal(AUDIT_STEPS.length, 7)
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)])
   const lockers = walk('scripts').filter((file) => /\.m?js$/.test(file) && /acquireTestLock\(/.test(readFileSync(file, 'utf8'))).sort()
   // tool-health.mjs は、公開の道具の監査が落ちたあと、落ちた重いテストを origin/main で流し直すときだけ取る（監査の段ではない）。
-  assert.deepEqual(lockers, ['scripts/checks/tool-health.mjs', 'scripts/run-tests.mjs', 'scripts/test-cache/lock.mjs', 'scripts/test-cache/preload.mjs'])
+  assert.deepEqual(lockers, ['scripts/checks/tool-health.mjs', 'scripts/run-tests.mjs', 'scripts/test-cache/lock.mjs'])
+  assert.doesNotMatch(readFileSync('scripts/test-cache/preload.mjs', 'utf8'), /acquireTestLock|LOCK_HELD_ENV/)
 })

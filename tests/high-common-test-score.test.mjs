@@ -37,6 +37,13 @@ test('測った見込み点と、満点でない小問とその理由が台帳�
   for (const [id, rows] of Object.entries(misses)) for (const row of rows) assert.ok(row[3]?.length >= 4, `${id} ${row[0]}: 理由がない`)
 })
 
+// 依頼台帳 requests/2026-12-04-high-school-common-test-100.json の exam-90。前は道具（--min 90）で確かめるだけで、テストの形で
+// なかったので、条件が全部済んでも依頼を閉じられず、22日開いたままだった（2026-12-28、requests/2026-12-28-queue-wait-defects.json）。
+test('評価用の8回のどれも、見込み点が90点以上', () => {
+  const low = Object.entries(highScores(readHighScore())).filter(([, score]) => score.total < 90).map(([id, score]) => `${id}: ${score.total}点`)
+  assert.deepEqual(low, [])
+})
+
 test('8回のどれも、見込み点が作業前より下がっていない', () => {
   const ledger = readHighScore()
   const lower = Object.entries(highScores(ledger)).filter(([id, score]) => score.total < ledger.baseline.scores[id]).map(([id, score]) => `${id}: ${score.total}点`)

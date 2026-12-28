@@ -126,7 +126,10 @@ const holdLock = (root) => {
   writeFileSync(join(root, 'lock', 'owner.json'), JSON.stringify({ pid: process.pid, label: 'ほかのセッションの全教材監査', cwd: root, at: Date.now() }))
 }
 
-test('commit・push の前の確認のテストは、控えで済むときと軽いテストは順番を待たず、重いテストを実際に流すときだけ順番を待つ', () => {
+// 2026-12-28 より前は、重いテストを実際に流す確認のテストが機械全体の順番を待っていた。順番は重いテストの組の全部（1回 最長35分）を
+// 持ち主が流し終えるまで渡らないので、1本の確認がほかのセッションの組を待つ。確認のテストは1本ずつなので順番を取らず、
+// メモリの枠だけで流す（requests/2026-12-28-queue-wait-defects.json）。
+test('commit・push の前の確認のテストは、控えで済むときも、軽いテストも、重いテストを実際に流すときも、機械全体の順番を待たない', () => {
   const root = sandbox()
   try {
     // 1回目：控えがないので流す（順番はだれも持っていないので、すぐ取れる）。
@@ -139,15 +142,18 @@ test('commit・push の前の確認のテストは、控えで済むときと軽
     assert.ok(Date.now() - started < 15_000, `控えで済むのに ${Date.now() - started}ms かかった`)
     assert.match(readFileSync(join(root, 'hits'), 'utf8'), /tests\/a\.test\.mjs/)
     assert.doesNotMatch(`${hit.stdout}${hit.stderr}`, /順番待ち/)
-    // テストを変えると流すことになり、順番を待つ（3秒で打ち切って、待っていたことを確かめる）。
     // 軽いテスト（ブラウザも開発サーバーも使わない）は、控えがなくて流すときも待たない。
     const light = runCheck(root, 15_000, 'tests/light.test.mjs')
     assert.equal(light.status, 0, light.stderr)
     assert.match(readFileSync(join(root, 'misses'), 'utf8'), /tests\/light\.test\.mjs/)
     writeFileSync(join(root, 'tests', 'a.test.mjs'), "// playwright を使う重いテストの代わり\nimport test from 'node:test'\ntest('a2', () => {})\n")
-    const miss = runCheck(root, 3_000)
-    assert.notEqual(miss.status, 0)
-    assert.match(`${miss.stdout}${miss.stderr}`, /⏳ 順番待ち：1番目（前に 1件）・いま持っている処理：ほかのセッションの全教材監査/)
+    // テストを変えると流すことになる。重いテストでも、ほかの処理が持っている順番を待たずに流れて通る。
+    const miss = runCheck(root, 15_000)
+    assert.equal(miss.status, 0, miss.stderr)
+    assert.match(readFileSync(join(root, 'misses'), 'utf8'), /tests\/a\.test\.mjs/)
+    assert.doesNotMatch(`${miss.stdout}${miss.stderr}`, /順番待ち/)
+    // ほかの処理が持っている順番には触れていない。
+    assert.equal(JSON.parse(readFileSync(join(root, 'lock', 'owner.json'), 'utf8')).label, 'ほかのセッションの全教材監査')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }

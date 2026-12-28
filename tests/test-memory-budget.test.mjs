@@ -88,14 +88,16 @@ test('ブラウザ・開発サーバー・ビルドを使うテストは、tests
   assert.ok(light.includes('tests/test-lock-queue.test.mjs'))
 })
 
-test('重いテストの判定は1つで、全教材監査の組分け・確認のテストの順番取り・origin での流し直しが同じものを使う', () => {
+test('重いテストの判定は1つで、全教材監査の組分け・確認のテストの枠の見込み・origin での流し直しが同じものを使う', () => {
   for (const file of ['scripts/run-tests.mjs', 'scripts/test-cache/preload.mjs', 'scripts/checks/tool-health.mjs']) {
     const source = read(file)
     assert.match(source, /isHeavyTest\(/, file)
     assert.doesNotMatch(source, /HEAVY_TEST\.test\(/, `${file} がテストの本体の文字だけで判定している`)
   }
-  // 確認のテスト（commit・push の前）は、部品経由の重いテストでも順番を取る。
-  assert.match(read('scripts/test-cache/preload.mjs'), /const heavy = isHeavyTest\(process\.argv\[1\], source\)\n\s+if \(!process\.env\[LOCK_HELD_ENV\] && heavy\) acquireTestLock\(/)
+  // 確認のテスト（commit・push の前）は、部品経由の重いテストでも、重いテストの見込みでメモリの枠を取る。
+  // 機械全体の順番は取らない（2026-12-28。1本ずつなので、ほかのセッションの重いテストの組を待たせない・待たない）。
+  assert.match(read('scripts/test-cache/preload.mjs'), /const heavy = isHeavyTest\(process\.argv\[1\], source\)\n[\s\S]{0,400}acquireMemory\(owner, testMemoryMb\(owner, source, heavy\)\)/)
+  assert.doesNotMatch(read('scripts/test-cache/preload.mjs'), /acquireTestLock/)
 })
 
 // このテスト自身は軽いテスト（依頼台帳の check として commit・push の前にも流れるので、機械全体の順番を待たせない）。

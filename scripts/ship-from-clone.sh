@@ -235,6 +235,13 @@ Co-Authored-By: ${SHIP_COAUTHOR:-Claude Fable 5.2 <noreply@anthropic.com>}" -- "
   echo "▶ commit $(git log --oneline -1)"
 }
 
+# origin の中身（依頼台帳と文書のほか）が、監査した版から進んだか。進んでいれば、監査からやり直しになる。
+origin_moved() {
+  git fetch -q origin main
+  changed=$(git diff --name-only HEAD...origin/main)
+  [ -n "$changed" ] && echo "$changed" | grep -q -v -E '^(requests/.*\.json|docs/.*\.md)$'
+}
+
 # push する。待つ間に origin が進んだら、進んだ分が依頼台帳と文書だけなら載せ直して push し直し、
 # 中身が変わっていたら clone を作り直して全教材監査からやり直す（台帳が中身と合わなくなるので）。
 ATTEMPTS=5
@@ -246,8 +253,16 @@ for attempt in $(seq 1 $ATTEMPTS); do
     node "$SLOTS" --priority $$
     refresh
   fi
+  # やり直しの監査は、重いテストの順番の列でも、公開を始めた時刻で並ぶ（あとから始まった公開の後ろに並び直さない。
+  # scripts/test-cache/lock.mjs の LOCK_SINCE_ENV。2026-12-28、やり直しの監査が列の後ろで約50分待っていた）。
+  [ "$attempt" = 1 ] || export STUDY_APP_TEST_LOCK_SINCE=$(( STARTED * 1000 ))
   audit
   commit
+  # もうやり直しと決まっているなら、push の番を待たずにやり直す（2026-12-28、待っても push できないのに20分待っていた）。
+  if origin_moved; then
+    echo "▶ 監査の間に origin の中身が変わった（$(echo "$changed" | head -3 | tr '\n' ' ')…）。origin の最新に写し直して監査からやり直す"
+    continue
+  fi
   for try in 1 2 3 4 5; do
     # やり直しになったほかの実行が先に push する番を持っていれば、その push を待つ。
     node "$SLOTS" --push-turn $$
@@ -276,6 +291,12 @@ for attempt in $(seq 1 $ATTEMPTS); do
           shipped=$(for file in "${FILES[@]}"; do blob=$(git rev-parse -q --verify "HEAD:$file" 2>/dev/null) && printf '%s\t%s\n' "$file" "$blob"; done | node -e 'let t = ""; process.stdin.on("data", (c) => { t += c }).on("end", () => console.log(JSON.stringify(Object.fromEntries(t.trim().split("\n").filter(Boolean).map((l) => l.split("\t"))))))')
           cleanup
           record success "公開まで通った" "{\"sha\":\"$SHA\",\"attempts\":$attempt,\"shipped\":$shipped}"
+          # 公開が通ったら、手元の作業ツリーのうち公開版より古いだけのファイルを、公開版にそろえる（手元だけの変更には触らない。
+          # scripts/sync-working-tree.mjs。2026-12-28、手元が公開版より275コミット古く、重ならずに止まる公開が27回あった）。
+          if [ -f "$REPO/scripts/sync-working-tree.mjs" ] && [ -f "$REPO/scripts/test-cache/deadline.mjs" ]; then
+            git -C "$REPO" fetch -q origin main 2>/dev/null
+            node "$REPO/scripts/test-cache/deadline.mjs" --timeout-ms 300000 --label "手元の作業ツリーをそろえる" -- node "$REPO/scripts/sync-working-tree.mjs" --quiet 2>/dev/null || true
+          fi
           echo "✅ 公開まで通った（$SHA）"
           exit 0
         fi

@@ -36,6 +36,13 @@ test('追試験8回の測った見込み点と、満点でない小問とその�
   for (const [id, rows] of Object.entries(misses)) for (const row of rows) assert.ok(row[3]?.length >= 4, `${id} ${row[0]}: 理由がない`)
 })
 
+// 依頼台帳 requests/2026-12-04-high-school-common-test-100.json の fresh-social-90（道具では --fresh --only geo,jhs --min 90）。
+test('追試験のうち、社会（地理・歴史）の回はどれも、見込み点が90点以上', () => {
+  const social = Object.entries(highScores(readHighScore(HIGH_FRESH_PATH))).filter(([id]) => ['geo', 'jhs'].some((part) => id.includes(part)))
+  assert.equal(social.length, 4)
+  assert.deepEqual(social.filter(([, score]) => score.total < 90).map(([id, score]) => `${id}: ${score.total}点`), [])
+})
+
 test('追試験8回のどれも、見込み点が作業前より下がっていない', () => {
   const ledger = readHighScore(HIGH_FRESH_PATH)
   const lower = Object.entries(highScores(ledger)).filter(([id, score]) => score.total < ledger.baseline.scores[id]).map(([id, score]) => `${id}: ${score.total}点`)

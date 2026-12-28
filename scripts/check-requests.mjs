@@ -11,9 +11,11 @@
 //                      main へ push するコミットの全教材監査台帳を確かめる。
 //   --report         : 開いている依頼と条件の一覧を表示する（人が読む用）。
 //   --owners         : 開いている依頼ごとに、持ち主のセッション（台帳の sessions）を表示する。書いていない依頼があれば失敗。
+//   --stuck          : 止まっている依頼（持ち主のセッションが1日より前から動いていない）を、止まり方・質問の全文・引き継ぎ・
+//                      公開版との違いつきで表示する（片づけ方は .claude/skills/open-requests/SKILL.md）。
 // 依頼の持ち主は、台帳の sessions に書いたセッション。台帳の書き方は CLAUDE.md の「依頼台帳」を参照。
 import { execSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -27,8 +29,13 @@ const SETTINGS_PATH = join(ROOT, '.claude', 'settings.json')
 export const HOOKS_PATH = 'scripts/git-hooks'
 
 // 条件の状態。done（確認コマンドが通る）以外で作業者がターンを終えてよいのは、
-// 利用者の判断待ち（needs-user：question に聞くことを書く）と、裏で走る処理の待ち（waiting：何を待つかを書く）だけ。
-export const CRITERION_STATUSES = ['todo', 'done', 'waiting', 'needs-user']
+// 利用者の判断待ち（needs-user：question に聞くことを書く）、裏で走る処理の待ち（waiting：何を待つかを書く）、
+// 中断（paused：handover に、どこまで済んだか・作業の置き場所・次にやることを書く）だけ。
+// 2026-12-28、使用量の上限で止まった作業を needs-user（「再開してよいか」）にした依頼が2件・条件8つ、9〜12日そのままだった。
+// 利用者が決めることではないので、だれも答えず、だれも続けなかった。中断は paused に書き、どのセッションも引き継げるようにする。
+export const CRITERION_STATUSES = ['todo', 'done', 'waiting', 'needs-user', 'paused']
+// 利用者の判断ではなく、作業を止めたことの知らせになっている質問（needs-user に書かない）。
+const INTERRUPTION = /(使用量|利用量|利用)の?上限|上限に達した/
 export const REQUEST_STATUSES = ['open', 'done']
 
 const readStdin = () => {
@@ -64,6 +71,12 @@ export function loadRequests(dir = REQUESTS_DIR) {
       continue
     }
     request.file = file
+    // 台帳が最後に書き換わった時刻（止まっている依頼の見分けに使う。stuckKind）。
+    try {
+      request.changedAt = statSync(path).mtimeMs
+    } catch {
+      request.changedAt = null
+    }
     problems.push(...validateRequest(request))
     requests.push(request)
   }
@@ -103,6 +116,12 @@ export function validateRequest(request) {
     }
     if (criterion.status === 'needs-user' && !criterion.question) problems.push(`${where}: needs-user には question（利用者に聞くこと）が要る`)
     if (criterion.status === 'waiting' && !criterion.waitingFor) problems.push(`${where}: waiting には waitingFor（何を待つか）が要る`)
+    if (criterion.status === 'paused' && String(criterion.handover ?? '').length < 20) {
+      problems.push(`${where}: paused には handover（どこまで済んだか・作業の置き場所・次にやること）が要る`)
+    }
+    if (criterion.status === 'needs-user' && INTERRUPTION.test(String(criterion.question ?? ''))) {
+      problems.push(`${where}: 使用量の上限などで作業を止めたことは needs-user に書かない（利用者が決めることではない）。paused にして handover を書く`)
+    }
     // 閉じた依頼の確認は、npm test に入っているテストで今後も守り続ける。
     if (request.status === 'done' && !/tests\/[\w./-]+\.test\.mjs/.test(criterion.check ?? '')) {
       problems.push(`${where}: 閉じた依頼の check は tests/*.test.mjs を実行するもの（npm test で守り続けるため）`)
@@ -117,21 +136,104 @@ export function validateRequest(request) {
 
 const openRequests = (requests) => requests.filter((request) => request.status === 'open')
 
+const DAY_MS = 24 * 60 * 60 * 1000
+/**
+ * 止まっている依頼の止まり方。台帳が1日より前から書き換わっていない（持ち主のセッションが動いていない）開いた依頼を見分ける。
+ *   close   … 条件が全部済みなのに閉じていない（閉じ忘れ）
+ *   answer  … 利用者の返事待ち（needs-user）
+ *   paused  … 中断（paused）
+ *   stalled … 未・待の条件が残ったまま動きがない
+ * 動いている依頼（1日以内に書き換わった）・閉じた依頼は null。
+ * 2026-12-28、開いている依頼12件のうち9件は、持ち主のセッションが2〜75日前から動いていなかった。ターンを終えさせない
+ * 仕組み（Stop）は持ち主のセッションにしか働かず、ほかのセッションには「このセッションは止めない」と見せていたので、
+ * 持ち主が終わった依頼は、だれの仕事でもなくなっていた（requests/2026-12-28-queue-wait-defects.json）。
+ */
+export function stuckKind(request, now = Date.now()) {
+  if (request.status !== 'open' || !Array.isArray(request.criteria) || !request.criteria.length) return null
+  if (!Number.isFinite(request.changedAt)) return null
+  const days = Math.floor((now - request.changedAt) / DAY_MS)
+  if (days < 1) return null
+  const statuses = request.criteria.map((criterion) => criterion.status)
+  if (statuses.every((status) => status === 'done')) return { kind: 'close', days }
+  if (statuses.includes('needs-user')) return { kind: 'answer', days }
+  if (statuses.includes('paused')) return { kind: 'paused', days }
+  return { kind: 'stalled', days }
+}
+export const STUCK_LABELS = { close: '閉じ忘れ', answer: '利用者の返事待ち', paused: '中断', stalled: '動きなし' }
+const stuckNote = (stuck) => (stuck.kind === 'close' ? `【閉じ忘れ】条件は全部済み・${stuck.days}日` : `${STUCK_LABELS[stuck.kind]} ${stuck.days}日`)
+
+/** 閉じた依頼の check の形（npm test に入っているテストを流す）。 */
+const isTestCheck = (check) => /tests\/[\w./-]+\.test\.mjs/.test(check ?? '')
+
+/**
+ * 止まっている依頼の一覧（人とスキルが読む）。止まり方ごとに、質問の全文・引き継ぎ・閉じるのに足りないものを出す。
+ * published(file) は、公開版（origin/main）のその台帳の中身（なければ null、調べられなければ undefined）。
+ */
+export function stuckReport(requests, { now = Date.now(), published = () => undefined, read = () => undefined } = {}) {
+  const found = openRequests(requests).map((request) => ({ request, stuck: stuckKind(request, now) })).filter((item) => item.stuck)
+  if (!found.length) return '止まっている依頼はない（開いている依頼は、どれも1日以内に書き換わっている）'
+  const order = ['close', 'answer', 'paused', 'stalled']
+  found.sort((a, b) => order.indexOf(a.stuck.kind) - order.indexOf(b.stuck.kind) || b.stuck.days - a.stuck.days)
+  const counts = order.map((kind) => [kind, found.filter((item) => item.stuck.kind === kind).length]).filter(([, count]) => count)
+  const lines = [`止まっている依頼 ${found.length}件（${counts.map(([kind, count]) => `${STUCK_LABELS[kind]} ${count}`).join('・')}）。持ち主のセッションが1日より前から動いていない。片づけ方は .claude/skills/open-requests/SKILL.md`]
+  for (const { request, stuck } of found) {
+    lines.push('', `■【${STUCK_LABELS[stuck.kind]}・${stuck.days}日】${request.title}（requests/${request.file}）`)
+    lines.push(`  持ち主：${(request.sessions ?? []).join(' ') || '書かれていない'}`)
+    const origin = published(request.file)
+    if (origin === null) lines.push('  公開版：無い（この台帳は一度も公開されていない。手元の作業ツリーにだけある）')
+    else if (typeof origin === 'string' && origin !== read(request.file)) lines.push('  公開版：手元と違う（手元の台帳が公開されていないか、手元が古い。両方を読んで新しいほうを確かめる）')
+    for (const criterion of request.criteria) {
+      if (criterion.status === 'needs-user') lines.push(`  問（${criterion.id}）：${criterion.question}`)
+      else if (criterion.status === 'paused') lines.push(`  引き継ぎ（${criterion.id}）：${criterion.handover}`)
+      else if (criterion.status === 'waiting') lines.push(`  待（${criterion.id}）：${criterion.waitingFor}`)
+      else if (criterion.status === 'todo') lines.push(`  未（${criterion.id}）：${criterion.text}`)
+    }
+    if (stuck.kind === 'close') {
+      const loose = request.criteria.filter((criterion) => !isTestCheck(criterion.check)).map((criterion) => criterion.id)
+      lines.push(loose.length
+        ? `  閉じるには：check が tests/*.test.mjs の形でない条件（${loose.join(', ')}）をテストに直してから、status を done にして公開する`
+        : '  閉じるには：check を流して通ることを確かめ、status を done にして公開する')
+    }
+  }
+  return lines.join('\n')
+}
+
 /** そのセッションの開いている依頼（台帳の sessions に id がある依頼）。session_id が渡らないときは、開いている全依頼。 */
 export function ownRequests(requests, sessionId) {
   const open = openRequests(requests)
   return sessionId ? open.filter((request) => (request.sessions ?? []).includes(sessionId)) : open
 }
 
-const MARKS = { todo: '未', waiting: '待', 'needs-user': '問', done: '済' }
+/**
+ * ターンを終えさせない理由（そのセッションの依頼について）。未（todo）の条件と、条件が全部済みなのに閉じていない依頼。
+ * 2026-12-28、条件12個が全部済みの依頼が22日、開いたままだった（check の2つがテストの形でなく、閉じる手前で止まっていた）。
+ * 全部済んだら、同じターンで閉じる（閉じるのに足りないものを、その場で出す）。
+ */
+export function stopBlocking(own) {
+  const blocking = []
+  for (const request of own) {
+    for (const criterion of request.criteria.filter((c) => c.status === 'todo')) {
+      blocking.push(`- ${request.file} の ${criterion.id}: ${criterion.text}（対象: ${criterion.population}）`)
+    }
+    if (request.criteria.length && request.criteria.every((criterion) => criterion.status === 'done')) {
+      const loose = request.criteria.filter((criterion) => !isTestCheck(criterion.check)).map((criterion) => criterion.id)
+      blocking.push(`- ${request.file}: 条件が全部済みなのに、依頼が開いたまま。status を done にして閉じ、公開する`
+        + (loose.length ? `（その前に、check が tests/*.test.mjs の形でない条件 ${loose.join(', ')} をテストに直す）` : ''))
+    }
+  }
+  return blocking
+}
+
+const MARKS = { todo: '未', waiting: '待', 'needs-user': '問', paused: '断', done: '済' }
 
 /**
  * 開いている依頼の一覧。sessionId を渡すと、そのセッションの依頼は条件まで全部、ほかのセッションの依頼は1行に畳む。
  * sessionId がなければ全部を見せる。
  */
-function describe(requests, sessionId = null) {
+export function describe(requests, sessionId = null, now = Date.now()) {
   const lines = []
   const others = []
+  const stuckCounts = {}
   const own = new Set(ownRequests(requests, sessionId).map((request) => request.file))
   for (const request of openRequests(requests)) {
     if (!own.has(request.file)) {
@@ -139,7 +241,9 @@ function describe(requests, sessionId = null) {
         .map(([status, mark]) => [mark, request.criteria.filter((criterion) => criterion.status === status).length])
         .filter(([, count]) => count)
         .map(([mark, count]) => `${mark}${count}`)
-      others.push(`- ${request.title}（requests/${request.file}・${counts.join('・')}）`)
+      const stuck = stuckKind(request, now)
+      if (stuck) stuckCounts[stuck.kind] = (stuckCounts[stuck.kind] ?? 0) + 1
+      others.push(`- ${request.title}（requests/${request.file}・${counts.join('・')}${stuck ? `・${stuckNote(stuck)}` : ''}）`)
       continue
     }
     lines.push(`■ ${request.title}（requests/${request.file}）`)
@@ -149,6 +253,13 @@ function describe(requests, sessionId = null) {
   }
   if (others.length) {
     lines.push('【ほかのセッションの依頼】（このセッションは止めない。引き継ぐときは台帳を読み、sessions にこのセッションの id を足す）', ...others)
+  }
+  const stuckTotal = Object.values(stuckCounts).reduce((sum, count) => sum + count, 0)
+  if (stuckTotal) {
+    // 止まっている依頼は、持ち主のセッションが終わらせない。見つけたセッションが片づけられるように、止まり方を数えて見せる。
+    const parts = Object.entries(STUCK_LABELS).filter(([kind]) => stuckCounts[kind]).map(([kind, label]) => `${label} ${stuckCounts[kind]}`)
+    lines.push(`【止まっている依頼】${stuckTotal}件（${parts.join('・')}）。持ち主のセッションが1日より前から動いていないので、待っても終わらない。`
+      + '利用者に残りを聞かれたとき・自分の依頼を閉じたあとに、スキル open-requests で片づける（質問の全文と引き継ぎは node scripts/check-requests.mjs --stuck）。')
   }
   return lines.join('\n')
 }
@@ -344,7 +455,7 @@ const RULES = [
   '【依頼の完了の決まり（CLAUDE.md・requests/）】',
   '- 利用者の依頼は、作業を始める前に requests/<日付>-<名前>.json へ原文（asked）と受け入れ条件（criteria）を書き、sessions にこのセッションの id を入れる。',
   '- 条件ごとに対象の母集団（population）を書き、全件を確かめるコマンド（check）を持たせる。「規則で拾えた分」「作りやすい分」に母集団を狭めない。',
-  '- 条件を done にできるのは check が通るときだけ。自分の依頼に未（todo）が残る間はターンを終えられない。利用者の判断が要るときは needs-user と question。',
+  '- 条件を done にできるのは check が通るときだけ。自分の依頼に未（todo）が残る間はターンを終えられない。利用者の判断が要るときは needs-user と question。使用量の上限などで続けられないときは paused と handover（needs-user にしない）。条件が全部済んだら、同じターンで閉じる。',
   '- 報告では、条件ごとに母集団と達成数を数字で書く。範囲を狭めたこと・やっていないことを必ず書く。',
 ].join('\n')
 
@@ -360,6 +471,24 @@ async function main() {
     console.log(describe(requests) || '開いている依頼はない')
     if (problems.length) console.log(`\n台帳の誤り:\n${problems.join('\n')}`)
     return problems.length ? 1 : 0
+  }
+
+  if (mode('stuck')) {
+    // 公開版（origin/main）にその台帳があるか・手元と同じかも出す。git が使えなければ、その行は出さない。
+    const published = (file) => {
+      const shown = git(['show', `origin/main:${relative(ROOT, join(REQUESTS_DIR, file))}`])
+      if (shown.status === 0) return shown.stdout
+      return /does not exist|exists on disk, but not in/.test(shown.stderr ?? '') ? null : undefined
+    }
+    const read = (file) => {
+      try {
+        return readFileSync(join(REQUESTS_DIR, file), 'utf8')
+      } catch {
+        return undefined
+      }
+    }
+    console.log(stuckReport(requests, { published, read }))
+    return 0
   }
 
   if (mode('owners')) {
@@ -465,11 +594,7 @@ async function main() {
     // session_id が渡らないときは、開いている全依頼で止める。台帳の書き方の誤りは、どのセッションも止める。
     const input = readInput()
     const blocking = []
-    for (const request of ownRequests(requests, input.session_id)) {
-      for (const criterion of request.criteria.filter((c) => c.status === 'todo')) {
-        blocking.push(`- ${request.file} の ${criterion.id}: ${criterion.text}（対象: ${criterion.population}）`)
-      }
-    }
+    blocking.push(...stopBlocking(ownRequests(requests, input.session_id)))
     if (problems.length) blocking.push(...problems.map((problem) => `- 台帳の誤り: ${problem}`))
     if (blocking.length) {
       const reason = [
@@ -477,6 +602,7 @@ async function main() {
           ? 'このセッションの依頼に、まだ終わっていない受け入れ条件がある。ターンを終えずに作業を続けること。'
           : 'まだ終わっていない受け入れ条件がある。ターンを終えずに作業を続けること。',
         '利用者の判断が要る条件だけが残っているなら、その条件を needs-user にして question を書き、質問してから終える。',
+        '使用量の上限などで続けられないときは、その条件を paused にして handover（どこまで済んだか・作業の置き場所・次にやること）を書いてから終える。',
         ...blocking,
       ].join('\n')
       console.log(JSON.stringify({ decision: 'block', reason }))
@@ -484,7 +610,7 @@ async function main() {
     return 0
   }
 
-  console.log('使い方: node scripts/check-requests.mjs --report | --owners | --prompt | --edit | --stop | --git-commit | --git-pre-push')
+  console.log('使い方: node scripts/check-requests.mjs --report | --owners | --stuck | --prompt | --edit | --stop | --git-commit | --git-pre-push')
   return 0
 }
 
