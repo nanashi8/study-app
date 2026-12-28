@@ -9,7 +9,7 @@
   "sessions": [
     "b05a5ccc-1b49-4671-99a9-a6eea7256329"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "tile-only-with-content",
@@ -24,7 +24,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "公開の処理（main への push で動く全ワークフロー）",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "全教材監査が失敗0で通り、d4086159 を main に push した。その push で動いた公開の処理（Deploy to GitHub Pages）1件のうち1件が成功（3分51秒）。1回目は、待つ間に入った別の公開と固定値の行が重なって止まり、最新に載せ直した。"
     }
   ]
 }
