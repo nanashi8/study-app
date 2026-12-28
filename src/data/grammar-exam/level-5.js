@@ -126,7 +126,7 @@ r@tg25-2 Kumi is a good singer. => Kumi ___ well.
 - 主語が3人称単数なので s が必要になる / 人を表す名詞なので、文の動詞にならない / is と動詞の原形を並べることはできない / 主語が3人称単数の現在形なので合う
 
 d@ke8-2 A: What does your brother do? / B: ___
-> He is in his room. / *He works at a hospital. / He does it every day. / He is fifteen.
+> He is in his room. / *He works at a hospital. / He does it almost every day. / He is fifteen.
 = A: お兄さんの仕事は何ですか。 B: 病院で働いています。
 ~ What does 〜 do? は仕事をたずねる
 ! What does your brother do? は、ふだん何をしている人かという仕事の質問です。働く場所を答えた文が合います。
@@ -194,7 +194,7 @@ r@hk8-3 How many clubs does your school have? => How many clubs ___ at your scho
 - they が何か分からず、at your school にも続かない / 複数のクラブが「ある」かを聞くので合う / clubs が複数なので is は合わない / 「持つ」の意味の have をそのまま前には出せない
 
 d@mi7-1 A: Does Mike speak Japanese? / B: ___ He is learning it now.
-> Yes, he is. / No, he isn’t. / *Yes, a little. / No, I don’t.
+> Yes, he is. / No, he isn’t there. / *Yes, a little. / No, I don’t.
 = A: マイクは日本語を話しますか。 B: はい、少し。今習っているところです。
 ~ Does の質問に Yes, a little. と答える
 ! Does でたずねられたときは is では答えません。「少し話す」という意味の Yes, a little. なら、習っているという話ともつながります。
@@ -399,7 +399,7 @@ r@hk8-3 Is that your notebook? => Is that notebook ___?
 - うしろに名詞がないので your は使えない / 「そのノートはあなたか」という意味になる / 1語で「あなたのもの」を表せる / you are の短い形で、持ち主を表せない
 
 d@mi7-1 A: Whose cap is this? / B: ___
-> It’s me. / *It’s my brother’s. / He is my brother. / Yes, it’s mine.
+> It’s me. / *It’s my brother’s. / He is my big brother. / Yes, it’s mine.
 = A: これはだれのぼうしですか。 B: 弟のものです。
 ~ Whose には持ち主で答える
 ! Whose は持ち主をたずねる語です。It’s my brother’s. は「弟のものだ」と持ち主を答えています。Yes や No では答えません。
@@ -605,7 +605,7 @@ r@tg25-2 My birthday is May 5. => I was born ___ May 5.
 - 時刻に使う語で、日付には使わない / 月や年だけのときの語で、日付があると合わない / 決まった日付の前なので on になる / 「〜から」の意味で、生まれた日を表さない
 
 d@ue8-4 A: Where is my key? / B: ___
-> It’s ten o’clock. / Yes, it is. / *It’s on your desk. / It’s for you.
+> It’s almost ten o’clock. / Yes, it is. / *It’s on your desk. / It’s for you.
 = A: 私のかぎはどこですか。 B: あなたの机の上にあります。
 ~ Where には場所の前置詞で答える
 ! Where は場所をたずねる語です。on your desk と前置詞を使って場所を答えた文が合います。
@@ -674,7 +674,7 @@ r@hk8-3 Look! It’s raining. => Look! Rain is ___ down.
 - is のうしろに原形の come は続けられない / is coming down で「落ちてきている」になる / is のうしろに s の付いた動詞は続けられない / is のうしろに過去形は続けられない
 
 d@ke8-2 A: Can you help me now? / B: Sorry, ___
-> I help you every day. / I can help you. / *I’m doing my homework. / I did it yesterday.
+> I help you every day. / I can help you. / *I’m doing my homework. / I did it yesterday evening.
 = A: 今、手伝ってくれますか。 B: ごめんなさい、宿題をしているところです。
 ~ 断る理由を進行形で言う
 ! Sorry と断っているので、あとには今できない理由が来ます。今していることを進行形で言った文が合います。

@@ -69,7 +69,7 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'Mr. Morris wrote directly to her.',
       'Her husband had already visited him.',
       'Mrs. Long had just visited and told her about it.',
-      'One of her daughters had rented the house.',
+      'One of her daughters had already rented the house.',
     ], 2, 'Mrs. Long has just been here, and she told me all about it が情報源です。'),
     question('pride-q3', 'What most clearly reveals Mrs. Bennet’s interest in the news?', [
       'She asks whether the house has a garden.',
@@ -83,17 +83,17 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'By giving only a list of its achievements.',
       'By pairing opposite descriptions of the same time.',
       'By comparing England with ancient Greece.',
-      'By explaining one ruler’s private thoughts.',
+      'By explaining the most private thoughts of one ruler.',
     ], 1, 'best / worst、wisdom / foolishness など正反対の語を同じ時代へ重ねています。'),
     question('cities-q2', 'What attitude does the phrase “superlative degree ... only” criticize?', [
-      'Refusing to compare the past with the present.',
+      'Refusing to compare the past with his own present age.',
       'Describing a complex period only in extreme terms.',
       'Using dates instead of seasons.',
       'Trusting every spiritual revelation.',
     ], 1, 'good / evil のどちらでも最上級だけで評価する論者を皮肉り、単純な時代像を批判します。'),
     question('cities-q3', 'What did the rulers of both countries believe?', [
       'That the existing order would remain settled for ever.',
-      'That every citizen should move to the capital.',
+      'That every citizen should move immediately to the capital.',
       'That England and France should share one throne.',
       'That London had already disappeared.',
     ], 0, 'things in general were settled for ever が、支配する側の思い込みを示します。'),
@@ -123,13 +123,13 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'Inside the Town Hall.',
       'Beside a weathercock.',
       'High above the city on a tall column.',
-      'Near the little boy’s home.',
+      'Near the home of the little boy with a fever.',
     ], 2, '冒頭の場所表現 High above the city, on a tall column が根拠です。'),
     question('prince-q2', 'Why did the Councillor add “not quite so useful”?', [
       'He wanted the statue to be removed.',
       'He feared people might think him unpractical.',
       'He disliked artistic tastes.',
-      'He believed the statue was crying.',
+      'He believed the statue was crying over the poor city.',
     ], 1, 'fearing lest ... が発言を付け足した理由を表しています。'),
     question('prince-q3', 'What do the speakers near the beginning have in common?', [
       'They know how the Prince truly feels.',
@@ -143,7 +143,7 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
       'Sixty cents.',
       'Eight dollars.',
       'One dollar and eighty-seven cents.',
-      'Eighty-seven dollars.',
+      'Eighty-seven dollars and a few cents.',
     ], 2, 'One dollar and eighty-seven cents の反復が、デラの所持金を強調します。'),
     question('magi-q2', 'How had many of the pennies been saved?', [
       'By bargaining at the grocer, vegetable seller, and butcher.',
@@ -160,13 +160,13 @@ export const LITERATURE_READING_QUESTIONS = Object.freeze({
   ]),
   lit_en_ryecroft_spring: Object.freeze([
     question('ryecroft-q1', 'Why has the writer not used his pen for more than a week?', [
-      'He has been ill in bed for seven days.',
+      'He has been ill in bed for seven days without touching a pen.',
       'His old penholder is broken.',
       'He no longer has to write in order to earn a living.',
       'He has lost interest in books.',
     ], 2, 'in my happiness や、お金を稼ぐことを三十年以上も目的にしなければならなかったという話から、今は生活のために書かなくてよくなったとわかります。'),
     question('ryecroft-q2', 'What does the writer say about authors who are angry at the world’s neglect?', [
-      'They are right, because the world has broken faith with them.',
+      'They are right, because the world has broken faith with all of them.',
       'They have no just cause, because no one asked them to publish.',
       'They should become shoemakers instead.',
       'They will surely be famous while they are alive.',

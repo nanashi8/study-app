@@ -202,7 +202,7 @@ test('全冊の単元の一覧が教科書の順にそろい、代表の単元�
       // 冊の切り替えに教科の全冊が並び、開いた冊が押されている。高校の4冊は、冊のトップに共通テストの出題傾向がある。
       const options = await page.locator(`[data-subject-book-switch="${subject}"] [data-subject-book-option]`)
         .evaluateAll((elements) => elements.map((element) => [element.getAttribute('data-subject-book-option'), element.getAttribute('aria-pressed')]))
-      assert.deepEqual(options, meta.books.map((item) => [item.id, String(item.id === book.id)]), `${meta.label}・${book.label}の冊の切り替え`)
+      assert.deepEqual(options, [meta.combined, ...meta.books].map((item) => [item.id, String(item.id === book.id)]), `${meta.label}・${book.label}の冊の切り替え`)
       if (book.examTrend) {
         const trend = page.locator(`[data-subject-exam-trend="${book.id}"]`)
         await trend.locator('summary').click()

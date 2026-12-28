@@ -2,6 +2,8 @@
 // 本文の書き方は meta.js の冒頭。出題の順は全教材共通の決まり（lib/studyOrder.js）に従う。
 import { pointNotesFor } from './pointNotes.js'
 import { CHOICE_REWRITES } from './choiceRewrites.js'
+import { fixPairAnswer } from './pairAnswerFixes.js'
+import { CHOICE_LENGTH_FIXES } from './choiceLengthFixes.js'
 import { NOTE_REWRITES } from './noteRewrites.js'
 import { NOTE_EXPANSIONS } from './noteExpansions.js'
 import { GEOGRAPHY_UNITS } from './geography.js'
@@ -46,7 +48,7 @@ import { SCIENCE_GAP_QUESTIONS, SCIENCE_GAP_TERMS } from './scienceGapFill.js'
 import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
 import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
 import { CIVICS_EXTRA_TERMS } from './civicsTerms.js'
-import { SUBJECTS, SUBJECT_IDS, PRACTICE_LEVEL_IDS } from './meta.js'
+import { JUNIOR_COMBINED_ID, SUBJECTS, SUBJECT_IDS, PRACTICE_LEVEL_IDS, isHighSchoolBook } from './meta.js'
 import { CHOICE_KIND_FIXES } from './choiceKindFixes.js'
 import { CHOICE_LEAK_FIXES, FIGURE_CAPTION_LEAK_FIXES, QUESTION_TEXT_LEAK_FIXES, TERM_MEANING_LEAK_FIXES } from './answerLeakFixes.js'
 import { clarityFixedFigure } from './figureClarityFixes.js'
@@ -200,7 +202,8 @@ function rewriteChoices(id, choices) {
   const kindFixes = CHOICE_KIND_FIXES[id] ?? []
   const leakFixes = CHOICE_LEAK_FIXES[id] ?? []
   const noteExpansions = NOTE_EXPANSIONS[id] ?? []
-  if (!rewrites.length && !noteRewrites.length && !kindFixes.length && !leakFixes.length && !noteExpansions.length) return choices
+  const lengthFix = CHOICE_LENGTH_FIXES[id]
+  if (!rewrites.length && !noteRewrites.length && !kindFixes.length && !leakFixes.length && !noteExpansions.length && !lengthFix) return choices
   const next = choices.map((choice) => [...choice])
   for (const [from, to, note] of rewrites) {
     const at = next.findIndex(([text]) => text === from)
@@ -237,6 +240,15 @@ function rewriteChoices(id, choices) {
     if (next[at][1] !== from) throw new Error(`${id}: 「${choice}」の説明が「${from}」ではない（noteExpansions.js）`)
     next[at] = [choice, to]
   }
+  // 正解だけがいちばん長くならないように、誤りの選択肢の長さをそろえる（choiceLengthFixes.js）。説明は変えない。
+  if (lengthFix) {
+    const [from, to] = lengthFix
+    const at = next.findIndex(([text]) => text === from)
+    if (at < 0) throw new Error(`${id}: 長さをそろえる選択肢「${from}」がない（choiceLengthFixes.js）`)
+    if (at === 0) throw new Error(`${id}: 正解「${from}」は書き直さない（choiceLengthFixes.js）`)
+    if (next.some(([text]) => text === to)) throw new Error(`${id}: 書き直した選択肢「${to}」がほかの選択肢と同じ（choiceLengthFixes.js）`)
+    next[at] = [to, next[at][1]]
+  }
   return next
 }
 
@@ -267,10 +279,14 @@ function finalizeQuestion(unit, question, index) {
     ...(question.set ? { set: question.set } : {}),
   }
   if (kind === 'choice') {
-    const source = rewriteChoices(base.id, question.choices)
+    // 正誤の組み合わせの問題は、正解の組み合わせをならす（pairAnswerFixes.js）。
+    const paired = fixPairAnswer(base.id, { text: base.text, choices: rewriteChoices(base.id, question.choices), explanation: base.explanation })
+    const source = paired.choices
     const choices = source.map(([text]) => text)
     return Object.freeze({
       ...base,
+      text: paired.text,
+      explanation: paired.explanation,
       choices: Object.freeze(choices),
       answer: choices[0],
       notes: Object.freeze(Object.fromEntries(source.map(([text, note]) => [text, note]))),
@@ -347,7 +363,7 @@ const TERM_BY_ID = new Map(ALL_SUBJECT_TERMS.map((term) => [term.id, term]))
 const QUESTION_BY_ID = new Map(ALL_SUBJECT_QUESTIONS.map((question) => [question.id, question]))
 
 export const subjectUnits = (subject, bookId = null) => (UNITS_BY_SUBJECT[subject] ?? [])
-  .filter((unit) => !bookId || unit.book === bookId)
+  .filter((unit) => !bookId || unit.book === bookId || (bookId === JUNIOR_COMBINED_ID && !isHighSchoolBook(unit.book)))
 export const subjectTerms = (subject, bookId = null) => subjectUnits(subject, bookId).flatMap((unit) => unit.terms)
 export const subjectQuestions = (subject, bookId = null) => subjectUnits(subject, bookId).flatMap((unit) => unit.questions)
 export const getSubjectUnit = (id) => UNIT_BY_ID.get(id) ?? null

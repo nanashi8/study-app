@@ -7,6 +7,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { moreQuestionRecords, questionRecords } from './question-records.mjs'
+import { PAIR_BOTH_WRONG, PAIR_SWAPPED } from '../src/data/subjects/pairAnswerFixes.js'
+import { CHOICE_LENGTH_FIXES } from '../src/data/subjects/choiceLengthFixes.js'
 import { NOTE_EXPANSIONS } from '../src/data/subjects/noteExpansions.js'
 import { ALL_SUBJECT_QUESTIONS, ALL_SUBJECT_TERMS, getSubjectQuestion } from '../src/data/subjects/index.js'
 
@@ -30,8 +32,12 @@ test('書き直した説明4,178件は、今の問題にそのまま出て、元
   assert.equal(Object.values(NOTE_EXPANSIONS).flat().length, 4178)
   for (const [id, rows] of Object.entries(NOTE_EXPANSIONS)) {
     const question = getSubjectQuestion(id)
+    // 2026-12-28、正解の偏りを直すために a・b の文を直した問題は、説明も pairAnswerFixes.js で書き直した。
+    if (/^a [正誤]/.test(question.answer) && (PAIR_BOTH_WRONG[id] || PAIR_SWAPPED.has(id))) continue
     for (const [choice, from, to] of rows) {
-      assert.equal(question.notes[choice], to, `${id}: ${choice}`)
+      // 同じ日に長さをそろえて言い直した選択肢（choiceLengthFixes.js）は、説明はそのまま。
+      const shown = CHOICE_LENGTH_FIXES[id]?.[0] === choice ? CHOICE_LENGTH_FIXES[id][1] : choice
+      assert.equal(question.notes[shown], to, `${id}: ${shown}`)
       assert.ok(to.length > from.length, `${id}: ${choice}`)
     }
   }

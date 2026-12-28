@@ -11,7 +11,7 @@ export const EXPANDED_READING_QUESTIONS = Object.freeze({
   p_5_weather_field_trip: freezeQuestions([
     {
       q: 'What should everyone bring to the field trip?',
-      choices: ['A hat, a notebook, and some water.', 'A lunch box and indoor shoes.', 'A camera and a train ticket.', 'A map and a blue bag.'],
+      choices: ['A hat, a notebook, and some water.', 'A lunch box and indoor shoes.', 'A camera and a return train ticket.', 'A map and a blue bag.'],
       answer: 'A hat, a notebook, and some water.',
       explain: '設問の bring（持ってくる）を本文で探すと、第3文に Everyone brings a hat, a notebook, ◯{and} some water. とあります。◯ は「付け足し」の印で、and の前後に同じ形のもの（a hat・a notebook・some water）が並びます。三つとも答えに入れます。',
       paraphrase: [[["設","What should everyone bring"],[3,"Everyone brings a hat, a notebook, and some water"],["選","A hat, a notebook, and some water"]]],
@@ -111,7 +111,7 @@ export const EXPANDED_READING_QUESTIONS = Object.freeze({
   p_pre2_phone_free_focus: freezeQuestions([
     {
       q: 'Why did the school use a phone-free hour instead of an all-day ban?',
-      choices: ['It wanted to test a limited way to protect attention.', 'It wanted students to stop contacting families.', 'It had no lockers for phones after lunch.', 'It planned to replace every phone with a computer.'],
+      choices: ['It wanted to test a limited way to protect attention.', 'It wanted students to stop contacting families.', 'It had no lockers for phones after lunch.', 'It planned to replace every phone with a new computer.'],
       answer: 'It wanted to test a limited way to protect attention.',
       explain: 'Why の設問なので、原因を探します。第2文の ▷◁{however,} の前（第1文：スマートフォンは宿題や家族との連絡に役立つ）と、後ろ（第2文：急ぎに見える通知が学習を中断させる）の両方があるので、学校は一日中の禁止ではなく（第3文 instead of banning phones all day）、1時間に限る方法を試しました。▷◁ の前だけ、後ろだけを言う選択肢は外します。',
       paraphrase: [[[3,"tested a daily phone-free hour instead of banning phones all day"],["選","test a limited way"]],[[2,"can interrupt study"],[24,"protect attention"],["選","protect attention"]]],

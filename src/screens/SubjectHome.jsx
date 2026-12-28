@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { todayIndex, useScreenParam, useStore } from '../store/useStore.js'
 import {
   isHighSchoolBook,
+  JUNIOR_COMBINED_ID,
   SUBJECTS,
   bookMeta,
   getSubjectUnit,
@@ -44,7 +45,8 @@ import { ArrowRight, Book, BookOpen, Cards, Refresh, Search, Target } from '../c
 const RECORD_LIST_ENTRIES = Object.freeze({ social: 'social-terms', science: 'science-terms' })
 const STATUS_UNITS = Object.freeze({ learning: '語句', quiz: '問' })
 
-const bookIdsOf = (subject) => SUBJECTS[subject].books.map((book) => book.id)
+// 選べる範囲：中学の3冊を混ぜた「中学総合」と、各冊。
+const bookIdsOf = (subject) => [JUNIOR_COMBINED_ID, ...SUBJECTS[subject].books.map((book) => book.id)]
 
 /** 単元（または冊）の進み具合：暗記は重要語句、テストは演習の問題で数える。 */
 export function subjectStatus({ terms, questions, srs, quizResults, practiceDomain }) {
@@ -53,15 +55,16 @@ export function subjectStatus({ terms, questions, srs, quizResults, practiceDoma
   return { ...learning, quiz: practice.counts, quizTotal: practice.total }
 }
 
-// 冊の切り替えの1段目（中学の冊と「すべて」）の幅。12列のうち、1段に並ぶ数で等分する。
-const FIRST_ROW_SPAN = Object.freeze({ 1: 'col-span-12', 2: 'col-span-6', 3: 'col-span-4', 4: 'col-span-3' })
-
-/** 冊（中学の3冊と高校の冊）の切り替え。 */
+/** 冊（中学総合・中学の3冊・高校の冊）の切り替え。 */
 export function BookSwitch({ subject, value, onChange, label = '冊を選ぶ', allLabel = null }) {
-  const books = SUBJECTS[subject].books
-  const items = allLabel ? [{ id: 'all', label: allLabel }, ...books] : books
-  // 中学の冊（と「すべて」）は1段目にまとめ、高校の冊（地理総合・歴史総合・地理探究・日本史探究・物理・化学）は1段に2つずつ並べる。
-  const firstRow = items.filter((item) => !isHighSchoolBook(item.id)).length
+  const { books, combined } = SUBJECTS[subject]
+  const items = [...(allLabel ? [{ id: 'all', label: allLabel }] : []), combined, ...books]
+  // 1段目に中学総合（一覧では「すべて」と半分ずつ）、2段目に中学の3冊、そのあとに高校の冊を1段に2つずつ並べる。
+  const spanOf = (id) => {
+    if (id === 'all' || isHighSchoolBook(id)) return 'col-span-6'
+    if (id === JUNIOR_COMBINED_ID) return allLabel ? 'col-span-6' : 'col-span-12'
+    return 'col-span-4'
+  }
   return (
     <div
       className="grid grid-cols-12 gap-1 rounded-2xl bg-brand-50 p-1"
@@ -79,12 +82,12 @@ export function BookSwitch({ subject, value, onChange, label = '冊を選ぶ', a
             aria-pressed={on}
             className={cx(
               'min-h-11 rounded-xl px-1 py-1.5 font-display text-sm font-extrabold transition-colors',
-              isHighSchoolBook(item.id) ? 'col-span-6' : FIRST_ROW_SPAN[firstRow] ?? 'col-span-4',
+              spanOf(item.id),
               on ? 'bg-white text-brand-700 shadow-sm' : 'text-ink/55 active:bg-white/70',
             )}
             data-subject-book-option={item.id}
           >
-            {/* 「すべて」も並ぶ一覧では1段が4つになり、絵文字を付けると「中学地理」が2行に折れるので、名前だけにする。 */}
+            {/* 「すべて」も並ぶ一覧では、名前だけにする。 */}
             {item.emoji && !allLabel ? `${item.emoji} ${item.label}` : item.label}
           </button>
         )
@@ -93,13 +96,13 @@ export function BookSwitch({ subject, value, onChange, label = '冊を選ぶ', a
   )
 }
 
-/** 単元を、教科書の編・単元ごとにまとめる。 */
+/** 単元を、教科書の編・単元ごとにまとめる。冊が変わるところでも分ける。 */
 function groupByPart(units) {
   const groups = []
   for (const unit of units) {
     const last = groups.at(-1)
-    if (last && last.part === unit.part) last.units.push(unit)
-    else groups.push({ part: unit.part, units: [unit] })
+    if (last && last.book === unit.book && last.part === unit.part) last.units.push(unit)
+    else groups.push({ book: unit.book, part: unit.part, units: [unit] })
   }
   return groups
 }
@@ -111,7 +114,7 @@ function SubjectHomeScreen({ subject }) {
   const practiceLog = useStore((state) => state[meta.practiceLogField])
   const quizResults = useStore((state) => state.contentQuizResults)
   const diagnostics = useStore((state) => state.subjectDiagnostics)
-  const readBook = useMemo(() => readChoice(bookIdsOf(subject), bookIdsOf(subject)[0]), [subject])
+  const readBook = useMemo(() => readChoice(bookIdsOf(subject), SUBJECTS[subject].books[0].id), [subject])
   const readCatalogBook = useMemo(() => readChoice(['all', ...bookIdsOf(subject)], 'all'), [subject])
   const [bookId, setBookId] = useScreenParam('book', readBook)
   const [view, setView] = useScreenParam('view', readListView)
@@ -121,6 +124,7 @@ function SubjectHomeScreen({ subject }) {
   const [filtersOpen, setFiltersOpen] = useScreenParam('filtersOpen', readOpen)
 
   const book = bookMeta(subject, bookId)
+  const combined = bookId === JUNIOR_COMBINED_ID
   const units = subjectUnits(subject, bookId)
   const allTerms = subjectTerms(subject)
   const allQuestions = subjectQuestions(subject)
@@ -193,7 +197,7 @@ function SubjectHomeScreen({ subject }) {
             )}
           />
           <TodayRow
-            onClick={() => practice({ bookId, title: `今日の演習（${book.label}）` })}
+            onClick={() => practice({ bookId, mixed: combined, title: `今日の演習（${book.label}）` })}
             disabled={!bookQuestions.length}
             aria-label={`今日の演習。${book.label}の復習${dueCount}問、まだ解いていない問題${freshCount}問`}
             data-subject-today-practice
@@ -290,14 +294,14 @@ function SubjectHomeScreen({ subject }) {
         <h2 className="px-1 pt-2 font-display text-base font-extrabold text-ink/80">単元から選ぶ</h2>
         <div className="space-y-6" data-subject-units={bookId}>
           {groupByPart(units).map((group) => (
-            <section key={group.part}>
-              <h3 className="mb-2 px-1 text-sm font-extrabold leading-relaxed text-ink/65"><SubjectText>{group.part}</SubjectText></h3>
+            <section key={`${group.book}-${group.part}`}>
+              <h3 className="mb-2 px-1 text-sm font-extrabold leading-relaxed text-ink/65"><SubjectText>{combined ? `${bookMeta(subject, group.book).label}・${group.part}` : group.part}</SubjectText></h3>
               <ol className="space-y-3">
                 {group.units.map((unit) => (
                   <li key={unit.id} data-return-row={unit.id}>
                     <LearningEntryCard
                       data-subject-unit={unit.id}
-                      accentColor={book.color}
+                      accentColor={bookMeta(subject, unit.book).color}
                       title={<SubjectText>{unit.title}</SubjectText>}
                       subtitle={unit.chapter}
                       countLabel={`${unit.questions.length}問`}

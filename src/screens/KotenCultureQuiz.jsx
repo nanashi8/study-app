@@ -81,7 +81,7 @@ export function KotenCultureQuizScreen() {
   const question = deck[index]
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
   const choices = question
-    ? limitQuizChoices(question.choices, question.answer, { seed: question.id })
+    ? limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
     : []
   const relatedCulture = question
     ? question.cultureIds.map(getKotenCulture).filter(Boolean)

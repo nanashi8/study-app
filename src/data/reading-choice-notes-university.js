@@ -46,12 +46,12 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
     "Complaints about noise fell, but noon was still busy.": "第20文と一致する。騒音の苦情は減ったが、通りは正午にまだ混雑していた。",
     "The streets became quiet at every hour of the day.": "第20文の後半と合わない。正午の通りはまだ混んでいた。",
     "Older people found the new buses hard to use.": "第21文と逆。住民は、新しいバスがお年寄りにいちばん役立ったと言っている。",
-    "The council decided to change the rules immediately.": "第23文と合わない。決まりをまた変える前に、平日と週末のデータを比べる計画だ。",
+    "The council decided to change all the rules immediately.": "第23文と合わない。決まりをまた変える前に、平日と週末のデータを比べる計画だ。",
   },
   "p_pre2_pond_comeback#5": {
     "The rule against releasing the fish came too late.": "第8文と一致する。県は今その行いを禁じているが、正式な決まりは遅すぎた。",
     "The water in the pond was badly polluted.": "第6文と逆。調べた結果、池そのものはひどく汚れてはいなかった。",
-    "The fish ate water plants but did not harm frogs.": "第9文と合わない。この魚は地元のカエルの子を食べ、水草もだめにする。",
+    "The fish ate water plants but did not harm the frogs.": "第9文と合わない。この魚は地元のカエルの子を食べ、水草もだめにする。",
     "The students checked the water only once.": "第5文と合わない。生徒は毎週、水位を測り、水温を記録した。",
   },
   "p_pre2_pond_comeback#6": {
@@ -69,12 +69,12 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   "p_pre2_green_umbrella#6": {
     "She learned to prepare for bad weather by herself.": "本文にない。第27・28文は、傘を自分のために備えた話ではなく、人に貸した話。",
     "She moved from worrying about herself to helping others.": "第15文（自分の恥ずかしさだけを考えていた）と第27文（傘を開いて新入生のほうへ歩いた）をくらべた内容と一致する。",
-    "She became too busy at the shop to meet her friends.": "本文にない。店で働いたのは土曜日の一日で（第21・22文）、友達の話はない。",
+    "She became too busy at the shop to meet any of her friends.": "本文にない。店で働いたのは土曜日の一日で（第21・22文）、友達の話はない。",
     "She stopped lending things after her own mistake.": "第27・28文と逆。ミナは傘を新入生に貸している。",
   },
   "p_2_river_day_messages#6": {
     "Keep their choice but arrive earlier than planned": "第19文（全員でグループC）と第27文（グループCは1時間早く始まる）を合わせた内容と一致する。",
-    "Move to Group A because it will work in the park": "第25文で場所は変わったが、12歳以上という条件（第4文）は変わっていない。ソウタは入れない。",
+    "Move to Group A because it will work in the city park": "第25文で場所は変わったが、12歳以上という条件（第4文）は変わっていない。ソウタは入れない。",
     "Wait until August because Group C is canceled": "第25文で5月に集まらないのは、グループB。グループCは行われる（第27文）。",
     "Borrow boots from the city office for Group B": "グループBは5月には集まらない（第25文）。市役所が長靴を貸す話もない。",
   },
@@ -82,7 +82,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
     "Wait for his twelfth birthday": "12歳以上という条件があるのは、グループA（第4文）。グループBに年齢の条件はない。",
     "Ask Daniel to lend him some boots": "第14文で長靴を借りる側なのはダニエル。貸せるのはエミの両親。",
     "Find boots that are small enough for him": "第5文（グループBは長靴が必要）と第22文（もっと小さい長靴を買える）を合わせた内容と一致する。",
-    "Move to another group before Friday": "金曜日より前にするのは、質問のある人が電話をかけること（第28文）。",
+    "Move to another group before Friday evening": "金曜日より前にするのは、質問のある人が電話をかけること（第28文）。",
   },
   "p_pre2plus_library_draft#6": {
     "For example,": "第18文の来館者が増えたことは、第17文の費用が3パーセントしか増えなかったことの例ではない。",
@@ -116,7 +116,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_pre2_morning_market#6": {
     "Damp air makes leaf vegetables go bad early in the day.": "第21文（湿度が高いと、葉物の野菜は正午前にいたむ）と一致する。第22文の「だから」がこれを受けている。",
-    "The town office pays more for goods that stay fresh.": "第19文では、お金を払うのは生産者のほう（小さな参加費）。町役場が品物を買う話ではない。",
+    "The town office pays more for goods that stay fresh longer.": "第19文では、お金を払うのは生産者のほう（小さな参加費）。町役場が品物を買う話ではない。",
     "Customers ask only for the cheapest goods.": "第5・6文では、客は値段が手ごろで品質も信頼できると言っている。安さだけを求めてはいない。",
     "A school club needs them for its cooking workshop.": "第24文に料理教室の話はあるが、長持ちする品物の一覧とは結びついていない。",
   },
@@ -141,7 +141,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   "p_pre2plus_repair_cafes#7": {
     "Older and younger people can each offer useful knowledge.": "第11文と一致する。年上の人は古い機械の作りを知っていて、若い人はデジタルの情報を探すのが得意かもしれない。",
     "Visitors leave their items and come back for them later.": "第7文と合わない。ただ品物を預けるのではなく、一緒に座って作業に加わることになっている。",
-    "Volunteers must not use instructions from the internet.": "第8文と合わない。ネットで説明を探す方法を教えることもある。",
+    "Volunteers must not use any instructions from the internet.": "第8文と合わない。ネットで説明を探す方法を教えることもある。",
     "Only people with repair skills are allowed to join.": "第9文と合わない。参加することで、実際に使える技術と自信が身につく。",
   },
   "p_pre2plus_city_bird_count#6": {
@@ -158,7 +158,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_pre2plus_clothing_second_life#6": {
     "Clothes made of one labeled material were easier to sort.": "第13文と一致する。はっきり表示された1つの素材の品は、混ざった素材の品より分けやすかった。",
-    "All clothes that could not be worn were thrown away.": "第10文と合わない。着られない服も、役に立たないと決めつけられることはなかった。",
+    "All clothes that could not be worn were immediately thrown away.": "第10文と合わない。着られない服も、役に立たないと決めつけられることはなかった。",
     "Mixed materials were the safest ones to use again.": "第12文と逆。混ざった素材は、安全に再利用するのが難しいことが多かった。",
     "Artists could not find a use for colorful material.": "第11文と逆。芸術家は、色あざやかな素材を学校の活動で使った。",
   },
@@ -183,20 +183,20 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   "p_2_quiet_technology#6": {
     "A small repair may help people more than a digital service.": "第17文と一致する。古いバス停の簡単な修理や見やすい案内のほうが、高価なデジタルのサービスより役立つことがある。",
     "New systems always make public services fairer.": "第15文と合わない。豊かな地域だけが最新の仕組みを受け取ると、公共サービスの不公平が大きくなるかもしれない。",
-    "Wealthy areas should be the first to get new systems.": "第16文と合わない。考えるべきなのは、どこで最も効果が大きいか、だれが取り残されるかである。",
+    "Wealthy areas should be the first to get any of the new systems.": "第16文と合わない。考えるべきなのは、どこで最も効果が大きいか、だれが取り残されるかである。",
     "The social problem is one that everyone notices quickly.": "第14文と逆。見落としやすい社会的な問題がある、と述べている。",
   },
   "p_2_quiet_technology#7": {
     "One that tests a system in two areas and shares the results.": "第18文（広く入れる前に小さく試す）と第19文（地域ごとに比べて結果を公表する）の両方に合う。",
     "One that buys bright screens because they look modern.": "第21文と合わない。技術は、どれだけ新しく見えるかではなく、本当の問題を解決するかで判断するべきだ。",
-    "One that collects data without explaining how it is used.": "第13文と合わない。どんなデータを集め、どう守るかを、担当者がはっきり説明するべきだ。",
+    "One that collects data without explaining how it will be used.": "第13文と合わない。どんなデータを集め、どう守るかを、担当者がはっきり説明するべきだ。",
     "One that adds sensors everywhere before checking the cost.": "第11文と合わない。新しい仕組みを何年も保てるかどうかを、市は考えなければならない。",
   },
   "p_2_online_health_claims#6": {
     "Did other researchers find similar results?": "第7文と一致する。読む人は、ほかの研究者が似た結果を得たかどうかを調べる必要がある。",
     "How many users have shared the video?": "第1文に何千人もが広めたとあるが、第3文で、そうしたことだけでは信頼できるか分からないとしている。",
     "Does the speaker sound confident?": "第2文に自信ありげに聞こえるとあるが、第3文で、それだけでは信頼の根拠にならないとしている。",
-    "Is an expert’s name shown on the page?": "第6文に、専門家や機関の名前があるだけで、調べるのを終わりにするべきではないとある。",
+    "Is an expert’s name clearly shown on the page?": "第6文に、専門家や機関の名前があるだけで、調べるのを終わりにするべきではないとある。",
   },
   "p_2_online_health_claims#7": {
     "The survey proves that tea lowers stress.": "第14文と合わない。お茶がストレスを減らすのかもしれないが、くつろいだ人がお茶を多く飲むだけかもしれない。",
@@ -230,7 +230,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_2_injury_free_practice#6": {
     "It moved practice to the early morning in the hot season.": "第8文（午後4時の練習で暑さが要因だった）を受けた、第15文の変更と一致する。",
-    "It raised the weekly distance only a little at a time.": "第14文にある変更だが、理由は週の距離が急に増えたこと（第7文）で、暑さではない。",
+    "The club raised the weekly distance only a little at a time.": "第14文にある変更だが、理由は週の距離が急に増えたこと（第7文）で、暑さではない。",
     "It kept reports of pain apart from choosing members.": "第21文にある変更だが、理由はチームでの場所を失う不安（第20文）で、暑さではない。",
     "It gave the leaders a short training course.": "第30文に、少ない予算でまかなったとあるが、暑さを理由にした変更とは書かれていない。",
   },
@@ -238,7 +238,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
     "Race results can improve without longer practice.": "第28文と一致する。だれも練習時間を増やしていないのに、レースの成績が上がった。",
     "Keeping records can prevent every injury.": "第33文と合わない。記録ですべての事故を予測することはできない。2年目にも1人がけがをした（第26文）。",
     "The number of injured members stayed the same.": "第26・27文と合わない。1年目の9人から、2年目は1人に減った。",
-    "The method is useful only for a track club.": "第29・31文と合わない。学校の評議会がほかのチームにも方法を伝えるよう頼み、よい効果は陸上部の外にも届いた。",
+    "The method is useful only for a school track club.": "第29・31文と合わない。学校の評議会がほかのチームにも方法を伝えるよう頼み、よい効果は陸上部の外にも届いた。",
   },
   "p_2_factory_museum#6": {
     "Workers asked for time, a company made an offer, and a museum opened.": "第6文（1年待ってほしいと頼んだ）、第14文（会社が土地を買うと申し出た）、第24文（博物館が開いた）の順と一致する。",
@@ -248,7 +248,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_2_factory_museum#7": {
     "A town has to choose which places are worth keeping.": "第35文（すべての古い建物は残せない）と第37文（今も何かを教えてくれる場所はどれかと問う）を合わせた内容と一致する。",
-    "Every old building should be turned into a museum.": "第35文と合わない。町は、すべての古い建物をこのやり方で残すことはできない。",
+    "Every old building should be turned into a public museum.": "第35文と合わない。町は、すべての古い建物をこのやり方で残すことはできない。",
     "Photographs can teach as much as real places do.": "第37文と合わない。写真では教えられないことを、今も教えてくれる場所を探すのである。",
     "A museum needs no public money once it has opened.": "第34文と合わない。博物館は、費用の一部を公のお金に頼っている。",
   },
@@ -296,7 +296,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_pre1_cashless_inclusion#7": {
     "They can uncover fraud but also expose private details.": "第10文と一致する。不正を見つけてサービスをよくするが、病気の事情や政治の関心、毎日の動きも明かすことがある。",
-    "They leave no link between a person and a purchase.": "第9文でそのような記録を残さないのは現金のほう。電子決済は、たくわえられるデータを生む。",
+    "They leave no link between a person and that person’s purchase.": "第9文でそのような記録を残さないのは現金のほう。電子決済は、たくわえられるデータを生む。",
     "They may not be combined with other data or sold.": "第9文と逆。データは、たくわえられたり、合わせられたり、売られたりするかもしれない。",
     "They protect people who have little political power.": "第11文と合わない。力の弱い人は、個人の情報を守れる別の方法を選べないと、特に弱い立場に置かれる。",
   },
@@ -308,7 +308,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   },
   "p_pre1_dark_sky_policy#6": {
     "To show that a place that looks empty may still be needed.": "第21文と一致する。真夜中のだれもいない公園が、仕事帰りの看護師に必要な道かもしれない。",
-    "To argue that hospitals should use less electricity.": "第21文の看護師は、仕事から帰る人として出てくる。病院の電気の話はしていない。",
+    "To argue that hospitals should use much less electricity.": "第21文の看護師は、仕事から帰る人として出てくる。病院の電気の話はしていない。",
     "To suggest that parks should be closed at midnight.": "第21文は、真夜中の公園が必要な道になるという話なので、閉める提案とは反対の向きになる。",
     "To prove that night workers prefer dark streets.": "第10文に、夜おそくに働く人には見える道が必要かもしれないとあり、暗さを好むとは言えない。",
   },
@@ -333,7 +333,7 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   "p_pre1_ai_and_work#7": {
     "Test whether it works and reaches those who need it.": "第36文（最も必要としない人に届くことが多い）と第39文（評価は意欲と同じくらい大切）の考えに合う。",
     "Start it now, because ambition matters most.": "第39文と合わない。評価は意欲と同じくらい大切で、試していない計画は予算を使ってしまう。",
-    "Trust it, because it will end the need for change.": "第38文と合わない。どの案も、続けて調整する必要をなくしはしない。",
+    "Trust it, because it will end the need for any change.": "第38文と合わない。どの案も、続けて調整する必要をなくしはしない。",
     "Forget it, because machines will take every job.": "第40文と合わない。機械が仕事をうばうかという問いこそ、最も人をまどわせるものだと述べている。",
   },
   "p_1_collective_memory#5": {
@@ -369,12 +369,12 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
   "p_1_metric_fixation#7": {
     "Those below supply data, while those above control its meaning.": "第38文と一致する。現場の働き手や弱い立場の市民がデータを出し、上の機関が数字の読み方を決める力を持ち続ける。",
     "Senior institutions supply more data than frontline workers.": "第38文と逆。くわしいデータを出すことが多いのは、現場の働き手と弱い立場の市民のほう。",
-    "Designers of measures are blamed for things they did not do.": "第40文は、指標を作る人が、その結果に責任を負うべきだという提案。責められすぎているという話ではない。",
+    "Designers of measures are blamed for the things they did not do.": "第40文は、指標を作る人が、その結果に責任を負うべきだという提案。責められすぎているという話ではない。",
     "Citizens are allowed to interpret numbers without training.": "第38文では、数字の読み方を決めるのは上の機関。市民が自由に読めることを問題にしてはいない。",
   },
   "p_1_choice_architecture#5": {
     "It is reasonable, but it does not settle who designs or why.": "第22文と一致する。その主張はある程度は説得力があるが、だれが、だれのために、何を目指して設計してよいかは決まらない。",
-    "It is wrong, because some forms put questions in no order.": "第20文では、書類は質問をどれかの順に置くしかないとされ、筆者もこの点に反対していない。",
+    "It is wrong, because some forms put their questions in no order.": "第20文では、書類は質問をどれかの順に置くしかないとされ、筆者もこの点に反対していない。",
     "It is right, and so every nudge is acceptable.": "第45文と合わない。この教訓は、ナッジに害がないということではない。",
     "It is useful, but only for commercial companies.": "第41文では、公の機関が使うときこそ、民主的な見張りが特に大切だとしている。会社だけの話ではない。",
   },
@@ -388,18 +388,18 @@ export const UNIVERSITY_READING_CHOICE_NOTES = {
     "Conditions change, so a helpful default may lose its value.": "第37文と一致する。人は学び、市場は適応し、技術は変わるので、役に立った初期設定も的外れなものになりうる。",
     "Reviews allow weak designs to continue out of habit.": "第40文と逆。定期の見直しは、効果のない設計が習慣で生き残るのを防ぐ。",
     "Reviews make it unnecessary to publish the results.": "第38文と逆。見直しの日があると、機関は目標を言い直し、結果を公表しなければならなくなる。",
-    "Successful designs affect every group in the same way.": "第38文に、不公平な影響を調べるとある。集団によって影響がちがうかもしれないと考えている。",
+    "Successful designs always affect every single group in the same way.": "第38文に、不公平な影響を調べるとある。集団によって影響がちがうかもしれないと考えている。",
   },
   "p_1_synthetic_media_trust#5": {
     "A file with no record is called unverified, not false.": "第29文と一致する。記録のないファイルは、偽物としてではなく、確かめられていないものとして扱われる。",
     "A file with no record is removed from the internet.": "第29文にあるのは扱い方（確かめられていないものとする）で、消すという処理ではない。",
-    "A file with no record is accepted as if it were real.": "第28文では、読む人は記録のつながりを調べる。記録のないものを本物と受け取るやり方ではない。",
+    "A file with no record is accepted as if it were surely real.": "第28文では、読む人は記録のつながりを調べる。記録のないものを本物と受け取るやり方ではない。",
     "A file with no record receives a signature later.": "第27文で署名するのは、カメラが写した瞬間。あとから記録に加わるのは、編集の内容である。",
   },
   "p_1_synthetic_media_trust#6": {
     "Records that prove a file is real may expose its source.": "第33文と一致する。本物だと示すデータは、場所・機器・情報の出し手がだれかも明かすかもしれない。",
     "Poor witnesses can sign their images more easily.": "第32文と逆。署名の機器は高いので、最も貧しい目撃者ほど、見たものを証明しにくい。",
-    "Risks of these systems matter less than their benefits.": "第31文と合わない。その危険にも、同じだけの注意を向けるべきだとしている。",
+    "Risks of these systems matter much less than their benefits.": "第31文と合わない。その危険にも、同じだけの注意を向けるべきだとしている。",
     "A safe design always shows who made the claim.": "第35文と合わない。人を明かさずに主張を確かめられるよう、見せる情報を選べなければならない。",
   },
   "p_1_synthetic_media_trust#7": {

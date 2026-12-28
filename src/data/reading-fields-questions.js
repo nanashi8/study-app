@@ -20,7 +20,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       choices: [
         'The pond needed a deeper bank.',
         'The number of the foreign fish went down steadily.',
-        'The temperature of the water rose every week.',
+        'The temperature of the water rose quickly every week.',
         'The insects came back before the frogs.',
       ],
       answer: 'The number of the foreign fish went down steadily.',
@@ -92,7 +92,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
     {
       q: 'What did the owner want Mina to do with the umbrella in the end?',
       choices: [
-        'Keep it as a present for her brother.',
+        'Keep it as a present for her little brother.',
         'Bring it back before the shop closes.',
         'Use it only when she misses the bus.',
         'Let another person use it in time of need.',
@@ -121,7 +121,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Study the living things in the river',
         'Lead the same group as last year',
         'Cook a meal with her parents',
-        'Write a report for the city website',
+        'Write a report for the city’s website',
       ],
       answer: 'Study the living things in the river',
       explain: '第9文は去年のこと、第10文の This year からが今年のことです。去年とちがう希望なので、learn about the animals that live in the river が答えの根拠になります。',
@@ -132,7 +132,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       choices: [
         'Emi had not enjoyed the work of Group A.',
         'Sota could not meet the conditions of the other groups.',
-        'Daniel would arrive too late for the other groups.',
+        'Daniel would arrive much too late for the other groups.',
         'The other groups already had enough members.',
       ],
       answer: 'Sota could not meet the conditions of the other groups.',
@@ -155,7 +155,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       q: 'What can the members of Group B do after the change?',
       choices: [
         'Join a different group or wait until August',
-        'Count fish in the park on the same day',
+        'Count fish in the park on the very same day',
         'Start their work one hour before noon',
         'Send a new form by the end of April',
       ],
@@ -205,7 +205,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       q: 'Based on Comment 1, which sentence should Kenta add between "They cannot concentrate at home" and "The library has wide desks"?',
       choices: [
         'However, the town already has a place that can solve this problem.',
-        'In fact, their brothers and sisters often read the same books.',
+        'In fact, their brothers and sisters often read the same library books.',
         'Therefore, many students buy new desks for their small rooms.',
         'Moreover, cafes in the town will become more expensive next year.',
       ],
@@ -380,7 +380,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       choices: [
         'The club trained for more hours than before.',
         'The number of hurt members fell from nine to one.',
-        'The mentor left the club after the first season.',
+        'The old mentor left the club after the first season.',
         'The team stopped keeping records of pain.',
       ],
       answer: 'The number of hurt members fell from nine to one.',
@@ -419,7 +419,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because the museum needed a large staff.',
         'Because no company wanted to buy the land.',
         'Because repair and old waste demanded a large sum.',
-        'Because former workers refused to guide visitors.',
+        'Because former workers refused to guide any visitors.',
       ],
       answer: 'Because repair and old waste demanded a large sum.',
       explain: '第11文 The numbers were not encouraging at first（数字は、はじめは明るいものではなかった）がまとめの文で、理由が2つの文で続きます。第12文（屋根と金属のかべの修理には大きな予算が要る）、第13文の ◯{and}（古い塗料と化学のごみが、費用をさらに上げた）。further（さらに）が、二つ目の理由の足し算を示します。',
@@ -431,7 +431,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'By selling the land to a private company.',
         'By rent from small workshops in the building.',
         'By a large gift from the local economy.',
-        'By a higher price for each museum ticket.',
+        'By a higher price for each of the museum tickets.',
       ],
       answer: 'By rent from small workshops in the building.',
       explain: '第16文の a different plan（ちがう案）の中身が、4つの文で続きます。第17文（建物の半分は博物館）、第18文の The 〓{other} half（残りの半分）は若い作り手の小さな工房、第19文の 〓{those} workshops はその工房を指し、Rent from those workshops would produce a steady revenue（工房の家賃が安定した収入を生む）。お金の出どころを聞く設問の答えは第19文です。',
@@ -519,7 +519,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
         'Because the message never reached their phones.',
         'Because the town office sent the warning too late.',
         'Because the wording and the translation hid the urgency.',
-        'Because the shelter in their area was already full.',
+        'Because the shelter in their area was already completely full.',
       ],
       answer: 'Because the wording and the translation hid the urgency.',
       explain: '第4文の ▷◁{but} は逆向きのマークで、前（外国から来た住民は警報を読んだ）と後ろ（動かなかった）が合いません。理由は第5文からの説明にあります。第6文（古い役所の言葉とむずかしい文法の形）、第7文（機械の翻訳が、急ぎの一文をていねいな「お誘い」に変えた）、第8文（二つ目の文は三つの言語であいまいになった）。届かなかったのではなく、急ぎだと伝わらなかったのです。',
@@ -554,7 +554,7 @@ export const FIELD_READING_QUESTIONS = Object.freeze({
       choices: [
         'The town office stopped using easy Japanese.',
         'The group lost its network of neighbors.',
-        'Machine translation replaced the interpreters.',
+        'Machine translation replaced all the interpreters.',
         'Most foreign residents left their homes on time.',
       ],
       answer: 'Most foreign residents left their homes on time.',

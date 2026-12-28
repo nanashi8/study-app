@@ -79,7 +79,7 @@ function RuleQuestion({ passage, lesson, index, answer, checked, onChoose }) {
   const questionId = basicReadingQuestionId(passage, lesson)
   const correctText = lesson.choices[lesson.answer][0]
   // 教材は4択、出題は「3択＋わからない」。解説も出題した選択肢だけを並べる。
-  const shown = limitQuizChoices(lesson.choices, (_, choiceIndex) => choiceIndex === lesson.answer, { seed: questionId })
+  const shown = limitQuizChoices(lesson.choices, (_, choiceIndex) => choiceIndex === lesson.answer, { seed: questionId, balanceLength: true })
   const rows = shown.map(([text, note]) => ({
     id: text,
     heading: text,

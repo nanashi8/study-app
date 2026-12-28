@@ -186,7 +186,7 @@ r@tg25-2 Everyone in the class loves Ms. Hill. => Ms. Hill is ___ everyone in th
 - だれに愛されているかを表す by が足りない / ing 形では「愛される」を表せない / 「みんなに愛されている」という受動態になる / 「〜によって」を表すのは to ではなく by
 
 d@mi7-1 A: This castle is so beautiful. ___ / B: In 1609.
-> Who built it? / How old are you? / *When was it built? / Where is it?
+> Who built it? / How old are you now? / *When was it built? / Where is it?
 = A: このお城はとても美しいですね。いつ建てられたのですか。 B: 1609年です。
 ~ 答えの年から受動態の質問を選ぶ
 ! 答えが In 1609 と年なので、時をたずねています。城が「建てられた」時を聞く When was it built? が合います。
@@ -322,7 +322,7 @@ r@tg25-2 The nurse said to us, “Be quiet.” => The nurse told us ___ quiet.
 - told us のうしろに原形はそのまま置けない / told us のうしろに ing 形は置けない / that のうしろには主語が必要になる / tell 人 to で命令の内容を伝えている
 
 d@ue8-4 A: Do you need any help? / B: Yes. ___
-> I want to help you. / *Could you ask Ken to come here? / I don’t want you to help me. / It was easy to do.
+> I want to help you. / *Could you ask Ken to come here? / I don’t want you to help me today. / It was easy to do.
 = A: 手伝いが必要ですか。 B: はい。ケンにここへ来るよう頼んでくれませんか。
 ~ ask＋人＋to でお願いを伝える
 ! Yes と答えているので、続けて頼みごとを言います。ask Ken to come で「ケンに来るよう頼む」となります。
@@ -730,7 +730,7 @@ r@ue8-2 My bag is two kilograms, and your bag is one kilogram. => My bag is ___ 
 - 数だけを as の前に置くことはできない / 「半分の重さ」となり、反対の関係になる / 「2倍の重さ」という関係を正しく表している / as 〜 as の前に more は置けない
 
 d@ue8-4 A: How was the math test? / B: ___ I couldn’t finish it.
-> It was the easiest of all. / It was easier than the last one. / *It was much harder than I expected. / It was as easy as English.
+> It was the easiest of all. / It was easier than the last one was. / *It was much harder than I expected. / It was as easy as English.
 = A: 数学のテストはどうでしたか。 B: 思っていたよりずっと難しかったです。終わりませんでした。
 ~ 比較級を much で強める
 ! 終わらなかったので、難しかったという内容になります。much は比較級 harder を「ずっと」と強めています。
@@ -934,7 +934,7 @@ r@ue8-2 Tom can play the guitar. Bob can play it, too. => Bob can play the guita
 - 名詞だけの前で「〜のように」を表すには like を使う / 「トムのように」という前置詞になる / with と like を重ねて使うことはできない / the same as の形になっておらず使えない
 
 d@ke8-2 A: How long will you stay in Kyoto? / B: ___
-> By train. / Since last week. / Until yesterday. / *Until next Friday.
+> By train. / Since last Wednesday. / Until yesterday. / *Until next Friday.
 = A: 京都にはどのくらいい在しますか。 B: 次の金曜日までです。
 ~ How long の質問に until で答える
 ! これからいる期間をたずねています。「次の金曜日までずっと」と終わりの時を until で答えられます。
@@ -1084,7 +1084,7 @@ f@na8-2 If I ___ his phone number, I would call him. (know)
 - うしろに would があるので現在形は合わない / If の中に will は使わない / 過去分詞だけでは If の中の動詞にならない / 今の事実とちがう仮定を表す過去形
 
 d@mi7-1 A: I broke my father’s watch. What should I do? / B: ___
-> I wish I had a watch like his. / If I had a watch, I would lend it to you. / *If I were you, I would tell him the truth. / I wish I could come with you.
+> I wish I had a watch like his. / If I had a watch, I would lend it to you now. / *If I were you, I would tell him the truth. / I wish I could come with you.
 = A: 父のうで時計をこわしちゃった。どうすればいいかな。 B: ぼくがきみなら、お父さんに本当のことを話すよ。
 ~ 助言の If I were you
 ! What should I do? と助言を求めています。If I were you, I would 〜 は「私があなたなら〜する」と助言する言い方です。

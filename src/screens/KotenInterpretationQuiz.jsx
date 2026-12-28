@@ -89,7 +89,7 @@ export function KotenInterpretationQuizScreen() {
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
   const choices = useSessionMemo(
     'choices',
-    () => (item ? shuffle(limitQuizChoices(item.choices, item.answer, { seed: item.id })) : []),
+    () => (item ? shuffle(limitQuizChoices(item.choices, item.answer, { seed: item.id, balanceLength: true })) : []),
     `${run}:${item?.id}`,
   )
   const answered = selected !== null

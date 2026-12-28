@@ -123,7 +123,7 @@ test('CPU を使い続けて終わらないテストのファイルも、時間�
   assert.match(byFile.output, /❌ tests\/busy\.test\.mjs が固まった（\d+(?:分|秒) たっても終わらない）ので止めた/)
   const byGroup = runTool(dir, 'scripts/run-tests.mjs', { STUDY_APP_TEST_GROUP_TIMEOUT_MS: '1500', STUDY_APP_STALL_POLL_MS: '300' })
   assert.notEqual(byGroup.status, 0, byGroup.output)
-  assert.match(byGroup.output, /❌ 軽いテストの組 が \d+(?:分|秒) たっても終わらない（固まった）ので止めた。残っていたプロセス：[\s\S]*tests\/busy\.test\.mjs/)
+  assert.match(byGroup.output, /❌ 軽いテストの組 が \d+(?:分|秒) たっても終わらない（固まった）ので止めた(?:（順番待ちの [^）]+ は数えていない）)?。残っていたプロセス：[\s\S]*tests\/busy\.test\.mjs/)
   assert.ok(!existsSync(`${dir}-lock`), '順番を持ったまま')
 })
 

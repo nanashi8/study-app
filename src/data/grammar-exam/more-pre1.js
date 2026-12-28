@@ -32,7 +32,7 @@ e@cb-3 {You} {ought not} {*speak=>to speak} {to your parents} like that.
 - 話しかけている相手を主語にしていて正しい / 「〜すべきでない」を表す ought の否定として正しい / ought not のうしろなので to speak にする必要がある / 話す相手を表す語句として正しい
 
 s@ai-5 I pushed the door hard, but it {won’t} open.
-> It won’t rain tomorrow. / *The engine won’t start this morning. / I won’t be late again. / She won’t be thirty until May.
+> It won’t rain tomorrow. / *The engine won’t start this morning. / I won’t be late again. / She won’t be thirty until the end of May.
 = ドアを強く押しましたが、どうしても開きません。
 ~ 「どうしても〜しない」の won’t を見分ける
 ! 下線の won’t は、物が思うように動かず「どうしても〜しない」ことを表します。エンジンがかからない文が同じ使い方です。
@@ -88,7 +88,7 @@ r@cr-4 No one was to be seen on the street.
 - 見たい人がいなかったとなり、内容がちがう / だれも見えなかったという同じ内容になる / 見ることを禁じられたとなり、内容がちがう / だれかが見えたとなり、反対の内容になる
 
 d@sk-4 A: Are there any rules in this library? / B: Yes. ___
-> Drinks are not to bring inside. / Drinks are to not bringing inside. / *Drinks are not to be brought inside. / Drinks do not to be brought inside.
+> Drinks are not to bring inside. / Drinks are to not bringing inside here. / *Drinks are not to be brought inside. / Drinks do not to be brought inside.
 = A: この図書館には何か決まりがありますか。 B: はい。飲み物は中に持ちこんではいけません。
 ~ 禁止を are not to be＋過去分詞で言う
 ! be not to 〜 は「〜してはいけない」という決まりを表します。飲み物は持ちこまれる側なので to be brought です。
@@ -115,7 +115,7 @@ c@kd-2 The officer asked me ___ I had ever been to Africa.
 - 伝える文につなぐ語で、質問の内容には使えない / 「何」にあたる欠けた語がうしろにない / 「〜かどうか」と質問の内容をつないでいる / 「どちら」にあたる欠けた語がうしろにない
 
 r@cr-4 “I will call you tomorrow,” she said to me.
-> She told me that I would call her the next day. / She asked me to call her the next day. / She said that she had called me the day before. / *She told me that she would call me the next day.
+> She told me that I would call her on the next day. / She asked me to call her the next day. / She said that she had called me the day before. / *She told me that she would call me the next day.
 = 「明日あなたに電話します」と彼女は私に言いました。
 ~ 人の代名詞・時の語・will を合わせて直す
 ! 話した彼女が主語なので she would call me となり、tomorrow は the next day に変わります。
@@ -189,7 +189,7 @@ r@cr-4 As the elevator was out of order, we used the stairs.
 - 私たちが故障していたことになってしまう / 故障していたのがエレベーターだと分かり、同じ内容になる / 階段も使わなかったことになり、内容がちがう / 階段を使わなかったことになり、反対の内容になる
 
 d@sk-4 A: Do people in your town like the new shopping mall? / B: ___
-> General speaking, yes. / Generally spoke, yes. / Speaking general, yes. / *Generally speaking, yes.
+> General speaking, yes, it is. / Generally spoke, yes. / Speaking general, yes. / *Generally speaking, yes.
 = A: 町の人たちは新しいショッピングモールが気に入っているの？ B: 一般的に言えば、そうだね。
 ~ 大まかに答える generally speaking
 ! 「一般的に言えば」は generally speaking です。主語を置かずに使う決まった言い方です。
@@ -355,7 +355,7 @@ r@cr-4 Nobody knows the reason for his absence.
 - 全員が知っていることになり、反対の内容になる / 休んでいるかどうかの話になり、理由にならない / 休む長さの話になり、理由にならない / 休む理由をだれも知らないという同じ内容になる
 
 d@sk-4 A: Are we going hiking tomorrow? / B: ___
-> It depends that it stops raining. / *It depends on whether it stops raining. / It depends on it stops raining. / It depends on what it stops raining.
+> It depends that it stops raining. / *It depends on whether it stops raining. / It depends on it stops raining. / It depends on what it will stop raining.
 = A: 明日はハイキングに行くの？ B: 雨がやむかどうかによるね。
 ~ depend on のうしろに whether を置く
 ! 「〜かどうかによる」は depend on whether 〜 です。on のうしろに、名詞の働きをする whether の文を置きます。
@@ -553,7 +553,7 @@ r@cr-4 All the students have their own tablet.
 - 一部の生徒だけとなり、全員という内容に合わない / だれも持っていないとなり、反対の内容になる / 1人だけとなり、全員という内容に合わない / それぞれが持っているという同じ内容になる
 
 d@sk-4 A: Have you seen my glasses? / B: ___
-> Yes, it is on your desk. / *Yes, they are on your desk. / Yes, they is on your desk. / Yes, that is on your desk.
+> Yes, it is on your desk. / *Yes, they are on your desk. / Yes, they is still on your desk. / Yes, that is on your desk.
 = A: 私のめがねを見なかった？ B: うん、机の上にあるよ。
 ~ glasses を they are で受けて答える
 ! めがねは glasses といつも複数の形で使います。代名詞は they、動詞は are で受けます。
@@ -652,7 +652,7 @@ r@cr-4 Everyone except Tom passed the test.
 - 合格したのがトムだけとなり、反対の内容になる / トムも合格したことになり、内容がちがう / トムだけが合格したことになり、反対の内容になる / 不合格がトムだけという同じ内容になる
 
 d@sk-4 A: What is this tool for? / B: ___
-> It’s for open cans. / It’s to opening cans. / *It’s for opening cans. / It’s by opening cans.
+> It’s for open cans. / It’s to opening the cans. / *It’s for opening cans. / It’s by opening cans.
 = A: この道具は何に使うの？ B: かんを開けるためのものだよ。
 ~ 用途を for＋〜ing で答える
 ! 物の用途は for＋〜ing で表します。What 〜 for? と問われているので for opening と答えます。

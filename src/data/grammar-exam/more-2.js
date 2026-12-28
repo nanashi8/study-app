@@ -12,7 +12,7 @@ c@kd-2 This is the second time I ___ my umbrella on the train this month.
 - 過去の1回だけを言い、「これで2回目」という今とのつながりがない / 今までの回数を数えて、これで2回目だと表している / これからの話になり、「これで2回目」に合わない / 私が置いていかれる側になり、意味が通らない
 
 r@cr-4 It is three years since my grandfather died.
-> My grandfather died at the age of three. / My grandfather has been ill for three years. / *My grandfather has been dead for three years. / My grandfather was dying three years later.
+> My grandfather died at the age of three. / My grandfather has been very ill for three years. / *My grandfather has been dead for three years. / My grandfather was dying three years later.
 = 祖父が亡くなって3年になります。
 ~ It is 〜 years since を have been dead にする
 ! 「亡くなって3年になる」は「3年間亡くなった状態だ」ということです。has been dead for three years で同じ内容になります。
@@ -123,7 +123,7 @@ r@cr-4 I’m sure he didn’t write this letter himself.
 - 自分で書いたにちがいないとなり、内容が反対になる / 自分で書くべきだったという後悔や非難になる / これから書くかもしれないという話になる / 自分で書いたはずがないという同じ内容になる
 
 d@sk-4 A: I bought you a ticket for tonight’s concert. / B: Oh, ___ I already have one.
-> *you needn’t have done that. / you must have done that. / you can’t have done that. / you should have done that.
+> *you needn’t have done that. / you must have done that. / you can’t have done that yourself. / you should have done that.
 = A: 今夜のコンサートの券を買っておいたよ。 B: あら、そうしなくてもよかったのに。もう持っているの。
 ~ してくれたが必要なかったことを言う
 ! もう券を持っているので、買う必要はありませんでした。needn’t have done で「しなくてもよかったのに」です。
@@ -223,7 +223,7 @@ r@cr-4 The teacher made us write the essay again.
 - 先生に書かせたことになり、人が反対になる / 受け身では write の前に to が必要になる / 書かされたという同じ内容を正しい形で言っている / 作文を作っていたという話で、させられた意味がない
 
 d@sk-4 A: My computer is broken again! / B: ___
-> You should have it look at. / You should let it to be repaired. / You should get someone look at it. / *You should have someone look at it.
+> You should have it look at. / You should let it to be repaired. / You should get someone look at it soon. / *You should have someone look at it.
 = A: パソコンがまたこわれたよ。 B: だれかに見てもらったほうがいいよ。
 ~ 人に見てもらうことをすすめる have＋人＋原形
 ! have＋人＋原形で「人に〜してもらう」です。have someone look at it が正しい形になります。
@@ -284,7 +284,7 @@ c@kd-2 ___ twice before, he was very careful this time.
 - to のうしろに動詞がなく、文がつながらない / 不定詞では「失敗したので」という理由を表せない / 前に失敗したことを理由として正しく表している / Been だけで文を始めることはできない
 
 r@cr-4 As it was a fine day, we ate lunch in the garden.
-> Being a fine day, we ate lunch in the garden. / *It being a fine day, we ate lunch in the garden. / We ate lunch in the garden to be a fine day. / Eating lunch in the garden, it was a fine day.
+> Being a fine day, we ate lunch in the garden. / *It being a fine day, we ate lunch in the garden. / We ate lunch in the garden to be a fine day. / Eating lunch in the garden, it was a very fine day.
 = 天気が良かったので、私たちは庭でお昼を食べました。
 ~ 天気の it は分詞の前に残す
 ! 天気の it と文の主語 we はちがうので、it を残して It being a fine day とします。
@@ -450,7 +450,7 @@ c@kd-2 If I ___ that you were in the hospital, I would have visited you.
 - 現在形なので、過去の事実とちがう仮定を表せない / 過去の事実とちがう仮定を正しく表している / if の中に would は置かず、過去の仮定にもならない / 今とつながる形で、過去の仮定を表せない
 
 r@cr-4 I didn’t have a camera, so I couldn’t take any pictures.
-> If I have a camera, I can take pictures. / If I had a camera, I could take pictures. / If I hadn’t had a camera, I could have taken pictures. / *If I had had a camera, I could have taken some pictures.
+> If I have a camera, I can take pictures. / If I had a camera, I could take pictures. / If I hadn’t had a camera, I could have taken some pictures. / *If I had had a camera, I could have taken some pictures.
 = カメラを持っていなかったので、写真を1枚もとれませんでした。
 ~ 過去の事実を If＋had had にする
 ! 過去の事実と反対の仮定なので、if の中は had had、主節は could have taken とします。
@@ -665,7 +665,7 @@ d@sk-4 A: Who chose this restaurant? Was it your idea? / B: No, ___
 - 人を強めるので when は使えない / 強めるときは there でなく it で始める / 選んだ人をエミだと強めて正しく答えている / 語の並びが合わず、文にならない
 
 s@ai-5 It was in Kobe {that} I first met her.
-> It is true that he is honest. / It is a pity that you can’t come. / It is said that the house is old. / *It was last week that the storm hit.
+> It is true that he is honest. / It is a pity that you can’t come today. / It is said that the house is old. / *It was last week that the storm hit.
 = 私が彼女に初めて会ったのは神戸でした。
 ~ 強調構文の that を見分ける
 ! It was と that を取っても I first met her in Kobe. と文が残るので強調構文です。last week を強める文が同じ使い方です。
@@ -760,7 +760,7 @@ r@cr-4 As soon as he saw the police, he ran away.
 - 見るとすぐに逃げたという同じ内容になる / 見る前に逃げたとなり、順番が反対になる / 見るといけないから逃げたとなり、内容がちがう / 見なければ逃げたとなり、内容が反対になる
 
 d@sk-4 A: Should I take an umbrella? / B: Yes, ___
-> if it rains or not. / unless it rains. / *just in case it rains. / so that it rains.
+> if it rains today or not. / unless it rains. / *just in case it rains. / so that it rains.
 = A: かさを持っていったほうがいいかな。 B: うん、雨が降るといけないからね。
 ~ 用心する理由を just in case で言う
 ! 用心のために持っていくので just in case を使います。「〜するといけないから」という意味です。
@@ -793,7 +793,7 @@ r@cr-4 He studied hard; consequently, he passed the exam.
 - 勉強しなかったとなり、内容がちがう / 合格のあとに勉強したとなり、順番が反対になる / 勉強が合格の理由だという同じ内容になる / 合格しなかったとなり、結果が反対になる
 
 d@sk-4 A: Are you going to buy that car? / B: No. It’s too expensive. ___
-> However, it costs too much. / For example, I have no car. / Instead, it is very big. / *Besides, I don’t need one now.
+> However, it costs too much. / For example, I have no car now. / Instead, it is very big. / *Besides, I don’t need one now.
 = A: あの車を買うつもり？ B: いや。高すぎるよ。それに、今は必要ないし。
 ~ 買わない理由をもう1つ足す Besides
 ! 買わない理由の「高すぎる」に、もう1つの理由を足します。Besides は「それに」です。
@@ -827,7 +827,7 @@ r@cr-4 He is the last person to tell a lie.
 - ほかの人よりうそをつくとなり、内容が反対になる / 決してうそをつかないという同じ内容になる / うそを最後に聞いたとなり、内容がちがう / ついにうそをついたとなり、内容が反対になる
 
 d@sk-4 A: Did the new medicine help? / B: Not really. ___
-> I feel much better than before. / *I feel no better than yesterday. / I feel the best of all. / I feel as well as ever.
+> I feel much better than ever before. / *I feel no better than yesterday. / I feel the best of all. / I feel as well as ever.
 = A: 新しい薬は効いた？ B: それほどでも。昨日とちっとも変わらないよ。
 ~ 良くなっていないことを no better than で言う
 ! Not really. と答えたので、良くなっていないことを言います。no better than で「少しも良くない」です。

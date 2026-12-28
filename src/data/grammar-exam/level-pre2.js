@@ -243,14 +243,14 @@ e@ch-6 {Wood} {was} {used to} {*making=>make} paper in this factory.
 - 材料を表す、冠詞の付かない名詞として正しい / 数えられない名詞に合う過去の形で正しい / 「使われる」と目的の to で正しい / 目的を表す to のうしろなので make にする必要がある
 
 s@ai-5 My father {used} to work at a bank in Kobe.
-> *There used to be a pond behind the school. / I am used to the noise of the city. / This knife is used to cut bread. / She has used this bag for ten years.
+> *There used to be a pond behind the school. / I am used to the noise of the city. / This knife is used to cut bread. / She has used this bag for more than ten years.
 = 父は以前、神戸の銀行で働いていました。
 ~ used to の3つの使い方を見分ける
 ! 下線の used は、うしろに to＋原形が続く「以前は〜した」の used です。be動詞があるかどうかと、うしろの形で見分けます。
 - うしろが to＋原形で、昔の状態を表す同じ使い方 / be動詞があり「〜に慣れている」の使い方 / be動詞があり「〜するために使われる」の使い方 / have のうしろで「使った」を表す使い方
 
 d@tk-4 A: Isn’t it hard to get up so early? / B: It was at first, but ___
-> I used to it. / I’m using it now. / it’s used for me. / *I’m used to it now.
+> I used to it. / I’m using it now. / it’s often used for me. / *I’m used to it now.
 = A: そんなに早く起きるのは大変ではないですか。 B: 最初は大変でしたが、もう慣れました。
 ~ I’m used to it. と返す
 ! 最初は大変だったが今は平気だという流れです。「それに慣れている」は I’m used to it. です。
@@ -447,7 +447,7 @@ r@cr-4 It was foolish of him to believe the story.
 - 信じなかったことになり、内容が反対になる / 信じるのが難しかったとなり、内容がちがう / 信じたから彼はおろかだったとなり同じ内容 / 自分をおろかだと思ったことになり、内容がちがう
 
 d@ka-2 A: I brought you some soup because you were sick. / B: Oh, ___
-> it’s kind for me to eat it. / *it’s so nice of you to do that. / it’s impossible of you. / it takes you to be nice.
+> it’s kind for me to eat it all up. / *it’s so nice of you to do that. / it’s impossible of you. / it takes you to be nice.
 = A: 具合が悪かったので、スープを持ってきました。 B: まあ、なんて親切なんでしょう。
 ~ It’s nice of you to でお礼を言う
 ! 相手の親切にお礼を言う場面です。It’s nice of you to 〜 で「〜してくれて親切ですね」と相手をほめます。
@@ -1162,7 +1162,7 @@ r@cr-4 If I had a car, I could drive you home.
 - 車を持っていることになり、事実と反対になる / 過去の事実の話になり、内容がちがう / これから買う話になり、内容がちがう / 仮定と反対の今の事実を正しく表している
 
 d@c5-2 A: What would you do if you won a million yen? / B: ___
-> I won it yesterday. / I will be a million yen. / *I would go on a trip abroad. / I did a lot of shopping.
+> I won it yesterday. / I will be a million yen. / *I would go on a trip abroad. / I did a lot of shopping there.
 = A: 100万円当たったらどうしますか。 B: 海外旅行に行くでしょう。
 ~ would の質問には would で答える
 ! 仮の話をたずねているので、答えも would を使って「〜するでしょう」と仮の話で答えます。
@@ -1358,7 +1358,7 @@ r@cr-4 She is not a singer but an actor.
 - 両方だということになり、内容がちがう / 俳優で、歌手ではないので同じ内容になる / どちらでもないことになり、内容がちがう / 歌手のほうだとなり、内容が反対になる
 
 d@ri-3 A: Would you like tea or coffee? / B: ___ I’ll just have water.
-> Both, please. / Either is fine. / *Neither, thank you. / Yes, please.
+> Both, please. / Either one is fine, thanks. / *Neither, thank you. / Yes, please.
 = A: 紅茶とコーヒー、どちらがいいですか。 B: どちらも結構です。水だけいただきます。
 ~ 2つとも断る Neither
 ! 水だけでよいと言っているので、2つとも断っています。「どちらも〜ない」は Neither です。
@@ -1481,14 +1481,14 @@ e@ch-6 I need {some} {*informations=>information} {about} the trains {to} Nagoya
 - 数えられない名詞にも使えるので正しい / 数えられない名詞なので s を取る必要がある / 「〜について」を表す前置詞で正しい / 行き先を表す前置詞で正しい
 
 r@cr-4 Few people know the truth about the accident.
-> Some people know the truth about the accident. / *Almost no one knows the truth about the accident. / A few people know the truth about the accident. / Most people know the truth about the accident.
+> Some people know the truth about the accident. / *Almost no one knows the truth about the accident. / Quite a few people know the truth about the accident. / Most people know the truth about the accident.
 = その事故の真実を知っている人はほとんどいません。
 ~ few は「ほとんどない」という否定
 ! a のない few は「ほとんどいない」という否定の意味です。almost no one と言いかえられます。
 - 何人かは知っていることになり、否定の意味がない / ほとんどだれも知らないので同じ内容になる / 「少しはいる」となり、few とは向きがちがう / ほとんどの人が知っていることになり、反対になる
 
 d@tk-4 A: Is there any milk left? / B: Yes, ___ Is that enough for you?
-> there is little. / there are a few. / *there is a little. / there isn’t any.
+> there is little. / there are only a few. / *there is a little. / there isn’t any.
 = A: 牛乳は残っていますか。 B: はい、少しあります。それで足りますか。
 ~ 「少しはある」は a little
 ! Yes と答えて、足りるかを聞いているので「少しはある」です。牛乳は数えられないので a little を使います。
@@ -1546,7 +1546,7 @@ e@ch-6 {Each of} the {members} {*have=>has} {their own} locker.
 - 「〜のそれぞれ」を表す形として正しい / Each of the のうしろの複数形で正しい / 中心の Each に合わせて has にする必要がある / Each の人を受ける「自分の」として正しい
 
 r@cr-4 None of my friends have been to Europe.
-> Some of my friends have been to Europe. / *All of my friends have never been to Europe. / Not all of my friends have been to Europe. / Only one of my friends has been to Europe.
+> Some of my friends have been to Europe. / *All of my friends have never been to Europe. / Not all of my friends have been to Europe. / Only one of my friends has ever been to Europe.
 = 友だちはだれもヨーロッパに行ったことがありません。
 ~ none は全員の否定
 ! None of 〜 は「〜のだれも…ない」と全員を否定します。Not all は「全員ではない（行った人もいる）」です。

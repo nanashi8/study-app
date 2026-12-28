@@ -180,7 +180,7 @@ test('更新で戻る全11画面は、どれも入口と自分の画面に要る
   // 2026-12-17 の作業後（ソースの大きさ）：portal 1.0・home 1.1・kokugoHome 1.0・gendaiHome 1.4・kanbunHome 1.1・
   // kokugoVocabHome 2.6・mathMap 1.9・literatureLibrary 10.5（作品のデータが英単語の辞書を使う）、
   // kotenList・socialHome・scienceHome は自分の教材のデータの分（下の表）。
-  const LIMITS = { literatureLibrary: 12e6, kotenList: 12e6, socialHome: 32e6, scienceHome: 32e6 }
+  const LIMITS = { literatureLibrary: 12e6, kotenList: 12e6, socialHome: 32.5e6, scienceHome: 32.5e6 } // 社会・理科は 2026-12-28 に、選択肢の長さと正誤の組み合わせをそろえる表（計0.06MB）の分だけ上げた
   const over = Object.entries(sizes).filter(([id, size]) => size > (LIMITS[id] ?? 3e6)).map(([id, size]) => `${id} ${(size / 1e6).toFixed(1)}MB`)
   assert.deepEqual(over, [])
   for (const size of Object.values(sizes)) assert.ok(size < before)

@@ -54,7 +54,7 @@ r@cr-4 When he arrives, we will have finished the meeting.
 - 着いたあとに終わることになり、順番が反対になる / 着く前に会議が終わるので同じ内容になる / 途中に着くことになり、内容がちがう / 過去の話になり、時がちがう
 
 d@cb-1 A: Can I call you around nine tonight? / B: Sure. ___
-> I had finished dinner yesterday. / *I will have finished dinner by then. / I have finished dinner tomorrow. / I finish dinner until then.
+> I had finished dinner yesterday. / *I will have finished dinner by then. / I have finished dinner tomorrow evening. / I finish dinner until then.
 = A: 今夜9時ごろ電話してもいいですか。 B: いいですよ。それまでには夕食を終えています。
 ~ by then と未来完了で答える
 ! 今夜9時が基準の未来の時です。その時までに終えていることを will have finished 〜 by then で伝えます。
@@ -184,7 +184,7 @@ r@cr-4 You don’t have to come if you are busy.
 - 「来てはいけない」と禁止になり、内容がちがう / 忙しくても来るべきとなり、内容がちがう / 「来る必要はない」となり、同じ内容になる / 「来られない」となり、内容がちがう
 
 d@se-4 A: Do I need to wear a tie at the party? / B: ___ It’s a casual event.
-> Yes, you must. / No, you mustn’t come. / *No, you don’t have to. / Yes, you needn’t.
+> Yes, you must. / No, you mustn’t come here. / *No, you don’t have to. / Yes, you needn’t.
 = A: パーティーではネクタイをしなければなりませんか。 B: いいえ、必要ありません。気楽な集まりですから。
 ~ Do I need to 〜? への「必要ない」
 ! 気楽な集まりなので、ネクタイは必要ありません。「必要ない」は you don’t have to で答えます。
@@ -373,7 +373,7 @@ e@ch-6 You {*are finishing=>are to finish} your homework before you {watch} TV. 
 - 命令の内容なので are to finish にする必要がある / before の中の現在形として正しい / orders を受ける複数の主語で正しい / 「お母さんの」を表す形で正しい
 
 s@ai-5 The two leaders are {to} meet in Geneva next week.
-> She wants to be a pilot. / *The train is to leave at noon. / I went out to buy some milk. / It is easy to make mistakes.
+> She wants to be a pilot. / *The train is to leave at noon. / I went out to buy some milk for tea. / It is easy to make mistakes.
 = 2人の指導者は来週ジュネーブで会う予定です。
 ~ 予定を表す be to を見分ける
 ! 下線の to は be動詞のすぐあとにあり、「会う予定だ」と予定を表しています。is to leave が同じ使い方です。
@@ -503,7 +503,7 @@ e@ch-6 {It is} {no good} {*complain=>complaining} about {the weather}.
 - 形式的な主語の It で始まる形で正しい / 「むだだ」を表す語句で正しい / no good のうしろなので complaining にする必要がある / 天気を表す the の付いた形で正しい
 
 r@cr-4 I never see this picture without thinking of my grandfather.
-> I see this picture when I miss my grandfather. / I have never seen a picture of my grandfather. / I can’t think of my grandfather without this picture. / *Whenever I see this picture, I think of my grandfather.
+> I see this picture when I miss my grandfather. / I have never seen a picture of my grandfather. / I can’t think of my grandfather without this old picture. / *Whenever I see this picture, I think of my grandfather.
 = この絵を見ると、必ず祖父を思い出します。
 ~ never 〜 without 〜ing は「〜すると必ず」
 ! 「思い出さずに見ることは決してない」は「見ればいつも思い出す」という意味です。Whenever で言いかえられます。
@@ -1030,7 +1030,7 @@ r@cr-4 I took it for granted that he would help me.
 - 疑わずに助けてくれると思っていたので同じ内容になる / おどろいたとなり、当然と思うことと反対になる / 頼んだことになり、内容がちがう / お礼を言ったことになり、内容がちがう
 
 d@se-4 A: Do you like living in the countryside? / B: Yes, but ___
-> I find that hard get around without a car. / I find hard to get around it. / *I find it hard to get around without a car. / I find to get around it hard.
+> I find that hard get around without a car here. / I find hard to get around it. / *I find it hard to get around without a car. / I find to get around it hard.
 = A: 田舎の暮らしは好きですか。 B: はい、でも車なしで動き回るのは大変です。
 ~ find it hard to で不便さを言う
 ! find のうしろは it＋形容詞＋to の順です。「車なしで動き回ること」を it が受けています。
@@ -1478,7 +1478,7 @@ e@ch-6 {*Suppose if=>Suppose} you {missed} the last train, {what} would {you do}
 - 同じ意味の if を取る必要がある / 仮定を表す過去形で正しい / 質問を始める疑問詞で正しい / 疑問文の主語と動詞の順で正しい
 
 r@cr-4 I’ll call you in case the plan changes.
-> I’ll call you after I change the plan. / If I don’t call you, the plan will change. / *I’ll call you because the plan might change. / I’ll change the plan if you call me.
+> I’ll call you after I change the plan. / If I don’t call you, the plan will surely change. / *I’ll call you because the plan might change. / I’ll change the plan if you call me.
 = 計画が変わるといけないので、電話します。
 ~ in case は「〜かもしれないから」
 ! in case は「〜する場合に備えて」です。変わるかもしれないという理由で電話する、という内容になります。
@@ -1615,7 +1615,7 @@ r@cr-4 I have never read a more interesting book than this.
 - ほかの本よりおもしろくないとなり、反対になる / 読んだ中でいちばんおもしろいので同じ内容になる / この本を読んだことがないとなり、内容がちがう / 同じくらいの本が多いとなり、内容がちがう
 
 d@c5-2 A: Is Tom taller than you? / B: ___
-> Yes, he’s the tallest than me. / *No, he’s about as tall as I am. / No, he’s as taller as me. / Yes, he’s more tall.
+> Yes, he’s the tallest boy than me. / *No, he’s about as tall as I am. / No, he’s as taller as me. / Yes, he’s more tall.
 = A: トムはあなたより背が高いですか。 B: いいえ、だいたい同じくらいです。
 ~ about as 〜 as で「だいたい同じ」
 ! No のあとに「だいたい同じ高さ」と答えています。as と as の間は、もとの形の tall を置きます。

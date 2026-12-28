@@ -144,7 +144,7 @@ export function ReadingComprehensionCheck({ passageId, onStatusChange }) {
           const shown = question.choices?.length
             ? {
               ...question,
-              choices: limitQuizChoices(question.choices, question.answer, { seed: question.id ?? question.q }),
+              choices: limitQuizChoices(question.choices, question.answer, { seed: question.id ?? question.q, balanceLength: true }),
             }
             : question
           return (

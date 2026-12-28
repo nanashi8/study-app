@@ -85,7 +85,7 @@ export function KotenGrammarQuizScreen() {
   const question = deck[index]
   // 教材は4択だが、出題は「3択＋わからない」にそろえる。
   const choices = question
-    ? limitQuizChoices(question.choices, question.answer, { seed: question.id })
+    ? limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
     : []
   const relatedGrammar = question
     ? question.grammarIds.map(getKotenGrammar).filter(Boolean)

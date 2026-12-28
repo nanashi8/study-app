@@ -140,7 +140,7 @@ test('語句テストは、どの語句も答え1つと別の語句3つの4択�
     for (const choice of question.choices) {
       if (!question.notes[choice]?.trim()) failures.push(`${term.id}: 「${choice}」の説明がない`)
     }
-    const shown = limitQuizChoices(question.choices, question.answer, { seed: question.id })
+    const shown = limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
     if (shown.length !== 3 || !shown.includes(question.answer)) failures.push(`${term.id}: 出題が3択にならない`)
   }
   assert.deepEqual(failures, [])
@@ -177,7 +177,7 @@ test('演習の全問に解説があり、選ぶ問題は4択すべてに説明�
         if (!note?.trim()) failures.push(`${at}: 「${choice}」の説明がない`)
         else if (note.trim() === choice.trim()) failures.push(`${at}: 「${choice}」の説明が選択肢と同じ`)
       }
-      const shown = limitQuizChoices(question.choices, question.answer, { seed: question.id })
+      const shown = limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
       if (shown.length !== 3 || !shown.includes(question.answer)) failures.push(`${at}: 出題が3択にならない`)
     } else if (question.kind === 'number') {
       if (!Number.isFinite(question.answer)) failures.push(`${at}: 答えが数でない`)

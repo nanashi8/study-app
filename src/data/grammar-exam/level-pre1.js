@@ -1169,7 +1169,7 @@ e@ch-6 This model {is} {*superior than=>superior to} {the old one} in {every} re
 - 単数の主語に合う動詞で正しい / 比べる相手は to で表すので superior to にする必要がある / 比べる相手の「古い型」を表して正しい / 単数の名詞の前に置く語で正しい
 
 r@cr-4 He is no less busy than you are.
-> He is less busy than you. / You are busy, but he is not. / *He is just as busy as you are. / Neither he nor you are busy.
+> He is less busy than you. / You are busy, but he is not busy. / *He is just as busy as you are. / Neither he nor you are busy.
 = 彼はあなたに劣らず忙しいです。
 ~ no less 〜 than は「同じくらい〜」
 ! no less busy than は「あなたに負けないくらい忙しい」です。2人とも忙しいので as busy as で言いかえられます。
@@ -1308,7 +1308,7 @@ w@ch-3 The rumor turned ___ to be true. / We have run ___ of milk.
 - turn on は「つける」で、run on of とも言わない / turn up は「現れる」で、run up of とも言わない / 「〜だと分かる」と「切らす」の両方を作れる / turn off は「消す」で、run off には「切らす」の意味がない
 
 d@se-4 A: Why was the event so successful? / B: ___
-> It was thanks for everyone helping. / *It was thanks to all the volunteers. / Because of everyone helped. / It was due for the volunteers.
+> It was thanks for everyone helping us. / *It was thanks to all the volunteers. / Because of everyone helped. / It was due for the volunteers.
 = A: どうして行事はそんなにうまくいったのですか。 B: ボランティアのみなさん全員のおかげです。
 ~ 成功の理由を thanks to で答える
 ! よい結果の理由を「〜のおかげ」と言うのは thanks to 〜 です。thanks for は相手へのお礼に使います。

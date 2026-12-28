@@ -147,7 +147,7 @@ c@kd-2 So thick ___ the fog that we couldn’t see the road ahead.
 - thick は形容詞なので did とは組まない / 過去分詞がないので had は使えない / うしろの主語 the fog が単数なので合わない / 単数の the fog に合い、形容詞とも組む
 
 r@cr-4 As soon as he left home, it began to rain.
-> It had begun to rain long before he left home. / He left home as soon as the rain stopped. / *Scarcely had he left home when it began to rain. / He could hardly leave home because of the rain.
+> It had begun to rain long before he left home. / He left home as soon as the rain stopped. / *Scarcely had he left home when it began to rain. / He could hardly leave home because of the heavy rain.
 = 彼が家を出るとすぐに、雨が降りだしました。
 ~ as soon as を Scarcely had 〜 when にする
 ! Scarcely had＋主語＋過去分詞＋when … は「〜するとすぐに…」です。雨が降りだしたのは家を出た直後です。
@@ -253,7 +253,7 @@ r@cr-4 This problem is not as easy as it looks.
 - 見かけより簡単となり、反対の内容になる / 実際より難しく見えるとなり、反対の内容になる / 見かけより難しいという同じ内容になる / 見かけどおり難しいとなり、内容がちがう
 
 d@sk-4 A: Is your new apartment bigger? / B: Yes. ___
-> It’s twice size of my old one. / It’s the size twice my old one. / It’s size twice as my old one. / *It’s twice the size of my old one.
+> It’s twice size of my old one. / It’s the size twice my old one was. / It’s size twice as my old one. / *It’s twice the size of my old one.
 = A: 新しいアパートは前より広いの？ B: うん。前の2倍の広さだよ。
 ~ 広さを twice the size of で答える
 ! 「〜の2倍の大きさ」は twice the size of 〜 です。twice は the の前に置きます。

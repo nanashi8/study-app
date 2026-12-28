@@ -100,7 +100,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
         'Complaints about noise fell, but noon was still busy.',
         'The streets became quiet at every hour of the day.',
         'Older people found the new buses hard to use.',
-        'The council decided to change the rules immediately.',
+        'The council decided to change all the rules immediately.',
       ],
       answer: 'Complaints about noise fell, but noon was still busy.',
       explain: '設問の after the first season が第20文の最初にそのままあります。第20文は ▷◁{but} の前がよくなったこと（苦情が減った）、後ろが残った問題（正午はまだ混雑）です。片方だけを取り上げた「一日中静かになった」は、後ろの半分を見落とした選択肢です。',
@@ -113,7 +113,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'The rule against releasing the fish came too late.',
         'The water in the pond was badly polluted.',
-        'The fish ate water plants but did not harm frogs.',
+        'The fish ate water plants but did not harm the frogs.',
         'The students checked the water only once.',
       ],
       answer: 'The rule against releasing the fish came too late.',
@@ -151,7 +151,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'She learned to prepare for bad weather by herself.',
         'She moved from worrying about herself to helping others.',
-        'She became too busy at the shop to meet her friends.',
+        'She became too busy at the shop to meet any of her friends.',
         'She stopped lending things after her own mistake.',
       ],
       answer: 'She moved from worrying about herself to helping others.',
@@ -164,7 +164,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'After reading the second notice, what should the three family members do in May?',
       choices: [
         'Keep their choice but arrive earlier than planned',
-        'Move to Group A because it will work in the park',
+        'Move to Group A because it will work in the city park',
         'Wait until August because Group C is canceled',
         'Borrow boots from the city office for Group B',
       ],
@@ -178,7 +178,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
         'Wait for his twelfth birthday',
         'Ask Daniel to lend him some boots',
         'Find boots that are small enough for him',
-        'Move to another group before Friday',
+        'Move to another group before Friday evening',
       ],
       answer: 'Find boots that are small enough for him',
       explain: 'グループBに必要なのは長靴です（第5文）。家にある長靴はソウタには大きすぎました（第18文）。第22文で、8月までに小さい長靴を買えると書いてあるので、これが8月に参加するための準備です。',
@@ -254,7 +254,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'Why do the producers keep a list of goods with a long life?',
       choices: [
         'Damp air makes leaf vegetables go bad early in the day.',
-        'The town office pays more for goods that stay fresh.',
+        'The town office pays more for goods that stay fresh longer.',
         'Customers ask only for the cheapest goods.',
         'A school club needs them for its cooking workshop.',
       ],
@@ -307,7 +307,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'Older and younger people can each offer useful knowledge.',
         'Visitors leave their items and come back for them later.',
-        'Volunteers must not use instructions from the internet.',
+        'Volunteers must not use any instructions from the internet.',
         'Only people with repair skills are allowed to join.',
       ],
       answer: 'Older and younger people can each offer useful knowledge.',
@@ -346,7 +346,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'According to paragraph 3, which statement is true?',
       choices: [
         'Clothes made of one labeled material were easier to sort.',
-        'All clothes that could not be worn were thrown away.',
+        'All clothes that could not be worn were immediately thrown away.',
         'Mixed materials were the safest ones to use again.',
         'Artists could not find a use for colorful material.',
       ],
@@ -399,7 +399,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'A small repair may help people more than a digital service.',
         'New systems always make public services fairer.',
-        'Wealthy areas should be the first to get new systems.',
+        'Wealthy areas should be the first to get any of the new systems.',
         'The social problem is one that everyone notices quickly.',
       ],
       answer: 'A small repair may help people more than a digital service.',
@@ -411,7 +411,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'One that tests a system in two areas and shares the results.',
         'One that buys bright screens because they look modern.',
-        'One that collects data without explaining how it is used.',
+        'One that collects data without explaining how it will be used.',
         'One that adds sensors everywhere before checking the cost.',
       ],
       answer: 'One that tests a system in two areas and shares the results.',
@@ -426,7 +426,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
         'Did other researchers find similar results?',
         'How many users have shared the video?',
         'Does the speaker sound confident?',
-        'Is an expert’s name shown on the page?',
+        'Is an expert’s name clearly shown on the page?',
       ],
       answer: 'Did other researchers find similar results?',
       explain: '確認表に入れる問いは、筆者が「調べるべきだ」と言っていることから選びます。第7文 Readers still need to examine … whether other researchers found similar results がその1つです。ほかの3つは本文に出てきますが、第3文の ▷◁{Yet} と第6文の ▷◁{However,} で、信頼の証拠にはならないと退けられています。',
@@ -502,7 +502,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'Which change did the club make because of the heat?',
       choices: [
         'It moved practice to the early morning in the hot season.',
-        'It raised the weekly distance only a little at a time.',
+        'The club raised the weekly distance only a little at a time.',
         'It kept reports of pain apart from choosing members.',
         'It gave the leaders a short training course.',
       ],
@@ -516,7 +516,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
         'Race results can improve without longer practice.',
         'Keeping records can prevent every injury.',
         'The number of injured members stayed the same.',
-        'The method is useful only for a track club.',
+        'The method is useful only for a school track club.',
       ],
       answer: 'Race results can improve without longer practice.',
       explain: '結果は第5段落（第26〜31文）にあります。第28文は ▷◁{although} をはさんで「成績が上がった」と「だれも練習時間を増やしていない」が並びます。練習を増やさずに成績が上がった、とまとめたものが答えです。「すべて」「〜だけ」と言い切る選択肢は、本文より言いすぎていないかを確かめます。',
@@ -540,7 +540,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'Which opinion does the writer express about old buildings?',
       choices: [
         'A town has to choose which places are worth keeping.',
-        'Every old building should be turned into a museum.',
+        'Every old building should be turned into a public museum.',
         'Photographs can teach as much as real places do.',
         'A museum needs no public money once it has opened.',
       ],
@@ -642,7 +642,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'Which statement is correct about records of digital payments?',
       choices: [
         'They can uncover fraud but also expose private details.',
-        'They leave no link between a person and a purchase.',
+        'They leave no link between a person and that person’s purchase.',
         'They may not be combined with other data or sold.',
         'They protect people who have little political power.',
       ],
@@ -668,7 +668,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'Why does the author mention a nurse in paragraph 5?',
       choices: [
         'To show that a place that looks empty may still be needed.',
-        'To argue that hospitals should use less electricity.',
+        'To argue that hospitals should use much less electricity.',
         'To suggest that parks should be closed at midnight.',
         'To prove that night workers prefer dark streets.',
       ],
@@ -719,7 +719,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'Test whether it works and reaches those who need it.',
         'Start it now, because ambition matters most.',
-        'Trust it, because it will end the need for change.',
+        'Trust it, because it will end the need for any change.',
         'Forget it, because machines will take every job.',
       ],
       answer: 'Test whether it works and reaches those who need it.',
@@ -795,7 +795,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'Those below supply data, while those above control its meaning.',
         'Senior institutions supply more data than frontline workers.',
-        'Designers of measures are blamed for things they did not do.',
+        'Designers of measures are blamed for the things they did not do.',
         'Citizens are allowed to interpret numbers without training.',
       ],
       answer: 'Those below supply data, while those above control its meaning.',
@@ -808,7 +808,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       q: 'How does the author respond to the claim that no neutral design exists?',
       choices: [
         'It is reasonable, but it does not settle who designs or why.',
-        'It is wrong, because some forms put questions in no order.',
+        'It is wrong, because some forms put their questions in no order.',
         'It is right, and so every nudge is acceptable.',
         'It is useful, but only for commercial companies.',
       ],
@@ -834,7 +834,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
         'Conditions change, so a helpful default may lose its value.',
         'Reviews allow weak designs to continue out of habit.',
         'Reviews make it unnecessary to publish the results.',
-        'Successful designs affect every group in the same way.',
+        'Successful designs always affect every single group in the same way.',
       ],
       answer: 'Conditions change, so a helpful default may lose its value.',
       explain: '第9段落は第36〜40文です。第36文が主張（うまくいった取り組みも、見直しなしで永久に続けるべきではない）、第37文が理由です。People learn, markets adapt, technologies change（人は学び、市場は適応し、技術は変わる）が、選択肢では Conditions change（状況が変わる）と1つにまとめられています。',
@@ -847,7 +847,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'A file with no record is called unverified, not false.',
         'A file with no record is removed from the internet.',
-        'A file with no record is accepted as if it were real.',
+        'A file with no record is accepted as if it were surely real.',
         'A file with no record receives a signature later.',
       ],
       answer: 'A file with no record is called unverified, not false.',
@@ -859,7 +859,7 @@ export const UNIVERSITY_READING_QUESTIONS = Object.freeze({
       choices: [
         'Records that prove a file is real may expose its source.',
         'Poor witnesses can sign their images more easily.',
-        'Risks of these systems matter less than their benefits.',
+        'Risks of these systems matter much less than their benefits.',
         'A safe design always shows who made the claim.',
       ],
       answer: 'Records that prove a file is real may expose its source.',

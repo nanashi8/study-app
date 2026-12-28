@@ -385,7 +385,7 @@ r@cr-4 The problem is far from being solved.
 - ほとんど解決したことになり、内容が反対になる / 前に解決したことになり、内容が反対になる / まったく解決していないとなり、同じ内容になる / 解決しやすさの話になり、内容がちがう
 
 d@se-4 A: Who told you that story? / B: ___
-> It was Ken himself which told me. / *It was none other than Ken himself. / It was no one but than Ken. / It was other none than Ken.
+> It was Ken himself which told me so. / *It was none other than Ken himself. / It was no one but than Ken. / It was other none than Ken.
 = A: その話はだれから聞いたのですか。 B: ほかでもないケン本人からです。
 ~ none other than で人を強める
 ! none other than 〜 は「ほかでもない〜」と、意外な人や有名な人を強める言い方です。himself でさらに強めています。
@@ -649,7 +649,7 @@ r@cr-4 Hardly any of the seats were empty.
 - ほとんどが空席だったとなり、内容が反対になる / 全部が空席だったとなり、内容が反対になる / ほとんどの席が埋まっていたので同じ内容になる / 座りにくさの話になり、内容がちがう
 
 d@se-4 A: How often does the bus come? / B: ___
-> Each ten minute. / Every ten minute. / *Every ten minutes or so. / All ten minutes a time.
+> Each ten minute. / Every ten minute. / *Every ten minutes or so. / All ten minutes at a time.
 = A: バスはどのくらいの間隔で来ますか。 B: 10分おきくらいです。
 ~ every＋数＋複数名詞の間隔
 ! 「10分おきに」は every ten minutes です。数が付くと名詞は複数になります。or so は「〜くらい」です。
@@ -715,7 +715,7 @@ r@cr-4 “Are you going to accept the offer?” “I’m afraid not.”
 - 申し出をこわがっているとなり、内容がちがう / 喜んで受けるとなり、内容が反対になる / 残念だが受けないと言っていて同じ内容になる / 聞いていないとなり、内容がちがう
 
 d@ri-3 A: Will your team win the final? / B: ___
-> I hope it so do. / I am hope so. / I hope to so. / *I certainly hope so.
+> I hope it so do certainly. / I am hope so. / I hope to so. / *I certainly hope so.
 = A: あなたのチームは決勝で勝つでしょうか。 B: ぜひそうなってほしいです。
 ~ that 節の代わりの so
 ! I hope that my team will win. の that 以下を so 1語で表します。certainly は hope の前に置きます。
@@ -781,7 +781,7 @@ w@ch-3 Can you ___ me a favor? / A little rest will ___ you good.
 - make me a favor という言い方は使わない / give you good という言い方は使わない / 「頼みを聞く」と「ためになる」の両方を作れる / take me a favor という言い方は使わない
 
 d@ri-3 A: I failed the driving test again. / B: ___ You’ll pass next time.
-> It serves for you right. / *Don’t let it get you down. / Don’t get it you down. / Let you not get it.
+> It serves for you just right. / *Don’t let it get you down. / Don’t get it you down. / Let you not get it.
 = A: また運転免許の試験に落ちてしまいました。 B: そんなことで落ちこまないで。次は受かりますよ。
 ~ get 人 down で励ます
 ! get 人 down は「人を落ちこませる」です。Don’t let it get you down. は「それで落ちこまないで」という励ましです。

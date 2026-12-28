@@ -62,7 +62,7 @@ export const EXTENDED_READING_QUESTIONS = Object.freeze({
       questionJa: '民主的な選択はどのような均衡を保つべきですか。',
       choices: [
         ['It should guide action and remain open to revision.', '行動を導きつつ、見直しに開かれているべきです。'],
-        ['It should remain vague and never guide action.', '曖昧なままで、決して行動を導かないべきです。'],
+        ['It should remain vague and never guide any real action.', '曖昧なままにして、どんな実際の行動も決して導かないようにすべきです。'],
         ['It should treat every correction as defeat.', 'あらゆる修正を敗北とみなすべきです。'],
         ['It should exclude evidence after a decision.', '決定後は証拠を排除すべきです。'],
       ],
@@ -159,7 +159,7 @@ export const EXTENDED_READING_QUESTIONS = Object.freeze({
       questionJa: '本文によれば、どの収穫も成功に見えるのに畑の生産力が落ちるのはなぜですか。',
       choices: [
         ['Because irrigation leaves salt behind in the soil.', '灌漑が土に塩を残していくから。'],
-        ['Because farmers stop using any fertilizer at all.', '農民が肥料をまったく使わなくなるから。'],
+        ['Because farmers stop using any kind of fertilizer at all.', '農民が肥料をまったく使わなくなるから。'],
         ['Because trade always lowers the price of grain.', '貿易が必ず穀物の価格を下げるから。'],
         ['Because cover crops remove the topsoil each year.', '被覆作物が毎年表土を取り除くから。'],
       ],

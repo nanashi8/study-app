@@ -32,7 +32,7 @@ import { isAcceptedAnswer, wordOrderExerciseProps } from '../data/word-order-alt
 import { InflectionTableExercise, InflectionTableExplanations } from '../components/InflectionTableExercise.jsx'
 import { Button, Chip, cx } from '../components/ui.jsx'
 import { ArrowRight, Check, Close } from '../components/Icons.jsx'
-import { limitQuizChoices, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
+import { limitQuizChoices, SENTENCE_GRAMMAR_TYPES, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import {
   grammarQuestionNeedsMeaningCue,
   grammarRuleExplanationFor,
@@ -121,7 +121,7 @@ export function GrammarQuizScreen() {
     if (!item) return []
     // 誤りを見つける問題は、4つの下線部を文に出てくる順に全部並べる。
     if (item.questionType === 'error') return item.choices
-    return shuffle(limitQuizChoices(item.choices ?? [], item.answer, { seed: item.id }))
+    return shuffle(limitQuizChoices(item.choices ?? [], item.answer, { seed: item.id, balanceLength: SENTENCE_GRAMMAR_TYPES.has(item.questionType) }))
   }, item?.id)
   const patternExamples = useMemo(
     () => samePatternExamplesFor(item),

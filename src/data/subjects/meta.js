@@ -60,6 +60,11 @@ const CHEMISTRY_EXAM_TREND = Object.freeze([
 // 冊の名前（label）は、名前だけで中学か高校か分かるように学校の段階から書く（requests/2026-12-27-subject-school-stage-labels.json）。
 const book = (id, label, short, emoji, color, description, examTrend = null) => Object.freeze({ id, label, short, emoji, color, description, examTrend })
 
+// 中学の3冊を混ぜて学ぶ「中学総合」。冊（books）ではなく範囲なので、単元・語句・問題の book にはならない。
+// bookMeta・subjectUnits・subjectTerms・subjectQuestions・practicePool に冊の ID と同じように渡せる
+// （requests/2026-12-28-subject-junior-combined.json）。
+export const JUNIOR_COMBINED_ID = 'junior'
+
 export const SUBJECTS = Object.freeze({
   social: Object.freeze({
     id: 'social',
@@ -84,6 +89,7 @@ export const SUBJECTS = Object.freeze({
     notebookPractice: 'socialPractice',
     termSkill: 'social_terms',
     practiceSkill: 'social_practice',
+    combined: book(JUNIOR_COMBINED_ID, '中学総合', '中総', '🎒', '#0f766e', '中学の地理・歴史・公民を混ぜて学ぶ'),
     books: Object.freeze([
       book('geography', '中学地理', '地理', '🌏', '#0e7490', '世界と日本の地域の特色'),
       book('history', '中学歴史', '歴史', '🏯', '#b45309', '古代から現代までの日本と世界'),
@@ -138,6 +144,7 @@ export const SUBJECTS = Object.freeze({
     notebookPractice: 'sciencePractice',
     termSkill: 'science_terms',
     practiceSkill: 'science_practice',
+    combined: book(JUNIOR_COMBINED_ID, '中学総合', '中総', '🎒', '#15803d', '中1・中2・中3の理科を混ぜて学ぶ'),
     books: Object.freeze([
       book('science1', '中1', '中1', '🌱', '#15803d', '生物の分類・物質・光と音と力・大地の変化'),
       book('science2', '中2', '中2', '⚡', '#0369a1', '化学変化・生物のからだ・天気・電気'),
@@ -152,7 +159,9 @@ export const SUBJECTS = Object.freeze({
 
 export const subjectMeta = (subject) => SUBJECTS[subject] ?? null
 
-export const bookMeta = (subject, bookId) => SUBJECTS[subject]?.books.find((item) => item.id === bookId) ?? null
+export const bookMeta = (subject, bookId) => (bookId === JUNIOR_COMBINED_ID
+  ? SUBJECTS[subject]?.combined
+  : SUBJECTS[subject]?.books.find((item) => item.id === bookId)) ?? null
 
 // 演習の段階。基礎は用語と基本の理解、標準は資料・理由・計算、入試は複数の知識を組み合わせる問題。
 export const PRACTICE_LEVELS = Object.freeze({

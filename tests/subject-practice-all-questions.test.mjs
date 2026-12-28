@@ -30,7 +30,7 @@ test('演習の全問：画面テストが押していた正しい答えで、�
 test('選ぶ問題の全問：画面に出る3択に正解があり、読みがなを付けても選択肢の文字は変わらない（正解の選択肢を押せる）', () => {
   const failures = []
   for (const question of ALL_SUBJECT_QUESTIONS.filter((item) => item.kind === 'choice')) {
-    const shown = limitQuizChoices(question.choices, question.answer, { seed: question.id })
+    const shown = limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
     if (!shown.includes(question.answer)) failures.push(`${question.id}: 3択に正解がない`)
     for (const choice of shown) {
       const base = tokenizeSubjectText(choice).map((segment) => segment.text).join('')

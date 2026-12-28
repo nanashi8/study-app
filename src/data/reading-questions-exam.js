@@ -4,14 +4,14 @@ export const EXAM_READING_QUESTIONS = {
   p_5_school_open_day: [
     {
       q: 'What do families watch first?',
-      choices: ['A science class.', 'A sports game.', 'A short movie.', 'A bus ride.'],
+      choices: ['A science class.', 'A famous sports game.', 'A short movie.', 'A bus ride.'],
       answer: 'A science class.',
       explain: '設問の first（最初に）と同じ語を本文で探します。第3文の頭の 〓{First,} は順番を表す語で、二重下線が付いています。その文に families visit classrooms and watch a science class（家族は教室を見て、理科の授業を見る）とあります。watch（見る）のあとの a science class が答えです。',
       paraphrase: [[["設","watch first"],[3,"First, families visit classrooms and watch a science class"],["選","A science class"]]],
     },
     {
       q: 'What should families bring?',
-      choices: ['Their own drinks.', 'A lunch table.', 'Outdoor shoes.', 'A music book.'],
+      choices: ['Their own drinks.', 'A lunch table.', 'Their outdoor shoes.', 'A music book.'],
       answer: 'Their own drinks.',
       explain: '“Please bring your own drinks.” と案内されています。',
       paraphrase: [[["設","What should families bring"],[6,"Please bring your own drinks"],["選","Their own drinks"]]],
@@ -59,7 +59,7 @@ export const EXAM_READING_QUESTIONS = {
       q: 'What can the workers NOT do?',
       choices: [
         'Replace expensive parts.',
-        'Check bicycle seats.',
+        'Check the seats of bicycles.',
         'Make small repairs.',
         'Look at bicycle lights.',
       ],
@@ -72,7 +72,7 @@ export const EXAM_READING_QUESTIONS = {
       choices: [
         'To practice the rules with their children.',
         'To pay the volunteers for their work.',
-        'To carry bicycles back from the park.',
+        'To carry bicycles all the way back from the park.',
         'To choose a new police officer.',
       ],
       answer: 'To practice the rules with their children.',
@@ -186,7 +186,7 @@ export const EXAM_READING_QUESTIONS = {
       choices: [
         'To show that cooperation can solve practical local problems.',
         'To prove that sleep research is unnecessary.',
-        'To show that students should control every school policy.',
+        'To show that students should control every single school policy.',
         'To argue that buses should not be used after school.',
       ],
       answer: 'To show that cooperation can solve practical local problems.',
@@ -261,7 +261,7 @@ export const EXAM_READING_QUESTIONS = {
       choices: [
         'Useful science records uncertainty as honestly as discovery.',
         'Large datasets are automatically free from mistakes.',
-        'Only unusual observations are valuable to conservation.',
+        'Only unusual observations are really valuable to conservation.',
         'Scientific conclusions should never be changed.',
       ],
       answer: 'Useful science records uncertainty as honestly as discovery.',
@@ -275,7 +275,7 @@ export const EXAM_READING_QUESTIONS = {
       q: 'Why is a university report easier to check than an unnamed video?',
       choices: [
         'The report describes its methods and source.',
-        'The report always reaches fewer people.',
+        'The report always reaches a smaller number of people.',
         'The video never mentions scientific ideas.',
         'The university cannot make mistakes.',
       ],
@@ -287,7 +287,7 @@ export const EXAM_READING_QUESTIONS = {
       q: 'Why does sample size matter?',
       choices: [
         'A small group may not represent people with different conditions.',
-        'A large group makes comparison between treatments impossible.',
+        'A large group makes comparison between the two treatments impossible.',
         'Only twelve volunteers can produce reliable evidence.',
         'Sample size determines who paid for a study.',
       ],
@@ -312,7 +312,7 @@ export const EXAM_READING_QUESTIONS = {
       choices: [
         'Check its methods, conflicts, and independent review.',
         'Accept it if the advertisement sounds confident.',
-        'Reject it automatically without reading the study.',
+        'Reject it automatically without reading the study itself.',
         'Use it instead of advice from a professional.',
       ],
       answer: 'Check its methods, conflicts, and independent review.',
@@ -389,7 +389,7 @@ export const EXAM_READING_QUESTIONS = {
       q: 'What problem arises when an indicator becomes a practical definition of success?',
       choices: [
         'People may optimize the proxy while neglecting the underlying mission.',
-        'Institutions become unable to publish any performance information.',
+        'Institutions become unable to publish any of their performance information.',
         'Professional judgment becomes perfectly consistent and unbiased.',
         'Every qualitative value is converted into an accurate number.',
       ],

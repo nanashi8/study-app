@@ -504,7 +504,7 @@ export function LiteratureReaderScreen() {
                 const shownChoices = limitQuizChoices(
                   item.choices.map((choice, choiceIndex) => ({ choice, choiceIndex })),
                   (entry) => entry.choiceIndex === item.answer,
-                  { seed: item.id },
+                  { seed: item.id, balanceLength: true },
                 )
                 const evidence = sentences[item.evidenceSentence]
                 return (

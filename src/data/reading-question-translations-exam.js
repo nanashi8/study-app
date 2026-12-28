@@ -9,7 +9,7 @@ export const EXAM_READING_QUESTION_TRANSLATIONS = Object.freeze({
   p_5_school_open_day: group([
     t('家族は最初に何を見ますか。', [
       '理科の授業。',
-      'スポーツの試合。',
+      '有名なスポーツの試合。',
       '短い映画。',
       'バスでの移動。',
     ]),

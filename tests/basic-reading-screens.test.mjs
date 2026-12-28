@@ -179,7 +179,7 @@ test('全50本で、本文・ルールの問題の答え合わせがそろい、
     for (const [index, lesson] of passage.lessons.entries()) {
       const questionId = basicReadingQuestionId(passage, lesson)
       const box = page.locator(`[data-basic-reading-question="${questionId}"]`)
-      const shown = limitQuizChoices(lesson.choices, (_, choiceIndex) => choiceIndex === lesson.answer, { seed: questionId })
+      const shown = limitQuizChoices(lesson.choices, (_, choiceIndex) => choiceIndex === lesson.answer, { seed: questionId, balanceLength: true })
       const buttons = box.locator('button[aria-pressed]')
       assert.equal(await buttons.count(), shown.length + 1, `${questionId}: 3択＋わからない`)
       if (index === 0) await box.getByRole('button', { name: lesson.choices[lesson.answer][0], exact: true }).click()

@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-28-subject-junior-combined",
+  "title": "社会・理科に、中学の3冊を混ぜて学ぶ「中学総合」を足す。あわせて、回答の選択肢の偏りを確かめて直す",
+  "asked": [
+    "中学1から3を混ぜた中学総合がない。",
+    "また、回答の選択肢に偏りがないか確認して偏りがあれば改善しなさい、"
+  ],
+  "sessions": [
+    "3ffb1a05-7d23-4b05-b9a9-79e15e43c041"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "combined-covers-all",
+      "text": "理科の中学総合に中1〜中3、社会の中学総合に中学地理・歴史・公民の単元・語句・問題が全部入り、高校の冊は入らない",
+      "population": "中学の全102単元（理科44・社会58）と、その全語句・全演習問題",
+      "check": "node --test tests/subject-junior-combined.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "combined-mixes",
+      "text": "中学総合の暗記・語句テスト・今日の演習・総合演習で、1冊目だけに片寄らず3冊が混ざって出る",
+      "population": "2教科×4つの始め方",
+      "check": "node --test tests/subject-junior-combined.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "combined-everywhere",
+      "text": "冊を選ぶ全部の場所（トップの切り替え・語句の一覧のしぼり込み）で中学総合を選べて、375pxで崩れず、戻っても選択が残る",
+      "population": "2教科×冊を選ぶ全2か所",
+      "check": "node --test tests/subject-junior-combined.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "choice-bias",
+      "text": "選択肢の偏り（正解の位置、正解だけ長い・短い、同じ誤りの選択肢ばかり出る）を実測し、偏りがあれば直して、戻らないように止める",
+      "population": "選択肢を出す全教材の全問題（社会・理科・国語・英語・名作・数学など）",
+      "check": "node --test tests/choice-bias.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "全教材監査の全段と、公開の全ワークフロー",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

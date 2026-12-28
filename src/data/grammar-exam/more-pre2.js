@@ -46,7 +46,7 @@ c@kd-2 “Your eyes are red.” “I ___ onions.”
 - ふだんの習慣か過去の1回の話になり、今の目の赤さと結び付きにくい / 「私が切られた」という受け身の意味になる / 今まで続いた動作が今のようすの原因になっている / 過去のある時より前の話になり、今のようすに合わない
 
 r@cr-4 It started raining two days ago, and it is still raining.
-> It rained two days ago. / *It has been raining for two days. / It will rain for two days. / It had rained two days before.
+> It rained two days ago. / *It has been raining for two days. / It will rain for two days. / It had rained hard two days before.
 = 2日前に雨が降り始め、今もまだ降っています。
 ~ started と still を1つの文にまとめる
 ! 「2日前に始まり、今も続いている」は、for two days を使って has been raining と1つの文で言えます。
@@ -219,7 +219,7 @@ c@kd-2 It is natural ___ parents to worry about their children.
 - of は kind など人の性質を言う形容詞といっしょに使う / with では to 以下をする人を表せない / to 以下の動作をする人を正しく表している / by では to 以下をする人を表せない
 
 r@cr-4 To finish this work in a day is impossible.
-> It is possible to finish this work in a day. / *It is impossible to finish this work in a day. / This work is finished in a day. / It took a day to finish this work.
+> It is possible to finish this work in just a day. / *It is impossible to finish this work in a day. / This work is finished in a day. / It took a day to finish this work.
 = この仕事を1日で終えるのは不可能です。
 ~ 長い主語を it で受けて言いかえる
 ! 主語の To finish 〜 が長いので、先に It を置いて to 以下をうしろに回します。It is impossible to 〜 で同じ内容です。
@@ -498,14 +498,14 @@ r@cr-4 The thing that he said was not true.
 - 言ったことが本当でないという同じ内容になる / 彼が「本当でない」と言ったことになり、内容がちがう / 何も言わなかったことの話になり、内容がちがう / 何が本当かを言わなかったとなり、内容がちがう
 
 d@sk-4 A: Do you want me to repeat the instructions? / B: Yes, please. ___
-> I know that you said it. / I heard everything clearly. / *I didn’t catch what you said. / What did you is said?
+> I know that you said it. / I heard everything very clearly. / *I didn’t catch what you said. / What did you is said?
 = A: 説明をもう一度言いましょうか。 B: はい、お願いします。おっしゃったことが聞き取れませんでした。
 ~ 聞き取れなかったことを what で言う
 ! もう一度言ってほしい理由を言います。what you said で「あなたが言ったこと」となり、catch の目的語になります。
 - 言ったことは知っているとなり、頼む理由にならない / 全部はっきり聞こえたとなり、頼む理由と反対になる / 聞き取れなかったという、頼む理由になる / 動詞が2つ並んでいて、文にならない
 
 s@ai-5 I’m sorry, but {what} you heard about me is wrong.
-> What time does the shop open? / *Show me what you have in your hand. / What a beautiful garden this is! / I wonder what color she likes.
+> What time does the shop open? / *Show me what you have in your hand. / What a beautiful garden this is today! / I wonder what color she likes.
 = すみませんが、あなたが私について聞いたことはまちがっています。
 ~ 「〜すること・もの」の what を見分ける
 ! 下線の what は「〜すること」という関係代名詞です。「手に持っているもの」を表す what が同じ使い方です。
@@ -704,7 +704,7 @@ r@cr-4 He is good at math, and he is also good at music.
 - どちらも得意でないとなり、内容が反対になる / 両方得意だという同じ内容になる / どちらか1つとなり、両方という内容に合わない / 数学は得意でないとなり、内容がちがう
 
 d@sk-4 A: Was it Ken or Yuta that broke the window? / B: ___ It was the wind.
-> Both of them did. / Either of them did. / *Neither of them did. / One of them did.
+> Both of them did it well. / Either of them did. / *Neither of them did. / One of them did.
 = A: 窓を割ったのはケンとユウタのどっち？ B: どちらでもないよ。風のせいだよ。
 ~ 2人とも否定する Neither of them
 ! It was the wind. と言っているので、2人とも割っていません。Neither of them did. で「どちらもしていない」です。
@@ -764,14 +764,14 @@ c@kd-2 I bought three magazines, but I haven’t read ___ of them yet.
 - haven’t に none を重ねると、否定が2つになる / 否定文で「1冊も〜ない」を表している / either は2つのものについて使う語で、3冊に合わない / every のうしろに of them を続けることはできない
 
 r@cr-4 There is little water in the pond.
-> There is a little water in the pond. / There is a lot of water in the pond. / There is no pond without water. / *There is almost no water in the pond.
+> There is a little water left in the pond. / There is a lot of water in the pond. / There is no pond without water. / *There is almost no water in the pond.
 = その池にはほとんど水がありません。
 ~ a のない little は「ほとんどない」
 ! a の付かない little は「ほとんどない」という否定の意味です。almost no water と同じ内容になります。
 - a little は「少しはある」となり、内容がちがう / たくさんあるとなり、内容が反対になる / 水のない池はないという別の話になる / ほとんど水がないという同じ内容になる
 
 d@sk-4 A: Were there many people at the meeting? / B: No, ___
-> quite a few came. / *only a few people came. / a lot of people came. / a little people came.
+> quite a few came. / *only a few people came. / a lot of people came there. / a little people came.
 = A: 会議には人がたくさんいましたか。 B: いいえ、ほんの少ししか来ませんでした。
 ~ 人の少なさを only a few で答える
 ! No と答えたので、少なかったと続けます。people は数えられる名詞なので only a few people とします。

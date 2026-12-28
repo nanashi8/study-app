@@ -433,7 +433,7 @@ function SubjectPracticeScreen({ subject }) {
   const revealUnit = !mixed || Boolean(record)
   const previous = record ? null : latestSubjectPractice(practiceLog, question.id)
   const choices = question.kind === 'choice'
-    ? limitQuizChoices(question.choices, question.answer, { seed: question.id })
+    ? limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
     : []
   const resultRow = record ? SUBJECT_PRACTICE_RESULTS[record.result] : null
   const filled = question.kind === 'number' || question.kind === 'written'
