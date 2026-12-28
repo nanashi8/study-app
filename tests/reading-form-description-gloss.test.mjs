@@ -14,7 +14,9 @@ const FORM_DESCRIPTION = /(?:の|が)(?:三人称|3人称|過去|複数|比較�
 test('働きの印の出ない語の下線の下に、変化形の説明が1件もない（全件）', () => {
   const targets = contextGlossTargets()
   // 2026-12-26、英作文の問題文を自分の文に書き直して数が動いた（requests/2026-12-26-copyright-and-exam-credit.json）。
-  assert.equal(targets.length, 46392 + 1244)
+  // 2026-12-28、熟語の見出しの語（be 動詞・do not など）を熟語の語に入れ、1語ずつの対象が 93件減った
+  // （requests/2026-12-16-phrase-arc-be-and-gloss-translation.json）。
+  assert.equal(targets.length, 46392 + 1244 - 93)
   const bad = []
   let checked = 0
   for (const target of targets) {

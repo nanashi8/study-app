@@ -1,0 +1,54 @@
+# 熟語の当たりで、本文の語につながらない見出しの語を1件ずつ読んで決めた台帳（requests/2026-12-16-phrase-arc-be-and-gloss-translation.json）。
+# 列：長文・作品の id、文の番号、熟語の id、見出しの語、判断、理由
+# 判断：none＝本文にその語がない（理由は「種類：本文の形」）／link:語の番号＝規則で見つからない離れた語につなぐ（語の番号は文の頭から0）
+# 理由の種類：be なし（be 動詞でなく become・get・make O C に続く、名詞を後ろから説明する、分詞構文など）／a なし（複数形・any・the・this など）／
+#   ほかのまとまり（本文に語はあるが、進行形・受け身など別のまとまりの語。規則で当たっても外す）
+# 作り直し：node scripts/reading-phrase-taps.mjs（理由のない抜け・使われない行があれば止まる）
+p_pre2_museum_volunteers	14	curr_idm_4_ask_a_question	a	none	a なし：ask questions（複数形）
+p_1_collective_memory	31	curr_idm_4_ask_a_question	a	none	a なし：ask different questions（複数形）
+p_1_collective_memory	45	curr_idm_2_in_a_sense	a	none	a なし：in this sense（a でなく this）
+p_5_school_open_day	9	curr_idm_4_have_a_question	a	none	a なし：have any questions（any と複数形。前の a は a teacher の a）
+p_pre1_dark_sky_policy	3	curr_idm_pre1_serve_a_purpose	a	none	a なし：serves little clear purpose（a でなく little）
+p_pre1_dark_sky_policy	31	curr_idm_2_set_a_goal	a	none	a なし：set goals（複数形）
+p_2_river_day_messages	28	curr_idm_4_have_a_question	a	none	a なし：have questions（複数形）
+p_pre2plus_homework_views	18	curr_idm_4_make_a_mistake	a	none	a なし：made fewer mistakes（複数形）
+p_ext_2000_customs_across_borders	53	curr_idm_pre1_serve_a_purpose	a	none	a なし：serve purposes（複数形。文の頭の A は A revived custom の A）
+p_ext_3000_shared_watershed	146	curr_idm_pre1_serve_a_purpose	a	none	a なし：served that purpose（a でなく that）
+p_ext_4000_generational_city	106	curr_idm_pre1_serve_a_purpose	a	none	a なし：serves no useful purpose（a でなく no）
+br4_himeji_trip	5	curr_idm_4_tell_a_story	a	none	a なし：told her old stories（複数形）
+br4_reading_club	3	curr_idm_4_join_a_club	a	none	a なし：Join our Summer Reading Club（a でなく our）
+br4_reading_club	7	curr_idm_5_read_a_book	a	none	a なし：read twenty books（複数形。後ろの a は a special prize の a）
+br4_reading_club	11	curr_idm_4_join_a_club	a	none	a なし：join the club（a でなく the）
+br3_helen_keller	13	curr_idm_5_read_a_book	a	none	a なし：read the books（the と複数形）
+br3_smartphones	2	curr_idm_5_take_a_picture	a	none	a なし：take pictures（複数形）
+brp2_work_experience	14	curr_idm_4_have_a_question	a	none	a なし：have any questions（any と複数形）
+br2_dolphins	7	jr_idm_make_a_sound	a	none	a なし：makes its own special sound（a でなく its own。後ろの a は a name の a）
+br2_community_bus	9	curr_idm_4_have_a_question	a	none	a なし：have any questions（any と複数形）
+lit_en_happy_prince_statue	156	curr_idm_4_tell_a_story	a	none	a なし：told him stories（複数形）
+lit_en_gift_of_magi_opening	120	curr_idm_4_make_a_mistake	a	none	a なし：make any mistake（a でなく any）
+p_pre2_later_school_start	13	curr_idm_pre2_be_willing_to	be	none	be なし：made families more willing to（make O C の C で、be 動詞がない）
+p_pre2plus_city_bird_count	2	jr_idm_be_known_as	be	none	be なし：projects known as（名詞 projects を後ろから説明する過去分詞）
+p_pre2plus_clothing_second_life	13	exam_idm_be_made_from	be	none	be なし：Items made from（名詞 Items を後ろから説明する過去分詞。were は easier の動詞）
+p_1_choice_architecture	27	idm_be_able_to	be	none	be なし：the people least able to（名詞 people を後ろから説明する形容詞）
+p_pre2_crowded_town_tourism	1	curr_idm_3_be_popular_with	be	none	be なし：has become popular with（become の補語）
+p_2_injury_free_practice	12	curr_idm_pre1_be_vulnerable_to	be	none	be なし：becomes vulnerable to（become の補語）
+p_ext_1000_civic_decisions	21	idm_full_of	be	none	be なし：a harsh law full of（名詞 law を後ろから説明する形容詞）
+p_ext_3000_shared_watershed	66	exc_idm_be_attached_to	be	none	be なし：with no such period attached to it（with＋名詞＋過去分詞。can be read の be は read の受け身）
+p_ext_3000_shared_watershed	85	idm_full_of	be	none	be なし：A network full of（名詞 network を後ろから説明する形容詞。is は is pumped の受け身）
+p_ext_4000_generational_city	30	exam_idm_be_involved_in	be	none	be なし：nobody involved in it（nobody を後ろから説明する過去分詞）
+br4_my_uncle	5	idm_interested_in	be	none	be なし：became interested in（become の補語）
+brp2_plastic	12	exam_idm_be_made_from	be	none	be なし：products made from them（名詞 products を後ろから説明する過去分詞。are は are developing の進行形）
+brp2_washi	10	exam_idm_be_made_of	be	none	be なし：lamps and bags made of washi（名詞を後ろから説明する過去分詞）
+brp2_community_cafe	12	curr1900_idm_4_be_familiar_to	be	none	be なし：have become familiar to（become の補語）
+br2_antibiotics	9	curr_idm_pre1_be_resistant_to	be	none	be なし：become resistant to（become の補語。are は are used の受け身）
+br2_community_bus	12	exam_idm_be_based_on	be	none	be なし：, based on your feedback（分詞構文）
+lit_en_moby_dick_water_gazers	21	curr_idm_2_be_bound_for	be	none	be なし：crowds, pacing … and seemingly bound for（crowds を説明する分詞）
+lit_en_alice_rabbit_hole	1	curr_idm_3_be_tired_of	be	none	be なし：to get very tired of（get の補語。was は was beginning の進行形）
+lit_en_alice_rabbit_hole	48	exam_idm_be_made_of	be	none	be なし：table, all made of solid glass（名詞 table を後ろから説明する過去分詞。was は there was・thought was の動詞）
+lit_en_happy_prince_statue	71	idm_famous_for	be	none	be なし：a family famous for its agility（名詞 family を後ろから説明する形容詞。was は it was a mark の動詞）
+lit_en_happy_prince_statue	111	exam_idm_be_covered_with	be	none	be なし：a desk covered with papers（名詞 desk を後ろから説明する過去分詞。is は is leaning・there is の動詞）
+lit_en_gift_of_magi_opening	79	curr1900_idm_4_be_ready_to	be	none	be なし：was on the back of the stove hot and ready to（was は on the back of the stove の動詞で、hot and ready は状態を添える形容詞）
+lit_en_ryecroft_spring	45	idm_afraid_of	be	none	be なし：a … woman …, and not afraid of solitude（名詞 woman を後ろから説明する形容詞）
+p_pre2_green_umbrella	13	exam_idm_be_worried_about	be	link:6	was probably not angry but worried about（was は not angry but worried の両方の動詞。間に angry but が入るので規則では見つからない）
+lit_en_tale_two_cities_times	12	syn_there_is	is / are	none	ほかのまとまり：there were growing trees の were は、進行形 were growing（育っていた）の語
+lit_en_tale_two_cities_times	13	syn_there_is	is / are	none	ほかのまとまり：there were sheltered … rude carts の were は、受け身 were sheltered（守られていた）の語

@@ -24,5 +24,7 @@ test('長文の下線の意味と、国語の語彙の説明の型は、全件�
   const rows = rereadReport().filter((row) => ['reading-glosses', 'kokugo-note-templates'].includes(row.name))
   assert.deepEqual(rows.map((row) => [row.name, row.unread, row.changed]), [['reading-glosses', [], []], ['kokugo-note-templates', [], []]])
   const glosses = REREAD_GROUPS['reading-glosses'].items()
-  assert.ok(glosses.reduce((sum, [, value]) => sum + value.split('\n ').length - 2, 0) >= 47636, '下線の意味の数')
+  // 2026-12-28、熟語の見出しの語（be 動詞・do not など）を熟語の語に入れ、1語ずつの意味が熟語の意味に畳まれて 47,636 → 47,543
+  // （変わった94文を読み直して押した。requests/2026-12-16-phrase-arc-be-and-gloss-translation.json）。
+  assert.ok(glosses.reduce((sum, [, value]) => sum + value.split('\n ').length - 2, 0) >= 47543, '下線の意味の数')
 })

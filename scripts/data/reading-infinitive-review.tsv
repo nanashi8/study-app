@@ -1,7 +1,6 @@
 # 長文の②語句の段の不定詞の to のうち、④文型の構造台帳から用法が決まらないものを人が読んで決めた台帳（scripts/lib/infinitive-usage.mjs）。
 # 用法：src/data/reading-infinitive-usages.js の鍵（noun・adjective・purpose・complement・idiom・beTo など）、不定詞でない to は「-」。訳を書けば和訳から探した訳の代わりに出す。
 # 長文・作品の id	文の番号	語の番号	to	用法	訳
-p_ext_4000_generational_city	68	16	to	-	
 lit_en_moby_dick_water_gazers	60	51	to	idiom	言わないまでも
 lit_en_pride_prejudice_netherfield	10	68	to	beTo	来る
 lit_en_pride_prejudice_netherfield	14	4	to	idiom	もちろん

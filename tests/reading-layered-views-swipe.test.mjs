@@ -443,6 +443,33 @@ test('4つの画面で、本文を指で払うと②→③→④→⑤→⑥と�
     // 1行目から2行目へ続くので、曲線は行の端へのばす1本と次の行の1本を含む（3本以上）。
     assert.ok((await longGroup.locator('[data-reading-phrase-arc]').getAttribute('d')).split('M').length - 1 >= 3)
     assertGlossGeometry(await glossGeometry(page), singleGap, '基礎長文 not only … but also（行を折り返す熟語）')
+
+    // was afraid of（br5_big_game の5文目）は、照合で当たった語句（afraid of）の外の be 動詞 was まで、3語を曲線で1つにつなぎ、
+    // 意味は和訳（強いチームがこわくて）に合わせた「〜がこわい」を1つだけ出す（requests/2026-12-16-phrase-arc-be-and-gloss-translation.json。
+    // 2026-12-16 利用者：be afraid ofと表示されるが、was afraid ofで曲線が繋がっておらず…。全件は tests/reading-phrase-heads-linked.test.mjs）。
+    await page.evaluate(async () => {
+      const moduleUrl = performance.getEntriesByType('resource').map((entry) => entry.name)
+        .find((entryName) => new URL(entryName).pathname === '/src/store/useStore.js')
+      const { useStore } = await import(moduleUrl)
+      useStore.getState().navigate('basicReadingLesson', { passageId: 'br5_big_game', readingView: 'words' })
+    })
+    await page.waitForSelector('[data-reading-swipe-region]', { timeout: 30_000 })
+    const afraid = page.locator('[data-reading-sentence="5"] [data-reading-word]', { hasText: /^afraid$/ }).first()
+    await afraid.scrollIntoViewIfNeeded()
+    await afraid.click()
+    const afraidGroup = page.locator('[data-reading-sentence="5"] [data-reading-phrase-group]')
+    assert.equal(await afraidGroup.count(), 1)
+    assert.deepEqual((await afraidGroup.locator('[data-reading-phrase-word]').allTextContents()).map((text) => text.trim()), ['was', 'afraid', 'of'])
+    assert.equal((await afraidGroup.locator('[data-reading-phrase-gloss]').textContent()).trim(), '〜がこわい')
+    assert.equal(await afraidGroup.locator('[data-reading-word-gloss]').count(), 1)
+    assert.equal((await afraidGroup.locator('[data-reading-phrase-underline]').getAttribute('d')).split('M').length - 1, 3, 'was・afraid・of の3語すべてに下線')
+    assert.equal((await afraidGroup.locator('[data-reading-phrase-arc]').getAttribute('d')).split('M').length - 1, 2, 'was と afraid、afraid と of の間の曲線が2本')
+    // was を押しても同じまとまりが開き、was だけの意味（〜だった）は出ない。
+    await afraidGroup.locator('[data-reading-phrase-word]', { hasText: /^was$/ }).click()
+    assert.equal(await page.locator('[data-reading-sentence="5"] [data-reading-phrase-group]').count(), 1)
+    assert.equal(await page.locator('[data-reading-sentence="5"] [data-reading-word-gloss]').count(), 1)
+    assert.equal((await page.locator('[data-reading-phrase-card]').locator('xpath=..').locator('[data-reading-word-meaning]').textContent()).trim().length > 0, true)
+    assertGlossGeometry(await glossGeometry(page), singleGap, '基礎長文 was afraid of（be 動詞までつなぐ熟語）')
   } finally {
     await browser.close()
     await vite.close()

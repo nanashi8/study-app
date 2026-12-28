@@ -459,7 +459,7 @@ p_4_school_solar_roof	5	jr_idm_be_made_in	made the most electricity in	drop
 p_4_school_solar_roof	10	jr_idm_last_year	Last year	keep
 p_4_school_solar_roof	11	curr1900_idm_2_come_to	came to	drop
 p_4_school_solar_roof	11	jr_idm_come_to_do	came to the	drop
-p_4_school_solar_roof	11	syn_there_is	there were	keep
+p_4_school_solar_roof	11	syn_there_is	there were	drop
 p_4_school_solar_roof	13	curr_idm_2_make_for	make enough power for	drop
 p_4_school_solar_roof	15	curr_idm_3_talk_about	talk about	keep
 p_4_school_solar_roof	15	curr_idm_5_at_home	at home	keep
@@ -1595,7 +1595,7 @@ br4_himeji_trip	8	exam_idm_arrive_at	arrived at	keep
 br4_himeji_trip	8	exam_idm_think_about	thought about	keep
 br4_email_emma	2	curr_idm_3_thank_a_for_b	Thank you for	keep
 br4_email_emma	2	curr1900_idm_4_thank_you	Thank you	keep
-br4_email_emma	2	curr1900_idm_4_thanks_for_blank	Thank you for	keep
+br4_email_emma	2	curr1900_idm_4_thanks_for_blank	Thank you for	drop
 br4_email_emma	4	curr_idm_5_after_school	after school	keep
 br4_email_emma	5	curr1900_idm_2_will_do	will visit	drop
 br4_email_emma	6	curr1900_idm_2_will_do	will stay	drop
@@ -1737,7 +1737,7 @@ br3_koalas	1	jr_idm_live_in	live only in	keep
 br3_koalas	2	curr_idm_4_most_of	most of	keep
 br3_koalas	2	jr_idm_live_in	lives in	keep
 br3_koalas	4	curr_idm_4_a_few	a few	keep
-br3_koalas	4	curr1900_idm_pre1_sort_of_kind_of	kinds of	keep
+br3_koalas	4	curr1900_idm_pre1_sort_of_kind_of	kinds of	drop
 br3_koalas	4	jr_idm_blank_kinds_of	kinds of	keep
 br3_koalas	5	curr1900_idm_2_leave_a_to_b	leaves are very hard to	drop
 br3_koalas	6	curr_idm_2_in_other_words	In other words	keep
@@ -2348,7 +2348,7 @@ lit_en_moby_dick_water_gazers	76	curr_idm_pre2_on_the_contrary	On the contrary	k
 lit_en_moby_dick_water_gazers	77	syn_there_is	there is	keep
 lit_en_moby_dick_water_gazers	77	curr_idm_4_between_a_and_b	between paying and	keep
 lit_en_moby_dick_water_gazers	79	curr1900_idm_2_will_do	will compare	drop
-lit_en_moby_dick_water_gazers	79	exc_idm_compared_with	compare with	keep
+lit_en_moby_dick_water_gazers	79	exc_idm_compared_with	compare with	drop
 lit_en_moby_dick_water_gazers	80	curr_idm_1_on_no_account	on no account	keep
 lit_en_moby_dick_water_gazers	82	curr_idm_3_because_of	because of	keep
 lit_en_moby_dick_water_gazers	83	curr1900_idm_pre2_for_the_most_part	for the most part	keep
@@ -2919,7 +2919,7 @@ lit_en_happy_prince_statue	128	exam_idm_be_from	is from	drop
 lit_en_happy_prince_statue	130	jr_idm_the_next_day	The next day	keep
 lit_en_happy_prince_statue	131	jr_idm_out_of	out of	keep
 lit_en_happy_prince_statue	132	curr_idm_2_come_up	came up	drop
-lit_en_happy_prince_statue	133	jr_idm_be_going_to_do	going to Egypt	keep
+lit_en_happy_prince_statue	133	jr_idm_be_going_to_do	going to Egypt	drop
 lit_en_happy_prince_statue	134	curr1900_idm_2_come_to	come to	drop
 lit_en_happy_prince_statue	134	jr_idm_come_to_do	come to bid	drop
 lit_en_happy_prince_statue	135	curr1900_idm_2_will_do	will you	drop
@@ -2987,7 +2987,7 @@ lit_en_happy_prince_statue	181	curr_idm_3_up_to	up to	drop
 lit_en_happy_prince_statue	182	curr1900_idm_2_will_do	will you	drop
 lit_en_happy_prince_statue	182	jr_idm_will_you_blank	will you	keep
 lit_en_happy_prince_statue	182	jr_idm_let_me_blank	let me	keep
-lit_en_happy_prince_statue	183	jr_idm_be_going_to_do	going to Egypt	keep
+lit_en_happy_prince_statue	183	jr_idm_be_going_to_do	going to Egypt	drop
 lit_en_happy_prince_statue	183	curr_idm_3_at_last	at last	keep
 lit_en_happy_prince_statue	184	curr1900_idm_2_be_to_do	is not to Egypt	drop
 lit_en_happy_prince_statue	185	jr_idm_be_going_to_do	going to the	drop

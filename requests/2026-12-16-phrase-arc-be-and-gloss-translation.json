@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-16-phrase-arc-be-and-gloss-translation",
+  "title": "長文の②語句の段で、was afraid of の was が熟語の曲線につながらず、下線の下の意味が和訳に合わない（恐れる）不具合を全件監査して直す",
+  "asked": [
+    "be afraid ofと表示されるが、was afraid ofで曲線が繋がっておらず、意味も和訳のを尊重せず、恐ると誤った訳が表示される不具合がある。この種類の誤りがないか監査修正しなさい。また、何度も言っているが、下線部の訳は和訳を尊重して間違いのない和訳に合った訳を表示しなさい。",
+    "（2026-12-28、止まっていた依頼の質問への答え）全部おすすめで、中断の2件も再開しなさい"
+  ],
+  "sessions": [
+    "8388c4d5-c820-4bea-aaf8-8723cf96e506",
+    "b9eef3ee-90ff-4192-9915-41c8ae5d5059"
+  ],
+  "status": "open",
+  "notes": "原因：(1) scripts/reading-phrase-taps.mjs は照合で当たった語句（afraid of）の中だけで見出しの語を探すため、語句の外にある be 動詞（was）や there was の was・do not の do、didn't の not を熟語の語に当てていなかった。(2) 下線の下の意味は、辞書の意味が1つの熟語・語は和訳と照らさずにそのまま出していた（be afraid of の「〜を恐れる」。和訳は「強いチームがこわくて」）。 (3) 2026-12-28 の直し：scripts/reading-phrase-taps.mjs が、見出しの be・is・are を本文の be 動詞のどの形にも当て、語句のすぐ前（間は副詞・not だけ）の be 動詞・do not・didn't の not も熟語の語にする。there is / are の / は言いかえ、don't は do＋not、as ... as one can の one は主語の置き場所（A・B と同じ）として当てない。本文にない見出しの語は scripts/data/reading-phrase-head-review.tsv に1件ずつ理由を書き、理由のない抜けは道具とテストが止める。",
+  "criteria": [
+    {
+      "id": "phrase-heads-linked",
+      "text": "長文の熟語の当たりのすべてで、本文にある熟語の見出しの語（be 動詞の変化形・there is/are の be・do not・didn't の not など）が熟語の語として曲線でつながる。つながらない見出しの語は、本文にその語がない理由つきの例外だけ",
+      "population": "長文・基礎長文・名作・英作文の問題文の熟語の当たり全件（src/data/reading-phrase-taps.js の全行。2026-12-28 の時点で 2,781件：見出しのある熟語 1,986件・2語以上で1つの名詞など 795件）",
+      "check": "node --test tests/reading-phrase-heads-linked.test.mjs",
+      "status": "done",
+      "progress": "熟語の当たり 2,781件の全件で確かめた。見出しのある熟語 1,986件の見出しの語 4,348個のうち 4,301個が熟語の語としてつながり、つながらない 47個は全部、1件ずつ読んで理由を書いた（a なし 22：have any questions・read the books など／be なし 23：become resistant to・products made from など／ほかのまとまり 2：there were growing・there were sheltered の were は進行形・受け身の語）。今回つないだ当たりは 92件（すぐ前の be 動詞 69：間に副詞・not が入るものを含む・there was/were の be 17・do not 2・didn't の not 1・what … was 1・is going to be absorbed の取り直し 1・離れた was を台帳でつないだ 1）。熟語の当たりの取り違え6件を外した（「そこの」の there を there is に・kinds of を kind of に・Thank you for を Thanks for に・what will compare with it を compared with に・am/are going to Egypt の2件を be going to do に）。2語以上で1つの名詞など 795件は、見出しの語がそのまま本文の語の並び。鍵の移し替え：下線の意味の台帳 21,874行→21,842行（33行の鍵を移し、熟語の語になった語の行32・外した当たりの行3を消し、外した語3つの意味を足した。鍵の変わった熟語92件は全部、前に出ていた意味と今の意味が同じ）、和訳と照らした台帳 13,787行→13,746行（そのまま 13,705・鍵だけ移した 41・熟語の語になって外れた 41）、働きの訳の台帳 21行の鍵を移し3行の訳を読み直した。画面は tests/reading-layered-views-swipe.test.mjs が br5_big_game の5文目で was・afraid・of の3語の下線と曲線2本を確かめる"
+    },
+    {
+      "id": "phrase-gloss-follows-translation",
+      "text": "熟語の下線の下の意味が、⑤和訳（なければ③直訳）の言い方に合う。辞書の意味が1つの熟語も和訳と照らす",
+      "population": "②語句の段の熟語の下線の下の意味の全件（文脈の意味の対象のうち熟語の全件）",
+      "check": "node --test tests/reading-gloss-all-translation.test.mjs",
+      "status": "done",
+      "progress": "この条件は、別の依頼 requests/2026-12-17-all-gloss-translation-check.json（下線46,591件を⑤和訳と照らし、和訳に出ない13,477件を1文ずつ読んだ）と requests/2026-12-28-reread-leftovers.json（47,636件を1件ずつ読み直した）で済んだ。依頼の例の be afraid of は、下線の下の意味が「〜がこわい」になっている（2026-12-28 に公開版で確かめた）"
+    },
+    {
+      "id": "word-gloss-follows-translation",
+      "text": "語の下線の下の意味が、⑤和訳（なければ③直訳）の言い方に合う。辞書の意味が1つの語も和訳と照らす",
+      "population": "②語句の段の語の下線の下の意味の全件（文脈の意味の対象のうち熟語でない全件）",
+      "check": "node --test tests/reading-gloss-all-translation.test.mjs",
+      "status": "done",
+      "progress": "この条件は、別の依頼 requests/2026-12-17-all-gloss-translation-check.json（下線46,591件を⑤和訳と照らし、和訳に出ない13,477件を1文ずつ読んだ）と requests/2026-12-28-reread-leftovers.json（47,636件を1件ずつ読み直した）で済んだ。依頼の例の be afraid of は、下線の下の意味が「〜がこわい」になっている（2026-12-28 に公開版で確かめた）"
+    },
+    {
+      "id": "ship",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えたファイル全部",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo",
+      "progress": "2026-12-28 にセッション b9eef3ee が公開の道具に流した"
+    }
+  ]
+}

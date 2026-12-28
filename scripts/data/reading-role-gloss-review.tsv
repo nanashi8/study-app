@@ -671,7 +671,7 @@ lit_en_alice_rabbit_hole	2	29,30	a daisy-chain	不冠	ヒナギクをつない�
 lit_en_alice_rabbit_hole	2	34,35	the trouble	定冠	手間	01a3ec101d
 lit_en_alice_rabbit_hole	2	41,42	the daisies	定冠	ヒナギク	01a3ec101d
 lit_en_alice_rabbit_hole	2	45,46,47	a white rabbit	不冠	白ウサギ	01a3ec101d
-lit_en_alice_rabbit_hole	3	0	there	誘	〜があった	4c1de06dc9	0,1
+lit_en_alice_rabbit_hole	3	0,1	there was	誘	〜があった	4c1de06dc9	0,1
 lit_en_alice_rabbit_hole	4	10,11	the way	定冠	ふつう	42b83e82e1
 lit_en_alice_rabbit_hole	4	12,13	to hear	不名	聞くこと	42b83e82e1
 lit_en_alice_rabbit_hole	4	14,15	the rabbit	定冠	ウサギ	42b83e82e1
@@ -716,7 +716,7 @@ lit_en_alice_rabbit_hole	19	9,10	the earth	定冠	地球	2a944b2a75
 lit_en_alice_rabbit_hole	21	4,5	had learnt	過完	（それまでに）習っていた	3d9cfb126a
 lit_en_alice_rabbit_hole	21	15,16	the schoolroom	定冠	勉強部屋	3d9cfb126a
 lit_en_alice_rabbit_hole	21	22,23,24,25	a very good opportunity	不冠	とてもよい機会	3d9cfb126a
-lit_en_alice_rabbit_hole	21	32	there	誘	〜がいた	3d9cfb126a	32,33
+lit_en_alice_rabbit_hole	21	32,33	there was	誘	〜がいた	3d9cfb126a	32,33
 lit_en_alice_rabbit_hole	21	36,37,38	to listen to	不形	〜の話を聞く	3d9cfb126a
 lit_en_alice_rabbit_hole	21	45,46	to say	不名	言うこと	3d9cfb126a
 lit_en_alice_rabbit_hole	22	3,4,5	the right distance	定冠	ちょうどよいきょり	106fc73d96
@@ -725,7 +725,7 @@ lit_en_alice_rabbit_hole	23	17,18	to say	不形	言うのに	a24396d7a8
 lit_en_alice_rabbit_hole	25	8,9	the earth	定冠	地球	bc08022842
 lit_en_alice_rabbit_hole	26	8,9	the people	定冠	人々	8eec76fc3d
 lit_en_alice_rabbit_hole	27	0,1	the antipathies	定冠	アンチパシーズ	449a3e787b
-lit_en_alice_rabbit_hole	27	8	there	誘	〜がいた	449a3e787b	8,9
+lit_en_alice_rabbit_hole	27	8,9	there was	誘	〜がいた	449a3e787b	8,9
 lit_en_alice_rabbit_hole	27	17,18	didn't sound	否	聞こえなかった	449a3e787b
 lit_en_alice_rabbit_hole	27	21,22,23	the right word	定冠	正しい言葉	449a3e787b
 lit_en_alice_rabbit_hole	27	32,33	the name	定冠	名前	449a3e787b
@@ -734,7 +734,7 @@ lit_en_alice_rabbit_hole	29	11,12	you're falling	進	落ちている	0cfd9061c4
 lit_en_alice_rabbit_hole	29	14,15	the air	定冠	空中	0cfd9061c4
 lit_en_alice_rabbit_hole	30	0,2	do think	疑	思うか	5152686d13
 lit_en_alice_rabbit_hole	32	4,5	to ask	不名	たずねること	e234e7d905
-lit_en_alice_rabbit_hole	34	0	there	誘	〜があった	79d5925b6d	0,1
+lit_en_alice_rabbit_hole	34	0,1	there was	誘	〜があった	79d5925b6d	0,1
 lit_en_alice_rabbit_hole	34	4,5	to do	不形	する	79d5925b6d
 lit_en_alice_rabbit_hole	36	2,3	the cat	定冠	猫	2037d45c3e
 lit_en_alice_rabbit_hole	40	0,1	there are	誘	〜がいる	75a9faa31c
@@ -752,7 +752,7 @@ lit_en_alice_rabbit_hole	43	56,57	the fall	定冠	落下	53b18e6335
 lit_en_alice_rabbit_hole	44	3,4	a bit	不冠	少し	80c4513f73
 lit_en_alice_rabbit_hole	44	15,16	a moment	不冠	瞬間	80c4513f73
 lit_en_alice_rabbit_hole	44	33,34,35	the white rabbit	定冠	白ウサギ	80c4513f73
-lit_en_alice_rabbit_hole	45	0	there	否誘	〜がなかった	645fa51e6a	0,1,2
+lit_en_alice_rabbit_hole	45	0,1	there was	否誘	〜がなかった	645fa51e6a	0,1,2
 lit_en_alice_rabbit_hole	45	3,4	a moment	不冠	一瞬	645fa51e6a
 lit_en_alice_rabbit_hole	45	5,6,7	to be lost	不形受	むだにされる（べき）	645fa51e6a
 lit_en_alice_rabbit_hole	45	12,13	the wind	定冠	風	645fa51e6a
@@ -766,7 +766,7 @@ lit_en_alice_rabbit_hole	46	23,24	a long	不冠	細長くて天井の低い広�
 lit_en_alice_rabbit_hole	46	28,29	was lit	受	照らされていた	58f467b7c3
 lit_en_alice_rabbit_hole	46	32,33	a row	不冠	列	58f467b7c3
 lit_en_alice_rabbit_hole	46	38,39	the roof	定冠	天井	58f467b7c3
-lit_en_alice_rabbit_hole	47	0	there	誘	〜があった	e6bca4b7ab	0,1
+lit_en_alice_rabbit_hole	47	0,1	there were	誘	〜があった	e6bca4b7ab	0,1
 lit_en_alice_rabbit_hole	47	5,6	the hall	定冠	広間	e6bca4b7ab
 lit_en_alice_rabbit_hole	47	9,11	were locked	受	鍵がかけられていた	e6bca4b7ab
 lit_en_alice_rabbit_hole	47	15,16	had been	過完	（すでに）行ってしまっていた	e6bca4b7ab
@@ -774,7 +774,7 @@ lit_en_alice_rabbit_hole	47	25,26	the other	定冠	もう片側	e6bca4b7ab
 lit_en_alice_rabbit_hole	47	34,35	the middle	定冠	真ん中	e6bca4b7ab
 lit_en_alice_rabbit_hole	47	41,42,43	to get out	不補	外に出る（ことになる）	e6bca4b7ab
 lit_en_alice_rabbit_hole	48	4,5,6,7	a little three-legged table	不冠	小さな三本足のテーブル	38fe16938c
-lit_en_alice_rabbit_hole	48	13	there	誘	〜があった	38fe16938c	13,14
+lit_en_alice_rabbit_hole	48	13,14	there was	誘	〜があった	38fe16938c	13,14
 lit_en_alice_rabbit_hole	48	19,20,21,22	a tiny golden key	不冠	小さな金の鍵	38fe16938c
 lit_en_alice_rabbit_hole	48	35,36	the doors	定冠	ドア	38fe16938c
 lit_en_alice_rabbit_hole	48	38,39	the hall	定冠	広間	38fe16938c
@@ -876,7 +876,7 @@ lit_en_gift_of_magi_opening	4	10,11	the grocer	定冠	食料品屋	f6ade29b30
 lit_en_gift_of_magi_opening	4	13,14,15	the vegetable man	定冠	八百屋	f6ade29b30
 lit_en_gift_of_magi_opening	4	17,18	the butcher	定冠	肉屋	f6ade29b30
 lit_en_gift_of_magi_opening	4	24,25,26	the silent imputation	定冠	口に出さない非難	f6ade29b30
-lit_en_gift_of_magi_opening	8	0	there	誘	〜があった	800c15e33f	0,1
+lit_en_gift_of_magi_opening	8	0,1	there was	誘	〜があった	800c15e33f	0,1
 lit_en_gift_of_magi_opening	8	4,5	to do	不形	する	800c15e33f
 lit_en_gift_of_magi_opening	8	10,11,12,13	the shabby little couch	定冠	みすぼらしい小さな長いす	800c15e33f
 lit_en_gift_of_magi_opening	10	2,3,4	the moral reflection	定冠	教訓めいた考え	45cd81e3b6
@@ -924,7 +924,7 @@ lit_en_gift_of_magi_opening	27	5,6	a present	不冠	贈り物	656e89cb28
 lit_en_gift_of_magi_opening	29	5,6	had spent	過完	（それまでに）過ごしていた	0743c6afa5
 lit_en_gift_of_magi_opening	30	16,17	the honor	定冠	名誉	475caf2a7f
 lit_en_gift_of_magi_opening	30	19,20	being owned	受	持たれる	475caf2a7f
-lit_en_gift_of_magi_opening	31	0	there	誘	〜があった	18187ea3b9	0,1
+lit_en_gift_of_magi_opening	31	0,1	there was	誘	〜があった	18187ea3b9	0,1
 lit_en_gift_of_magi_opening	31	2,3,4	a pier glass	不冠	壁かけ鏡	18187ea3b9
 lit_en_gift_of_magi_opening	31	6,7	the windows	定冠	窓	18187ea3b9
 lit_en_gift_of_magi_opening	31	9,10	the room	定冠	部屋	18187ea3b9
@@ -940,7 +940,7 @@ lit_en_gift_of_magi_opening	35	4,5	the window	定冠	窓	77b8b48138
 lit_en_gift_of_magi_opening	35	9,10	the glass	定冠	鏡	77b8b48138
 lit_en_gift_of_magi_opening	36	2,3	were shining	進	輝いていた	d7a20fa0e6
 lit_en_gift_of_magi_opening	36	8,9	had lost	過完	（その時までに）失っていた	d7a20fa0e6
-lit_en_gift_of_magi_opening	38	1	there	誘	〜があった	464a49ea79	1,2
+lit_en_gift_of_magi_opening	38	1,2	there were	誘	〜があった	464a49ea79	1,2
 lit_en_gift_of_magi_opening	38	6,7,8,9	the james dillingham youngs	定冠	ジェームズ・ディリングハム・ヤング夫妻	464a49ea79
 lit_en_gift_of_magi_opening	38	15,16,17	a mighty pride	不冠	大きな誇り	464a49ea79
 lit_en_gift_of_magi_opening	39	6,7	had been	過完	（それ以前は）〜であった	ec48dfd73e
@@ -978,7 +978,7 @@ lit_en_gift_of_magi_opening	59	1,2,3	the hashed metaphor	定冠	ごちゃまぜ�
 lit_en_gift_of_magi_opening	60	1,2	was ransacking	進	探し回っていた	2581c86fea
 lit_en_gift_of_magi_opening	60	3,4	the stores	定冠	店	2581c86fea
 lit_en_gift_of_magi_opening	62	2,3,4	had been made	過完受	（それより前に）作られていた	8b0526e4d9
-lit_en_gift_of_magi_opening	63	0	there	誘	〜があった	039369c8a0	0,1
+lit_en_gift_of_magi_opening	63	0,1	there was	誘	〜があった	039369c8a0	0,1
 lit_en_gift_of_magi_opening	63	9,10	the stores	定冠	店	039369c8a0
 lit_en_gift_of_magi_opening	63	13,14	had turned	過完	（すでに）ひっくり返していた	039369c8a0
 lit_en_gift_of_magi_opening	64	2,3,4,5	a platinum fob chain	不冠	プラチナの懐中時計用の鎖	6bc46bb212
@@ -1025,7 +1025,7 @@ lit_en_gift_of_magi_opening	88	3,4	the door	定冠	ドア	30de870720
 lit_en_gift_of_magi_opening	88	8,9	a setter	不冠	セッター犬	30de870720
 lit_en_gift_of_magi_opening	88	11,12	the scent	定冠	におい	30de870720
 lit_en_gift_of_magi_opening	89	2,3	were fixed	受	じっと向けられていた	44c1ef8a3e
-lit_en_gift_of_magi_opening	89	7	there	誘	〜があった	44c1ef8a3e	7,8
+lit_en_gift_of_magi_opening	89	7,8	there was	誘	〜があった	44c1ef8a3e	7,8
 lit_en_gift_of_magi_opening	89	9,10	an expression	不冠	表情	44c1ef8a3e
 lit_en_gift_of_magi_opening	90	13,14	the sentiments	定冠	感情	71607c4cc8
 lit_en_gift_of_magi_opening	90	17,18,19,20	had been prepared for	過完受	（それより前から）〜に心がまえをしていた	71607c4cc8
@@ -1278,7 +1278,7 @@ lit_en_happy_prince_statue	69	1,2	don't think	否	思わない	1a39f247b7
 lit_en_happy_prince_statue	69	7,8	the swallow	定冠	ツバメ	1a39f247b7
 lit_en_happy_prince_statue	70	4,5	was staying	進	とどまっていた	aae632024e
 lit_en_happy_prince_statue	70	7,8	the river	定冠	川	aae632024e
-lit_en_happy_prince_statue	70	9	there	誘	〜がいた	aae632024e	9,10
+lit_en_happy_prince_statue	70	9,10	there were	誘	〜がいた	aae632024e	9,10
 lit_en_happy_prince_statue	70	14,15,16	the miller's sons	定冠	粉屋の息子	aae632024e
 lit_en_happy_prince_statue	70	18,20	were throwing	進	（いつも）投げていた	aae632024e
 lit_en_happy_prince_statue	71	19,20	a family	不冠	家	a3ee6cd974
@@ -1393,7 +1393,7 @@ lit_en_happy_prince_statue	123	5,6	the prince	定冠	王子	0b61628cbb
 lit_en_happy_prince_statue	124	1,2	the swallow	定冠	ツバメ	12c92ce32c
 lit_en_happy_prince_statue	124	5,6,7	the prince's eye	定冠	王子の目	12c92ce32c
 lit_en_happy_prince_statue	124	12,13,14	the student's garret	定冠	学生の屋根裏部屋	12c92ce32c
-lit_en_happy_prince_statue	125	8	there	誘	〜があった	f6a884bdab	8,9
+lit_en_happy_prince_statue	125	8,9	there was	誘	〜があった	f6a884bdab	8,9
 lit_en_happy_prince_statue	125	10,11	a hole	不冠	穴	f6a884bdab
 lit_en_happy_prince_statue	125	13,14	the roof	定冠	屋根	f6a884bdab
 lit_en_happy_prince_statue	126	7,8	the room	定冠	部屋	9ef4aa0d78
@@ -1411,7 +1411,7 @@ lit_en_happy_prince_statue	131	3,4	the mast	定冠	マスト	846bc6a17f
 lit_en_happy_prince_statue	131	6,7,8	a large vessel	不冠	大きな船	846bc6a17f
 lit_en_happy_prince_statue	131	11,12	the sailors	定冠	水夫たち	846bc6a17f
 lit_en_happy_prince_statue	131	18,19	the hold	定冠	船倉	846bc6a17f
-lit_en_happy_prince_statue	133	1,2,3	am going to	進	（これから）〜へ行くところだ	d95601d6ed
+lit_en_happy_prince_statue	133	1,2	am going	進	（これから）行くところだ	d95601d6ed
 lit_en_happy_prince_statue	133	6,7	the swallow	定冠	ツバメ	d95601d6ed
 lit_en_happy_prince_statue	133	13,14	the moon	定冠	月	d95601d6ed
 lit_en_happy_prince_statue	133	20,21,22	the happy prince	定冠	幸福な王子	d95601d6ed
@@ -1519,7 +1519,7 @@ lit_en_happy_prince_statue	179	9,10	the baker	定冠	パン屋	7fc895b15a
 lit_en_happy_prince_statue	179	11,12,13	was not looking	否進	見ていなかった	7fc895b15a
 lit_en_happy_prince_statue	181	4,5,6	to fly up	不形	〜まで飛び上がる	d2f5e0230c
 lit_en_happy_prince_statue	181	8,9,10	the prince's shoulder	定冠	王子の肩	d2f5e0230c
-lit_en_happy_prince_statue	183	5,6,7	are going to	進	〜へ行くところだ	5a71faae8c
+lit_en_happy_prince_statue	183	5,6	are going	進	行くところだ	5a71faae8c
 lit_en_happy_prince_statue	183	14,15	the prince	定冠	王子	5a71faae8c
 lit_en_happy_prince_statue	183	17,18	have stayed	現完	（もう）長くいすぎた	5a71faae8c
 lit_en_happy_prince_statue	183	28,29	the lips	定冠	唇	5a71faae8c
@@ -1922,7 +1922,7 @@ lit_en_ryecroft_spring	17	42,43	the green	定冠	緑	75d00e9f5c
 lit_en_ryecroft_spring	17	48,49	the singing	定冠	さえずり	75d00e9f5c
 lit_en_ryecroft_spring	17	51,52	the skylark	定冠	ヒバリ	75d00e9f5c
 lit_en_ryecroft_spring	17	54,55	the downs	定冠	丘陵	75d00e9f5c
-lit_en_ryecroft_spring	18	0	there	誘	〜があった	38dfb38bc9	0,1
+lit_en_ryecroft_spring	18	0,1	there was	誘	〜があった	38dfb38bc9	0,1
 lit_en_ryecroft_spring	18	2,3	a time	不冠	時期	38dfb38bc9
 lit_en_ryecroft_spring	19	1,2	a hope	不冠	希望	8aa086d22c
 lit_en_ryecroft_spring	19	8,9	a page	不冠	ページ	8aa086d22c
@@ -2062,7 +2062,7 @@ lit_en_tale_two_cities_times	2	2,3	the period	定冠	時代	39662bc7df
 lit_en_tale_two_cities_times	2	8,9,10	the present period	定冠	今の時代	39662bc7df
 lit_en_tale_two_cities_times	2	20,21	being received	受	受け取られる	39662bc7df
 lit_en_tale_two_cities_times	2	28,29,30	the superlative degree	定冠	最上級	39662bc7df
-lit_en_tale_two_cities_times	3	0	there	誘	〜がいた	a23875ee56	0,1
+lit_en_tale_two_cities_times	3	0,1	there were	誘	〜がいた	a23875ee56	0,1
 lit_en_tale_two_cities_times	3	2,3	a king	不冠	王	a23875ee56
 lit_en_tale_two_cities_times	3	5,6,7	a large jaw	不冠	大きなあご	a23875ee56
 lit_en_tale_two_cities_times	3	9,10	a queen	不冠	王妃	a23875ee56
@@ -2126,7 +2126,7 @@ lit_en_tale_two_cities_times	13	51,52	to be	不補	〜であるように	2e46c45
 lit_en_tale_two_cities_times	13	56,57	the revolution	定冠	革命	2e46c45fd7
 lit_en_tale_two_cities_times	14	24,25	the rather	定冠	なおさら	1196cde2e0
 lit_en_tale_two_cities_times	14	37,38	to be	不補	〜であること	1196cde2e0
-lit_en_tale_two_cities_times	15	2	there	誘	〜があった	44de69f331	2,3
+lit_en_tale_two_cities_times	15	2,3	there was	誘	〜があった	44de69f331	2,3
 lit_en_tale_two_cities_times	15	5,6	an amount	不冠	量	44de69f331
 lit_en_tale_two_cities_times	15	11,12	to justify	不形	正当化するほどの	44de69f331
 lit_en_tale_two_cities_times	16	11,12	the capital	定冠	首都	bc0c180f87
@@ -4056,7 +4056,7 @@ p_ext_4000_generational_city	46	0,1	a worker	不冠	労働者	c1baa37b6d
 p_ext_4000_generational_city	46	3,4	has performed	現完	（長年）こなしてきた	c1baa37b6d
 p_ext_4000_generational_city	46	5,6	a task	不冠	作業	c1baa37b6d
 p_ext_4000_generational_city	46	12,13	a problem	不冠	問題	c1baa37b6d
-p_ext_4000_generational_city	46	18,20	has been	現完	（これまでに）〜であったことがある	c1baa37b6d
+p_ext_4000_generational_city	46	18,20,21,22	has been able to	現完	（これまでに）〜できたことがある	c1baa37b6d
 p_ext_4000_generational_city	47	3,4	the manual	定冠	手引書	9c4c5a64aa
 p_ext_4000_generational_city	47	11,12	the judgment	定冠	判断	9c4c5a64aa
 p_ext_4000_generational_city	47	15,16	the greatest	定冠	最大の困難	9c4c5a64aa	15,16,17
@@ -4113,7 +4113,7 @@ p_ext_4000_generational_city	65	3,4	the distance	定冠	距離	3d9a955a57
 p_ext_4000_generational_city	65	6,7,8	an ordinary setback	不冠	ありふれた不調	3d9a955a57
 p_ext_4000_generational_city	65	10,11	a setback	不冠	不調	3d9a955a57
 p_ext_4000_generational_city	68	11,12,13	a sudden shock	不冠	突然の衝撃	e5ad5b15b1
-p_ext_4000_generational_city	68	14,15	is going	進	（これから）〜しようとしている	e5ad5b15b1
+p_ext_4000_generational_city	68	14,15,16	is going to	進	（これから）〜しようとしている	e5ad5b15b1
 p_ext_4000_generational_city	68	17,18	be absorbed	受	吸収される	e5ad5b15b1
 p_ext_4000_generational_city	69	2,3	the resource	定冠	資源	4b870d5ee0
 p_ext_4000_generational_city	70	0,1,2	a long journey	不冠	長い通勤	3d3e28b7c6

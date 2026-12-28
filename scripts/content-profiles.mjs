@@ -49,7 +49,7 @@ export const PROFILES = {
   reading: {
     data: /^data\/(reading-(?!literal\/br)|passages|passage-|long-sentence|reading-gists)/,
     screens: /^(reading|reader|passage)/,
-    notes: ['長文を足すと語順訳・文型表・指紋・読解の要点（主張・結末とキーポイント）までそろえて初めて通る', 'gloss を変えると語順訳の区切り・指紋が動く'],
+    notes: ['長文を足すと語順訳・文型表・指紋・読解の要点（主張・結末とキーポイント）までそろえて初めて通る', 'gloss を変えると語順訳の区切り・指紋が動く', '熟語の当たりの語の番号を変えると、下線の意味・働きの訳・和訳と照らした台帳の鍵（p:id:語の番号）が動く：鍵を移してから reading-context-glosses → reading-role-labels → reading-gloss-translation-read --stamp → explanation-reread --stamp-ids reading-glosses の順。本文にない見出しの語は scripts/data/reading-phrase-head-review.tsv に理由を書く'],
   },
   'basic-reading': {
     data: /^data\/(basic-reading\/|reading-literal\/br)/,
