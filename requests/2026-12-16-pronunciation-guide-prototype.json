@@ -11,7 +11,7 @@
     "9989f93c-cc5b-4978-a7b4-84cf8f4d2f6b",
     "af2d81df-bd53-4f4b-b3ac-aee8b3b867a7"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "prototype-ledger",
@@ -58,8 +58,8 @@
       "text": "直した試作（39語）を、全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えたファイルの全部",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "裏で流している公開が通るのを待つ。通ったら済みにして閉じる"
+      "status": "done",
+      "progress": "変えた8ファイルを全教材監査（2,750秒・落ちたテスト0）に通して 4abd74f3 で push。公開の処理は成功し、公開版の単語カードのファイルに欄（くわしい説明のボタン・comf-ta-ble・名前動後）が入っているのを確かめた"
     }
   ]
 }
