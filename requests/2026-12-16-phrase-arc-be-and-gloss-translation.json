@@ -9,7 +9,7 @@
     "8388c4d5-c820-4bea-aaf8-8723cf96e506",
     "b9eef3ee-90ff-4192-9915-41c8ae5d5059"
   ],
-  "status": "open",
+  "status": "done",
   "notes": "原因：(1) scripts/reading-phrase-taps.mjs は照合で当たった語句（afraid of）の中だけで見出しの語を探すため、語句の外にある be 動詞（was）や there was の was・do not の do、didn't の not を熟語の語に当てていなかった。(2) 下線の下の意味は、辞書の意味が1つの熟語・語は和訳と照らさずにそのまま出していた（be afraid of の「〜を恐れる」。和訳は「強いチームがこわくて」）。 (3) 2026-12-28 の直し：scripts/reading-phrase-taps.mjs が、見出しの be・is・are を本文の be 動詞のどの形にも当て、語句のすぐ前（間は副詞・not だけ）の be 動詞・do not・didn't の not も熟語の語にする。there is / are の / は言いかえ、don't は do＋not、as ... as one can の one は主語の置き場所（A・B と同じ）として当てない。本文にない見出しの語は scripts/data/reading-phrase-head-review.tsv に1件ずつ理由を書き、理由のない抜けは道具とテストが止める。",
   "criteria": [
     {
@@ -39,10 +39,10 @@
     {
       "id": "ship",
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
-      "population": "この依頼で変えたファイル全部",
+      "population": "この依頼で変えたファイル全部（道具1・台帳6・表3・テスト8・仕様書とスキルと教材の表3・読み直しの記録1・依頼台帳1の23ファイル）",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo",
-      "progress": "2026-12-28 にセッション b9eef3ee が公開の道具に流した"
+      "status": "done",
+      "progress": "2026-12-28、検証用の clone で全教材監査を通し（テスト560ファイル・落ちたもの0、check:content・ビルドも通った）、main へ push した（008fc005）。公開の処理（Deploy to GitHub Pages）は成功。公開版（https://nanashi8.github.io/study-app/）の基礎長文 The Big Game の5文目で、afraid を押すと was・afraid・of の3語に下線と曲線2本が出て、下線の下の意味が「〜がこわい」になることを、ブラウザで開いて確かめた"
     }
   ]
 }
