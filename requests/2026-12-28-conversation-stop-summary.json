@@ -7,7 +7,7 @@
   "sessions": [
     "c259d851-36f4-478b-938d-f8d6f9b51b71"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "summary-content",
@@ -30,8 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "裏で流している公開の道具（4回目）の終わり。3回目は監査が全部通ったあとの載せ直しで、もとからある発音ボタンの画面テストの穴（選択肢が全部「発音が変わる語」）で落ちた。穴は直した"
+      "status": "done",
+      "progress": "136ce864 を全教材監査を通して main に push し、GitHub Pages の公開が成功した。公開版（375px）で会話を3問答え、「終わる」のまとめと、押さずに離れたときの入口の「ここまでのまとめ」が出ること、読み込み直しても会話が続くこと、はみ出しとエラーがないことを確かめた。公開版で見て不自然だった「4の表現を学んだ」を「表現を4個学んだ」に直した"
     }
   ]
 }

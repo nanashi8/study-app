@@ -433,7 +433,7 @@ function Report({ report, practice, paused, onLeave, onRetry, onContinue }) {
       <section className="rounded-3xl bg-white p-5 text-center shadow-card">
         <h1 className="font-display text-xl font-extrabold text-ink">{paused ? 'ここまでに学んだこと' : '学んだことのまとめ'}</h1>
         <p className="mt-1 text-sm font-extrabold text-brand-700" data-conversation-talks={report.talks}>
-          {`${practice ? '選んだ表現の練習' : `${report.talks}つの会話`}${report.expressions.length ? `で、${report.expressions.length}の表現を学んだ` : 'をした'}`}
+          {`${practice ? '選んだ表現の練習' : `${report.talks}つの会話`}${report.expressions.length ? `で、表現を${report.expressions.length}個学んだ` : 'をした'}`}
         </p>
         {report.best + report.okay + report.miss > 0 && (
           <p className="mt-1 text-xs font-bold text-ink/60" data-conversation-counts>{`ぴったり ${report.best}・惜しい ${report.okay}・言い直し ${report.miss}`}</p>

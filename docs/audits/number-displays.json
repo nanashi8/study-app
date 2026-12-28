@@ -4267,14 +4267,14 @@
    "text": "<Wordings title={best.length > 1 ? 'どれもぴったりの言い方' : 'ぴったりの言い方'} rows={best} />"
   },
   {
-   "id": "2c30829a0f87",
+   "id": "0656e262779c",
    "file": "src/screens/ConversationPlay.jsx",
    "line": 436,
    "kind": "result",
    "kindOverride": "result",
    "verdict": "ok",
    "note": "まとめに入れた会話の数（続けた会話の記録の数）と、下の「学んだ表現」に並べる表現の数。同じ配列から数え、同じ表現は1つと数える（tests/conversation-story-summary.test.mjs）",
-   "text": "{`${practice ? '選んだ表現の練習' : `${report.talks}つの会話`}${report.expressions.length ? `で、${report.expressions.length}の表現を学んだ` : 'をした'}`}"
+   "text": "{`${practice ? '選んだ表現の練習' : `${report.talks}つの会話`}${report.expressions.length ? `で、表現を${report.expressions.length}個学んだ` : 'をした'}`}"
   },
   {
    "id": "5d338d1a4852",
