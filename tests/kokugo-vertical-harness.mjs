@@ -208,6 +208,98 @@ const pageTools = (store) => {
     return { vertical: right, problems }
   }
   const text = () => inFront('.vt-text')
+  // 図形と字のそろい（requests/2026-12-29-kokugo-vertical-alignment.json）。数字・絵文字・記号の組み方、絵と字の列の中心、
+  // 絵と字の重なり、読みと字の間、透ける字の色、進み具合の数の付き方を全部見る。
+  const EMOJI = /(?:\p{Emoji_Presentation}(?!\uFE0E)|\p{Extended_Pictographic}\uFE0F)/u
+  const alignment = () => {
+    const found = new Set()
+    const note = (what, node) => found.add(`${what}「${(node.closest('p,button,li,h1,h2,h3,div') ?? node).textContent.slice(0, 24)}」`)
+    const range = document.createRange()
+    const SKIP = 'svg,rp,.sr-only,[data-sentence-number],[data-gendai-logic-badge],nav,.study-app-rail button,[data-gendai-material] table,[data-learning-record-swipe-row] > [aria-hidden="true"]'
+    const fades = new Map()
+    const styleOf = (node) => fades.get(node) ?? fades.set(node, getComputedStyle(node)).get(node)
+    const glyph = (node, at, end) => {
+      range.setStart(node, at)
+      range.setEnd(node, end)
+      const rect = [...range.getClientRects()].filter((item) => item.width && item.height).at(-1)
+      if (!rect) return null
+      const size = parseFloat(styleOf(node.parentElement).fontSize)
+      const middle = (rect.left + rect.right) / 2
+      return { l: middle - size / 2, r: middle + size / 2, t: rect.top, b: rect.bottom, middle }
+    }
+    for (const root of [text(), document.querySelector('.study-app-rail-slot > header')].filter(Boolean)) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+      while (walker.nextNode()) {
+        const node = walker.currentNode
+        const parent = node.parentElement
+        if (!node.data.trim() || !parent.getClientRects().length || parent.closest(SKIP)) continue
+        const style = styleOf(parent)
+        if (!style.writingMode.startsWith('vertical')) continue
+        const boxed = parent.closest('.vt-tcy, .vt-up')
+        if (!boxed && (/[0-9]/.test(node.data) || EMOJI.test(node.data) || /^\s*[−↑↓]\s*$/.test(node.data))) note('数字・絵文字・印が1字分の升にない', parent)
+        if (/[▷◁]/.test(node.data) && !parent.closest('.vt-side')) note('記号の向きが本文の図形とちがう', parent)
+        if (/[\u2160-\u217f]/.test(node.data) && !parent.closest('.vt-roman')) note('ローマ数字が縦棒に見える書体', parent)
+        // 英文の書体が先だと、列の中心が和文の字からずれる。
+        if (!parent.closest('[lang="en"], .vt-emoji') && !/^"?(?:M PLUS|Hiragino|Yu Mincho)/.test(style.fontFamily)) note(`書体の先頭が和文でない ${style.fontFamily.slice(0, 20)}`, parent)
+        const alpha = /(?:rgba\(.*,|\/)\s*([\d.]+)\s*\)$/.exec(style.color)
+        if (alpha && Number(alpha[1]) < 1 && !/^(?:rgba\(255, 255, 255|oklab\((?:1|0\.9999\d*|100%) |color\(srgb 1 1 1)/.test(style.color)) note(`透ける字の色 ${style.color}`, parent)
+        // 升に入れた数字・絵文字は、すぐ前後の字と同じ列の中心にある。
+        if (boxed && boxed.classList.contains('vt-tcy')) {
+          const box = boxed.getBoundingClientRect()
+          const middle = (box.left + box.right) / 2
+          for (const [side, near] of [['前', boxed.previousSibling], ['後', boxed.nextSibling]]) {
+            if (near?.nodeType !== 3 || !near.data.trim()) continue
+            const other = side === '前' ? glyph(near, near.length - 1, near.length) : glyph(near, 0, 1)
+            if (!other || other.b < box.top - 30 || other.t > box.bottom + 30 || (side === '前' ? other.t > box.top : other.b < box.bottom)) continue
+            if (Math.abs(other.middle - middle) > 1) note(`升の中心が${side}の字と${(other.middle - middle).toFixed(1)}pxずれる`, parent)
+          }
+        }
+      }
+    }
+    // 絵（アイコン・進み具合の点）と、横に並ぶ字の列。
+    for (const icon of text().querySelectorAll('svg, [data-status-distribution] i')) {
+      const row = icon.parentElement
+      const style = styleOf(row)
+      const own = icon.getBoundingClientRect()
+      if (!own.width || icon.closest('[data-gendai-diagram], [data-mark-figure], .gd-big, [data-dm-overlay], table') || icon.matches('.dm-shape')) continue
+      if (!style.display.includes('flex') || !style.writingMode.startsWith('vertical') || !style.flexDirection.startsWith('row') || !['center', 'flex-start'].includes(style.alignItems)) continue
+      const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT)
+      const lines = []
+      while (walker.nextNode()) {
+        const node = walker.currentNode
+        if (!node.data.trim() || node.parentElement.closest('rt, .sr-only')) continue
+        const at = node.data.search(/\S/)
+        const first = glyph(node, at, at + 1)
+        if (!first) continue
+        lines.push(first.middle)
+        if (Math.min(own.right, first.r) - Math.max(own.left, first.l) > 1 && Math.min(own.bottom, first.b) - Math.max(own.top, first.t) > 1.5) note('絵が字に重なる', row)
+      }
+      // 上ぞろえの行（選択肢など）は、列が何本あっても1列目の字と比べる。
+      if (lines.length && (style.alignItems === 'flex-start' || Math.max(...lines) - Math.min(...lines) < 2)) {
+        const gap = (own.left + own.right) / 2 - lines[0]
+        if (Math.abs(gap) > 1.2) note(`絵の中心が字の列と${gap.toFixed(1)}pxずれる`, row)
+      }
+    }
+    for (const rt of text().querySelectorAll('ruby > rt')) {
+      const base = rt.previousSibling?.nodeType === 3 && rt.previousSibling.data ? rt.previousSibling : null
+      const read = rt.firstChild?.nodeType === 3 && rt.firstChild.data ? glyph(rt.firstChild, 0, 1) : null
+      const under = base && read && glyph(base, 0, 1)
+      if (under && Math.abs(under.t - read.t) < 40 && read.l < under.r - 1.5 && read.l > under.l) note(`読みが字に${(under.r - read.l).toFixed(1)}pxかかる`, rt)
+    }
+    for (const bar of text().querySelectorAll('[data-status-distribution]')) {
+      const items = [...bar.querySelectorAll('i')].map((dot) => ({ dot: dot.getBoundingClientRect(), count: dot.parentElement.querySelector('b').getBoundingClientRect(), name: dot.nextElementSibling.getBoundingClientRect() }))
+      for (const { count, name } of items) if (count.top - name.bottom > 8 || count.top < name.bottom - 1) note('進み具合の数が名前から離れている', bar)
+      const segments = [...bar.querySelectorAll('[data-status-segment]')]
+      const [first, last] = [getComputedStyle(segments[0]), getComputedStyle(segments.at(-1))]
+      if (parseFloat(first.borderTopLeftRadius) < 4 || parseFloat(first.borderTopRightRadius) < 4 || parseFloat(first.borderBottomLeftRadius) || parseFloat(last.borderBottomLeftRadius) < 4 || parseFloat(last.borderTopLeftRadius)) note('進み具合の棒の端の丸めが縦向きでない', bar)
+    }
+    for (const under of text().querySelectorAll('[data-learning-record-swipe-row] > [aria-hidden="true"]')) if (getComputedStyle(under).opacity !== '0') note('払っていない行の下敷きが見える', under.parentElement)
+    // 窓の題は、全部見えて、途中の字で切れない。
+    for (const title of document.querySelectorAll('.vt-sheet-rail h3')) if (title.scrollWidth > title.clientWidth + 1 || title.scrollHeight > title.clientHeight + 1) note('窓の題が切れる', title)
+    for (const word of text().querySelectorAll('[data-kokugo-target]')) if (parseFloat(getComputedStyle(word).borderLeftWidth) || !parseFloat(getComputedStyle(word).borderRightWidth)) note('書き取りの語の線が字の右にない', word)
+    for (const mark of text().querySelectorAll('.gd-first')) if (!mark.closest('.gd-passage-lines') && parseFloat(getComputedStyle(mark).paddingTop)) note('図形のない語の前後が空く', mark)
+    return [...found]
+  }
   // 開いたあとの操作。どれも、画面の操作で答えが出た状態（中身がいちばん多い状態）にする。
   // 一覧の行は1コマに20行ずつ描き足す（useProgressiveCount）。描き終わり（10コマ変わらない）まで待つ。
   const settled = async () => {
@@ -280,6 +372,8 @@ const pageTools = (store) => {
       const { vertical, problems: wrong } = layout()
       states += 1
       chars += count
+      const uneven = alignment()
+      if (uneven.length) wrong.push(`ずれ ${uneven.length}：${uneven.slice(0, 4).join(' ／ ')}`)
       if (!vertical) wrong.push('縦書きでない')
       if (!count) wrong.push('字がない')
       if (outside.length) wrong.push(`切れ ${outside.length}：${outside.slice(0, 2).join(' ／ ')}`)
@@ -301,7 +395,7 @@ const pageTools = (store) => {
     }
     return { problems, states, chars }
   }
-  return { settled, store, frame, until, area, text, open, inspect, layout, cutText, acts, sweep }
+  return { settled, store, frame, until, area, text, open, inspect, alignment, layout, cutText, acts, sweep }
 }
 
 export async function openVerticalPage(browser, base, { width = 375, height = 740, touch = false, scale = 1 } = {}) {

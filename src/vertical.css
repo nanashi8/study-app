@@ -4,6 +4,8 @@
 @import "tailwindcss/utilities" source(none);
 @source "./screens";
 @source "./components";
+/* 半透明の字の色を、縦書きの中で透けない色に直す（scripts/vertical-utilities.mjs）ために要る色。src/index.css と同じ値。 */
+@theme reference { --color-ink: #1e1b4b; }
 
 /* 枠：右に上部メニューの列、下に今までどおりの下部メニュー、残りが左へ続く本文。縦書きの欄が出ているあいだだけ効く。 */
 .study-app-surface[data-vertical] .study-app-middle { display: flex; flex-direction: row-reverse; flex: 1 1 0; min-height: 0; }
@@ -35,6 +37,7 @@
 /* 絵だけの2つにも、ほかと同じく名前を付ける。 */
 .study-app-surface[data-vertical] .study-app-rail [data-speech-mute-button]::after { content: "音"; }
 .study-app-surface[data-vertical] .study-app-rail-slot > header > button[aria-label="閉じる"]::after { content: "閉じる"; }
+.study-app-surface[data-vertical] .study-app-rail-slot > header > button[aria-label$="を検索"]::after { content: "検索"; }
 /* 右の列にある「戻る」は、前の画面がある右を指す（〉） */
 .study-app-surface[data-vertical] .study-app-rail [data-global-back-button] svg { transform: scaleX(-1); }
 /* 数字だけ・文字だけの項目は、絵の分だけ字を大きくし、高さを詰める。 */
@@ -61,7 +64,7 @@
 .study-app-surface[data-vertical] .study-app-rail-slot > header > button { order: 1; color: var(--color-brand-700); }
 .study-app-surface[data-vertical] .study-app-rail-slot > header h1 { font-size: 15px; line-height: 1.35; }
 .study-app-surface[data-vertical] .study-app-rail-slot > header p { font-size: 10px; line-height: 1.4; }
-.study-app-surface[data-vertical] .study-app-rail-slot > header :is(h1, p) { white-space: normal; overflow: visible; text-overflow: clip; }
+.study-app-surface[data-vertical] .study-app-rail-slot > header :is(h1, p) { white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
 /* 縦書きは左へ進むので、「次へ」は←、「前へ」は→の向きにする。下のボタンの矢印は、進む側（文字の左）に置く。 */
 .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-previous] svg, .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-next] svg,
 .study-app-surface[data-vertical] :is(.study-app-foot-slot, .vt-text) svg:has(> path:is([d="m13 6 6 6-6 6"], [d="m9 5 7 7-7 7"])) { transform: scaleX(-1); }
@@ -150,8 +153,22 @@
 .vt-text button { writing-mode: vertical-rl; }
 /* 升の幅は中身に合わせる。iPhone と同じ系統のブラウザは、決めておかないと字を1字ずつ折り返した幅で測り、升が何倍にも広がる。 */
 .vt-text .grid[class*="grid-cols-"] { grid-auto-rows: min-content; }
-.vt-text .vt-tcy { text-combine-upright: all; }
-.vt-text .vt-up { text-orientation: upright; }
+.vt-tcy { text-combine-upright: all; }
+.vt-up { text-orientation: upright; letter-spacing: -0.04em; }
+.vt-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.vt-comma { font-size: 0; }
+.vt-side { text-orientation: sideways; }
+/* ローマ数字は、丸ゴシックの「Ⅰ」がただの縦棒に見えるので、上下に横線のある明朝の字形にする。 */
+.vt-text .vt-roman { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+/* 書体は和文を先にする。英文の書体が先だと、縦の列の中心が英文の字の寸法で決まり、和文の字が横の絵・点・数字の中心からずれる。 */
+.vt-text, .vt-text :where(.font-display, .font-sans, .font-mono), .study-app-surface[data-vertical] .study-app-rail-slot > header :is(h1, p), .vt-sheet-rail h3 {
+  font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", system-ui, sans-serif;
+}
+.vt-text :where(.font-serif) { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
+/* 開け閉めの矢印は、中身が続く左（開く）・右（閉じる）へ向ける。 */
+.vt-text svg:has(> path:is([d="m5 9 7 7 7-7"], [d="m5 15 7-7 7 7"])) { transform: rotate(90deg); }
+/* 進み具合：数は、となりの項目の点ではなく、自分の名前のすぐ下に付ける。 */
+.vt-text [data-status-distribution] .ml-auto { margin-top: 2px; }
 
 /* 現代文：線（傍線・波線・論理の線・押せる語の点線）は、縦書きの決まりどおり全部、字の右に引く。
    字の箱（文字を選んだときの範囲）は字より左右に広く、広さは書体でちがう。箱のふちではなく、箱の中心（＝字の中心）から
@@ -172,11 +189,28 @@
 .vt-text .gd-last:not(.gd-wavy) { padding-right: 0; }
 .vt-text .gd-first { padding-top: calc(0.3em + 2px); }
 .vt-text .gd-last { padding-bottom: calc(0.3em + 2px); }
+/* 図形を重ねない所（問題の「根拠になる文」）では、図形のための空きも取らない。 */
+.vt-text :is(.gd-first, .gd-last):not(.gd-passage-lines *) { padding-top: 0; padding-bottom: 0; }
+/* 読みは、見出しの字に触れないだけ離す。 */
+.vt-text :is(.koten-ruby, .subject-ruby) > rt { line-height: 1.3; }
+/* 書き取りの語の線も、ほかの線と同じく字の右に引く。 */
+.study-app-surface .vt-text [data-kokugo-target] { border-left-width: 0; border-right: 2px solid currentColor; }
+/* 上ぞろえの選択肢は、読みの入る列の幅を先に取り、広げた分だけ右へ戻す（読みのない選択肢と1列目の場所が同じになる）。 */
+.vt-text button.items-start > .flex-1:has(:is(.koten-ruby, .subject-ruby)) { line-height: 2.6; margin-right: -0.58em; }
+/* 上ぞろえの選択肢の ✓・✕ は、A・B の印と字の1列目の中心に合わせる。 */
+.vt-text button.items-start:has(> .rounded-full) > svg.shrink-0[width="19"] { translate: -2.5px 0; }
+.vt-text button.items-start:has(> .rounded-full) > svg.shrink-0[width="17"] { translate: -3.5px 0; }
+.vt-text button.items-start > svg.shrink-0[width="20"] { translate: -0.6px 0; }
+.vt-text button.items-start > svg.shrink-0[width="18"] { translate: -1.6px 0; }
+/* 絵と並ぶ1行は、読みの分だけ片側に広がると字の列が絵の中心からずれるので、読みが入る幅を両側に取る。 */
+.vt-text .flex.items-center > :has(> :is(.koten-ruby, .subject-ruby)) { line-height: 2.3; }
 .vt-text [data-gendai-logic-badge], .vt-text [data-sentence-number] { writing-mode: horizontal-tb; }
 .vt-text .gd-logic-badges { writing-mode: horizontal-tb; flex-direction: column; left: 0; right: auto; top: 0; }
 /* 札は列と列の間に横向きに置くので、3字の札（A10 など）が左の列にかからない幅を取る。 */
 /* 列の間は、いちばん幅のある札（A12 など）が線の外に入る広さ。段落の見出しとの間も同じだけ空ける。 */
 .study-app-surface .vt-text .gd-passage-lines { line-height: 3.65; margin-right: 18px; }
+/* 「【文章Ⅰ】」の見出しは、次の段落の1行目の右に出る論理の札の外に置く。 */
+.vt-text .gd-passage-lines [data-gendai-section] { padding-left: 5px; }
 /* 番号は段落の1字下げを受けつがない（受けつぐと、数字だけ16px離れる）。 */
 .vt-text [data-sentence-number] { left: 0; right: auto; top: 0; text-indent: 0; }
 .vt-text [data-gendai-blank] { padding: 0.35em 0; margin: 0.15em 0; }
@@ -207,6 +241,8 @@
 [data-vertical-sheet] [data-sheet-footer] button { font-size: 14px; white-space: nowrap; }
 [data-vertical-sheet] [data-sheet-footer] button > span { white-space: normal; }
 .vt-sheet-rail h3 { writing-mode: vertical-rl; flex: 0 1 auto; min-height: 0; max-width: 52px; font-size: 17px; line-height: 1.4; overflow: auto; }
+.vt-sheet-rail h3[data-long] { font-size: 13px; line-height: 1.3; line-break: anywhere; text-spacing-trim: space-all; }
+.vt-sheet-rail > button { flex: none; }
 
 /* 漢文の訓点：右に送り仮名、左下に返り点、左に再読文字の二度目の読み。1字の箱の中だけを横書きの升目で組む。 */
 .vt-kanbun { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; font-size: 21px; font-weight: 700; line-height: 2.5; }

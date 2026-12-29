@@ -39,6 +39,9 @@ const PAGE = 60
 const TABS = [{ id: 'all', label: 'すべて' }, ...KOKUGO_DICTIONARY_GROUPS]
 
 // 種類（漢字の書き・古文単語など）を、同じ位置・同じ形で示す。
+// 短文解釈は本文がそのまま見出しなので、窓の題は書き出しだけにする（全文は窓の「本文」にある）。
+const sheetTitle = (head) => (head.length > 40 ? `${head.slice(0, 20)}…` : head)
+
 function KindBadge({ type }) {
   const meta = KOKUGO_DICTIONARY_TYPE_BY_ID[type]
   return (
@@ -213,7 +216,7 @@ function EntrySheet({ entry, onClose, onGo, onOpenTarget, onOpenEntry, onListThe
     <Sheet
       open={Boolean(entry)}
       onClose={onClose}
-      title={entry?.head ?? ''}
+      title={sheetTitle(entry?.head ?? '')}
       footer={entry && (
         <div className="space-y-2" data-kokugo-dictionary-actions>
           {entry.target ? (

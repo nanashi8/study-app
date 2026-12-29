@@ -5,6 +5,9 @@ import postcss from 'postcss'
 
 const TURN = { top: 'right', right: 'bottom', bottom: 'left', left: 'top' }
 const UTILITY = /^-?(?:[mp][trbl]|w|h|min-w|min-h|max-w|max-h|border-[trbl]|top|right|bottom|left)(?:-|$)/
+// 半透明の字の色（text-ink/55 など）。iPhone と同じ系統のブラウザは、縦書きの半透明の字を透けない色で塗り、横に並べた数字だけが
+// 薄く残る。白い紙に重ねたときと同じ、透けない色に直す（白い字は、下の色が決まらないので直さない）。
+const FADED = /^(?:disabled:)?text-(?!white\/).+\/\d+$/
 // 絵・打つ欄・位置を測って置く札は回さない。
 const KEEP = 'svg,input,.gd-logic-badges,[data-sentence-number],[data-dm-overlay]'
 
@@ -33,6 +36,9 @@ export function turnUtilities(css) {
     if (rule.parent.type === 'root' || rule.parent.name === 'layer') {
       for (const selector of rule.selectors) {
         const name = singleClass(selector)
+        const holder = name?.startsWith('disabled:') ? rule.nodes.find((node) => node.type === 'rule' && node.selector === '&:disabled') : rule
+        const faded = name && FADED.test(name) && holder?.nodes.find((node) => node.type === 'decl' && node.prop === 'color' && node.value.endsWith('transparent)'))
+        if (faded) turned.push(`:where(.vt-text, .study-app-rail-slot > header) ${selector}${holder === rule ? '' : ':disabled'}{color:${faded.value.replace(/transparent\)$/, '#fff)')}}`)
         if (!name || ownRule(selector) || !UTILITY.test(name)) continue
         const turns = rule.nodes.filter((node) => node.type === 'decl' && turnProp(node.prop) !== node.prop)
         if (!turns.length) continue

@@ -6,6 +6,7 @@ import { useVerticalText } from '../lib/verticalText.js'
 import { MeaningText } from './MeaningText.jsx'
 import { SubjectSourceText } from './SubjectText.jsx'
 import { SpeakButton } from './SpeakButton.jsx'
+import { ChevronRight } from './Icons.jsx'
 import { VOCAB_CATALOG_STATUS_COUNT_KEYS, vocabularyCatalogStatusCounts } from '../lib/vocabCatalog.js'
 import { catalogRowOrigin } from '../lib/catalogRowOrigin.js'
 
@@ -214,7 +215,8 @@ export const LearningRecordRow = memo(function LearningRecordRow({
       data-vocab-catalog-swipe-row={id}
       data-learning-record-swipe-row={id}
     >
-      <div className="pointer-events-none absolute inset-0 flex" aria-hidden="true">
+      {/* 縦書きの一覧では、払っていないときは下敷きを消す（丸い角のふちから赤と緑がにじむ）。 */}
+      <div className={cx('pointer-events-none absolute inset-0 flex', vertical && (swipeOffset ? '' : 'opacity-0 transition-opacity delay-200'))} aria-hidden="true">
         <span className={cx('flex flex-1 items-center px-4 text-xs font-extrabold text-white', activityMeta.rightClassName)}>
           {activityMeta.rightLabel} →
         </span>
@@ -282,8 +284,8 @@ export const LearningRecordRow = memo(function LearningRecordRow({
               {resultMeta.label}
             </span>
             {canOpen && !selecting && (
-              <span className="ml-auto shrink-0 text-[10px] font-extrabold text-brand-600">
-                {openHint} ›
+              <span className={cx('ml-auto shrink-0 text-[10px] font-extrabold text-brand-600', vertical && 'inline-flex items-center gap-0.5')}>
+                {openHint} {vertical ? <ChevronRight size={12} /> : '›'}
               </span>
             )}
           </span>

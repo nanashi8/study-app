@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-29-kokugo-vertical-alignment",
+  "title": "国語アプリ以下の縦書きの図形・レイアウトのずれを全画面で確認して直す",
+  "asked": [
+    "国語アプリ以下の縦書きコンテンツの図形やレイアウトがずれているのをよく確認して直しなさい。"
+  ],
+  "sessions": [
+    "a3046d7c-d498-4d26-85a5-89ad3613616b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-screens-looked",
+      "text": "国語の全画面・全部の見方の画像を目で見て、図形（アイコン・矢印・番号・点・バー・札・線）とレイアウトのずれを洗い出し、見つけたものを全部直す",
+      "population": "国語アプリ以下の31画面・見方112通りと辞書の窓63・結果の画面13",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "31画面・見方112／112、辞書の窓63／63、結果の画面13／13を WebKit（幅375）の画像で見た。幅320・768は学習・テスト・現代文の代表14・12画面だけを画像で見て、ほかの幅は検査だけで確かめた。見つけた型：書体の順で和文の列がずれる・WebKit が半透明の字を濃く塗る・絵文字と数字の重なり・分けた字がばらばらに並ぶ・進み具合の数と棒の端・矢印の向き・払う前の下敷きのにじみ・ローマ数字が縦棒に見える・書き取りの線が左・選択肢の✓✕と読みつきの列・論理の札と「【文章Ⅰ】」・窓の長い題。全部直した。短文解釈の窓の題は書き出し20字にした（全文は窓の「本文」にある）。"
+    },
+    {
+      "id": "alignment-measured",
+      "text": "見つけたずれの型を測る検査を足し、全画面・全項目で0件にする（前の検査が見落とした型を、直す前の版で検査が見つけることも確かめる）",
+      "population": "上の全画面と、現代文・古文・漢文・古典常識の全項目3,574件（Chromium・WebKit）",
+      "check": "node --test tests/kokugo-vertical-fit-chromium.test.mjs tests/kokugo-vertical-fit-webkit.test.mjs",
+      "status": "done",
+      "progress": "見つけた型を測る検査（alignment）を tests/kokugo-vertical-harness.mjs に足し、全項目3,574件と全見方で Chromium・WebKit とも0件。直す前の版（afc57cae）では、代表173項目の309状態のうち309状態で見つけた。窓の題は11字以上の全項目346件×2つの大きさ×2ブラウザでも切れ0件（この計測はテストではなく手元の道具）。"
+    },
+    {
+      "id": "published",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone の全教材監査と push、公開の処理"
+    }
+  ]
+}

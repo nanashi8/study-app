@@ -3,13 +3,16 @@ import { createPortal } from 'react-dom'
 import { cx, IconButton } from './ui.jsx'
 import { Close } from './Icons.jsx'
 import { VerticalScroll } from './VerticalScroll.jsx'
-import { useVerticalText } from '../lib/verticalText.js'
+import { keepDigitsUpright, useVerticalText } from '../lib/verticalText.js'
 
 /**
  * 下から出るボトムシート。アプリ幅(max-w-md)に揃えて中央寄せ表示。
  * 縦書きの欄の中から開いた窓は、中身も左へ続く縦書きにし、題と閉じるボタンを右の列に置く。
  * 文字を打つための窓は horizontal を渡して横書きのままにする。
  */
+// 縦書きの窓の題。数字・絵文字を本文と同じ組み方にする（部品が消えるときに見張りも止まる）。
+const keepTitleUpright = (node) => keepDigitsUpright(node)
+
 export function Sheet({
   open,
   onClose,
@@ -22,6 +25,7 @@ export function Sheet({
 }) {
   const layerRef = useRef(null)
   const vertical = useVerticalText() && !horizontal
+  const longTitle = title?.length > 12
   useEffect(() => {
     if (!open) return
     // シートの上にシートを重ねたとき（長文の単語から単語帳を選ぶなど）は、いちばん上だけを閉じる。
@@ -71,7 +75,7 @@ export function Sheet({
               <IconButton onClick={onClose} aria-label="閉じる">
                 <Close size={20} />
               </IconButton>
-              {title && <h3 className="font-display font-extrabold text-ink">{title}</h3>}
+              {title && <h3 ref={keepTitleUpright} data-long={longTitle || undefined} className="font-display font-extrabold text-ink">{title}</h3>}
             </div>
           </div>
         ) : (

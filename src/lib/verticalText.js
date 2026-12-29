@@ -30,7 +30,15 @@ const setSlot = (name) => (element) => {
   else listeners.forEach((listener) => listener())
 }
 export const setVerticalSurface = setSlot('surface')
-export const setVerticalRailSlot = setSlot('rail')
+const setRail = setSlot('rail')
+let stopRail = null
+// 右の列の見出しも縦書きなので、数字を本文と同じ組み方にする（操作の字は横書きのまま）。
+export const setVerticalRailSlot = (element) => {
+  if (slots.rail === element) return
+  stopRail?.()
+  stopRail = element ? keepDigitsUpright(element, 'nav,button') : null
+  setRail(element)
+}
 export const setVerticalFootSlot = setSlot('foot')
 
 export function registerVerticalArea() {
@@ -102,40 +110,65 @@ export function scrollToStart(node, { smooth = false } = {}) {
   }
 }
 
-// ── 算用数字と1字の英字 ──
-// 1〜3桁の数字・1字だけの英字・ローマ数字（Ⅰ。iPhone のブラウザは字の幅だけ送り、次の字に重ねる）は1字分に横に並べ（縦中横）、4桁以上と桁区切りのある数は1字ずつ立てる。
+// ── 算用数字・1字の英字・絵文字・図形の記号 ──
+// 1〜3桁の数字（「1.」のような番号は点も）・1字だけの英字・ローマ数字（Ⅰ。iPhone のブラウザは字の幅だけ送り、次の字に重ねる）・絵文字（字の列の中心から
+// ずれ、次の字に重なる）は1字分の升に入れ（縦中横）、4桁以上の数は1字ずつ立てて詰める（桁区切りの「,」は出さない）。
+// つなぎの語の記号（▷◁・▷・◁）は、本文の図形と同じ向きに回す。1字だけの「−」（学習前の印）と「↑」「↓」（払う向き）は、向きが変わらないよう立てたままにする。
+// requests/2026-12-29-kokugo-vertical-alignment.json
 // CSS だけで数字を選ぶ指定は、iPhone のブラウザにない。文は多くの部品が出すので、描き終わった欄の文字を見て分ける。
 // React が持っている文字の部品はその場に残して空にし、分けた字をすぐ後ろに置く。React が書き直す・消すと、ここも作り直す・消す。
 const PIECE = 'data-vertical-piece'
-const RUNS = /([0-9][0-9,]*|[A-Za-z]+|[\u2160-\u217f])/
+const EMOJI = String.raw`(?:\p{Emoji_Presentation}(?!\uFE0E)|\p{Extended_Pictographic}\uFE0F)(?:\p{Emoji_Modifier}|\uFE0F|\u200D\p{Extended_Pictographic})*`
+const RUNS = new RegExp(String.raw`(${EMOJI}|[0-9]{1,2}\.(?![0-9])|[0-9][0-9,]*|[A-Za-z]+|[\u2160-\u217f]|[▷◁]+|[%?!↑↓])`, 'u')
+const ONE_BOX = new RegExp(String.raw`^(?:${EMOJI}|[0-9]{1,2}\.|[0-9]{1,3}|[A-Za-z]|[\u2160-\u217f]|[%?!])$`, 'u')
 const SKIP = `svg,rt,rp,.sr-only,[data-sentence-number],[data-gendai-logic-badge],[${PIECE}]`
+const IS_EMOJI = new RegExp(`^${EMOJI}`, 'u')
 const uprightClass = (part) => {
-  if (/^(?:[0-9]{1,3}|[A-Za-z]|[\u2160-\u217f])$/.test(part)) return 'vt-tcy'
-  return /^[0-9]/.test(part) ? 'vt-up' : null
+  if (IS_EMOJI.test(part)) return 'vt-tcy vt-emoji'
+  if (/^[\u2160-\u217f]$/.test(part)) return 'vt-tcy vt-roman'
+  if (ONE_BOX.test(part)) return 'vt-tcy'
+  if (/^[▷◁]/.test(part)) return 'vt-side'
+  return /^[0-9]/.test(part) || /^(?:\s*−\s*|[↑↓])$/.test(part) ? 'vt-up' : null
 }
 
-export function keepDigitsUpright(root) {
+/** skip … 縦書きの欄の中にある、横書きのままの部分（右の列の操作など） */
+export function keepDigitsUpright(root, skip = '') {
+  const skipped = skip ? `${SKIP},${skip}` : SKIP
   const made = new WeakMap()
   const drop = (node) => {
     made.get(node)?.forEach((piece) => piece.remove())
     made.delete(node)
   }
   const split = (node) => {
-    if (!node.data || !node.parentElement || node.parentElement.closest(SKIP)) return
+    if (!node.data || !node.parentElement || node.parentElement.closest(skipped)) return
     const parts = node.data.split(RUNS).filter(Boolean)
     if (!parts.some(uprightClass)) return
     drop(node)
-    const pieces = parts.map((part) => {
-      const span = document.createElement('span')
-      span.setAttribute(PIECE, '')
+    // 分けた字は1つの入れ物にまとめる（絵と文を並べる箱の中で、分けた字の間まで空かないように）。
+    const box = document.createElement('span')
+    box.setAttribute(PIECE, '')
+    for (const part of parts) {
       const upright = uprightClass(part)
-      if (upright) span.className = upright
-      span.textContent = part
-      return span
-    })
-    node.after(...pieces)
+      if (!upright) {
+        box.append(part)
+        continue
+      }
+      const span = document.createElement('span')
+      span.className = upright
+      if (upright === 'vt-up' && part.includes(',')) {
+        part.split(/(,)/).forEach((digits) => {
+          if (digits !== ',') return span.append(digits)
+          const comma = document.createElement('span')
+          comma.className = 'vt-comma'
+          comma.textContent = ','
+          return span.append(comma)
+        })
+      } else span.textContent = part
+      box.append(span)
+    }
+    node.after(box)
     node.data = ''
-    made.set(node, pieces)
+    made.set(node, [box])
   }
   const splitAll = (node) => {
     if (node.nodeType === Node.TEXT_NODE) return split(node)
