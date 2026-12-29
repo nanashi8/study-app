@@ -108,6 +108,7 @@ function LayeredPiece({ piece, layers, children }) {
         role="button"
         tabIndex={0}
         className="gd-word"
+        style={{ '--gd-at': '0.5px' }}
         data-gendai-word={word.id}
         onClick={() => layers.onWord(word.id)}
         onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); layers.onWord(word.id) } }}
@@ -121,8 +122,8 @@ function LayeredPiece({ piece, layers, children }) {
     // 札は語句の最初の部品にだけ付ける（SentenceText が描く前に順に決めた印。描く途中で数えると、開発版の二度描きで消える）。
     const first = piece.logicFirst
     node = (
-      <span className={cx('gd-logic', `gd-logic-${LOGIC_CLASS[logic.labels[0].mark] ?? 'eq'}`)} data-gendai-logic={logic.labels.map((label) => label.label).join(' ')}>
-        {/* 札は語句の頭の字の下に置く（英語の④文型の役割の名前の位置。幅を取らないので、行の折り返しと両端そろえが変わらず、本文の字の並びにも入らない）。 */}
+      <span className={cx('gd-logic', `gd-logic-${LOGIC_CLASS[logic.labels[0].mark] ?? 'eq'}`)} style={{ '--gd-at': `${piece.logicAt}px` }} data-gendai-logic={logic.labels.map((label) => label.label).join(' ')}>
+        {/* 札は語句の頭の字の右、線の外に置く（幅を取らないので、行の折り返しと両端そろえが変わらず、本文の字の並びにも入らない）。 */}
         {first && (
           <span className="gd-logic-anchor">
             <span className="gd-logic-badges">
@@ -148,6 +149,7 @@ function MarkedPieces({ pieces, sentence, layers = null }) {
 function PieceText({ piece, sentence }) {
   {
     const wavy = piece.wavy ? 'gd-wavy' : null
+    const lane = piece.wavy ? { '--gd-at': `${piece.wavyAt}px` } : undefined
     if (piece.kind) {
       // 1字ずつの部品にして、語の途中でも行を折り返せるようにする（折り返さない塊にすると、両端そろえの行の字の間が広がる）。
       // 図形は同じまとまり（data-dm-group）の字を行ごとにまとめて描く。
@@ -158,6 +160,7 @@ function PieceText({ piece, sentence }) {
             <span
               key={charIndex}
               className={cx(charIndex === 0 && 'gd-first', charIndex === chars.length - 1 && 'gd-last', wavy)}
+              style={lane}
               data-dm-group={`${sentence}-${piece.group}`}
               data-dm-kind={piece.kind}
             >
@@ -168,7 +171,7 @@ function PieceText({ piece, sentence }) {
       )
     }
     return piece.wavy
-      ? <span className="gd-wavy" data-gendai-wavy="">{piece.text}</span>
+      ? <span className="gd-wavy" style={lane} data-gendai-wavy="">{piece.text}</span>
       : <span>{piece.text}</span>
   }
 }
@@ -178,8 +181,8 @@ function PlainSentence({ passage, index }) {
   return gendaiSentenceParts(passage, index).map((part, partIndex) => {
     if (part.mark) {
       return (
-        <span key={partIndex} className="gd-sideline" data-gendai-mark={part.mark}>
-          {part.text}
+        <span key={partIndex} data-gendai-mark={part.mark}>
+          <span className="gd-sideline">{part.text}</span>
           <sup className="ml-0.5 text-[10px] font-black">{part.mark}</sup>
         </span>
       )
@@ -189,6 +192,28 @@ function PlainSentence({ passage, index }) {
     }
     return <span key={partIndex}>{part.text}</span>
   })
+}
+
+// 線は全部、縦書きの決まりどおり字の右に引く（利用者「国語の傍線は本文の右側にあるべきではないか？」。
+// requests/2026-12-29-kokugo-marks-position.json）。同じ字に線が重なるときは、字に近い順に、語の点線・傍線・波線・論理の線と並べる。
+// ほかの線がなければ字のすぐ横（1px）。1つの語句の線は途中で段がつかないよう、語句の中でいちばん外の場所にそろえる。
+function placeLines(parts, split) {
+  const flat = split.flatMap((pieces, partIndex) => pieces.map((piece) => ({ piece, partIndex })))
+  const has = (piece, name) => piece[name] >= 0
+  const sideline = parts.map((part, partIndex) => (part.mark ? (split[partIndex].some((piece) => has(piece, 'word')) ? 3 : 1) : null))
+  const outside = ({ piece, partIndex }) => (sideline[partIndex] != null ? sideline[partIndex] + 2.5 : has(piece, 'word') ? 3 : 1)
+  const wavyAt = Math.max(1, ...flat.filter(({ piece }) => piece.wavy).map(outside))
+  const logicAt = new Map()
+  for (const item of flat) {
+    if (!has(item.piece, 'logic')) continue
+    const at = item.piece.wavy ? wavyAt + 5 : outside(item)
+    logicAt.set(item.piece.logic, Math.max(logicAt.get(item.piece.logic) ?? 1, at))
+  }
+  for (const { piece } of flat) {
+    if (piece.wavy) piece.wavyAt = wavyAt
+    if (has(piece, 'logic')) piece.logicAt = logicAt.get(piece.logic)
+  }
+  return sideline
 }
 
 // 1文を、傍線部（下線と記号）・空欄（【X】）・つなぎの語の記号・波線の印をつけて描く。
@@ -208,11 +233,12 @@ function SentenceText({ passage, index, checked, onWord = null }) {
       }
     }
   }
+  const sideline = placeLines(parts, split)
   return parts.map((part, partIndex) => {
     if (part.mark) {
       return (
-        <span key={partIndex} className="gd-sideline" data-gendai-mark={part.mark}>
-          <MarkedPieces pieces={split[partIndex]} sentence={index} layers={layers} />
+        <span key={partIndex} data-gendai-mark={part.mark}>
+          <span className="gd-sideline" style={{ '--gd-at': `${sideline[partIndex]}px` }}><MarkedPieces pieces={split[partIndex]} sentence={index} layers={layers} /></span>
           <sup className="ml-0.5 text-[10px] font-black text-sky-700">{part.mark}</sup>
         </span>
       )
@@ -621,7 +647,12 @@ function GendaiLesson({ passageId }) {
     if (typeof ResizeObserver === 'undefined') return undefined
     const observer = new ResizeObserver(draw)
     observer.observe(box)
-    return () => observer.disconnect()
+    // 書体が遅れて届くと、箱の大きさが変わらないまま字の場所だけが動くことがある。届いたら描き直す。
+    document.fonts?.addEventListener?.('loadingdone', draw)
+    return () => {
+      observer.disconnect()
+      document.fonts?.removeEventListener?.('loadingdone', draw)
+    }
   })
 
   useEffect(() => {

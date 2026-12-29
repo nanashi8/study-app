@@ -41,6 +41,7 @@ const SHAPE_KINDS = new Set(['forward', 'contrast', 'reason', 'summary', 'add', 
 
 /** 記号1つ。kind は記号の見方の種類（key・wavy・contrast・forward・reason・summary・add・question・example・ref）。word は図形を付ける語。 */
 export function MarkFigure({ kind, word = '', className }) {
+  const vertical = useVerticalText()
   if (SHAPE_KINDS.has(kind)) return <ShapeFigure kind={kind} word={word} />
   if (kind === 'example') {
     return (
@@ -60,6 +61,8 @@ export function MarkFigure({ kind, word = '', className }) {
     )
   }
   if (kind === 'wavy') {
+    // 縦書きでは、現代文の本文と同じ波線（字の右）にする。
+    if (vertical) return <span className={cx('gd-wavy mx-0.5', className)} data-mark-figure="wavy"><Word word={word || 'must'} /></span>
     return (
       <span className={cx('relative mx-0.5 inline-block pb-[5px]', className)} data-mark-figure="wavy">
         <Word word={word || 'must'} />

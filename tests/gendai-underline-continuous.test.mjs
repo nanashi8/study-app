@@ -70,10 +70,12 @@ async function newPage(width) {
 
 // 傍線部ごとに、線の作り・行ごとの箱・中の字と波線の位置を測る。
 const measure = () => [...document.querySelectorAll('[data-gendai-mark]')].map((mark) => {
-  const style = getComputedStyle(mark)
+  // 線は字の部品（.gd-sideline）に引く。終わりの記号（A など）には引かない。
+  const line = mark.querySelector('.gd-sideline') ?? mark
+  const style = getComputedStyle(line)
   const underlined = [mark, ...mark.querySelectorAll('*')]
     .filter((element) => getComputedStyle(element).textDecorationLine.includes('underline')).length
-  const fragments = [...mark.getClientRects()].map(__turn).map((r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }))
+  const fragments = [...line.getClientRects()].map(__turn).map((r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }))
   // 傍線部の字（上付きの記号の文字を除く）を1字ずつ測る。
   const chars = []
   const walker = document.createTreeWalker(mark, NodeFilter.SHOW_TEXT)
@@ -92,12 +94,23 @@ const measure = () => [...document.querySelectorAll('[data-gendai-mark]')].map((
       if (r.width > 0) chars.push({ char: node.data[i], left: r.left, right: r.right, top: middle - half, bottom: middle + half })
     }
   }
-  const wavy = [...mark.querySelectorAll('.gd-wavy')].flatMap((element) => [...element.getClientRects()].map(__turn).map((r) => ({ top: r.top, bottom: r.bottom })))
-  const lineOffset = Number(style.backgroundPositionX.match(/right\s*([\d.]+)px/u)?.[1] ?? 0)
+  // 線は箱の中心から測った場所（calc(50% + Npx)）に引く。箱の右のふちからの距離に直す。
+  const fromEdge = (element) => {
+    const css = getComputedStyle(element)
+    const width = parseFloat(css.backgroundSize)
+    const at = Number(css.backgroundPositionX.match(/50%\s*\+\s*([\d.]+)px/u)?.[1])
+    return { offset: element.getClientRects()[0].width / 2 - at - width / 2, width }
+  }
+  // 波線は、絵そのものの場所。
+  const wavy = [...mark.querySelectorAll('.gd-wavy')].flatMap((element) => {
+    const { offset, width } = fromEdge(element)
+    return [...element.getClientRects()].map(__turn).map((r) => ({ top: r.bottom - offset - width, bottom: r.bottom - offset }))
+  })
+  const lineOffset = fromEdge(line).offset
   return {
     mark: mark.dataset.gendaiMark,
     text: mark.textContent,
-    className: mark.className,
+    className: line.className,
     underlined,
     backgroundImage: style.backgroundImage,
     backgroundSize: style.backgroundSize,
@@ -144,17 +157,17 @@ for (const width of WIDTHS) {
           }
           // 線の位置（箱の下から lineOffset）が、字の箱の下より上に来ない（字に重ならない）。
           const lineTop = fragment.bottom - mark.lineOffset - parseFloat(mark.backgroundSize.split(' ')[0])
-          if (lineTop < char.bottom) problems.push(`${where}: 「${char.char}」に線が重なる`)
+          if (!(lineTop >= char.bottom)) problems.push(`${where}: 「${char.char}」に線が重なる`)
         }
         // 同じ傍線部の行ごとの箱は同じ高さ（線は字の箱の下から同じ距離に引かれる）。
         const heights = new Set(mark.fragments.map((fragment) => Math.round(fragment.bottom - fragment.top)))
         if (heights.size > 1) problems.push(`${where}: 行ごとの箱の高さがそろわない（${[...heights].join('・')}）`)
-        // 中の波線は、傍線の線より下に引く（波線の絵は部品の箱の下の4px）。
+        // 中の波線は、傍線の線より下に引く。
         for (const wave of mark.wavy) {
           const holder = mark.fragments.find((fragment) => wave.top >= fragment.top - 1 && wave.top <= fragment.bottom)
           if (!holder) continue
           const lineBottom = holder.bottom - mark.lineOffset
-          if (wave.bottom - 4 < lineBottom - 0.01) problems.push(`${where}: 波線が傍線に重なる（波線の上 ${(wave.bottom - 4).toFixed(1)}・線の下 ${lineBottom.toFixed(1)}）`)
+          if (!(wave.top >= lineBottom - 0.01)) problems.push(`${where}: 波線が傍線に重なる（波線の上 ${wave.top.toFixed(1)}・線の下 ${lineBottom.toFixed(1)}）`)
         }
       }
     }

@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-29-vertical-dock-text-full",
+  "title": "国語の縦書きの下部メニューで、「…」で切れている説明文を全部見えるようにする",
+  "asked": [
+    "切れている説明文を全部見えるように直しなさい。"
+  ],
+  "sessions": [
+    "a3046d7c-d498-4d26-85a5-89ad3613616b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "no-cut-text",
+      "text": "縦書きの画面の下部メニュー・ボタンの段・右の列の文が、「…」や欄の端で切れずに全部見える。操作は減らさず、下の高さも前の依頼で決めた範囲に収める",
+      "population": "縦書きの全11画面の下部メニューの全部の欄（段・記号・出題・単語帳・一覧）と、欄が出しうる説明文の全種類×画面の幅（320・375・768）×Chromium・WebKit",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "縦書きの11画面の下部メニュー・ボタンの段・右の列を、幅320・375・768、配分6段×3種類の回、知らせ7種×最長の項目名、60字の単語帳名、マークの欄、単語の詳細で開き、Chromium・WebKit とも切れた文0・説明と操作の重なり0。高さは50px以下のまま（幅320で切り替えが3つの回に、いちばん長い知らせが出る4秒だけ60px）"
+    },
+    {
+      "id": "published",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "公開版",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（ship-from-clone.sh）と配信の処理"
+    }
+  ]
+}

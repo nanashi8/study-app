@@ -110,18 +110,18 @@ const measure = () => {
     const where = `札${index + 1}「${badge.label}」`
     if (!badge.first) problems.push(`${where}: 語句の字がない`)
     else {
-      if (badge.rect.bottom > badge.first.top || badge.first.top - badge.rect.bottom > 16) problems.push(`${where}: 語句の字のすぐ左にない（${Math.round(badge.first.top - badge.rect.bottom)}px）`)
+      if (badge.rect.top < badge.first.bottom || badge.rect.top - badge.first.bottom > 16) problems.push(`${where}: 語句の字のすぐ右にない（${Math.round(badge.rect.top - badge.first.bottom)}px）`)
       if (Math.abs(badge.rect.left - badge.first.left) > 3) problems.push(`${where}: 語句の頭から ${Math.round(badge.rect.left - badge.first.left)}px ずれる`)
     }
     const hit = chars.find(({ rect }) => overlap(rect, badge.rect))
-    if (hit) problems.push(`${where}: 本文の字「${hit.char}」と重なる`)
+    if (hit) problems.push(`${where}: 本文の字「${hit.char}」と重なる（札 ${Math.round(badge.rect.top)}〜${Math.round(badge.rect.bottom)}・字 ${Math.round(hit.rect.top)}〜${Math.round(hit.rect.bottom)}・語句の字 ${Math.round(badge.first.top)}〜${Math.round(badge.first.bottom)}）`)
     for (const other of badges.slice(index + 1)) if (overlap(other.rect, badge.rect)) problems.push(`${where}: 札「${other.label}」と重なる`)
   }
   return { count: badges.length, problems }
 }
 
 for (const width of WIDTHS) {
-  test(`${width}px：全28本の札は、語句の頭の字の下にあり、本文の字・ほかの札と重ならない`, { timeout: 600_000 }, async () => {
+  test(`${width}px：全28本の札は、語句の頭の字の右（線の外）にあり、本文の字・ほかの札と重ならない`, { timeout: 600_000 }, async () => {
     const page = await newPage(width)
     const problems = []
     let count = 0

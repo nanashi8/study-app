@@ -7,6 +7,8 @@ import { chromium, webkit } from 'playwright'
 import { GENDAI_PASSAGES } from '../src/data/gendai/index.js'
 import { openVerticalPage, startVerticalServer } from './kokugo-vertical-harness.mjs'
 import { VERTICAL_ITEMS, VERTICAL_SCREENS } from './kokugo-vertical-items.mjs'
+import { VOCAB_MIX_STEPS } from '../src/lib/vocabMix.js'
+import { wordBookSlotNotice } from '../src/lib/wordBookSlot.js'
 import { turnProp, turnUtilities } from '../scripts/vertical-utilities.mjs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -125,6 +127,57 @@ for (const kind of ['chromium', 'webkit']) {
         }
       }
       assert.deepEqual([...problems, ...errors], [])
+      await close()
+    }
+  })
+
+  test(`${kind}：下部メニューの説明文は、出しうる全種類が切れずに全部見える`, { timeout: 300_000 }, async () => {
+    const words = VERTICAL_ITEMS.filter((item) => item.screen === 'kotenStudy').slice(0, 12).map((item) => item.item.id)
+    // 単語帳へ入れた知らせに出る項目の名前のうち、いちばん長いもの。
+    const names = VERTICAL_ITEMS.map(({ item }) => item?.title ?? item?.word ?? item?.kanji ?? '').sort((a, b) => b.length - a.length).slice(0, 2)
+    const actions = ['add', 'remove', 'absent', 'full', 'present', 'over', 'noBook']
+    const notices = (bookTitle) => actions.flatMap((action) => names.map((label) => wordBookSlotNotice({ action, bookTitle, added: 1, requested: 1, removed: 1, room: 0 }, { label, refs: ['koten:x'] })))
+    const longTitle = '中間テストの範囲'.repeat(8).slice(0, 60)
+    for (const width of [320, 375, 768]) {
+      const { page, errors, close } = await openVerticalPage(browsers[kind], server.base, { width, height: 740 })
+      const found = await page.evaluate(async ({ ids, passageId, steps, short, long, longTitle: title }) => {
+        const { announceWordBook, clearWordBookNotice } = await import('/src/lib/studyDock.js')
+        const vt = window.__vt
+        const problems = []
+        const check = async (label, limit = 50) => {
+          await vt.frame()
+          for (const text of vt.cutText()) problems.push(`${label}：${text}`)
+          const { height } = document.querySelector('[data-study-dock]').getBoundingClientRect()
+          if (height > limit) problems.push(`${label}：下部メニューが高い（${height}px）`)
+        }
+        await vt.open('gendaiLesson', { passageId, readingView: 'svoc' })
+        await check('マーク')
+        // 切り替えが2つの回・3つの回・選んだ順の回で、配分の6段と、単語帳の知らせを全部出す。
+        for (const [name, params] of [['2つ', { ids }], ['一覧から', { ids, catalogStudy: { listKey: 'x' } }], ['選んだ順', { ids, preserveOrder: true, catalogStudy: { listKey: 'x' } }]]) {
+          await vt.open('kotenStudy', params)
+          for (const step of steps) {
+            vt.store.getState().setContentSetting(null, 'vocabMix', step)
+            await vt.frame()
+            if (name !== '選んだ順' && step !== 'auto' && !document.querySelector('[data-vocab-mix-summary]').textContent.includes('10問中')) problems.push(`${name} ${step}：配分が変わらない`)
+            await check(`${name} ${step}`)
+          }
+          vt.store.getState().setContentSetting(null, 'vocabMix', 'auto')
+          // 幅320で切り替えが3つの回に、いちばん長い項目名の知らせが出る4秒だけ、3行になって枠が伸びる。
+          for (const text of short) { announceWordBook(text); await check(`${name} 知らせ`, innerWidth === 320 ? 61 : 50) }
+          clearWordBookNotice()
+        }
+        // 名前を上限の60字にした単語帳でも、枠が伸びて全部見える。
+        const book = vt.store.getState().learningNotebook.sets[0].id
+        vt.store.getState().updateNotebookSet(book, { title })
+        await check('60字の単語帳', Infinity)
+        for (const text of long) { announceWordBook(text); await check('60字の知らせ', Infinity) }
+        clearWordBookNotice()
+        await vt.open('kotenWordDetail', { id: ids[0] })
+        await check('60字の単語帳・単語の詳細', Infinity)
+        if (!document.querySelector('.study-app-foot-slot').textContent.includes(title)) problems.push('60字の名前が出ていない')
+        return problems
+      }, { ids: words, passageId: first('gendaiLesson').params.passageId, steps: VOCAB_MIX_STEPS.map((step) => step.id), short: notices('マイ単語'), long: notices(longTitle), longTitle })
+      assert.deepEqual([...new Set(found), ...errors], [], `幅${width}`)
       await close()
     }
   })

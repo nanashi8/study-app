@@ -103,14 +103,14 @@ export function scrollToStart(node, { smooth = false } = {}) {
 }
 
 // ── 算用数字と1字の英字 ──
-// 1〜3桁の数字と1字だけの英字は1字分に横に並べ（縦中横）、4桁以上と桁区切りのある数は1字ずつ立てる。
+// 1〜3桁の数字・1字だけの英字・ローマ数字（Ⅰ。iPhone のブラウザは字の幅だけ送り、次の字に重ねる）は1字分に横に並べ（縦中横）、4桁以上と桁区切りのある数は1字ずつ立てる。
 // CSS だけで数字を選ぶ指定は、iPhone のブラウザにない。文は多くの部品が出すので、描き終わった欄の文字を見て分ける。
 // React が持っている文字の部品はその場に残して空にし、分けた字をすぐ後ろに置く。React が書き直す・消すと、ここも作り直す・消す。
 const PIECE = 'data-vertical-piece'
-const RUNS = /([0-9][0-9,]*|[A-Za-z]+)/
+const RUNS = /([0-9][0-9,]*|[A-Za-z]+|[\u2160-\u217f])/
 const SKIP = `svg,rt,rp,.sr-only,[data-sentence-number],[data-gendai-logic-badge],[${PIECE}]`
 const uprightClass = (part) => {
-  if (/^(?:[0-9]{1,3}|[A-Za-z])$/.test(part)) return 'vt-tcy'
+  if (/^(?:[0-9]{1,3}|[A-Za-z]|[\u2160-\u217f])$/.test(part)) return 'vt-tcy'
   return /^[0-9]/.test(part) ? 'vt-up' : null
 }
 

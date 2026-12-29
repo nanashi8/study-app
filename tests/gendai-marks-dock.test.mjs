@@ -95,7 +95,7 @@ const measure = () => {
   // 評論文のキーセンテンスの赤の背景（2026-12-13 requests/2026-12-13-key-sentence-red.json）
   const visibleKeys = [...box.querySelectorAll('[data-gendai-key]')].filter((node) => getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)').length
   // 論理の印の下線と札（2026-12-18 requests/2026-12-18-gendai-reading-structure.json）
-  const visibleLogic = [...box.querySelectorAll('.gd-logic')].filter((node) => getComputedStyle(node).borderLeftColor !== 'rgba(0, 0, 0, 0)').length
+  const visibleLogic = [...box.querySelectorAll('.gd-logic')].filter((node) => getComputedStyle(node).backgroundImage !== 'none').length
     + [...box.querySelectorAll('[data-gendai-marked-text] [data-gendai-logic-badge]')].filter((node) => getComputedStyle(node).visibility !== 'hidden').length
   const dock = document.querySelector('[data-gendai-marks-slot] [data-gendai-marks-dock]')
   const toggles = Object.fromEntries([...(dock?.querySelectorAll('[data-gendai-dm-toggle]') ?? [])]

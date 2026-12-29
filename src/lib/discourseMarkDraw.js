@@ -70,7 +70,7 @@ export function drawDiscourseMarks(box) {
   }
 }
 
-// 縦書きの本文の札の場所。論理のマークの札は語句の頭の字の左、文の番号は書き出しの字の右上に置く。
+// 縦書きの本文の札の場所。論理のマークの札は語句の頭の字の右（線の外）、文の番号は書き出しの字の左上に置く。
 // 幅のない目印を基準にした CSS の位置は、縦書きではブラウザごとにずれるので、頭の字の場所を測って動かす。
 const NOT_TEXT = '[data-gendai-logic-badge],[data-sentence-number],.gd-big'
 function firstCharacter(root) {
@@ -79,11 +79,15 @@ function firstCharacter(root) {
   ))
   const node = walker.nextNode()
   if (!node) return null
+  // 縦中横（20 など）は、1字ずつではなく升の全体で見る（ブラウザが返す1字の場所は、升の左半分になる）。
+  const pair = node.parentElement.closest('.vt-tcy')
+  if (pair) return { rect: pair.getBoundingClientRect(), node: pair }
   const range = document.createRange()
   range.setStart(node, 0)
   range.setEnd(node, 1)
   // 列の頭の字は、前の列の終わりの空の箱も返ることがある（WebKit）。字のある最後の箱を使う。
-  return [...range.getClientRects()].filter((rect) => rect.width && rect.height).at(-1) ?? null
+  const rect = [...range.getClientRects()].filter((item) => item.width && item.height).at(-1)
+  return rect ? { rect, node: node.parentElement } : null
 }
 
 export function placeVerticalLabels(box) {
@@ -94,18 +98,22 @@ export function placeVerticalLabels(box) {
     const head = firstCharacter(root)
     if (!head) return
     const now = node.getBoundingClientRect()
-    const [x, y] = target((head.left + head.right) / 2, parseFloat(getComputedStyle(root).fontSize), head, now)
+    const [x, y] = target((head.rect.left + head.rect.right) / 2, parseFloat(getComputedStyle(root).fontSize), head.rect, now, head.node)
     node.style.transform = `translate(${x - now.left}px, ${y - now.top}px)`
   }
   for (const node of box.querySelectorAll('.gd-logic-badges')) {
-    move(node, node.closest('.gd-logic'), (middle, size, head, now) => [middle - size / 2 - 8 - now.width, Math.min(head.top, bottom - now.height - 2)])
+    const phrase = node.closest('.gd-logic')
+    // 札は、語句の線（字のふちから --gd-at の場所の2pxの線）のすぐ外。
+    const line = (parseFloat(getComputedStyle(phrase).getPropertyValue('--gd-at')) || 1) + 2
+    move(node, phrase, (middle, size, head, now) => [middle + size / 2 + line + 2, Math.min(head.top, bottom - now.height - 2)])
   }
   const badges = [...box.querySelectorAll('.gd-logic-badges')].map((node) => node.getBoundingClientRect())
   for (const node of box.querySelectorAll('[data-sentence-number]')) {
-    move(node, node.parentElement, (middle, size, head, now) => {
-      const x = middle + size / 2 + 4
+    move(node, node.parentElement, (middle, size, head, now, first) => {
+      // 線と札は字の右に並ぶので、番号は左に置く。図形のふちがあるときは、その外。
+      const x = middle - size / 2 - now.width - (first.closest('[data-dm-group]') ? size * 0.25 + 3 : 3)
       const hits = (y) => badges.find((badge) => badge.left < x + now.width && x < badge.right && badge.top < y + now.height + 2 && y < badge.bottom + 2)
-      // 右どなりの列の札と同じ高さになる番号は、札のすぐ下へ逃がす。
+      // 左どなりの列の札と同じ高さになる番号は、札のすぐ下へ逃がす。
       let y = head.top - 5
       for (let badge = hits(y); badge; badge = hits(y)) y = badge.bottom + 3
       return [x, y]

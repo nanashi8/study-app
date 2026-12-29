@@ -120,6 +120,43 @@ const pageTools = (store) => {
     }
     return found
   }
+  // 下部メニュー（前に出ていない欄も）・ボタンの段・右の列の文が、「…」や欄の端で切れていないか。横に送れる欄の中は、送れば出るので数えない
+  // （requests/2026-12-29-vertical-dock-text-full.json）。
+  const cutText = () => {
+    const cut = new Set()
+    const range = document.createRange()
+    for (const root of document.querySelectorAll('[data-study-dock], .study-app-foot-slot, .study-app-rail')) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+      while (walker.nextNode()) {
+        const node = walker.currentNode
+        if (!node.data.trim() || !node.parentElement.getClientRects().length || node.parentElement.closest('.sr-only, [data-sound-panel]')) continue
+        range.selectNodeContents(node)
+        const text = range.getBoundingClientRect()
+        let [x, y] = [true, true]
+        for (let box = node.parentElement; box && root.contains(box); box = box.parentElement) {
+          const style = getComputedStyle(box)
+          if (['auto', 'scroll'].includes(style.overflowX)) x = false
+          if (['auto', 'scroll'].includes(style.overflowY)) y = false
+          if (style.overflowX === 'visible' && style.overflowY === 'visible') continue
+          const edge = box.getBoundingClientRect()
+          const ellipsis = style.textOverflow === 'ellipsis' && box.scrollWidth > box.clientWidth
+          if (ellipsis || (x && (text.left < edge.left - 1 || text.right > edge.right + 1)) || (y && (text.top < edge.top - 2 || text.bottom > edge.bottom + 2))) cut.add(box.textContent)
+        }
+        // ボタンの段の入れ物は箱を持たないので、中の段で見る。
+        const edge = (root.matches('.study-app-foot-slot') ? root.firstElementChild : root).getBoundingClientRect()
+        if ((x && (text.left < edge.left - 1 || text.right > edge.right + 1)) || (y && (text.top < edge.top - 2 || text.bottom > edge.bottom + 2))) cut.add(node.data)
+      }
+      // 説明と操作が重ならないか。
+      for (const line of root.querySelectorAll('[data-vocab-mix-summary], [data-word-book-slot-status], [data-gendai-marks-hint]')) {
+        const box = line.getBoundingClientRect()
+        for (const control of line.closest('section').querySelectorAll('button, input')) {
+          const other = control.getBoundingClientRect()
+          if (box.width && other.top < box.bottom - 0.5) cut.add(`${line.textContent}（操作に重なる）`)
+        }
+      }
+    }
+    return [...cut].map((text) => `文が切れる：${text}`)
+  }
   // 枠の並び：上部メニューが右の列か上か、下部メニューとボタンの段が幅いっぱいか、列の中の操作が切れていないか。
   const layout = () => {
     const rect = (selector) => document.querySelector(selector)?.getBoundingClientRect()
@@ -143,7 +180,7 @@ const pageTools = (store) => {
       if (dock && dock.bottom > surface.bottom + 1) problems.push('下部メニューが画面の外')
       if (slot.scrollHeight > slot.clientHeight + 1) problems.push(`右の列が切れる（${slot.scrollHeight - slot.clientHeight}px）`)
       if (slot.scrollWidth > slot.clientWidth + 1) problems.push('右の列が横にはみ出す')
-      problems.push(...menuProblems(r, slot, dock, foot))
+      problems.push(...menuProblems(r, slot, dock, foot), ...cutText())
       const flipped = (svg) => new DOMMatrix(getComputedStyle(svg).transform).a === -1
       if (!flipped(document.querySelector('[data-global-back-button] svg'))) problems.push('戻るが〉でない')
       for (const path of document.querySelectorAll('.study-app-foot-slot path, .vt-text path, [data-question-next] path, [data-question-previous] path')) {
@@ -216,11 +253,11 @@ const pageTools = (store) => {
     }
     return { problems, states, chars }
   }
-  return { store, frame, until, area, text, open, inspect, layout, acts, sweep }
+  return { store, frame, until, area, text, open, inspect, layout, cutText, acts, sweep }
 }
 
-export async function openVerticalPage(browser, base, { width = 375, height = 740, touch = false } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch })
+export async function openVerticalPage(browser, base, { width = 375, height = 740, touch = false, scale = 1 } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, deviceScaleFactor: scale })
   await context.route((url) => !url.href.startsWith(base), (route) => route.abort())
   const page = await context.newPage()
   const errors = []

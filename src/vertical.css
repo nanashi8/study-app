@@ -76,30 +76,32 @@
 .study-app-surface[data-vertical] .study-app-foot-slot > div > * { flex: 1 1 0; min-width: 0; margin: 0; }
 .study-app-surface[data-vertical] .study-app-foot-slot button { height: auto; min-height: 44px; padding: 0 8px; font-size: 16px; white-space: nowrap; border-radius: 14px; }
 .study-app-surface[data-vertical] .study-app-foot-slot button[data-word-book-button] { font-size: 12px; line-height: 1.3; }
-.study-app-surface[data-vertical] .study-app-foot-slot button[data-word-book-button] > span { white-space: normal; text-align: start; max-height: 2.6em; }
+.study-app-surface[data-vertical] .study-app-foot-slot button[data-word-book-button] > span { white-space: normal; text-align: start; max-height: none; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .study-app-surface[data-vertical] .study-app-foot-slot button[data-last-answered-return] { flex: 0 0 70px; padding: 0; white-space: normal; font-size: 11px; line-height: 1.4; }
 
-/* 下部メニュー：左の切り替えを横に並べ、見出しと操作を1段の高さ（48px）に収める。 */
+/* 下部メニュー：左の切り替えを横に並べ、説明と操作を合わせて48pxに収める。説明は「…」で切らずに折り返し、2行になる分だけ
+   操作の段を詰める（自分で付けた長い単語帳の名前などで足りないときだけ、枠が伸びる）。requests/2026-12-29-vertical-dock-text-full.json */
 .study-app-surface[data-vertical] [data-study-dock-tabs] { flex-direction: row; width: auto; gap: 3px; padding: 4px 0 4px 4px; }
 .study-app-surface[data-vertical] [data-study-dock-tab] { flex: none; width: 38px; }
 .study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 14px 30px; column-gap: 6px; padding: 2px 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(25px, 1fr); column-gap: 6px; min-height: 48px; padding: 0 8px;
 }
 .study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child { display: contents; }
 .study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > span { display: none; }
-.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > p { grid-area: 1 / 1 / 2 / -1; font-size: 10px; line-height: 14px; }
-.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > button { grid-area: 2 / 2; align-self: center; height: 28px; }
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > p { grid-area: 1 / 1 / 2 / -1; padding-top: 1px; font-size: 10px; line-height: 11px; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:first-child > button { grid-area: 2 / 2; align-self: center; height: 25px; }
 .study-app-surface[data-vertical] :is([data-vocab-mix-console], [data-word-book-slot-console]) > div:last-child { grid-area: 2 / 1; min-height: 0; }
-.study-app-surface[data-vertical] [data-vocab-mix-range] { height: 30px; }
-.study-app-surface[data-vertical] [data-word-book-slot] { height: 28px; }
+.study-app-surface[data-vertical] [data-vocab-mix-range] { height: 25px; }
+.study-app-surface[data-vertical] [data-word-book-slot] { height: 25px; max-width: none; }
 /* 現代文のマークの出し入れ：案内1行＋ボタン1行を同じ高さに収める。幅の足りない画面では横に送れる。 */
-.study-app-surface[data-vertical] [data-gendai-marks-dock] { padding: 2px 4px 2px 6px; }
-.study-app-surface[data-vertical] [data-gendai-marks-hint] { display: block; min-height: 0; margin: 0; font-size: 10px; line-height: 14px; }
-.study-app-surface[data-vertical] [data-gendai-marks-tools] { min-height: 30px; gap: 3px; overflow-x: auto; scrollbar-width: none; }
-.study-app-surface[data-vertical] [data-gendai-marks-tools] button { min-height: 26px; padding-inline: 5px; font-size: 10px; }
+.study-app-surface[data-vertical] [data-gendai-marks-dock] { display: grid; grid-template-rows: auto minmax(25px, 1fr); height: 48px; padding: 0 4px 0 6px; }
+.study-app-surface[data-vertical] [data-gendai-marks-hint] { display: block; min-height: 0; margin: 0; padding-top: 1px; font-size: 10px; line-height: 11px; white-space: normal; overflow: visible; }
+.study-app-surface[data-vertical] [data-gendai-marks-tools] { min-height: 0; min-width: 0; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+.study-app-surface[data-vertical] [data-gendai-marks-tools] button { min-height: 24px; padding-inline: 5px; font-size: 10px; }
 .study-app-surface[data-vertical] [data-gendai-marks-tools] button:last-child { margin-right: 1px; }
 /* 一覧から開いた暗記の「一覧｜暗記」。 */
-.study-app-surface[data-vertical] [data-catalog-study-dock] { min-height: 0; height: 48px; }
+.study-app-surface[data-vertical] [data-catalog-study-dock] { min-height: 48px; padding-block: 0; }
+.study-app-surface[data-vertical] [data-catalog-study-dock] > p { white-space: normal; overflow: visible; line-height: 1.3; }
 .study-app-surface[data-vertical] [data-catalog-study-dock] button { min-height: 32px; }
 /* 現代文の段の切り替え：番号と名前を横に並べる。 */
 .study-app-surface[data-vertical] [data-reading-step-bar] { padding: 4px; }
@@ -120,35 +122,48 @@
 .vt-text .vt-tcy { text-combine-upright: all; }
 .vt-text .vt-up { text-orientation: upright; }
 
-/* 現代文：傍線・波線は字の右、論理の下線と札・押せる語の点線は字の左。 */
-.vt-text .gd-sideline { background-position: right 0 top 0; background-size: 1.5px 100%; }
+/* 現代文：線（傍線・波線・論理の線・押せる語の点線）は、縦書きの決まりどおり全部、字の右に引く。
+   字の箱（文字を選んだときの範囲）は字より左右に広く、広さは書体でちがう。箱のふちではなく、箱の中心（＝字の中心）から
+   字の半分（0.5em）＋ --gd-at（字のふちからの距離。重なる線は GendaiLesson.jsx の placeLines が外へ順に並べる）の場所に引き、
+   どの書体でも字のすぐ横に来るようにする（requests/2026-12-29-kokugo-marks-position.json）。 */
+.vt-text :is(.gd-sideline, .gd-wavy, .gd-logic, .gd-word) { padding-left: 14px; padding-right: 14px; }
+.vt-text .gd-sideline { background-position: calc(50% + 0.5em + var(--gd-at, 1px) + 0.75px) 0; background-size: 1.5px 100%; }
 .vt-text .gd-wavy {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='8' viewBox='0 0 4 8'%3E%3Cpath d='M2 0 Q0 2 2 4 T2 8' fill='none' stroke='%231e1b4b' stroke-width='1'/%3E%3C/svg%3E");
-  background-repeat: repeat-y; background-position: right top; background-size: 4px 8px; padding-bottom: 0; padding-right: 3px;
+  background-repeat: repeat-y; background-position: calc(50% + 0.5em + var(--gd-at, 1px) + 2px) 0; background-size: 4px 8px; padding-bottom: 0;
 }
-.vt-text .gd-sideline .gd-wavy { padding-bottom: 0; padding-right: 5px; }
-.vt-text .gd-logic { padding-bottom: 0; border-bottom: 0; padding-left: 4px; border-left: 2px solid var(--gd-logic, #10b981); }
-.vt-text .gd-word { border-bottom: 0; border-left: 1.5px dotted rgb(3 105 161 / 0.75); }
-.vt-text .gd-first { padding-left: 0; padding-top: calc(0.3em + 2px); }
-.vt-text .gd-last { padding-right: 0; padding-bottom: calc(0.3em + 2px); }
+.vt-text .gd-logic {
+  padding-bottom: 0; border-bottom: 0;
+  background: linear-gradient(var(--gd-logic, #10b981), var(--gd-logic, #10b981)) calc(50% + 0.5em + var(--gd-at, 1px) + 1px) 0 / 2px 100% no-repeat;
+}
+.vt-text .gd-word { border-bottom: 0; background: linear-gradient(rgb(3 105 161 / 0.75) 50%, transparent 50%) calc(50% + 0.5em + var(--gd-at, 0.5px) + 0.75px) 0 / 1.5px 3px repeat-y; }
+.vt-text .gd-first:not(.gd-wavy) { padding-left: 0; }
+.vt-text .gd-last:not(.gd-wavy) { padding-right: 0; }
+.vt-text .gd-first { padding-top: calc(0.3em + 2px); }
+.vt-text .gd-last { padding-bottom: calc(0.3em + 2px); }
 .vt-text [data-gendai-logic-badge], .vt-text [data-sentence-number] { writing-mode: horizontal-tb; }
 .vt-text .gd-logic-badges { writing-mode: horizontal-tb; flex-direction: column; left: 0; right: auto; top: 0; }
 /* 札は列と列の間に横向きに置くので、3字の札（A10 など）が左の列にかからない幅を取る。 */
-.study-app-surface .vt-text .gd-passage-lines { line-height: 3.4; }
-.vt-text [data-sentence-number] { left: 0; right: auto; top: 0; }
+/* 列の間は、いちばん幅のある札（A12 など）が線の外に入る広さ。段落の見出しとの間も同じだけ空ける。 */
+.study-app-surface .vt-text .gd-passage-lines { line-height: 3.65; margin-right: 18px; }
+/* 番号は段落の1字下げを受けつがない（受けつぐと、数字だけ16px離れる）。 */
+.vt-text [data-sentence-number] { left: 0; right: auto; top: 0; text-indent: 0; }
 .vt-text [data-gendai-blank] { padding: 0.35em 0; margin: 0.15em 0; }
 /* 下部の枠の「記号」で消したとき（横書きと同じく、場所は残して見えなくする）。 */
 .vt-text .gd-hide-wavy .gd-wavy { background-image: none; }
-.vt-text .gd-hide-logic .gd-logic { border-left-color: transparent; }
+.vt-text .gd-hide-logic .gd-logic { background-image: none; }
 /* 傍線部の記号は、横書きの「少し上へ」を「少し右へ」に変える（上へずらすと前の字に重なる）。 */
 .vt-text sup { margin: 1px 0 0; top: 0; left: 0.5em; }
+/* 記号だけが次の列の頭へ離れないよう、前の字とつなぐ（幅のない結合の字）。 */
+.vt-text sup::before { content: "\2060"; }
 .vt-text .gd-big { width: 1em; height: 0.55em; margin: 2px 0; vertical-align: baseline; }
 .vt-text .gd-big svg { left: -0.2em; top: 0; width: calc(100% + 0.4em); height: 100%; }
 
 /* 漢文の訓点：右に送り仮名、左下に返り点、左に再読文字の二度目の読み。1字の箱の中だけを横書きの升目で組む。 */
 .vt-kanbun { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; font-size: 21px; font-weight: 700; line-height: 2.5; }
 /* 字と句読点のまとまりは、割れない1つの箱にする（行の中の字のままだと、WebKit が折り返しの所で「、」を前の列の終わりにも描いた）。 */
-.vt-kanbun-g { display: inline-block; white-space: nowrap; }
+/* 句読点の中心は、字の列の中心にそろえる。 */
+.vt-kanbun-g { display: inline-flex; align-items: center; white-space: nowrap; line-height: 1; vertical-align: middle; }
 .vt-kanbun-u {
   writing-mode: horizontal-tb; display: inline-grid; grid-template-columns: 0.62em 1em 0.62em; line-height: 1;
   vertical-align: middle; position: relative; min-height: 1.06em; align-items: start; text-align: center; text-indent: 0;
@@ -171,7 +186,7 @@
 .vt-kanbun-inverse .vt-kanbun-2 { color: #bae6fd; }
 .vt-kanbun-inverse .vt-kanbun-line { background: #fde68a; }
 .vt-text [data-kanbun-reading-target] { background: none; border: 0; }
-.vt-text [data-kanbun-reading-target] .vt-kanbun-u { box-shadow: 3px 0 0 -1px #f43f5e; background: #fff1f2; }
+.vt-text [data-kanbun-reading-target] .vt-kanbun-g { box-shadow: 2px 0 0 0 #f43f5e; background: #fff1f2; }
 
 /* 資料の表は、数字と見出しが読みやすいよう横書きのまま本文の流れに差し込む（縦に回すと、幅の決まった欄が上下に切れた）。 */
 .vt-text [data-gendai-material] > div:has(> table) { writing-mode: horizontal-tb; width: 285px; max-height: 100%; overflow: auto; margin: 0 8px 0 0; }
