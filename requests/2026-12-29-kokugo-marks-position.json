@@ -8,7 +8,7 @@
   "sessions": [
     "a3046d7c-d498-4d26-85a5-89ad3613616b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "marks-on-text",
@@ -31,8 +31,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "公開版",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "公開の道具（ship-from-clone.sh）と配信の処理"
+      "status": "done",
+      "progress": "d7ddff5c で全教材監査を通して公開し、配信の処理（52479271277）が成功した"
     }
   ]
 }
