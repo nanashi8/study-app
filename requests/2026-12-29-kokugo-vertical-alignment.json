@@ -7,7 +7,7 @@
   "sessions": [
     "a3046d7c-d498-4d26-85a5-89ad3613616b"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "all-screens-looked",
@@ -30,8 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "検証用の clone の全教材監査と push、公開の処理"
+      "status": "done",
+      "progress": "043bffe7 で公開。全教材監査は合格、GitHub Pages の配信は成功。"
     }
   ]
 }
