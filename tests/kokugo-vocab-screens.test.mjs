@@ -151,8 +151,8 @@ for (const domain of KOKUGO_VOCAB_DOMAINS) {
       await page.getByRole('button', { name: /覚えた/ }).last().click()
       await settle()
     }
-    // 終わると暗記の完了の画面になる。
-    await page.waitForFunction(() => document.querySelector('.study-app-content')?.innerText.includes('戻る'))
+    // 終わると暗記の完了の画面になる（操作のボタンは本文の下の段）。
+    await page.waitForSelector('[data-study-completion-actions]')
     const srs = await page.evaluate(() => window.__vocabTest.store.getState().kokugoVocabSrs)
     for (const item of picked) assert.ok(srs[item.id], `${item.id} の記録がない`)
   })

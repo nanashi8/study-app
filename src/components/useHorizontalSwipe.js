@@ -24,10 +24,12 @@ const claimedEvents = new WeakSet()
  * onDrag(offset) … 横に動かしている間、置いた位置からの横の移動量（px）
  * onEnd(direction) … 横に動かした指を離したとき。'next'（左へ）・'previous'（右へ）・null（短い・戻した）
  *
+ * across … 縦書きの一覧の行。横は一覧を送る動きなので、上下に払う（上が左へ＝'next'、下が右へ＝'previous' に当たる）
+ *
  * 縦書きの欄（VerticalScroll）の中では、横の動きは本文を送るのに使う。読み終わり（左はし）まで来てから、さらに右へ払うと
  * 'next'、読み始め（右はし）で左へ払うと 'previous'。続きが左にあるので、向きは横書きと逆になる。
  */
-export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
+export function useHorizontalSwipe(ref, { onDrag, onEnd, across = false }) {
   const handlersRef = useRef({ onDrag, onEnd })
   useEffect(() => {
     handlersRef.current = { onDrag, onEnd }
@@ -38,6 +40,7 @@ export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
     if (!element) return undefined
     let active = null
     let suppressClickUntil = 0
+    const place = ({ clientX, clientY }) => (across ? { x: clientY, y: clientX } : { x: clientX, y: clientY })
 
     const end = (point) => {
       const { gesture, area, scrolling } = active
@@ -54,7 +57,7 @@ export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
       claimedEvents.add(event)
       // 前の操作の終わりが届かなかった（押した要素が消えた・領域の外で離した）ときは、ここで閉じる。
       if (active) end(null)
-      const area = element.closest('[data-vertical-scroll]')
+      const area = across ? null : element.closest('[data-vertical-scroll]')
       active = { source, id, gesture: beginSwipeGesture(point), area, edges: area && verticalEdges(area), scrolling: false }
     }
 
@@ -72,7 +75,7 @@ export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
       return true
     }
 
-    const touchPoint = (event, touch) => ({ x: touch.clientX, y: touch.clientY, t: event.timeStamp })
+    const touchPoint = (event, touch) => ({ ...place(touch), t: event.timeStamp })
     const trackedTouch = (event) => Array.from(event.changedTouches)
       .find((touch) => touch.identifier === active?.id)
 
@@ -96,7 +99,7 @@ export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
       if (touch) end(event.type === 'touchend' ? touchPoint(event, touch) : null)
     }
 
-    const pointerPoint = (event) => ({ x: event.clientX, y: event.clientY, t: event.timeStamp })
+    const pointerPoint = (event) => ({ ...place(event), t: event.timeStamp })
     const isTrackedPointer = (event) => active?.source === 'pointer' && active.id === event.pointerId
     const onPointerDown = (event) => {
       // 指はタッチイベントの側で追う。
@@ -140,5 +143,5 @@ export function useHorizontalSwipe(ref, { onDrag, onEnd }) {
     return () => {
       for (const [type, listener, options] of listeners) element.removeEventListener(type, listener, options)
     }
-  }, [ref])
+  }, [ref, across])
 }

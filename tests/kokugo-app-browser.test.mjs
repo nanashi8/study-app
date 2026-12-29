@@ -101,7 +101,8 @@ test('ポータルは7タイルを 英語・国語・数学・理科・社会・
 
     await page.click(`[data-kokugo-entry="${id}"]`)
     await waitScreen(screen)
-    assert.ok((await page.locator('.study-app-content').innerText()).includes(label), label)
+    // 国語の画面は縦書きで、見出しは右の列にある（requests/2026-12-29-kokugo-all-vertical.json）。
+    assert.ok((await page.locator('.study-app-surface').innerText()).includes(label), label)
     // ホームでは、上部のバーは国語アプリへ。
     assert.equal(await barLabel(), '国語アプリ')
     await page.click('[data-global-home-button]')

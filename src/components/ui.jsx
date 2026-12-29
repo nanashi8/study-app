@@ -98,8 +98,8 @@ export function ProgressBar({
   return (
     <div className={cx(heightClassName, 'w-full overflow-hidden rounded-full bg-brand-100', className)}>
       <div
-        className="h-full rounded-full transition-[width] duration-500 ease-out"
-        style={{ width: `${pct}%`, background: color }}
+        className="h-full rounded-full transition-[inline-size] duration-500 ease-out"
+        style={{ inlineSize: `${pct}%`, background: color }}
       />
     </div>
   )

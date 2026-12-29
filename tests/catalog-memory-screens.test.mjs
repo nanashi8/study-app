@@ -83,29 +83,35 @@ async function open(screen, params) {
   }, null, { timeout: 30_000 })
 }
 
-// 一覧が動く欄。英単語と18教材の一覧は自分の欄、ほかは画面（main）が動く。
-// 長文の準備は画面の中の欄（data-return-scroll）が動く。
-const scrollerTop = () => page.evaluate(() => {
+// 一覧が動く欄と、先頭からの位置。英単語と18教材の一覧は自分の欄、ほかは画面（main）が動く。
+// 長文の準備は画面の中の欄（data-return-scroll）が動く。国語は縦書きで左へ送るので、右はしからの距離で数える
+// （requests/2026-12-29-kokugo-all-vertical.json）。to を渡すと、そこまで（動かせる所まで）動かす。
+const listPlace = (to = null) => page.evaluate((target) => {
+  const vertical = document.querySelector('.study-app-content [data-vertical-scroll]')
+  if (vertical) {
+    const max = vertical.scrollWidth - vertical.clientWidth
+    if (target !== null) vertical.scrollLeft = max - Math.min(target, max)
+    return Math.round(max - vertical.scrollLeft)
+  }
   const scroller = document.querySelector('[data-vocab-catalog-list], [data-learning-catalog-list]')
     ?? [...document.querySelectorAll('.study-app-content [data-return-scroll]')].find((area) => area.scrollHeight > area.clientHeight + 5)
     ?? document.querySelector('.study-app-content')
+  if (target !== null) scroller.scrollTop = Math.min(target, scroller.scrollHeight - scroller.clientHeight)
   return Math.round(scroller.scrollTop)
-})
+}, to)
+
+// 記録するキー。国語の一覧は縦書きなので、行を上へ払う（↑）のが「覚えた」（requests/2026-12-29-kokugo-all-vertical.json）。
+const rememberKey = () => page.evaluate(() => (document.querySelector('.study-app-content [data-vertical-scroll]') ? 'ArrowUp' : 'ArrowLeft'))
 
 const rowIds = () => page.$$eval('[data-learning-record-item]', (rows) => rows.map((row) => row.getAttribute('data-learning-record-item')))
 
 async function waitTop(expected, where) {
-  try {
-    await page.waitForFunction((top) => {
-      const scroller = document.querySelector('[data-vocab-catalog-list], [data-learning-catalog-list]')
-        ?? [...document.querySelectorAll('.study-app-content [data-return-scroll]')].find((area) => area.scrollHeight > area.clientHeight + 5)
-        ?? document.querySelector('.study-app-content')
-      return Math.abs(scroller.scrollTop - top) <= 2
-    }, expected, { timeout: 4000 })
-    return null
-  } catch {
-    return `${where}: 中断した場所が戻らない（期待 ${expected}・実際 ${await scrollerTop()}）`
+  let actual = null
+  for (const until = Date.now() + 4000; Date.now() < until; await page.waitForTimeout(100)) {
+    actual = await listPlace()
+    if (Math.abs(actual - expected) <= 2) return null
   }
+  return `${where}: 中断した場所が戻らない（期待 ${expected}・実際 ${actual}）`
 }
 
 const screens = [
@@ -137,17 +143,12 @@ test('一覧を確認の全12画面で、隠した行・学習とテストの切
     // 先頭の行を隠す（左スワイプと同じ操作）。
     const [hidden] = await rowIds()
     await page.focus(`[data-learning-record-item="${hidden}"]`)
-    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press(await rememberKey())
     await page.waitForFunction((id) => !document.querySelector(`[data-learning-record-item="${id}"]`), hidden)
     // 一覧を動かす（動かせる所まで）。
-    await page.evaluate(() => {
-      const scroller = document.querySelector('[data-vocab-catalog-list], [data-learning-catalog-list]')
-        ?? [...document.querySelectorAll('.study-app-content [data-return-scroll]')].find((area) => area.scrollHeight > area.clientHeight + 5)
-        ?? document.querySelector('.study-app-content')
-      scroller.scrollTop = Math.min(600, scroller.scrollHeight - scroller.clientHeight)
-    })
+    await listPlace(600)
     await page.waitForTimeout(500)
-    const top = await scrollerTop()
+    const top = await listPlace()
     if (top < 100) problems.push(`${label}: 一覧を動かせず中断した場所を確かめられない（${top}）`)
 
     const verify = async (where) => {
@@ -187,13 +188,9 @@ test('一覧を確認の全12画面で、隠した行・学習とテストの切
 test('画面の読み込みに時間がかかっても、一覧の中断した場所へ戻る', async () => {
   const [label, screen, params] = screens.find(([, name]) => name === 'readingPrep')
   await open(screen, params)
-  await page.evaluate(() => {
-    const scroller = [...document.querySelectorAll('.study-app-content [data-return-scroll]')].find((area) => area.scrollHeight > area.clientHeight + 5)
-      ?? document.querySelector('.study-app-content')
-    scroller.scrollTop = Math.min(600, scroller.scrollHeight - scroller.clientHeight)
-  })
+  await listPlace(600)
   await page.waitForTimeout(500)
-  const top = await scrollerTop()
+  const top = await listPlace()
   assert.ok(top >= 100, `一覧を動かせない（${top}）`)
   let delayed = 0
   const isScreenFile = (url) => url.pathname === '/src/screens/ReadingPrep.jsx'

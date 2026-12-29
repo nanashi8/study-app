@@ -50,7 +50,7 @@ import {
 } from '../components/Icons.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
-import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 
 function AnswerDetails({ domain, item }) {
   return (
@@ -177,12 +177,14 @@ export function KanbunStudyScreen() {
 
   if (!deck.length || !item) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="text-5xl">📕</div>
-        <p className="font-display text-lg font-extrabold text-ink">学習できる項目がありません</p>
-        <StudyMixEmptyNotice />
-        <Button onClick={backToKanbunCatalog}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="text-5xl">📕</div>
+          <p className="font-display text-lg font-extrabold text-ink">学習できる項目がありません</p>
+          <StudyMixEmptyNotice />
+          <Button onClick={backToKanbunCatalog}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 
@@ -273,29 +275,31 @@ export function KanbunStudyScreen() {
   if (done) {
     // 終わったあとは英単語と同じ結果画面。今日の成果・次にすること・復習予定・今回の項目を同じ順で見せる。
     return (
-      <div className="flex h-full flex-col bg-slate-50">
-        <CompletionSound />
-        <StudyCompletionReport
-          report={completionReport()}
-          contentId={meta.contentId}
-          contentLabel={meta.label}
-          unit={meta.itemLabel}
-          title={params.title ?? meta.label}
-          streak={streak}
-          onReviewNow={() => restart(answerLog.groups().forgot.map((entry) => entry.id))}
-          onContinue={continueNext}
-          continueLabel={studyContinueLabel(
-            Math.min(deck.length, remainingForNext().length),
-            meta.itemLabel,
-          )}
-          onBack={backToKanbunCatalog}
-          backLabel={`${meta.label}へ戻る`}
-          onReviewSchedule={(scheduled) => restart(scheduled.ids)}
-          answerGroups={answerLog.groups()}
-          renderAnswerTitle={(entry) => entry.title}
-          renderAnswerMeaning={(entry) => entry.answer}
-        />
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col bg-slate-50">
+          <CompletionSound />
+          <StudyCompletionReport
+            report={completionReport()}
+            contentId={meta.contentId}
+            contentLabel={meta.label}
+            unit={meta.itemLabel}
+            title={params.title ?? meta.label}
+            streak={streak}
+            onReviewNow={() => restart(answerLog.groups().forgot.map((entry) => entry.id))}
+            onContinue={continueNext}
+            continueLabel={studyContinueLabel(
+              Math.min(deck.length, remainingForNext().length),
+              meta.itemLabel,
+            )}
+            onBack={backToKanbunCatalog}
+            backLabel={`${meta.label}へ戻る`}
+            onReviewSchedule={(scheduled) => restart(scheduled.ids)}
+            answerGroups={answerLog.groups()}
+            renderAnswerTitle={(entry) => entry.title}
+            renderAnswerMeaning={(entry) => entry.answer}
+          />
+        </div>
+      </VerticalScreen>
     )
   }
 

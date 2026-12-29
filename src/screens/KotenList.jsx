@@ -264,7 +264,7 @@ export function KotenListScreen() {
             </div>
           </CatalogTools>
           <p className="px-1 text-xs font-bold leading-relaxed text-ink/45">
-            左右にスワイプして、学習とテストの結果を直接記録できます。
+            上下にスワイプして、学習とテストの結果を直接記録できます。
           </p>
           <NormalLearningRecordList
             entryId="koten-vocab"

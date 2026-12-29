@@ -135,6 +135,9 @@ async function open(screen, params) {
   await page.waitForTimeout(500)
 }
 
+// 記録するキー。国語の一覧は縦書きなので、行を上へ払う（↑）のが「覚えた」（requests/2026-12-29-kokugo-all-vertical.json）。
+const rememberKey = () => page.evaluate(() => (document.querySelector('.study-app-content [data-vertical-scroll]') ? 'ArrowUp' : 'ArrowLeft'))
+
 const screens = [
   ['英単語・5級の一覧', 'vocabDecks', { levelId: '5', view: 'list' }],
   ['18教材の記録・英単語の一覧', 'myLearning', { view: 'catalog', contentId: 'vocab', catalogView: 'all' }],
@@ -150,8 +153,9 @@ test('代表の一覧で1行を記録して隠しても、描き直す行は数�
     const shown = await page.$$eval('[data-learning-record-item]', (rows) => rows.length)
     const id = await page.$eval('[data-learning-record-item]', (row) => row.getAttribute('data-learning-record-item'))
     await page.focus(`[data-learning-record-item="${id}"]`)
+    const key = await rememberKey()
     await page.evaluate(() => window.__renders.reset())
-    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press(key)
     await page.waitForFunction((itemId) => !document.querySelector(`[data-learning-record-item="${itemId}"]`), id)
     await page.waitForTimeout(300)
     const rows = await page.evaluate(() => window.__renders.get('LearningRecordRow'))

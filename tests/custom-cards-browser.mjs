@@ -103,7 +103,9 @@ export async function startCustomCardBrowser({ cacheDir, plugins = [], exclude =
     return JSON.parse(JSON.stringify(Object.fromEntries(names.map((name) => [name, current[name]]))))
   }, keys))
 
-  const mainText = () => page.evaluate(() => document.querySelector('.study-app-content').innerText)
+  // 画面の文。国語の縦書きの画面では、見出しが右の列、ボタンの段が本文の下にある（requests/2026-12-29-kokugo-all-vertical.json）。
+  const mainText = () => page.evaluate(() => ['.study-app-rail-slot', '.study-app-content', '.study-app-foot-slot']
+    .map((selector) => document.querySelector(selector)?.innerText.trim()).filter(Boolean).join('\n'))
   const topBarLabel = () => page.evaluate(() => document.querySelector('[data-global-home-button]')?.innerText.trim() ?? '')
 
   // 375px の幅で横にはみ出す要素（横に送る欄の中は除く）。見つけたら overflow にためて、最後にまとめて確かめる。

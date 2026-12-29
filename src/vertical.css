@@ -1,4 +1,4 @@
-/* 国語の縦書き（requests/2026-12-28-kokugo-vertical-app.json）。現代文・古文・漢文の読む画面だけが読み込む（components/VerticalPage.jsx）。
+/* 国語の縦書き（requests/2026-12-28-kokugo-vertical-app.json・2026-12-29-kokugo-all-vertical.json）。国語アプリの画面だけが読み込む（components/VerticalPage.jsx）。
    下の2つは、縦書きの中で90度回す Tailwind のクラスを取り出すため（回す部品は scripts/vertical-utilities.mjs）。 */
 @import "tailwindcss/theme" theme(reference);
 @import "tailwindcss/utilities" source(none);
@@ -38,7 +38,9 @@
 /* 右の列にある「戻る」は、前の画面がある右を指す（〉） */
 .study-app-surface[data-vertical] .study-app-rail [data-global-back-button] svg { transform: scaleX(-1); }
 /* 数字だけ・文字だけの項目は、絵の分だけ字を大きくし、高さを詰める。 */
-.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] > div > [data-global-home-button] { height: 28px; font-size: 13px; }
+/* 行き先の名前（国語アプリ・スタディアプリなど）は、列の幅で折り返して全部見せる。 */
+.study-app-surface[data-vertical] .study-app-rail [data-global-menu-bar] > div > [data-global-home-button] { display: block; height: auto; min-height: 28px; padding: 6px 0; font-size: 12px; line-height: 1.3; white-space: normal; text-wrap: balance; }
+.study-app-surface[data-vertical] .study-app-rail [data-global-home-button] > span { display: inline-block; }
 .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-session-size-button] { height: 28px; font-size: 13px; }
 /* 下の組：問題の操作（前へ・数・自動・次へ・意味・単語帳）は下に寄せる。 */
 .study-app-surface[data-vertical] .study-app-rail-slot > nav {
@@ -52,13 +54,14 @@
 .study-app-surface[data-vertical] .study-app-rail-slot > nav > .absolute { display: none; }
 /* 画面の見出しは上部バーのすぐ下から読ませ、閉じる・ルールは下に寄せる。 */
 .study-app-surface[data-vertical] .study-app-rail-slot > header {
-  position: static; flex: 1 0 auto; flex-direction: column; align-items: center; gap: 2px; min-height: 0; padding: 4px 0;
+  position: static; display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; gap: 2px; min-height: 0; padding: 4px 0;
   border-top: 1px solid #e2e8f0; border-bottom: 0; background: none !important;
 }
 .study-app-surface[data-vertical] .study-app-rail-slot > header > div { writing-mode: vertical-rl; flex: 0 1 auto; display: block; max-height: 270px; margin: 6px 0 auto; }
 .study-app-surface[data-vertical] .study-app-rail-slot > header > button { order: 1; color: var(--color-brand-700); }
 .study-app-surface[data-vertical] .study-app-rail-slot > header h1 { font-size: 15px; line-height: 1.35; }
 .study-app-surface[data-vertical] .study-app-rail-slot > header p { font-size: 10px; line-height: 1.4; }
+.study-app-surface[data-vertical] .study-app-rail-slot > header :is(h1, p) { white-space: normal; overflow: visible; text-overflow: clip; }
 /* 縦書きは左へ進むので、「次へ」は←、「前へ」は→の向きにする。下のボタンの矢印は、進む側（文字の左）に置く。 */
 .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-previous] svg, .study-app-surface[data-vertical] .study-app-rail-slot > nav [data-question-next] svg,
 .study-app-surface[data-vertical] :is(.study-app-foot-slot, .vt-text) svg:has(> path:is([d="m13 6 6 6-6 6"], [d="m9 5 7 7-7 7"])) { transform: scaleX(-1); }
@@ -78,6 +81,11 @@
 .study-app-surface[data-vertical] .study-app-foot-slot button[data-word-book-button] { font-size: 12px; line-height: 1.3; }
 .study-app-surface[data-vertical] .study-app-foot-slot button[data-word-book-button] > span { white-space: normal; text-align: start; max-height: none; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .study-app-surface[data-vertical] .study-app-foot-slot button[data-last-answered-return] { flex: 0 0 70px; padding: 0; white-space: normal; font-size: 11px; line-height: 1.4; }
+
+/* 暗記を終えた結果の3つのボタン。 */
+.study-app-surface[data-vertical] .study-app-foot-slot [data-study-completion-actions] > div { flex: 3 1 0; }
+.study-app-surface[data-vertical] .study-app-foot-slot [data-study-completion-actions] button { font-size: 13px; padding: 0 4px; gap: 3px; }
+.study-app-surface[data-vertical] .study-app-foot-slot [data-study-completion-actions] > button { white-space: normal; line-height: 1.3; text-wrap: balance; }
 
 /* 下部メニュー：左の切り替えを横に並べ、説明と操作を合わせて48pxに収める。説明は「…」で切らずに折り返し、2行になる分だけ
    操作の段を詰める（自分で付けた長い単語帳の名前などで足りないときだけ、枠が伸びる）。requests/2026-12-29-vertical-dock-text-full.json */
@@ -103,6 +111,27 @@
 .study-app-surface[data-vertical] [data-catalog-study-dock] { min-height: 48px; padding-block: 0; }
 .study-app-surface[data-vertical] [data-catalog-study-dock] > p { white-space: normal; overflow: visible; line-height: 1.3; }
 .study-app-surface[data-vertical] [data-catalog-study-dock] button { min-height: 32px; }
+/* 一覧の枠は2段なので、左の切り替えは縦に積み、中の幅を空ける。 */
+.study-app-surface[data-vertical] [data-study-dock]:has([data-catalog-dock]) [data-study-dock-tabs] { flex-direction: column; }
+.study-app-surface[data-vertical] [data-study-dock]:has([data-catalog-dock]) [data-study-dock-tab] { flex: 1 1 0; }
+.study-app-surface[data-vertical] [data-catalog-dock] [role="tab"] { min-height: 36px; }
+.study-app-surface[data-vertical] [data-catalog-dock-tabs] > div { width: 100%; }
+/* 上に開くしぼり込みの欄は、右の列より前に出す（閉じるボタンが列の下に隠れない）。 */
+.study-app-surface[data-vertical] [data-study-dock]:has([data-catalog-sheet]) { z-index: 61; }
+/* 左に切り替えのある漢文の一覧は、細い画面で数と内訳を詰める（印は外し、名前と数を残す）。 */
+@media (max-width: 400px) {
+  .study-app-surface[data-vertical] [data-study-dock]:has([data-study-dock-tabs]) [data-catalog-record-count] { padding-inline: 4px; gap: 2px; }
+  .study-app-surface[data-vertical] [data-study-dock]:has([data-study-dock-tabs]) [data-catalog-record-count] > span { display: none; }
+  .study-app-surface[data-vertical] [data-study-dock]:has([data-study-dock-tabs]) [data-catalog-record-counts] p:last-child { gap: 2px; }
+}
+@media (max-width: 360px) {
+  .study-app-surface[data-vertical] [data-catalog-record-count] { padding-inline: 4px; gap: 2px; }
+  .study-app-surface[data-vertical] [data-catalog-record-count] > span { display: none; }
+  .study-app-surface[data-vertical] [data-catalog-record-counts] p:last-child { gap: 2px; }
+  .study-app-surface[data-vertical] [data-study-dock]:has([data-study-dock-tabs]) [data-catalog-dock] { padding-inline: 4px; }
+  .study-app-surface[data-vertical] [data-study-dock]:has([data-study-dock-tabs]) [data-catalog-dock] button { padding-inline: 2px; font-size: 10px; white-space: nowrap; letter-spacing: 0; }
+  .study-app-surface[data-vertical] [data-study-dock]:has([data-study-dock-tabs]) [data-catalog-dock] [role="tablist"] { padding-inline: 2px; gap: 2px; }
+}
 /* 現代文の段の切り替え：番号と名前を横に並べる。 */
 .study-app-surface[data-vertical] [data-reading-step-bar] { padding: 4px; }
 .study-app-surface[data-vertical] [data-study-dock] [data-reading-step-tab] { flex-direction: row; gap: 2px; min-height: 40px; }
@@ -118,7 +147,9 @@
   height: 100%; width: max-content; min-width: 100%; padding: 10px 12px; overflow-x: clip;
 }
 .vt-text .touch-pan-y { touch-action: pan-x; }
-.vt-text button { writing-mode: vertical-rl; text-align: start; }
+.vt-text button { writing-mode: vertical-rl; }
+/* 升の幅は中身に合わせる。iPhone と同じ系統のブラウザは、決めておかないと字を1字ずつ折り返した幅で測り、升が何倍にも広がる。 */
+.vt-text .grid[class*="grid-cols-"] { grid-auto-rows: min-content; }
 .vt-text .vt-tcy { text-combine-upright: all; }
 .vt-text .vt-up { text-orientation: upright; }
 
@@ -158,6 +189,24 @@
 .vt-text sup::before { content: "\2060"; }
 .vt-text .gd-big { width: 1em; height: 0.55em; margin: 2px 0; vertical-align: baseline; }
 .vt-text .gd-big svg { left: -0.2em; top: 0; width: calc(100% + 0.4em); height: 100%; }
+
+/* 画面を丸ごと包む縦書き（ホーム・一覧・結果）：画面いっぱいの箱は、中身の分だけ左へ伸ばす。 */
+.vt-text.vt-page { padding: 6px 0; }
+/* 画面の中で送っていた欄は、外の1つの送りにまとめる（横に並ぶ札は折り返す）。 */
+.vt-text.vt-page .overflow-y-auto { width: auto; overflow: visible; }
+.vt-text .overflow-x-auto:not(:has(table)) { overflow: visible; }
+/* 横書きで1行に切り詰めていた文も、縦では折り返して全部見せる。 */
+.vt-text .truncate { white-space: normal; overflow: visible; text-overflow: clip; min-height: 0; }
+.vt-text :is(.flex.overflow-x-auto, .overflow-x-auto > :is(.w-max, .min-w-max)) { flex-wrap: wrap; height: auto; min-height: 0; max-height: 100%; }
+.vt-text.vt-page > .h-full, .vt-text.vt-page > .h-full > .flex-1, .vt-text.vt-page [data-study-completion-report], .vt-text.vt-page [data-study-completion-report] > .flex-1 { width: max-content; min-width: 100%; max-width: none; height: 100%; overflow: visible; flex: none; }
+.vt-text.vt-page [data-study-completion-report] :is(.max-w-xl, header) { max-width: none; }
+
+/* 縦書きの画面から開く窓：右の列に閉じるボタンと題、左に続く本文。下のボタンの段は横書きのまま。 */
+.vt-sheet-body { display: flex; flex: 1 1 0; min-height: 0; }
+.vt-sheet-rail { flex: none; width: 56px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; border-left: 1px solid #e2e8f0; }
+[data-vertical-sheet] [data-sheet-footer] button { font-size: 14px; white-space: nowrap; }
+[data-vertical-sheet] [data-sheet-footer] button > span { white-space: normal; }
+.vt-sheet-rail h3 { writing-mode: vertical-rl; flex: 0 1 auto; min-height: 0; max-width: 52px; font-size: 17px; line-height: 1.4; overflow: auto; }
 
 /* 漢文の訓点：右に送り仮名、左下に返り点、左に再読文字の二度目の読み。1字の箱の中だけを横書きの升目で組む。 */
 .vt-kanbun { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; font-size: 21px; font-weight: 700; line-height: 2.5; }

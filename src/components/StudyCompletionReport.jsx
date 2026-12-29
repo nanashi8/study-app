@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useVerticalSlots, useVerticalText } from '../lib/verticalText.js'
 import { Button, Card, ProgressBar } from './ui.jsx'
 import { StudyAnswerListButton } from './CardStudyControls.jsx'
 import { NormalLearningRecordList } from './NormalLearningRecordListLoader.jsx'
@@ -53,6 +55,8 @@ export function StudyCompletionReport({
   renderAnswerMeaning,
 }) {
   const { session, today, priorityItems, schedule } = report
+  const vertical = useVerticalText()
+  const { foot } = useVerticalSlots()
   // 一覧で答えを直すたびに記録は変わるが、並びは開いたときのまま保つ。
   // 直した項目が目の前で飛ばないようにするため。
   const [orderedIds] = useState(() => priorityItems.map((item) => item.id))
@@ -61,6 +65,52 @@ export function StudyCompletionReport({
     const item = itemById.get(id)
     return item ? `${item.reason}・次の復習：${dueLabel(item.dueInDays)}` : ''
   }
+
+  // 下のボタンの段。縦書きの画面（国語）では、本文の外の下の段へ出す。
+  const actions = (
+    <div
+      className="shrink-0 border-t border-indigo-100 bg-white/95 px-3 pb-4 pt-3 shadow-[0_-10px_30px_-18px_rgba(30,27,75,0.55)] backdrop-blur"
+      aria-label="学習結果の操作"
+      data-study-completion-actions
+    >
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          full
+          variant={session.reviewNowCount > 0 ? 'primary' : 'secondary'}
+          className="text-sm"
+          style={{ paddingInline: '0.5rem' }}
+          disabled={session.reviewNowCount === 0}
+          onClick={onReviewNow}
+          aria-label={session.reviewNowCount > 0
+            ? `${session.reviewNowCount}${unit}を復習する`
+            : `今すぐ復習する${unit}はありません`}
+          data-study-fixed-review
+        >
+          <span className="shrink-0 whitespace-nowrap">復習する</span>
+          {session.reviewNowCount > 0 && (
+            <span className="shrink-0 rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">{session.reviewNowCount}{unit}</span>
+          )}
+        </Button>
+        <Button
+          full
+          variant={session.reviewNowCount > 0 ? 'secondary' : 'primary'}
+          className="whitespace-nowrap text-sm"
+          style={{ paddingInline: '0.5rem' }}
+          onClick={onContinue}
+          data-study-fixed-continue
+        >
+          {continueLabel} <ArrowRight size={17} />
+        </Button>
+      </div>
+      <button
+        type="button"
+        onClick={onBack}
+        className="mt-1 flex min-h-9 w-full items-center justify-center text-xs font-extrabold text-indigo-700 active:text-indigo-900"
+      >
+        {backLabel}
+      </button>
+    </div>
+  )
 
   return (
     <section
@@ -193,7 +243,7 @@ export function StudyCompletionReport({
                       : '今回の答えと、次に復習する日を確認できます。'}
                   </p>
                   <p className="mt-1 text-xs font-bold leading-relaxed text-ink/50">
-                    {`答えが違っていた${unit}は、左へスワイプで「覚えた」、右へスワイプで「まだ」に直せます。`}
+                    {`答えが違っていた${unit}は、${vertical ? '上' : '左'}へスワイプで「覚えた」、${vertical ? '下' : '右'}へスワイプで「まだ」に直せます。`}
                   </p>
                 </div>
               </div>
@@ -216,48 +266,7 @@ export function StudyCompletionReport({
         </div>
       </div>
 
-      <div
-        className="shrink-0 border-t border-indigo-100 bg-white/95 px-3 pb-4 pt-3 shadow-[0_-10px_30px_-18px_rgba(30,27,75,0.55)] backdrop-blur"
-        aria-label="学習結果の操作"
-        data-study-completion-actions
-      >
-        <div className="grid grid-cols-2 gap-2">
-          <Button
-            full
-            variant={session.reviewNowCount > 0 ? 'primary' : 'secondary'}
-            className="text-sm"
-            style={{ paddingInline: '0.5rem' }}
-            disabled={session.reviewNowCount === 0}
-            onClick={onReviewNow}
-            aria-label={session.reviewNowCount > 0
-              ? `${session.reviewNowCount}${unit}を復習する`
-              : `今すぐ復習する${unit}はありません`}
-            data-study-fixed-review
-          >
-            <span className="shrink-0 whitespace-nowrap">復習する</span>
-            {session.reviewNowCount > 0 && (
-              <span className="shrink-0 rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">{session.reviewNowCount}{unit}</span>
-            )}
-          </Button>
-          <Button
-            full
-            variant={session.reviewNowCount > 0 ? 'secondary' : 'primary'}
-            className="whitespace-nowrap text-sm"
-            style={{ paddingInline: '0.5rem' }}
-            onClick={onContinue}
-            data-study-fixed-continue
-          >
-            {continueLabel} <ArrowRight size={17} />
-          </Button>
-        </div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="mt-1 flex min-h-9 w-full items-center justify-center text-xs font-extrabold text-indigo-700 active:text-indigo-900"
-        >
-          {backLabel}
-        </button>
-      </div>
+      {vertical && foot ? createPortal(actions, foot) : actions}
     </section>
   )
 }

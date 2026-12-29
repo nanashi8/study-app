@@ -121,7 +121,7 @@ export function firstVisibleRowId(root = typeof document === 'undefined' ? null 
   const rows = [...root.querySelectorAll('[data-learning-record-item]')]
   const visible = rows.find((row) => {
     const rect = row.getBoundingClientRect()
-    return rect.bottom > 60 && rect.top < (window.innerHeight || 0)
+    return rect.bottom > 60 && rect.top < (window.innerHeight || 0) && rect.right > 0 && rect.left < (window.innerWidth || Infinity)
   })
   return (visible ?? rows[0])?.getAttribute('data-learning-record-item') ?? null
 }
@@ -131,7 +131,8 @@ export function revealCatalogRow(itemId, tries = 20) {
   if (typeof document === 'undefined' || !itemId) return
   const row = document.querySelector(`[data-learning-record-item="${CSS.escape(itemId)}"]`)
   if (row) {
-    row.scrollIntoView({ block: 'center' })
+    // 縦書きの一覧（国語）は横に送るので、横も真ん中へ。
+    row.scrollIntoView({ block: 'center', inline: row.closest('[data-vertical-scroll]') ? 'center' : 'nearest' })
     return
   }
   if (tries > 0) requestAnimationFrame(() => revealCatalogRow(itemId, tries - 1))

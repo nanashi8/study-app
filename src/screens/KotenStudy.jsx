@@ -47,7 +47,7 @@ import {
 } from '../components/Icons.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
-import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 
 // 渡された id 配列から学習デッキを作る。一覧で選んだ順（preserveOrder）でなければ、
 // いまの記録から全教材共通の出題順に並べる（「もう一度」のたびに並べ直す）。
@@ -126,12 +126,14 @@ export function KotenStudyScreen() {
 
   if (!deck.length) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="text-5xl">📜</div>
-        <p className="font-display text-lg font-extrabold text-ink">学習できる語がありません</p>
-        <StudyMixEmptyNotice />
-        <Button onClick={back}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="text-5xl">📜</div>
+          <p className="font-display text-lg font-extrabold text-ink">学習できる語がありません</p>
+          <StudyMixEmptyNotice />
+          <Button onClick={back}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 
@@ -228,29 +230,31 @@ export function KotenStudyScreen() {
   if (done) {
     // 終わったあとは英単語と同じ結果画面。今日の成果・次にすること・復習予定・今回の語を同じ順で見せる。
     return (
-      <div className="flex h-full flex-col bg-slate-50">
-        <CompletionSound />
-        <StudyCompletionReport
-          report={completionReport()}
-          contentId="koten-vocab"
-          contentLabel="古典単語"
-          unit="語"
-          title={params.title ?? '古典単語'}
-          streak={streak}
-          onReviewNow={() => restart(answerLog.groups().forgot.map((entry) => entry.id))}
-          onContinue={continueNext}
-          continueLabel={studyContinueLabel(
-            Math.min(deck.length, remainingForNext().length),
-            '語',
-          )}
-          onBack={back}
-          backLabel="古典単語へ戻る"
-          onReviewSchedule={(scheduled) => restart(scheduled.ids)}
-          answerGroups={answerLog.groups()}
-          renderAnswerTitle={(entry) => <KotenWord word={entry} />}
-          renderAnswerMeaning={(entry) => <KotenText>{entry.meanings.join('・')}</KotenText>}
-        />
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col bg-slate-50">
+          <CompletionSound />
+          <StudyCompletionReport
+            report={completionReport()}
+            contentId="koten-vocab"
+            contentLabel="古典単語"
+            unit="語"
+            title={params.title ?? '古典単語'}
+            streak={streak}
+            onReviewNow={() => restart(answerLog.groups().forgot.map((entry) => entry.id))}
+            onContinue={continueNext}
+            continueLabel={studyContinueLabel(
+              Math.min(deck.length, remainingForNext().length),
+              '語',
+            )}
+            onBack={back}
+            backLabel="古典単語へ戻る"
+            onReviewSchedule={(scheduled) => restart(scheduled.ids)}
+            answerGroups={answerLog.groups()}
+            renderAnswerTitle={(entry) => <KotenWord word={entry} />}
+            renderAnswerMeaning={(entry) => <KotenText>{entry.meanings.join('・')}</KotenText>}
+          />
+        </div>
+      </VerticalScreen>
     )
   }
 

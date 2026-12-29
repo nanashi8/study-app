@@ -31,13 +31,15 @@ after(async () => {
   await server?.close()
 })
 
-test('縦書きの欄を使うのは、現代文・古文・漢文の読む11画面だけ', () => {
+test('国語アプリ以下の全31画面が縦書きで、ほかの教科の画面は縦書きの部品を使わない', () => {
   assert.ok(SCREENS.length > 90, `${SCREENS.length}画面`)
-  const files = VERTICAL_SCREENS.map((name) => `${SCREENS.find((screen) => screen.name === name).file}.jsx`).sort()
-  const using = readdirSync(new URL('../src/screens', import.meta.url)).filter((file) => /VerticalScroll|<RailSlot>|^\s+vertical$/m.test(read(`src/screens/${file}`))).sort()
-  assert.deepEqual(using, files)
-  // 同じファイルをほかの画面が使っていないこと。
-  assert.deepEqual(SCREENS.filter((screen) => files.includes(`${screen.file}.jsx`)).map((screen) => screen.name).sort(), [...VERTICAL_SCREENS].sort())
+  assert.equal(VERTICAL_SCREENS.length, 31)
+  const pages = [...APP.match(/const VERTICAL_PAGES = new Set\(\[([\s\S]*?)\]\)/)[1].matchAll(/'(\w+)'/g)].map((match) => match[1])
+  const using = readdirSync(new URL('../src/screens', import.meta.url)).filter((file) => /VerticalScroll|<RailSlot>|^\s+vertical$/m.test(read(`src/screens/${file}`)))
+  const own = SCREENS.filter((screen) => using.includes(`${screen.file}.jsx`)).map((screen) => screen.name)
+  // 画面を丸ごと包むか、画面の中で縦書きにするか、どちらか一方。
+  assert.deepEqual([...pages, ...own].sort(), [...VERTICAL_SCREENS].sort())
+  assert.equal(new Set(VERTICAL_ITEMS.map((item) => item.screen)).size, 31)
 })
 
 test('向きを決め打ちしたクラスは、縦書きの中だけ90度回る', () => {
@@ -50,11 +52,11 @@ test('向きを決め打ちしたクラスは、縦書きの中だけ90度回る
 })
 
 for (const kind of ['chromium', 'webkit']) {
-  test(`${kind}：ほかの全画面と、縦書きの画面の結果では、上部メニューが上にある`, { timeout: 300_000 }, async () => {
+  test(`${kind}：ほかの教科の全画面では上部メニューが上にあり、国語の結果の画面は縦書きのまま`, { timeout: 300_000 }, async () => {
     const { page, errors, close } = await openVerticalPage(browsers[kind], server.base)
-    const others = SCREENS.map((screen) => screen.name).filter((name) => !VERTICAL_SCREENS.includes(name) && name !== 'kokugoHome')
+    const others = SCREENS.map((screen) => screen.name).filter((name) => !VERTICAL_SCREENS.includes(name))
     const problems = await page.evaluate(async (names) => {
-      const { open, layout, store } = window.__vt
+      const { layout, store } = window.__vt
       const found = []
       for (const name of names) {
         store.getState().navigate(name, {})
@@ -65,37 +67,42 @@ for (const kind of ['chromium', 'webkit']) {
         // 上部メニューのない入口（まなびポータル）は、縦書きでないことだけを見る。
         if (bar) found.push(...layout().problems.map((problem) => `${name}：${problem}`))
       }
-      await open('kokugoHome').catch(() => {})
       return found
     }, others)
     assert.deepEqual(problems, [])
-    // 1問の回を終えると、横書きの結果の画面になり、上部メニューが上へ戻る。
-    for (const screen of ['kotenQuiz', 'kotenGrammarStudy', 'kanbunReadingQuiz', 'kanbunKundokuQuiz']) {
-      const { params, act } = first(screen)
-      const state = await page.evaluate(async ([name, screenParams, action]) => {
-        const { open, acts, until, frame, layout } = window.__vt
-        await open(name, screenParams)
-        const start = layout()
-        await acts[action]()
-        await frame()
-        ;[...document.querySelectorAll('.study-app-foot-slot button')].at(-1).click()
-        await until(() => !document.querySelector('[data-vertical-scroll]'), '結果の画面')
-        await frame()
-        return [start, layout()]
-      }, [screen, params, act])
-      assert.deepEqual(state, [{ vertical: true, problems: [] }, { vertical: false, problems: [] }], screen)
+    // 暗記・テストの全13画面：1問の回を終えると、結果の画面も左へ続く縦書きで、字が切れない。
+    const sessions = VERTICAL_SCREENS.filter((name) => /(?:Study|Quiz)$/.test(name))
+    assert.equal(sessions.length, 13)
+    for (const [width, height] of [[375, 740], [320, 568]]) {
+      await page.setViewportSize({ width, height })
+      for (const screen of sessions) {
+        const { params, act } = first(screen)
+        const state = await page.evaluate(async ([name, screenParams, action]) => {
+          const { open, acts, until, frame, layout, inspect, text } = window.__vt
+          await open(name, { ...screenParams, size: 1 })
+          // 文法・常識は、1項目に問題がいくつかあることがある。
+          for (let step = 0; step < 12 && !document.querySelector('[data-vertical-screen]'); step += 1) {
+            if (action === 'order' ? text().querySelector('.grid button.border-2') : action === 'answer' && text().querySelector('button.border-2:not(:disabled)')) await acts[action]()
+            await frame()
+            ;[...document.querySelectorAll('.study-app-foot-slot button')].at(-1).click()
+            await frame()
+          }
+          await until(() => document.querySelector('[data-vertical-screen]') && !document.querySelector('[data-record-list-loading]'), '結果の画面')
+          await frame()
+          const { outside, overlap, chars } = inspect()
+          return { ...layout(), outside, overlap, read: chars > 10 }
+        }, [screen, params, act])
+        assert.deepEqual(state, { vertical: true, problems: [], outside: [], overlap: [], read: true }, `${width} ${screen}`)
+      }
     }
     assert.deepEqual(errors, [])
     await close()
   })
 
-  test(`${kind}：11画面とも、右の列・本文・幅いっぱいの下部メニューが、低い画面・細い画面・広い画面で収まる`, { timeout: 300_000 }, async () => {
+  test(`${kind}：31画面とも、右の列・本文・幅いっぱいの下部メニューが、低い画面・細い画面・広い画面で収まる`, { timeout: 300_000 }, async () => {
     for (const [width, height] of [[375, 740], [375, 600], [320, 568], [768, 1024]]) {
       const { page, errors, close } = await openVerticalPage(browsers[kind], server.base, { width, height })
-      const { problems } = await page.evaluate((items) => window.__vt.sweep(items), VERTICAL_SCREENS.map((name) => {
-        const { label, screen, params, act } = first(name)
-        return { label: `${width}×${height} ${label}`, screen, params, act }
-      }))
+      const { problems } = await page.evaluate((items) => window.__vt.sweep(items), VERTICAL_SCREENS.map(first).map(({ label, screen, params, act, entry }) => ({ label: `${width}×${height} ${label}`, screen, params, act, entry })))
       assert.deepEqual([...problems, ...errors], [])
       await close()
     }
@@ -250,13 +257,127 @@ for (const kind of ['chromium', 'webkit']) {
     await go(400)
     await page.waitForTimeout(200)
     const left = await place()
-    await page.evaluate(() => window.__vt.store.getState().navigate('kokugoDictionary', {}))
+    await page.evaluate(() => window.__vt.store.getState().navigate('portal', {}))
     await page.waitForFunction(() => !document.querySelector('[data-vertical-scroll]'))
     await page.waitForTimeout(200)
     await page.click('[data-global-back-button]')
     await page.waitForSelector('[data-vertical-scroll]')
     await page.waitForTimeout(400)
     assert.ok(Math.abs(await place() - left) <= 2, `戻ると ${left} → ${await place()}`)
+    assert.deepEqual(errors, [])
+    await close()
+  })
+
+  test(`${kind}：一覧を上下に払って記録・続きの表示・検索・しぼり込み・詳しい欄・戻った位置`, { timeout: 300_000 }, async () => {
+    const { page, errors, close } = await openVerticalPage(browsers[kind], server.base)
+    const place = () => page.evaluate(() => { const area = window.__vt.area(); return Math.round(area.scrollWidth - area.clientWidth - area.scrollLeft) })
+    const rows = () => page.locator('.vt-text [data-learning-record-item]')
+    const go = (left) => page.evaluate(async (value) => { const area = window.__vt.area(); area.scrollLeft = value === 'end' ? 0 : area.scrollWidth - area.clientWidth - value; await window.__vt.frame() }, left)
+    const drag = async (row, distance) => {
+      const box = await row.boundingBox()
+      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      for (let step = 1; step <= 5; step += 1) await page.mouse.move(x, y + (distance * step) / 5)
+      await page.mouse.up()
+      await page.waitForTimeout(300)
+    }
+    // 行を上へ払うと「覚えた」、下へ払うと「まだ」。下部の案内も同じ向き。
+    await page.evaluate(() => window.__vt.open('kotenList', { view: 'list' }))
+    assert.equal(await page.locator('[data-normal-learning-record-swipe-guide]').innerText(), '↑ 覚えた\nまだ ↓')
+    const [remember, again] = await rows().evaluateAll((nodes) => nodes.slice(0, 2).map((node) => node.dataset.learningRecordItem))
+    await drag(rows().first(), -120)
+    await drag(rows().first(), 120)
+    const results = await page.evaluate(([a, b]) => ['remembered', 'forgot'].map((_, index) => document.querySelector(`[data-learning-record-item="${[a, b][index]}"]`)?.dataset.learningRecordStatus ?? '隠れた'), [remember, again])
+    assert.deepEqual(results, ['隠れた', '隠れた'])
+    assert.match(await page.locator('[data-catalog-record-counts]').innerText(), /覚えた 1[\s\S]*まだ 1/)
+    // 左の終わりまで送ると、続きの行が足される。
+    const before = await rows().count()
+    await go('end')
+    await page.waitForFunction((count) => document.querySelectorAll('.vt-text [data-learning-record-item]').length > count, before)
+    // 読んでいる所（右はしからの距離）は動かず、見えていない続きまでは足さない。
+    await page.evaluate(() => window.__vt.settled())
+    await go(1500)
+    await page.waitForTimeout(300)
+    const settled = await rows().count()
+    await page.waitForTimeout(600)
+    assert.equal(await rows().count(), settled, '見ていない続きを足し続ける')
+    assert.ok(Math.abs(await place() - 1500) <= 2)
+    // 途中の行を押して暗記へ進み、戻ると、その行が見えている。
+    await go(1500)
+    await page.waitForTimeout(300)
+    const middle = await page.evaluate(() => {
+      const area = window.__vt.area().getBoundingClientRect()
+      return [...document.querySelectorAll('.vt-text [data-learning-record-item]')].find((node) => { const rect = node.getBoundingClientRect(); return rect.left > area.left && rect.right < area.right }).dataset.learningRecordItem
+    })
+    await page.click(`[data-learning-record-item="${middle}"]`)
+    await page.waitForSelector('[data-card-swipe-region]')
+    await page.click('[data-global-back-button]')
+    await page.waitForSelector(`[data-learning-record-item="${middle}"]`)
+    await page.waitForTimeout(700)
+    assert.ok(await page.evaluate((id) => {
+      const area = window.__vt.area().getBoundingClientRect()
+      const rect = document.querySelector(`[data-learning-record-item="${id}"]`).getBoundingClientRect()
+      return rect.right > area.left && rect.left < area.right
+    }, middle), '戻ると、押した行が見えている')
+    // 学ぶへ切り替えると、先頭から。
+    await go(800)
+    await page.evaluate(() => [...document.querySelectorAll('.vt-text [role="tab"]')].find((tab) => tab.textContent === '学ぶ').click())
+    await page.waitForTimeout(300)
+    assert.equal(await place(), 0, '切り替えた画面は先頭から')
+
+    // しぼり込み：下の枠から欄が開き、打つと行が減り、右の列に隠れない閉じるボタンで閉じる。
+    await page.evaluate(() => window.__vt.open('kotenGrammar', { view: 'list' }))
+    const all = await page.locator('[data-catalog-record-counts-total]').innerText()
+    await page.click('.learning-catalog-tools-toggle')
+    await page.locator('[data-catalog-sheet] input').first().fill('完了')
+    await page.waitForFunction((text) => document.querySelector('[data-catalog-record-counts-total]').innerText !== text, all)
+    await page.click('[data-catalog-sheet-close]')
+    await page.waitForFunction(() => !document.querySelector('[data-catalog-sheet]')?.getClientRects().length)
+
+    // 国語辞書：打って引き、見出しを押すと、詳しい欄も縦書きの窓で開く。閉じると、同じ所に戻る。
+    await page.evaluate(() => window.__vt.open('kokugoDictionary'))
+    await page.fill('[data-kokugo-dictionary-input]', '月')
+    await page.waitForSelector('[data-kokugo-dictionary-entry]')
+    await page.evaluate(() => window.__vt.settled())
+    await go(300)
+    const reading = await place()
+    // 見えている見出しを押す（見えていないものを押すと、道具が先に欄を送る）。
+    const entry = await page.evaluate(() => {
+      const area = window.__vt.area().getBoundingClientRect()
+      return [...document.querySelectorAll('[data-kokugo-dictionary-entry]')].find((node) => { const rect = node.getBoundingClientRect(); return rect.left > area.left && rect.right < area.right }).dataset.kokugoDictionaryEntry
+    })
+    await page.click(`[data-kokugo-dictionary-entry="${entry}"]`)
+    await page.waitForSelector('[data-vertical-sheet] .vt-text')
+    assert.deepEqual((await page.evaluate(() => window.__vt.inspect())).outside, [])
+    await page.click('[data-vertical-sheet] [aria-label="閉じる"]')
+    await page.waitForFunction(() => !document.querySelector('[data-sheet-layer]'))
+    await page.evaluate(() => window.__vt.settled())
+    assert.ok(Math.abs(await place() - reading) <= 2, `閉じると ${reading} → ${await place()}`)
+
+    // ホームから入って戻ると、離れたときの位置から。
+    await page.evaluate(() => window.__vt.open('gendaiHome'))
+    await go(700)
+    await page.waitForTimeout(200)
+    const home = await place()
+    await page.evaluate(() => window.__vt.store.getState().navigate('gendaiRules', {}))
+    await page.waitForFunction(() => window.__vt.store.getState().screen === 'gendaiRules' && document.querySelector('.vt-text')?.innerText.includes('段階'))
+    assert.equal(await place(), 0, '新しく開いた画面は先頭から')
+    await page.click('[data-global-back-button]')
+    await page.waitForSelector('[data-gendai-open-rules]')
+    await page.waitForTimeout(500)
+    assert.ok(Math.abs(await place() - home) <= 2, `戻ると ${home} → ${await place()}`)
+
+    // 単語帳の窓も縦書き。
+    await page.evaluate(() => {
+      const state = window.__vt.store.getState()
+      state.setNotebookSetItem(state.learningNotebook.sets[0].id, 'kotenVocab', 'k001', true)
+      return window.__vt.open('kotenList', { view: 'vocab' })
+    })
+    await page.evaluate(() => [...document.querySelectorAll('.vt-text button')].find((button) => button.textContent.includes('単語帳')).click())
+    await page.waitForSelector('[data-vertical-sheet] [data-word-book-study-sheet]')
+    const sheet = await page.evaluate(() => window.__vt.inspect())
+    assert.deepEqual([sheet.outside, sheet.overlap], [[], []])
     assert.deepEqual(errors, [])
     await close()
   })

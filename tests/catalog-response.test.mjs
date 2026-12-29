@@ -80,6 +80,9 @@ after(async () => {
   await vite?.close()
 })
 
+// 記録するキー。国語の一覧は縦書きなので、行を上へ払う（↑）のが「覚えた」（requests/2026-12-29-kokugo-all-vertical.json）。
+const rememberKey = () => page.evaluate(() => (document.querySelector('.study-app-content [data-vertical-scroll]') ? 'ArrowUp' : 'ArrowLeft'))
+
 test('画面の移動・一覧の切替では学習の記録を書かず、記録したときは描いたあとに1回だけ書く', async () => {
   const puts = () => page.evaluate(() => window.__puts.length)
   // 起動したあと最初に状態が変わったときに1回だけ書く（読み戻した記録と同じ物か見分けられないため、アプリを開くたびに1回）。
@@ -105,8 +108,9 @@ test('画面の移動・一覧の切替では学習の記録を書かず、記�
   // 1行を記録すると、1回だけ、押した操作の画面を描いたあとに書く。
   const id = await page.$eval('[data-learning-record-item]', (row) => row.getAttribute('data-learning-record-item'))
   await page.focus(`[data-learning-record-item="${id}"]`)
+  const key = await rememberKey()
   const pressed = await page.evaluate(() => performance.now())
-  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press(key)
   await page.waitForTimeout(800)
   const written = await page.evaluate((from) => window.__puts.filter((entry) => entry.at > from), pressed)
   assert.equal(written.length, 1, `記録1回で ${written.length} 回書いた`)

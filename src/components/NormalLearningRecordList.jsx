@@ -19,6 +19,7 @@ import {
 } from './VocabularyHistoryRow.jsx'
 import { LoadMoreButton } from './LoadMoreButton.jsx'
 import { useStudyDock } from './WordBookSlot.jsx'
+import { useVerticalText } from '../lib/verticalText.js'
 import { registerCatalogRecordList } from '../lib/studyDock.js'
 import { CatalogListStudySwitch, useCatalogStudy } from './CatalogStudySwitch.jsx'
 import { catalogStudyKnows } from '../lib/catalogStudy.js'
@@ -106,6 +107,8 @@ export function NormalLearningRecordList({
   const [listState, setListState] = useScreenParam(`recordList:${entryId}`, readListState)
   const { activity, dismissed: dismissedByActivity } = listState
   const [message, setMessage] = useState('')
+  // 縦書きの一覧（国語）は横に送るので、行は上下に払う。
+  const vertical = useVerticalText()
   const stickyRef = useRef(null)
   const stickyTop = useStickyBelowHeader(stickyRef)
   // 一覧を確認の画面（CatalogTools がある画面）では、切替・案内・件数を画面下部の枠の「一覧」へ描く（2026-12-08）。
@@ -271,12 +274,12 @@ export function NormalLearningRecordList({
   const swipeGuide = (
     <p
       className="shrink-0 whitespace-nowrap text-[10px] font-extrabold leading-tight text-brand-700"
-      aria-label={`左スワイプで${activityMeta.leftLabel}、右スワイプで${activityMeta.rightLabel}`}
+      aria-label={`${vertical ? '上' : '左'}スワイプで${activityMeta.leftLabel}、${vertical ? '下' : '右'}スワイプで${activityMeta.rightLabel}`}
       data-normal-learning-record-swipe-guide
     >
       {/* 下部の「選ぶ」のぶん幅を空けるよう、左右の案内を2行に積む（2026-12-15）。 */}
-              <span aria-hidden="true" className="block">← {activityMeta.leftLabel}</span>
-              <span aria-hidden="true" className="block text-right">{activityMeta.rightLabel} →</span>
+              <span aria-hidden="true" className="block">{vertical ? '↑' : '←'} {activityMeta.leftLabel}</span>
+              <span aria-hidden="true" className="block text-right">{activityMeta.rightLabel} {vertical ? '↓' : '→'}</span>
     </p>
   )
   // 数えるのは呼び出し側が絞り込んだ項目だけ。内訳はスワイプで記録するたびに動く。

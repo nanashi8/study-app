@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-29-kokugo-all-vertical",
+  "title": "国語アプリ以下の全画面を縦書きレイアウトにする",
+  "asked": [
+    "国語アプリ以下を全て縦書きレイアウトにしなさい。"
+  ],
+  "sessions": [
+    "a3046d7c-d498-4d26-85a5-89ad3613616b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-screens-vertical",
+      "text": "国語アプリの全画面が、左へ続く縦書き（上部メニューは右の列、下部メニューは下）になる。国語以外の画面は横書きのまま",
+      "population": "App.jsx に登録された国語アプリの全31画面（kokugoHome・kokugoDictionary・kokugoVocabHome・kokugoVocab・kokugoVocabStudy・kokugoVocabQuiz・gendaiHome・gendaiRules・gendaiLesson・gendaiKeyPoints・kotenList・kotenStudy・kotenQuiz・kotenWordDetail・kotenInterpretationList・kotenInterpretationPrep・kotenInterpretationQuiz・kotenGrammar・kotenGrammarStudy・kotenGrammarQuiz・kotenCulture・kotenCultureStudy・kotenCultureQuiz・kanbunHome・kanbunCatalog・kanbunStudy・kanbunQuiz・kanbunKundoku・kanbunKundokuQuiz・kanbunReading・kanbunReadingQuiz）と、暗記・テストを終えたあとの結果の画面。ほかの教科の全画面は変わらないこと",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "31画面中31画面が縦書き（丸ごと包む16画面・画面の中で組む15画面）。暗記・テスト13画面の結果も13/13が縦書き（幅375・320、Chromium・WebKit）。ほかの教科の全画面は、縦書きにならず上部メニューが上のまま"
+    },
+    {
+      "id": "nothing-cut",
+      "text": "どの画面・見方（学習・一覧・段の切り替え・しぼり込み・開いた解説）でも、字が切れない・重ならない・枠からはみ出さない・押せる",
+      "population": "全31画面の、見方の全部112通り（ホーム・一覧の全行・体系表・仲間・しぼり込みを開いた状態・現代文の要点28本など）と、現代文・古文・漢文・古典常識の全項目3,574件と、語彙の全6,600語（暗記・テスト）と、国語辞書の詳しい欄の全8,196項目。見方は幅320・375・768、項目は幅375（ほかの幅と低い画面は画面ごとの代表）× Chromium・WebKit",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs tests/kokugo-vertical-fit-chromium.test.mjs tests/kokugo-vertical-fit-webkit.test.mjs",
+      "status": "done",
+      "progress": "見方112通りと項目3,574件は、毎回のテストで全件を開き問題0。語彙6,600語（表と裏・答える前と後）と国語辞書の詳しい欄8,196項目は、2026-12-29 に2つのブラウザで一度全件を流して問題0。毎回のテストには、崩れやすい代表（語彙53語・辞書63項目）を残した"
+    },
+    {
+      "id": "operations-work",
+      "text": "縦書きにした画面で、送る・戻った位置・一覧の続きの表示・しぼり込み・検索・押した行が開く・払って前後へ、が今までどおり働く",
+      "population": "縦書きにした画面の操作：送る・払って前後へ・行を上下に払って記録・一覧の続きの表示・検索・しぼり込み・行を押して暗記・見出しを押して詳しい欄・単語帳の窓・見方の切り替えで先頭・戻った位置・段の切り替え・抜き出し",
+      "check": "node --test tests/kokugo-vertical-app.test.mjs",
+      "status": "done",
+      "progress": "挙げた操作の全部を Chromium・WebKit で確かめた。しぼり込みの閉じるボタンが右の列に隠れて押せない不具合と、一覧の終わりで1回に2回分の行を足す不具合を見つけて直した。iPhone の実機では確かめていない"
+    },
+    {
+      "id": "published",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone の全教材監査と、main への push・公開の処理"
+    }
+  ]
+}

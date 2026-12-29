@@ -18,7 +18,7 @@ import {
 } from '../components/KotenWordExtras.jsx'
 import { summarizeSrsItems } from '../lib/contentProgress.js'
 import { Book, Lightbulb } from '../components/Icons.jsx'
-import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 // 古典単語の辞書ページ。英単語の辞書ページと同じく、1語の意味・用例・活用・仲間と使い分け・
@@ -32,10 +32,12 @@ export function KotenWordDetailScreen() {
 
   if (!word) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <p className="font-display text-lg font-extrabold text-ink">{'この古典単語は見つかりません'}</p>
-        <Button onClick={back}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <p className="font-display text-lg font-extrabold text-ink">{'この古典単語は見つかりません'}</p>
+          <Button onClick={back}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 

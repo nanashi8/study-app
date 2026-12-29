@@ -196,6 +196,15 @@ const KanbunKundokuQuizScreen = lazyScreen(
   'KanbunKundokuQuizScreen',
 )
 
+// 国語アプリのホーム・一覧・準備の画面。左へ続く縦書きの欄に丸ごと包んで描く（requests/2026-12-29-kokugo-all-vertical.json）。
+// 国語アプリの残り（暗記・テスト・本文・単語の詳細）は、操作を右の列へ、ボタンを下の段へ出すので、画面の中で縦書きにする。
+const VerticalScreen = lazyScreen(() => import('./components/VerticalPage.jsx'), 'VerticalScreen')
+const VERTICAL_PAGES = new Set([
+  'kokugoHome', 'kokugoDictionary', 'kokugoVocabHome', 'kokugoVocab', 'gendaiHome', 'gendaiRules', 'gendaiKeyPoints',
+  'kotenList', 'kotenInterpretationList', 'kotenInterpretationPrep', 'kotenGrammar', 'kotenCulture',
+  'kanbunHome', 'kanbunCatalog', 'kanbunKundoku', 'kanbunReading',
+])
+
 const SCREENS = {
   portal: PortalScreen,
   home: HomeScreen,
@@ -334,7 +343,9 @@ function MainApp() {
           onHome={() => useStore.getState().goPortal()}
         >
           <Suspense fallback={<ScreenLoader />}>
-            <Screen />
+            {VERTICAL_PAGES.has(destination.screen)
+              ? <VerticalScreen key={destination.screen}><Screen /></VerticalScreen>
+              : <Screen />}
           </Suspense>
         </ErrorBoundary>
       </AppShell>

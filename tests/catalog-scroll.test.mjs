@@ -25,7 +25,7 @@ test('行を足すときは20行ずつ描き足し、スクロールのたびに
     assert.match(source, /\{visibleRows\.slice\(0, drawnCount\)\.map\(\(row\) =>/, path)
     assert.doesNotMatch(source, /style=\{\{ transform: `translate3d/, `${path}: 動かしていない行にも transform を付けている`)
   }
-  assert.match(read('src/components/VocabularyHistoryRow.jsx'), /export const swipeStyle = \(offset\) => \(offset \? \{ transform:/)
+  assert.match(read('src/components/VocabularyHistoryRow.jsx'), /export const swipeStyle = \(offset, vertical = false\) => \(offset \? \{ transform:/)
   const shell = read('src/components/AppShell.jsx')
   assert.match(shell, /noteCatalogScroll\(current, params, readPlace\)/)
   assert.doesNotMatch(shell.slice(shell.indexOf('const note = () =>'), shell.indexOf('const note = () =>') + 200), /querySelectorAll/)

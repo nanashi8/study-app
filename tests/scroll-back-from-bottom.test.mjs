@@ -41,7 +41,8 @@ const SMALL_VIEWPORT = { width: 375, height: 548 }
 // できたので writingPlay を外した（requests/2026-12-12-writing-real-exam.json）。
 // 2026-12-26、英作文の文法別に、作りを参考にした入試の名前〔参考：◯◯〕の行を足し、標準の大きさでも縦に動く欄ができたので
 // writingExam を外した（requests/2026-12-26-copyright-and-exam-credit.json）。
-const SMALL_ONLY_SCREENS = ['kokugoHome']
+// 2026-12-29、国語アプリのホームも縦書き（左へ送る）になり、縦に動く欄がなくなったので FITS_SCREENS へ移した。
+const SMALL_ONLY_SCREENS = []
 // 小さい画面でも中身が見えている範囲に収まり、縦に動く欄ができない画面（一番下で止まることもない）。
 // 2026-12-08、国語アプリのホーム（現代文・古文・漢文の入口3つだけ、requests/2026-12-08-kokugo-app.json）。
 // ここにない画面で欄がなくなったら、テストが止める。
@@ -49,7 +50,7 @@ const SMALL_ONLY_SCREENS = ['kokugoHome']
 // 2026-12-12、国語アプリのホームに国語辞書の入口（「調べる」の節）を足し、小さい画面で縦に動く欄ができたので外した（SMALL_ONLY_SCREENS へ）
 // （requests/2026-12-12-kokugo-dictionary.json）。
 // 2026-12-28、国語の縦書きの11画面は、本文を横（左）へ送る形になり、縦に動く欄がなくなった（requests/2026-12-28-kokugo-vertical-app.json）。
-const FITS_SCREENS = [...VERTICAL_SCREENS]
+// 2026-12-29、国語アプリの全31画面へ広げた（requests/2026-12-29-kokugo-all-vertical.json）。
 // 全画面を確かめるときに同時に動かす画面の数。
 const PHONES = 4
 
@@ -60,6 +61,9 @@ const SCREEN_NAMES = (() => {
   const block = source.slice(start, source.indexOf('}', start))
   return [...block.matchAll(/^\s+(\w+):/gm)].map((match) => match[1])
 })()
+
+// 縦に動く欄がない画面（App.jsx の並び）。
+const FITS_SCREENS = SCREEN_NAMES.filter((name) => VERTICAL_SCREENS.includes(name))
 
 // 見えている範囲の状態。iPhone の Safari が返す値を外枠の計算へ渡す（Chromium の実際の見えている範囲は変えない）。
 const FRAME_STATES = [

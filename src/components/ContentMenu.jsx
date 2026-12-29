@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom'
+import { useVerticalSlots, useVerticalText } from '../lib/verticalText.js'
 import { cx } from './ui.jsx'
 import { ArrowRight } from './Icons.jsx'
 
@@ -5,14 +7,20 @@ import { ArrowRight } from './Icons.jsx'
 // 古典アプリ・漢文アプリでも、ここでコンテンツを選び、そのトップ（今日の学習・単語帳・カード）へ進む。
 
 export function ContentMenu({ eyebrow = '学ぶ内容を選ぶ', title, children, className = '', ...props }) {
+  // 縦書きの画面では、見出しは右の列へ移る。
+  const vertical = useVerticalText()
+  const { rail } = useVerticalSlots()
+  const header = (
+    <header className="sticky top-0 z-20 min-h-16 border-b border-slate-200/80 bg-white/95 px-4 py-2.5 backdrop-blur">
+      <div className="min-w-0">
+        <p className="text-xs font-extrabold text-brand-500">{eyebrow}</p>
+        <h1 className="font-display text-xl font-extrabold text-ink">{title}</h1>
+      </div>
+    </header>
+  )
   return (
     <div className={cx('min-h-full bg-slate-100 pb-8', className)} {...props}>
-      <header className="sticky top-0 z-20 min-h-16 border-b border-slate-200/80 bg-white/95 px-4 py-2.5 backdrop-blur">
-        <div className="min-w-0">
-          <p className="text-xs font-extrabold text-brand-500">{eyebrow}</p>
-          <h1 className="font-display text-xl font-extrabold text-ink">{title}</h1>
-        </div>
-      </header>
+      {vertical && rail ? createPortal(header, rail) : header}
       <div className="space-y-4 px-4 pt-4">{children}</div>
     </div>
   )

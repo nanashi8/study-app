@@ -1,8 +1,8 @@
 import { createContext, useContext, useSyncExternalStore } from 'react'
 
-// 国語の縦書き（requests/2026-12-28-kokugo-vertical-app.json）。
-// 現代文・古文・漢文の読む画面は、本文を左へ続く縦書きに組み、上部メニューを右の列へ移す。
-// 縦書きかどうかは「縦書きの欄（VerticalScroll）が出ているか」で決まる。欄が消えれば（結果の画面・ほかの画面）上部メニューは上に戻る。
+// 国語の縦書き（requests/2026-12-28-kokugo-vertical-app.json・2026-12-29-kokugo-all-vertical.json）。
+// 国語アプリ以下の全画面は、左へ続く縦書きに組み、上部メニューを右の列へ移す。
+// 縦書きかどうかは「縦書きの欄（VerticalScroll）が出ているか」で決まる。欄が消えれば（ほかの教科の画面）上部メニューは上に戻る。
 
 /** 縦書きの中で描いているか。記号や訓点のように、向きで組み方の変わる部品が見る。 */
 export const VerticalTextContext = createContext(false)

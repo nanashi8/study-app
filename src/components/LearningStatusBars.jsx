@@ -112,8 +112,8 @@ export function StatusDistributionBar({
               key={key}
               title={`${meta[key].label} ${count}`}
               data-status-segment={key}
-              className="h-full transition-[width] duration-500 first:rounded-l-full last:rounded-r-full"
-              style={{ width: `${width}%`, backgroundColor: meta[key].color }}
+              className="h-full transition-[inline-size] duration-500 first:rounded-l-full last:rounded-r-full"
+              style={{ inlineSize: `${width}%`, backgroundColor: meta[key].color }}
             />
           )
         })}

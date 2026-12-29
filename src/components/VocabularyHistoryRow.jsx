@@ -2,6 +2,7 @@ import { memo, useMemo, useRef, useState } from 'react'
 import { cx } from './ui.jsx'
 import { learningContentCatalogSwipeSide } from '../lib/learningContentCatalogSwipe.js'
 import { useHorizontalSwipe } from './useHorizontalSwipe.js'
+import { useVerticalText } from '../lib/verticalText.js'
 import { MeaningText } from './MeaningText.jsx'
 import { SubjectSourceText } from './SubjectText.jsx'
 import { SpeakButton } from './SpeakButton.jsx'
@@ -29,7 +30,8 @@ export const VOCABULARY_HISTORY_ACTIVITY_META = Object.freeze({
 
 // 横に引いている間だけ行を動かす。動かしていない行に transform（translate3d）を付けると、
 // iPhone の Safari が行ごとに描画の層を作り（表示中の80行で160枚ほど）、一覧のスクロールが重くカクついた（2026-12-09）。
-export const swipeStyle = (offset) => (offset ? { transform: `translate3d(${offset}px, 0, 0)` } : undefined)
+// 縦書きの一覧（国語）では、上下に動かす。
+export const swipeStyle = (offset, vertical = false) => (offset ? { transform: vertical ? `translate3d(0, ${offset}px, 0)` : `translate3d(${offset}px, 0, 0)` } : undefined)
 
 const RESULT_META = Object.freeze({
   unlearned: { label: '学習前', symbol: '−', className: 'bg-slate-100 text-slate-500' },
@@ -100,9 +102,12 @@ const ACTIVITY_DATE_FORMATTER = new Intl.DateTimeFormat('ja-JP', {
   day: 'numeric',
 })
 
-const activityDate = (timestamp, recorded) => (
+// 縦書きの一覧（国語）では「2026年12月29日」と書く（「/」で区切ると、縦では1つの日付に見えない）。
+const VERTICAL_DATE_FORMATTER = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' })
+
+const activityDate = (timestamp, recorded, vertical = false) => (
   Number.isFinite(timestamp)
-    ? ACTIVITY_DATE_FORMATTER.format(new Date(timestamp))
+    ? (vertical ? VERTICAL_DATE_FORMATTER : ACTIVITY_DATE_FORMATTER).format(new Date(timestamp))
     : recorded ? '記録あり' : 'なし'
 )
 
@@ -173,10 +178,12 @@ export const LearningRecordRow = memo(function LearningRecordRow({
   const actionsTop = Boolean(actions && origin)
   const canOpen = typeof onOpen === 'function'
   const rowRef = useRef(null)
+  const vertical = useVerticalText()
   const [swipeOffset, setSwipeOffset] = useState(0)
 
   // 行は指に合わせて横へずれ、下に敷いた左右の操作名が見える。
   useHorizontalSwipe(rowRef, {
+    across: vertical,
     onDrag: (offset) => !selecting && setSwipeOffset(Math.max(
       -SWIPE_PREVIEW_MAX_DISTANCE,
       Math.min(SWIPE_PREVIEW_MAX_DISTANCE, offset),
@@ -194,9 +201,10 @@ export const LearningRecordRow = memo(function LearningRecordRow({
   }
 
   const handleKeyDown = (event) => {
-    if (selecting || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+    const [left, right] = vertical ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight']
+    if (selecting || (event.key !== left && event.key !== right)) return
     event.preventDefault()
-    onSwipe(event.key === 'ArrowLeft' ? 'left' : 'right')
+    onSwipe(event.key === left ? 'left' : 'right')
   }
 
   return (
@@ -221,14 +229,14 @@ export const LearningRecordRow = memo(function LearningRecordRow({
         onKeyDown={handleKeyDown}
         aria-label={selecting
           ? `${title}、${meaning}。${selected ? '選んでいます。タップで外す' : 'タップで選ぶ'}`
-          : `${title}、${meaning}、${origin?.text ? `${origin.label}：${origin.text}、` : ''}${shownNote ? `${shownNote}、` : ''}現在は${resultMeta.label}。${canOpen ? `タップで${openLabel}。` : ''}左にスワイプで${activityMeta.leftLabel}、右にスワイプで${activityMeta.rightLabel}`}
+          : `${title}、${meaning}、${origin?.text ? `${origin.label}：${origin.text}、` : ''}${shownNote ? `${shownNote}、` : ''}現在は${resultMeta.label}。${canOpen ? `タップで${openLabel}。` : ''}${vertical ? '上' : '左'}にスワイプで${activityMeta.leftLabel}、${vertical ? '下' : '右'}にスワイプで${activityMeta.rightLabel}`}
         aria-pressed={selecting ? selected : undefined}
         className={cx(
           'relative block min-h-20 w-full touch-pan-y rounded-xl border px-3 py-3 text-left outline-none transition-[background-color,border-color,box-shadow,transform] focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-200',
           selecting && selected ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500' : 'border-slate-200 bg-white',
           swipeOffset ? 'duration-0' : 'duration-200',
         )}
-        style={swipeStyle(swipeOffset)}
+        style={swipeStyle(swipeOffset, vertical)}
         data-vocabulary-history-word={id}
         data-vocab-catalog-word={id}
         data-vocab-catalog-activity={activity}
@@ -296,8 +304,8 @@ export const LearningRecordRow = memo(function LearningRecordRow({
           {!origin && (
             <span className={cx('mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-ink/45', actions && 'pr-16')} data-learning-record-dates>
               <span>分野 {row.field}</span>
-              <span>学習 {activityDate(row.memoryAt, row.memoryStatus !== 'unlearned')}</span>
-              <span>テスト {activityDate(row.testAt, row.testStatus !== 'unanswered')}</span>
+              <span>学習 {activityDate(row.memoryAt, row.memoryStatus !== 'unlearned', vertical)}</span>
+              <span>テスト {activityDate(row.testAt, row.testStatus !== 'unanswered', vertical)}</span>
             </span>
           )}
         </span>
@@ -323,7 +331,7 @@ export const LearningRecordRow = memo(function LearningRecordRow({
             actionsTop ? 'top-1.5' : 'bottom-1',
             swipeOffset ? 'duration-0' : 'duration-200',
           )}
-          style={swipeStyle(swipeOffset)}
+          style={swipeStyle(swipeOffset, vertical)}
           onClick={pressNearestAction}
           data-learning-record-actions={id}
           data-learning-record-actions-hit-slop="16"

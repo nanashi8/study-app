@@ -15,7 +15,10 @@ let lastTapTarget = null
 export function scrollScreenToTop() {
   if (typeof document === 'undefined') return
   const scrollArea = document.querySelector(SCROLL_AREA)
-  if (scrollArea) scrollArea.scrollTop = 0
+  if (!scrollArea) return
+  scrollArea.scrollTop = 0
+  const vertical = scrollArea.querySelector('[data-vertical-scroll]')
+  if (vertical) placeScroll(vertical, 0)
 }
 
 /**
@@ -108,6 +111,10 @@ export function applyRequestedScreenPlace(scrollArea) {
     const area = [...scrollArea.querySelectorAll('[data-return-scroll]')]
       .find((candidate) => candidate.getAttribute('data-return-scroll') === name)
     if (area) placeScroll(area, top)
+  }
+  // 縦書きの画面（国語）で、控えた位置のない欄は先頭から。
+  for (const area of scrollArea.querySelectorAll?.('[data-vertical-scroll][data-return-scroll]') ?? []) {
+    if (place.areas?.[area.getAttribute('data-return-scroll')] === undefined) placeScroll(area, 0)
   }
   const row = place.row && sameRows(scrollArea, place.row.id)[place.row.nth]
   if (!row) {

@@ -34,7 +34,7 @@ import {
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
-import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 function shuffle(items) {
@@ -131,12 +131,14 @@ export function KotenInterpretationQuizScreen() {
 
   if (!deck.length) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="text-5xl">📜</div>
-        <p className="font-display text-lg font-extrabold text-ink">出題できる短文がありません</p>
-        <StudyMixEmptyNotice />
-        <Button onClick={backToKotenInterpretationList}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="text-5xl">📜</div>
+          <p className="font-display text-lg font-extrabold text-ink">出題できる短文がありません</p>
+          <StudyMixEmptyNotice />
+          <Button onClick={backToKotenInterpretationList}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 
@@ -144,23 +146,25 @@ export function KotenInterpretationQuizScreen() {
     const total = carried.count + deck.length
     const percent = Math.round((correct / total) * 100)
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-5 p-8 text-center">
-        <CompletionSound />
-        <div className="text-6xl">{percent >= 80 ? '🏆' : percent >= 50 ? '👏' : '📚'}</div>
-        <div>
-          <p className="font-display text-2xl font-extrabold text-ink">
-            {correct} / {total} 正解
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-5 p-8 text-center">
+          <CompletionSound />
+          <div className="text-6xl">{percent >= 80 ? '🏆' : percent >= 50 ? '👏' : '📚'}</div>
+          <div>
+            <p className="font-display text-2xl font-extrabold text-ink">
+              {correct} / {total} 正解
+            </p>
+            <p className="mt-1 text-sm font-bold text-ink/55">正答率 {percent}%</p>
+          </div>
+          <p className="max-w-xs text-sm font-bold leading-relaxed text-ink/55">
+            登録した単語と文法は「登録リスト」からいつでも見直せます。
           </p>
-          <p className="mt-1 text-sm font-bold text-ink/55">正答率 {percent}%</p>
+          <div className="grid w-full max-w-xs grid-cols-2 gap-3">
+            <Button variant="secondary" onClick={restart}>もう一度</Button>
+            <Button onClick={backToKotenInterpretationList}>戻る</Button>
+          </div>
         </div>
-        <p className="max-w-xs text-sm font-bold leading-relaxed text-ink/55">
-          登録した単語と文法は「登録リスト」からいつでも見直せます。
-        </p>
-        <div className="grid w-full max-w-xs grid-cols-2 gap-3">
-          <Button variant="secondary" onClick={restart}>もう一度</Button>
-          <Button onClick={backToKotenInterpretationList}>戻る</Button>
-        </div>
-      </div>
+      </VerticalScreen>
     )
   }
 

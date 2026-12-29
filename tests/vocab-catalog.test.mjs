@@ -306,8 +306,8 @@ test('級画面から一覧を開き、記録別の一覧を左右スワイプ�
   assert.match(decks, /data-vocab-catalog-restore/)
   assert.match(decks, /スワイプ後は一時的に非表示/)
   assert.match(decks, /className="sr-only" aria-live="polite" data-vocab-catalog-swipe-message/)
-  assert.match(historyRow, /左にスワイプで\$\{activityMeta\.leftLabel\}/)
-  assert.match(historyRow, /右にスワイプで\$\{activityMeta\.rightLabel\}/)
+  // 縦書きの国語では、行を上下に払う（requests/2026-12-29-kokugo-all-vertical.json）。
+  assert.ok(historyRow.includes("${vertical ? '上' : '左'}にスワイプで${activityMeta.leftLabel}、${vertical ? '下' : '右'}にスワイプで${activityMeta.rightLabel}"))
   assert.match(decks, /review\(row\.word\.id, result, 'vocab'\)/)
   assert.match(decks, /navigate\('wordDetail', \{ id: wordId \}\)/)
   assert.match(decks, /vocabularyCatalogRecordedRows/)

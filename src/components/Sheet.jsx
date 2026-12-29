@@ -1,9 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { IconButton } from './ui.jsx'
+import { cx, IconButton } from './ui.jsx'
 import { Close } from './Icons.jsx'
+import { VerticalScroll } from './VerticalScroll.jsx'
+import { useVerticalText } from '../lib/verticalText.js'
 
-/** 下から出るボトムシート。アプリ幅(max-w-md)に揃えて中央寄せ表示。 */
+/**
+ * 下から出るボトムシート。アプリ幅(max-w-md)に揃えて中央寄せ表示。
+ * 縦書きの欄の中から開いた窓は、中身も左へ続く縦書きにし、題と閉じるボタンを右の列に置く。
+ * 文字を打つための窓は horizontal を渡して横書きのままにする。
+ */
 export function Sheet({
   open,
   onClose,
@@ -11,9 +17,11 @@ export function Sheet({
   children,
   footer = null,
   scrollAreaRef = null,
+  horizontal = false,
   maxH = 'min(85svh, calc(var(--app-visual-viewport-height) - 0.5rem))',
 }) {
   const layerRef = useRef(null)
+  const vertical = useVerticalText() && !horizontal
   useEffect(() => {
     if (!open) return
     // シートの上にシートを重ねたとき（長文の単語から単語帳を選ぶなど）は、いちばん上だけを閉じる。
@@ -38,12 +46,13 @@ export function Sheet({
       />
       <div
         className="relative flex w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-paper shadow-[0_-10px_40px_-10px_rgba(30,27,75,0.4)] animate-slide-up"
-        style={{ maxHeight: maxH }}
+        style={vertical ? { height: 'min(72svh, 40rem, calc(var(--app-visual-viewport-height) - 0.5rem))' } : { maxHeight: maxH }}
+        data-vertical-sheet={vertical || undefined}
       >
         <div className="flex shrink-0 items-center justify-between px-5 pt-3 pb-1">
           <div className="mx-auto h-1.5 w-12 rounded-full bg-ink/15" />
         </div>
-        {title && (
+        {title && !vertical && (
           <div className="flex shrink-0 items-center justify-between gap-3 px-5 pb-2">
             <h3 className="min-w-0 font-display text-xl font-extrabold leading-tight text-ink">
               {title}
@@ -55,13 +64,25 @@ export function Sheet({
             </div>
           </div>
         )}
-        <div
-          ref={scrollAreaRef}
-          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 pb-[calc(1.5rem+var(--app-bottom-clearance))]"
-          data-sheet-scroll-area
-        >
-          {children}
-        </div>
+        {vertical ? (
+          <div className={cx('vt-sheet-body', !footer && 'pb-[var(--app-bottom-clearance)]')}>
+            <VerticalScroll areaRef={scrollAreaRef} data-sheet-scroll-area>{children}</VerticalScroll>
+            <div className="vt-sheet-rail">
+              <IconButton onClick={onClose} aria-label="閉じる">
+                <Close size={20} />
+              </IconButton>
+              {title && <h3 className="font-display font-extrabold text-ink">{title}</h3>}
+            </div>
+          </div>
+        ) : (
+          <div
+            ref={scrollAreaRef}
+            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 pb-[calc(1.5rem+var(--app-bottom-clearance))]"
+            data-sheet-scroll-area
+          >
+            {children}
+          </div>
+        )}
         {footer && (
           <div
             className="shrink-0 border-t border-brand-100 bg-paper px-5 pt-3 pb-[calc(0.75rem+var(--app-bottom-clearance))]"

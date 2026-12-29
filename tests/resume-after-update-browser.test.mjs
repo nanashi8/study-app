@@ -238,10 +238,14 @@ test('途中の状態を持つ全画面：答えてから読み込み直して�
       if (item.scroll) {
         // 一覧の行・本文が並ぶまで待つ。
         await page.waitForFunction(() => [document.querySelector('.study-app-content'), ...document.querySelectorAll('.study-app-content [data-return-scroll]')]
-          .some((area) => area.scrollHeight > area.clientHeight + 200), null, { timeout: 20_000, polling: 100 })
+          .some((area) => area.scrollHeight > area.clientHeight + 200 || (area.matches('[data-vertical-scroll]') && area.scrollWidth > area.clientWidth + 200)), null, { timeout: 20_000, polling: 100 })
         await page.evaluate((top) => {
           const areas = [document.querySelector('.study-app-content'), ...document.querySelectorAll('.study-app-content [data-return-scroll]')]
-          for (const area of areas) area.scrollTop = top
+          // 国語の縦書きの欄は左へ送る（requests/2026-12-29-kokugo-all-vertical.json）。
+          for (const area of areas) {
+            if (area.matches('[data-vertical-scroll]')) area.scrollLeft = area.scrollWidth - area.clientWidth - top
+            else area.scrollTop = top
+          }
         }, item.scroll)
         await page.waitForTimeout(400)
       }
@@ -250,9 +254,11 @@ test('途中の状態を持つ全画面：答えてから読み込み直して�
       await boot(page)
       await settle(page)
       // 置き終えるまで（遅い機械で3秒まで）待ってから比べる。
+      // 一覧の部品を読み込んでいる間は、まだ置き終えていない。
+      const loading = () => page.evaluate(() => Boolean(document.querySelector('[data-record-list-loading]')))
       const same = (now) => JSON.stringify([now.place?.top, now.place?.areas]) === JSON.stringify([before.saved.place?.top, before.saved.place?.areas])
       let after = await snapshot(page)
-      for (let n = 0; n < 6 && !same(after.saved); n += 1) {
+      for (let n = 0; n < 6 && (await loading() || !same(after.saved)); n += 1) {
         await page.waitForTimeout(500)
         after = await snapshot(page)
       }

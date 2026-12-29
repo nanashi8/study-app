@@ -27,7 +27,7 @@ import { getGendaiDiagram } from '../data/gendai/diagrams.js'
 import { GENDAI_MARK_LEGEND, gendaiDiscourseMarks, splitWithDiscourseMarks } from '../data/gendai/discourse-marks.js'
 import { TURN_SHAPE, drawDiscourseMarks, placeVerticalLabels } from '../lib/discourseMarkDraw.js'
 import { scrollToStart, useVerticalText } from '../lib/verticalText.js'
-import { RailSlot } from '../components/VerticalPage.jsx'
+import { RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 import { Sheet } from '../components/Sheet.jsx'
 import { MarkText } from '../components/MarkFigure.jsx'
 import { ParaphraseTrail } from '../components/ParaphraseTrail.jsx'
@@ -342,7 +342,7 @@ function ExtractAnswer({ lesson, questionId, answer, typed: draft, checked, onTy
         </button>
         <span className="mt-1 block text-right text-[11px] font-bold text-ink/40" data-gendai-extract-count>{count}</span>
       </div>
-      <Sheet open={writing && !checked} onClose={() => setWriting(false)} title={label}>
+      <Sheet horizontal open={writing && !checked} onClose={() => setWriting(false)} title={label}>
         <form className="space-y-2" onSubmit={(event) => { event.preventDefault(); setWriting(false) }}>
           <p className="text-sm font-bold leading-relaxed text-ink/75">{lesson.question}</p>
           <input
@@ -667,10 +667,12 @@ function GendaiLesson({ passageId }) {
 
   if (!passage) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
-        <p className="font-bold text-ink/50">本文が見つかりませんでした。</p>
-        <Button onClick={back}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
+          <p className="font-bold text-ink/50">本文が見つかりませんでした。</p>
+          <Button onClick={back}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 

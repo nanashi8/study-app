@@ -36,6 +36,8 @@ import {
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
+import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 const ALL_QUESTIONS = 9999 // 在庫数を数えるための十分大きな上限
 
@@ -114,12 +116,14 @@ export function KokugoVocabQuizScreen() {
 
   if (!deck.length) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="text-5xl">{domain.emoji}</div>
-        <p className="font-display text-lg font-extrabold text-ink">出題できる問題がありません</p>
-        <StudyMixEmptyNotice />
-        <Button onClick={backToDomain}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="text-5xl">{domain.emoji}</div>
+          <p className="font-display text-lg font-extrabold text-ink">出題できる問題がありません</p>
+          <StudyMixEmptyNotice />
+          <Button onClick={backToDomain}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 
@@ -191,50 +195,52 @@ export function KokugoVocabQuizScreen() {
     const total = carried.count + deck.length
     const percentage = Math.round((correctCount / total) * 100)
     return (
-      <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
-        <CompletionSound />
-        <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
-          <div className="text-6xl">{percentage >= 80 ? '🏆' : percentage >= 50 ? domain.emoji : '📚'}</div>
-          <div>
-            <p className="text-xs font-extrabold" style={{ color: domain.color }}>{domain.label}の結果</p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-ink">
-              {correctCount} / {total} 正解
-            </p>
-            <p className="mt-1 text-sm font-bold text-ink/50">
-              正答率 {percentage}%{unknownCount > 0 && `・わからない ${unknownCount}問`}
-            </p>
-          </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
+          <CompletionSound />
+          <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
+            <div className="text-6xl">{percentage >= 80 ? '🏆' : percentage >= 50 ? domain.emoji : '📚'}</div>
+            <div>
+              <p className="text-xs font-extrabold" style={{ color: domain.color }}>{domain.label}の結果</p>
+              <p className="mt-1 font-display text-2xl font-extrabold text-ink">
+                {correctCount} / {total} 正解
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink/50">
+                正答率 {percentage}%{unknownCount > 0 && `・わからない ${unknownCount}問`}
+              </p>
+            </div>
 
-          {weakIds.length > 0 && (
-            <button
-              onClick={() =>
-                navigate('kokugoVocabStudy', {
-                  domain: domain.id,
-                  ids: weakIds,
-                  title: `間違えた${domain.label}`,
-                })
-              }
-              className="flex w-full items-center gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-3.5 text-left text-rose-800 transition-transform active:scale-[0.98]"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100">
-                <Book size={20} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-extrabold">間違えた語を覚え直す</span>
-                <span className="block text-[11px] font-bold text-rose-700/65">{weakIds.length}{domain.unit}</span>
-              </span>
-              <ArrowRight size={18} />
-            </button>
-          )}
+            {weakIds.length > 0 && (
+              <button
+                onClick={() =>
+                  navigate('kokugoVocabStudy', {
+                    domain: domain.id,
+                    ids: weakIds,
+                    title: `間違えた${domain.label}`,
+                  })
+                }
+                className="flex w-full items-center gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-3.5 text-left text-rose-800 transition-transform active:scale-[0.98]"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100">
+                  <Book size={20} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-extrabold">間違えた語を覚え直す</span>
+                  <span className="block text-[11px] font-bold text-rose-700/65">{weakIds.length}{domain.unit}</span>
+                </span>
+                <ArrowRight size={18} />
+              </button>
+            )}
 
-          <div className="grid w-full grid-cols-2 gap-3">
-            <Button variant="secondary" onClick={() => restart(weakIds.length ? weakIds : params.ids)}>
-              もう一度
-            </Button>
-            <Button onClick={backToDomain}>{domain.label}へ戻る</Button>
+            <div className="grid w-full grid-cols-2 gap-3">
+              <Button variant="secondary" onClick={() => restart(weakIds.length ? weakIds : params.ids)}>
+                もう一度
+              </Button>
+              <Button onClick={backToDomain}>{domain.label}へ戻る</Button>
+            </div>
           </div>
         </div>
-      </div>
+      </VerticalScreen>
     )
   }
 
@@ -245,55 +251,57 @@ export function KokugoVocabQuizScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={index}
-        total={deck.length}
-        onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
-        onNext={next}
-        nextDisabled={!answered}
-        showAutoAdvance
-        autoAdvanceSignal={correctPick ? autoAdvanceSignal : null}
-        progressColor={domain.color}
-        progressControl={(
-          <SessionCounter
-            index={index}
-            total={deck.length}
-            max={poolSize}
-            className="h-11"
-            reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, index, pickQuestions(params.ids, size + deck.length), size)
-                carried.carry(next.answeredItems)
-                receipts.clear()
-                setDeck(next.deck)
-                clearSelections()
-                setIndex(0)
-              } else {
-                setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, pickQuestions(params.ids, size), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          // 単語帳の行の名前は答えの手掛かりになるので、答えるまでは押せない。
-          <CardSaveToggle
-            saved={allSaved}
-            onToggle={relatedBook.press}
-            disabled={!answered || !relatedRefs.length}
-            label="単語帳"
-            savedLabel={wordBookSlotLabel({ itemLabel: 'この問題の語', bookTitle: relatedBook.bookTitle, inBook: true })}
-            unsavedLabel={answered
-              ? wordBookSlotLabel({ itemLabel: 'この問題の語', bookTitle: relatedBook.bookTitle, inBook: false })
-              : '答えたあとで、この問題の語を単語帳に入れられます'}
-            data-word-book-related="kokugoVocab"
-            className="disabled:opacity-40"
-          />
-        )}
-      />
+      <RailSlot>
+        <QuestionSessionControls
+          index={index}
+          total={deck.length}
+          onPrevious={() => setIndex((current) => Math.max(0, current - 1))}
+          onNext={next}
+          nextDisabled={!answered}
+          showAutoAdvance
+          autoAdvanceSignal={correctPick ? autoAdvanceSignal : null}
+          progressColor={domain.color}
+          progressControl={(
+            <SessionCounter
+              index={index}
+              total={deck.length}
+              max={poolSize}
+              className="h-11"
+              reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えた問題の記録と結果は残したまま、まだ答えていない問題を1問目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, index, pickQuestions(params.ids, size + deck.length), size)
+                  carried.carry(next.answeredItems)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  clearSelections()
+                  setIndex(0)
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, pickQuestions(params.ids, size), size))
+                }
+              }}
+            />
+          )}
+          trailingActions={(
+            // 単語帳の行の名前は答えの手掛かりになるので、答えるまでは押せない。
+            <CardSaveToggle
+              saved={allSaved}
+              onToggle={relatedBook.press}
+              disabled={!answered || !relatedRefs.length}
+              label="単語帳"
+              savedLabel={wordBookSlotLabel({ itemLabel: 'この問題の語', bookTitle: relatedBook.bookTitle, inBook: true })}
+              unsavedLabel={answered
+                ? wordBookSlotLabel({ itemLabel: 'この問題の語', bookTitle: relatedBook.bookTitle, inBook: false })
+                : '答えたあとで、この問題の語を単語帳に入れられます'}
+              data-word-book-related="kokugoVocab"
+              className="disabled:opacity-40"
+            />
+          )}
+        />
+      </RailSlot>
 
-      <div className="flex-1 overflow-y-auto px-4 pb-4">
+      <VerticalScroll resetKey={index}>
         <section className="mt-3 rounded-[2rem] bg-white p-5 shadow-card" data-kokugo-question={question.id}>
           <KokugoVocabChips item={primary} />
           <p className="mt-4 text-sm font-extrabold leading-relaxed text-ink/75">{question.prompt}</p>
@@ -393,13 +401,15 @@ export function KokugoVocabQuizScreen() {
             </div>
           </section>
         )}
-      </div>
+      </VerticalScroll>
 
-      <div className="shrink-0 border-t border-slate-100 bg-white/90 p-4 pb-4 backdrop-blur">
-        <Button full size="lg" disabled={!answered} onClick={next}>
-          {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />
-        </Button>
-      </div>
+      <FootSlot>
+        <div className="shrink-0 border-t border-slate-100 bg-white/90 p-4 pb-4 backdrop-blur">
+          <Button full size="lg" disabled={!answered} onClick={next}>
+            {index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />
+          </Button>
+        </div>
+      </FootSlot>
     </div>
   )
 }

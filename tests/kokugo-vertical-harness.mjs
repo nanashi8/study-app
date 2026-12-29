@@ -1,4 +1,4 @@
-// 国語の縦書きの画面（現代文・古文・漢文の読む画面）を開いて測る道具（tests/kokugo-vertical-app.test.mjs が使う）。
+// 国語の縦書きの画面（国語アプリの全画面）を開いて測る道具（tests/kokugo-vertical-app.test.mjs が使う）。
 // 開発サーバーを空いた口で立て、外への通信（本番の Firebase・フォント）は止める。
 import net from 'node:net'
 import { fileURLToPath } from 'node:url'
@@ -36,18 +36,20 @@ const pageTools = (store) => {
       await new Promise((done) => setTimeout(done, 8))
     }
   }
-  const area = () => document.querySelector('[data-vertical-scroll]')
+  // 窓が開いているときは、窓の中の欄を見る。
+  const inFront = (selector) => document.querySelector(`[data-sheet-layer] ${selector}`) ?? document.querySelector(selector)
+  const area = () => inFront('[data-vertical-scroll]')
   const open = async (screen, params = {}) => {
     // 同じ画面へ続けて移ると前のカードが残るので、いちど別の画面へ移る。
-    store.getState().navigate('kokugoHome')
-    await until(() => document.querySelector('[data-kokugo-home-menu]'), 'kokugoHome')
+    store.getState().navigate('portal')
+    await until(() => !document.querySelector('[data-vertical-scroll]'), 'portal')
     store.getState().navigate(screen, params)
-    await until(() => store.getState().screen === screen && !document.querySelector('[data-kokugo-home-menu]') && !document.querySelector('[data-screen-loading]') && document.querySelector('.study-app-content').innerText.trim(), screen)
+    await until(() => store.getState().screen === screen && document.querySelector('[data-vertical-scroll]') && !document.querySelector('[data-screen-loading], [data-record-list-loading]') && text().innerText.trim(), screen)
     await frame()
   }
   // 字の箱（1字ずつ）を集め、欄の上下に切れた字と、ほかの字に3px以上かかった字を数える。
   const inspect = () => {
-    const box = document.querySelector('.vt-text')
+    const box = text()
     const bounds = area().getBoundingClientRect()
     const outside = []
     const overlap = []
@@ -58,7 +60,7 @@ const pageTools = (store) => {
     while (walker.nextNode()) {
       const node = walker.currentNode
       const parent = node.parentElement
-      if (!node.data.trim() || !parent.getClientRects().length || parent.closest('rp,.sr-only,[data-sentence-number]')) continue
+      if (!node.data.trim() || !parent.getClientRects().length || parent.closest('rp,.sr-only,[data-sentence-number],[data-learning-record-swipe-row] > [aria-hidden="true"]')) continue
       const size = parseFloat(getComputedStyle(parent).fontSize)
       const parts = parent.closest('.vt-tcy') ? [node.data] : [...segmenter.segment(node.data)].map((x) => x.segment)
       let at = 0
@@ -113,7 +115,22 @@ const pageTools = (store) => {
       }
       if (group === low && rects.length && Math.abs(rail.bottom - rects.at(-1).bottom) > 8) found.push('右の列の下の組が下に寄っていない')
     }
-    if (dock && dock.height > 50) found.push(`下部メニューが高い（${dock.height}px）`)
+    // 一覧の枠は2段（数と内訳・記録としぼり込み）。
+    if (dock && dock.height > (document.querySelector('[data-catalog-dock]') ? 100 : 50)) found.push(`下部メニューが高い（${dock.height}px）`)
+    // 下の枠と、その上に開く欄の操作は、ほかのものに隠れず押せる。一覧の数と内訳は、となりの案内に重ならない。
+    const front = document.querySelector('[data-sheet-layer]') ? '[data-sheet-footer]' : '[data-study-dock]'
+    for (const node of shown(document.querySelectorAll(`${front} :is(button, input):not(:disabled)`))) {
+      const rect = node.getBoundingClientRect()
+      const [x, y] = [(rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2]
+      let clip = node.parentElement
+      while (clip && !['auto', 'scroll'].includes(getComputedStyle(clip).overflowX)) clip = clip.parentElement
+      const edge = (clip ?? document.documentElement).getBoundingClientRect()
+      if (node.closest('.invisible, [inert]') || x < edge.left || x > edge.right || y < edge.top || y > edge.bottom) continue
+      const hit = document.elementFromPoint(x, y)
+      if (hit && !node.contains(hit) && !hit.contains(node)) found.push(`隠れて押せない：${node.getAttribute('aria-label') ?? node.textContent}`)
+    }
+    const counts = document.querySelector('[data-catalog-dock] [data-catalog-record-counts]')
+    if (counts && counts.scrollWidth > counts.clientWidth + 1) found.push(`一覧の数と内訳が案内に重なる（${counts.scrollWidth - counts.clientWidth}px）`)
     if (foot && foot.height > 58) found.push(`ボタンの段が高い（${foot.height}px）`)
     for (const node of shown(document.querySelectorAll('.study-app-foot-slot button, [data-study-dock] button'))) {
       if (node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1) found.push(`下の段の字がはみ出す：${node.textContent}`)
@@ -190,9 +207,40 @@ const pageTools = (store) => {
     }
     return { vertical: right, problems }
   }
-  const text = () => document.querySelector('.vt-text')
+  const text = () => inFront('.vt-text')
   // 開いたあとの操作。どれも、画面の操作で答えが出た状態（中身がいちばん多い状態）にする。
+  // 一覧の行は1コマに20行ずつ描き足す（useProgressiveCount）。描き終わり（10コマ変わらない）まで待つ。
+  const settled = async () => {
+    for (let [still, length] = [0, -1]; still < 10; await new Promise(requestAnimationFrame)) {
+      const now = text().textContent.length
+      still = now === length ? still + 1 : 0
+      length = now
+    }
+    await frame()
+  }
   const acts = {
+    // 一覧の続きを最後まで出す。
+    rows: async () => {
+      for (let button = text().querySelector('[data-load-more]'); button; button = text().querySelector('[data-load-more]')) {
+        const before = text().childElementCount && text().textContent.length
+        button.click()
+        await until(() => text().textContent.length !== before, '一覧の続き')
+      }
+      await settled()
+    },
+    // 開け閉めする欄を全部開く（1つずつしか開かない欄は、最後のものが開く）。
+    expand: async () => {
+      for (const button of text().querySelectorAll('button[aria-expanded="false"]')) {
+        button.click()
+        await frame()
+      }
+    },
+    entry: async (id) => {
+      await until(() => text().querySelector(`[data-kokugo-dictionary-entry="${id}"], [data-load-more]`), '見出し')
+      while (!text().querySelector(`[data-kokugo-dictionary-entry="${id}"]`)) await acts.rows()
+      text().querySelector(`[data-kokugo-dictionary-entry="${id}"]`).click()
+      await until(() => document.querySelector('[data-vertical-sheet]'), '詳しい欄')
+    },
     flip: async () => {
       const before = text().textContent.length
       text().querySelector('[data-card-swipe-track] .animate-pop-in').click()
@@ -238,12 +286,12 @@ const pageTools = (store) => {
       if (overlap.length) wrong.push(`重なり ${overlap.length}：${overlap.slice(0, 2).join(' ／ ')}`)
       if (wrong.length) problems.push(`${label}：${wrong.join('、')}`)
     }
-    for (const { label, screen, params, act } of items) {
+    for (const { label, screen, params, act, entry } of items) {
       try {
         await open(screen, params)
         check(label)
         if (act) {
-          await acts[act]()
+          await acts[act](entry)
           await frame()
           check(`${label}（答えたあと）`)
         }
@@ -253,7 +301,7 @@ const pageTools = (store) => {
     }
     return { problems, states, chars }
   }
-  return { store, frame, until, area, text, open, inspect, layout, cutText, acts, sweep }
+  return { settled, store, frame, until, area, text, open, inspect, layout, cutText, acts, sweep }
 }
 
 export async function openVerticalPage(browser, base, { width = 375, height = 740, touch = false, scale = 1 } = {}) {
@@ -276,17 +324,17 @@ export async function openVerticalPage(browser, base, { width = 375, height = 74
   return { page, errors, close: () => context.close() }
 }
 
-/** 縦書きの11画面が出す全項目を開き（答えられるものは答えたあとも）、切れ・重なり・枠の並びの違いを集める。 */
-export async function sweepVerticalItems(browserType, items, { pages = 3, chunk = 15 } = {}) {
+/** 縦書きの画面が出す項目を開き（答えられるものは答えたあとも）、切れ・重なり・枠の並びの違いを集める。 */
+export async function sweepVerticalItems(browserType, items, { pages = 3, chunk = 15, width, height } = {}) {
   const server = await startVerticalServer()
   let browser
   try {
     browser = await browserType.launch()
     const chunks = []
-    for (let at = 0; at < items.length; at += chunk) chunks.push(items.slice(at, at + chunk).map(({ label, screen, params, act }) => ({ label, screen, params, act })))
+    for (let at = 0; at < items.length; at += chunk) chunks.push(items.slice(at, at + chunk).map(({ label, screen, params, act, entry }) => ({ label, screen, params, act, entry })))
     const result = { states: 0, chars: 0, problems: [] }
     const work = async () => {
-      const { page, errors, close } = await openVerticalPage(browser, server.base)
+      const { page, errors, close } = await openVerticalPage(browser, server.base, { width, height })
       for (let next = chunks.shift(); next; next = chunks.shift()) {
         const part = await page.evaluate((list) => window.__vt.sweep(list), next)
         result.states += part.states

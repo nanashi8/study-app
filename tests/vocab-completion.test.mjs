@@ -196,7 +196,8 @@ test('暗記完了画面は全単語暗記入口の合流点だけで詳細レ�
   assert.match(report, /次の復習：\$\{dueLabel\(item\.dueInDays\)\}/)
   assert.match(report, /<NormalLearningRecordList/)
   assert.match(result, /contentId: 'vocab'/)
-  assert.match(report, /左へスワイプで「覚えた」、右へスワイプで「まだ」に直せます/)
+  // 縦書きの国語では、行を上下に払う（requests/2026-12-29-kokugo-all-vertical.json）。
+  assert.ok(report.includes("${vertical ? '上' : '左'}へスワイプで「覚えた」、${vertical ? '下' : '右'}へスワイプで「まだ」に直せます"))
   assert.match(report, /shrink-0 border-t border-indigo-100/)
   assert.match(report, /data-study-fixed-review/)
   assert.match(report, /data-study-fixed-continue/)

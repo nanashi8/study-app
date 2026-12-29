@@ -22,7 +22,7 @@ import {
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
-import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 const ALL_EXERCISES = 9999 // 在庫数を数えるための十分大きな上限
@@ -92,12 +92,14 @@ export function KanbunKundokuQuizScreen() {
 
   if (!exercise) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="text-5xl">↩️</div>
-        <p className="font-display text-lg font-extrabold text-ink">出題できる返り点問題がありません</p>
-        <StudyMixEmptyNotice />
-        <Button onClick={backToKanbunKundoku}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="text-5xl">↩️</div>
+          <p className="font-display text-lg font-extrabold text-ink">出題できる返り点問題がありません</p>
+          <StudyMixEmptyNotice />
+          <Button onClick={backToKanbunKundoku}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 
@@ -179,30 +181,32 @@ export function KanbunKundokuQuizScreen() {
     const total = carried.count + deck.length
     const percentage = Math.round((correctCount / total) * 100)
     return (
-      <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
-        <CompletionSound />
-        <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
-          <div className="text-6xl">{percentage >= 80 ? '🏆' : '↩️'}</div>
-          <div>
-            <p className="text-xs font-extrabold text-rose-700">返り点の結果</p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-ink">{correctCount} / {total} 正解</p>
-            <p className="mt-1 text-sm font-bold text-ink/50">返り点の読む順・正答率 {percentage}%</p>
-          </div>
-          {weakIds.length > 0 && (
-            <button
-              type="button"
-              onClick={() => restart(weakIds)}
-              className="w-full rounded-2xl border-2 border-rose-200 bg-rose-50 p-4 text-left text-sm font-extrabold text-rose-900"
-            >
-              間違えた {weakIds.length}題だけ解き直す
-            </button>
-          )}
-          <div className="grid w-full grid-cols-2 gap-3">
-            <Button variant="secondary" onClick={() => restart()}>もう一度</Button>
-            <Button onClick={backToKanbunKundoku}>返り点へ戻る</Button>
+      <VerticalScreen>
+        <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
+          <CompletionSound />
+          <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
+            <div className="text-6xl">{percentage >= 80 ? '🏆' : '↩️'}</div>
+            <div>
+              <p className="text-xs font-extrabold text-rose-700">返り点の結果</p>
+              <p className="mt-1 font-display text-2xl font-extrabold text-ink">{correctCount} / {total} 正解</p>
+              <p className="mt-1 text-sm font-bold text-ink/50">返り点の読む順・正答率 {percentage}%</p>
+            </div>
+            {weakIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => restart(weakIds)}
+                className="w-full rounded-2xl border-2 border-rose-200 bg-rose-50 p-4 text-left text-sm font-extrabold text-rose-900"
+              >
+                間違えた {weakIds.length}題だけ解き直す
+              </button>
+            )}
+            <div className="grid w-full grid-cols-2 gap-3">
+              <Button variant="secondary" onClick={() => restart()}>もう一度</Button>
+              <Button onClick={backToKanbunKundoku}>返り点へ戻る</Button>
+            </div>
           </div>
         </div>
-      </div>
+      </VerticalScreen>
     )
   }
 

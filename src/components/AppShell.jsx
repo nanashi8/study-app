@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import { useStore } from '../store/useStore.js'
 import { appHomeForScreen, isAppHomeScreen, upperHomeForScreen } from '../lib/appHome.js'
 import { applyRequestedScreenPlace, noteScreenTap } from '../lib/screenScroll.js'
@@ -19,6 +20,8 @@ import {
   setVerticalFootSlot,
   setVerticalRailSlot,
   setVerticalSurface,
+  useVerticalSlots,
+  useVerticalText,
 } from '../lib/verticalText.js'
 import { IconButton, cx } from './ui.jsx'
 import { ChevronLeft, Menu, SpeakerMuted, SpeakerWave } from './Icons.jsx'
@@ -215,7 +218,8 @@ export function AppShell({ children, showGlobalMenu = true }) {
                     data-global-home-button
                     className="min-w-0 flex-1 truncate rounded-full px-2 py-1 text-center text-xs font-extrabold tracking-wide text-brand-700 active:bg-brand-50 disabled:text-ink/45 disabled:active:bg-transparent"
                   >
-                    {homeLabel}
+                    {/* 縦書きの画面の右の列で折り返すとき、言葉の途中で割らない（「国語／アプリ」「国語の／語彙」）。 */}
+                    {homeLabel.split(/(?=アプリ)|(?<=の)/).map((part) => <span key={part}>{part}</span>)}
                   </button>
                   <SpeechMuteButton disabled={menuOpen} />
                   <button
@@ -377,7 +381,10 @@ export function ScreenHeader({
   titleClassName = '',
   subtitleClassName = '',
 }) {
-  return (
+  // 縦書きの画面では、見出しは右の列へ移る。
+  const vertical = useVerticalText()
+  const { rail } = useVerticalSlots()
+  const header = (
     <header
       className={cx(
         'sticky top-0 z-20 flex items-center gap-2 border-b',
@@ -426,4 +433,5 @@ export function ScreenHeader({
       {right}
     </header>
   )
+  return vertical && rail ? createPortal(header, rail) : header
 }

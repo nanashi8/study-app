@@ -36,7 +36,7 @@ import {
 } from '../components/Icons.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
-import { FootSlot, RailSlot } from '../components/VerticalPage.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 import { VerticalScroll } from '../components/VerticalScroll.jsx'
 
 const ALL_QUESTIONS = 9999 // 在庫数を数えるための十分大きな上限
@@ -154,12 +154,14 @@ export function KanbunQuizScreen() {
 
   if (!question || !item) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="text-5xl">📝</div>
-        <p className="font-display text-lg font-extrabold text-ink">出題できる問題がありません</p>
-        <StudyMixEmptyNotice />
-        <Button onClick={backToKanbunCatalog}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="text-5xl">📝</div>
+          <p className="font-display text-lg font-extrabold text-ink">出題できる問題がありません</p>
+          <StudyMixEmptyNotice />
+          <Button onClick={backToKanbunCatalog}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 
@@ -230,32 +232,34 @@ export function KanbunQuizScreen() {
     const total = carried.count + deck.length
     const percentage = Math.round((correctCount / total) * 100)
     return (
-      <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
-        <CompletionSound />
-        <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
-          <div className="text-6xl">{percentage >= 80 ? '🏆' : percentage >= 50 ? '📕' : '🧭'}</div>
-          <div>
-            <p className="text-xs font-extrabold text-rose-700">{meta.label}の結果</p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-ink">{correctCount} / {total} 正解</p>
-            <p className="mt-1 text-sm font-bold text-ink/50">正答率 {percentage}%{unknownCount ? `・わからない ${unknownCount}問` : ''}</p>
-          </div>
-          {weakIds.length > 0 && (
-            <button
-              type="button"
-              onClick={() => navigate('kanbunStudy', { domain, ids: weakIds, title: `間違えた${meta.label}` })}
-              className="flex w-full items-center gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-3.5 text-left text-rose-900"
-            >
-              <Book size={20} />
-              <span className="min-w-0 flex-1 text-sm font-extrabold">間違えた {weakIds.length}{meta.itemLabel}を覚え直す</span>
-              <ArrowRight size={18} />
-            </button>
-          )}
-          <div className="grid w-full grid-cols-2 gap-3">
-            <Button variant="secondary" onClick={() => restart(weakIds.length ? weakIds : params.ids)}>もう一度</Button>
-            <Button onClick={backToKanbunCatalog}>{meta.label}へ戻る</Button>
+      <VerticalScreen>
+        <div className="flex h-full flex-col overflow-y-auto p-6 text-center">
+          <CompletionSound />
+          <div className="m-auto flex w-full max-w-sm flex-col items-center gap-5 py-5">
+            <div className="text-6xl">{percentage >= 80 ? '🏆' : percentage >= 50 ? '📕' : '🧭'}</div>
+            <div>
+              <p className="text-xs font-extrabold text-rose-700">{meta.label}の結果</p>
+              <p className="mt-1 font-display text-2xl font-extrabold text-ink">{correctCount} / {total} 正解</p>
+              <p className="mt-1 text-sm font-bold text-ink/50">正答率 {percentage}%{unknownCount ? `・わからない ${unknownCount}問` : ''}</p>
+            </div>
+            {weakIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => navigate('kanbunStudy', { domain, ids: weakIds, title: `間違えた${meta.label}` })}
+                className="flex w-full items-center gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-3.5 text-left text-rose-900"
+              >
+                <Book size={20} />
+                <span className="min-w-0 flex-1 text-sm font-extrabold">間違えた {weakIds.length}{meta.itemLabel}を覚え直す</span>
+                <ArrowRight size={18} />
+              </button>
+            )}
+            <div className="grid w-full grid-cols-2 gap-3">
+              <Button variant="secondary" onClick={() => restart(weakIds.length ? weakIds : params.ids)}>もう一度</Button>
+              <Button onClick={backToKanbunCatalog}>{meta.label}へ戻る</Button>
+            </div>
           </div>
         </div>
-      </div>
+      </VerticalScreen>
     )
   }
 

@@ -46,6 +46,7 @@ import {
 } from '../components/QuestionSessionControls.jsx'
 import { playResultSound } from '../lib/soundEffects.js'
 import { CompletionSound } from '../components/CompletionSound.jsx'
+import { FootSlot, RailSlot, VerticalScreen } from '../components/VerticalPage.jsx'
 
 const SESSION_SIZE = 20
 
@@ -132,12 +133,14 @@ export function KotenCultureStudyScreen() {
 
   if (!deck.length) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="text-5xl">🏯</div>
-        <p className="font-display text-lg font-extrabold text-ink">学習できる古典常識がありません</p>
-        <StudyMixEmptyNotice />
-        <Button onClick={backToKotenCulture}>戻る</Button>
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="text-5xl">🏯</div>
+          <p className="font-display text-lg font-extrabold text-ink">学習できる古典常識がありません</p>
+          <StudyMixEmptyNotice />
+          <Button onClick={backToKotenCulture}>戻る</Button>
+        </div>
+      </VerticalScreen>
     )
   }
 
@@ -228,81 +231,85 @@ export function KotenCultureStudyScreen() {
   if (done) {
     // 終わったあとは英単語と同じ結果画面。今日の成果・次にすること・復習予定・今回の項目を同じ順で見せる。
     return (
-      <div className="flex h-full flex-col bg-slate-50">
-        <CompletionSound />
-        <StudyCompletionReport
-          report={completionReport()}
-          contentId="koten-culture"
-          contentLabel="古典常識"
-          unit="テーマ"
-          title={params.title ?? '古典常識'}
-          streak={streak}
-          onReviewNow={() => restart(answerLog.groups().forgot.map((entry) => entry.id))}
-          onContinue={continueNext}
-          continueLabel={studyContinueLabel(
-            Math.min(deck.length, remainingForNext().length),
-            'テーマ',
-          )}
-          onBack={backToKotenCulture}
-          backLabel="常識へ戻る"
-          onReviewSchedule={(scheduled) => restart(scheduled.ids)}
-          answerGroups={answerLog.groups()}
-          renderAnswerTitle={(entry) => <KotenText>{entry.title}</KotenText>}
-          renderAnswerMeaning={(entry) => <KotenText>{entry.core}</KotenText>}
-        />
-      </div>
+      <VerticalScreen>
+        <div className="flex h-full flex-col bg-slate-50">
+          <CompletionSound />
+          <StudyCompletionReport
+            report={completionReport()}
+            contentId="koten-culture"
+            contentLabel="古典常識"
+            unit="テーマ"
+            title={params.title ?? '古典常識'}
+            streak={streak}
+            onReviewNow={() => restart(answerLog.groups().forgot.map((entry) => entry.id))}
+            onContinue={continueNext}
+            continueLabel={studyContinueLabel(
+              Math.min(deck.length, remainingForNext().length),
+              'テーマ',
+            )}
+            onBack={backToKotenCulture}
+            backLabel="常識へ戻る"
+            onReviewSchedule={(scheduled) => restart(scheduled.ids)}
+            answerGroups={answerLog.groups()}
+            renderAnswerTitle={(entry) => <KotenText>{entry.title}</KotenText>}
+            renderAnswerMeaning={(entry) => <KotenText>{entry.core}</KotenText>}
+          />
+        </div>
+      </VerticalScreen>
     )
   }
 
   return (
     <div className="flex h-full flex-col">
-      <QuestionSessionControls
-        index={index}
-        total={deck.length}
-        onPrevious={() => turnRing('previous')}
-        onNext={() => turnRing('next')}
-        previousDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'previous')}
-        nextDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'next')}
-        progress={ringProgress(deck.length, recordedAnswers)}
-        statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(index, deck.length, recordedAnswers)}枚目`}
-        itemLabel="カード"
-        progressColor="#7c3aed"
-        progressControl={(
-          <SessionCounter
-            index={index}
-            total={deck.length}
-            remaining={ringRemaining(deck.length, recordedAnswers)}
-            position={ringPosition(index, deck.length, recordedAnswers)}
-            max={poolSize}
-            label="項目"
-            className="h-11 w-full min-w-0 px-0 text-center text-xs no-underline"
-            reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
-            onResize={(size, { restart }) => {
-              if (restart) {
-                // 答えたカードの記録と結果は残したまま、まだ答えていないカードを1枚目として数え直す。
-                const next = restartSessionCount(deck, answeredIndexes, index, buildDeck(params.ids, 0, params.preserveOrder), size)
-                receipts.clear()
-                setDeck(next.deck)
-                clearRecordedAnswers()
-                setLastAnswered(null)
-                moveToCard(0, {})
-              } else {
-                setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, buildDeck(params.ids, size, params.preserveOrder), size))
-              }
-            }}
-          />
-        )}
-        trailingActions={(
-          <>
-            <RevealAnswersToggle
-              label="答え"
-              toolbar
-              onChange={(on) => setFlipped(on)}
+      <RailSlot>
+        <QuestionSessionControls
+          index={index}
+          total={deck.length}
+          onPrevious={() => turnRing('previous')}
+          onNext={() => turnRing('next')}
+          previousDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'previous')}
+          nextDisabled={!canTurnRing(index, deck.length, recordedAnswers, 'next')}
+          progress={ringProgress(deck.length, recordedAnswers)}
+          statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(index, deck.length, recordedAnswers)}枚目`}
+          itemLabel="カード"
+          progressColor="#7c3aed"
+          progressControl={(
+            <SessionCounter
+              index={index}
+              total={deck.length}
+              remaining={ringRemaining(deck.length, recordedAnswers)}
+              position={ringPosition(index, deck.length, recordedAnswers)}
+              max={poolSize}
+              label="項目"
+              className="h-11 w-full min-w-0 px-0 text-center text-xs no-underline"
+              reached={Math.max(index, answeredIndexes.at(-1) ?? 0)}
+              onResize={(size, { restart }) => {
+                if (restart) {
+                  // 答えたカードの記録と結果は残したまま、まだ答えていないカードを1枚目として数え直す。
+                  const next = restartSessionCount(deck, answeredIndexes, index, buildDeck(params.ids, 0, params.preserveOrder), size)
+                  receipts.clear()
+                  setDeck(next.deck)
+                  clearRecordedAnswers()
+                  setLastAnswered(null)
+                  moveToCard(0, {})
+                } else {
+                  setDeck((current) => growDeck(current, Math.max(index, answeredIndexes.at(-1) ?? 0) + 1, buildDeck(params.ids, size, params.preserveOrder), size))
+                }
+              }}
             />
-            <WordBookToggle domain="kotenCulture" itemId={item.id} itemLabel={item.title} />
-          </>
-        )}
-      />
+          )}
+          trailingActions={(
+            <>
+              <RevealAnswersToggle
+                label="答え"
+                toolbar
+                onChange={(on) => setFlipped(on)}
+              />
+              <WordBookToggle domain="kotenCulture" itemId={item.id} itemLabel={item.title} />
+            </>
+          )}
+        />
+      </RailSlot>
 
       <CardSwipeRegion
         index={index}
@@ -310,7 +317,7 @@ export function KotenCultureStudyScreen() {
         total={deck.length}
         answered={recordedAnswers}
         onIndexChange={moveToCard}
-        className="flex-1 overflow-y-auto px-4 pb-4 pt-3"
+        vertical
       >
         <div
           key={item.id}
@@ -377,29 +384,31 @@ export function KotenCultureStudyScreen() {
 
       {/* フッター操作。答えを開いたかに関わらず「まだ／覚えた」だけを置く。
           答えの出し入れは、上の目のボタンとカードのタップが受け持つ。 */}
-      <CardStudyFooter className="border-violet-100">
-        {recordedAnswer === null && lastAnswered !== null && (
-          <LastAnsweredReturn onOpen={() => moveToCard(lastAnswered)} />
-        )}
-        {recordedAnswer !== null && reselectable ? (
-          // 答えたあと戻ってきたカード。いまの答えを示したまま、もう一方を押すと選び直せる。
-          <StudyAnswerReselect remembered={recordedAnswer} onAnswer={answer} />
-        ) : recordedAnswer !== null ? (
-          <Button full size="lg" variant={recordedAnswer ? 'success' : 'danger'} disabled>
-            {recordedAnswer ? '覚えた' : 'まだ'}（回答済み）
-          </Button>
-        ) : (
-          // 答えを見ずに思い出せた日は、開かないまま答えて次のカードへ進める。
-          <div className="grid grid-cols-2 gap-2">
-            <Button variant="danger" size="lg" onClick={() => answer(false)}>
-              まだ🤔
+      <FootSlot>
+        <CardStudyFooter className="border-violet-100">
+          {recordedAnswer === null && lastAnswered !== null && (
+            <LastAnsweredReturn onOpen={() => moveToCard(lastAnswered)} />
+          )}
+          {recordedAnswer !== null && reselectable ? (
+            // 答えたあと戻ってきたカード。いまの答えを示したまま、もう一方を押すと選び直せる。
+            <StudyAnswerReselect remembered={recordedAnswer} onAnswer={answer} />
+          ) : recordedAnswer !== null ? (
+            <Button full size="lg" variant={recordedAnswer ? 'success' : 'danger'} disabled>
+              {recordedAnswer ? '覚えた' : 'まだ'}（回答済み）
             </Button>
-            <Button variant="success" size="lg" onClick={() => answer(true)}>
-              覚えた👍
-            </Button>
-          </div>
-        )}
-      </CardStudyFooter>
+          ) : (
+            // 答えを見ずに思い出せた日は、開かないまま答えて次のカードへ進める。
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="danger" size="lg" onClick={() => answer(false)}>
+                まだ🤔
+              </Button>
+              <Button variant="success" size="lg" onClick={() => answer(true)}>
+                覚えた👍
+              </Button>
+            </div>
+          )}
+        </CardStudyFooter>
+      </FootSlot>
     </div>
   )
 }
