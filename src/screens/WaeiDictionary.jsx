@@ -37,13 +37,12 @@ const rowOf = (kana) => WAEI_KANA_ROWS.find((row) => row.chars.includes(kana)) ?
 
 // 英語1件の行。似た英語から選べるように、押す前に使い分けを見せる。押すと、その単語・熟語のカードを開く。
 function EnglishRow({ item, onOpen }) {
-  const { entry, kind } = item
+  const { entry, kind, text, meaning } = item
   const isWord = kind === 'word'
-  const text = isWord ? entry.word : entry.phrase
   const level = getLevel(entry.level)
   return (
     <div className="flex items-center gap-2 py-1.5" data-waei-item={item.key}>
-      <SpeakButton text={isWord ? text : phraseSpeechText(entry)} size="sm" />
+      <SpeakButton text={text === entry.phrase ? phraseSpeechText(entry) : text} size="sm" />
       <button type="button" onClick={onOpen} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left">
         <span className="min-w-0 flex-1">
           <span className="flex min-w-0 items-center gap-2">
@@ -54,7 +53,7 @@ function EnglishRow({ item, onOpen }) {
             {isWord
               ? <PosBadge pos={entry.pos} className="h-5 min-w-5 px-1 text-[10px]" />
               : <span className="shrink-0 text-[10px] font-extrabold text-ink/45">{entry.kind === 'syntax' ? '構文' : '熟語'}</span>}
-            <span className="truncate text-xs font-bold text-ink/55"><MeaningText>{entry.meaning}</MeaningText></span>
+            <span className="truncate text-xs font-bold text-ink/55"><MeaningText>{meaning}</MeaningText></span>
           </span>
           {item.note && (
             <span className="mt-0.5 block text-[13px] font-bold leading-snug text-sky-900" data-waei-note={item.key}>{item.note}</span>

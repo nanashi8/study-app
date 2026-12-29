@@ -142,6 +142,22 @@ test('漢字でもかなでも引け、残りの英語を開き、単語のカ�
   assert.equal(await page.locator('[data-waei-empty]').count(), 1)
 })
 
+// requests/2026-12-29-waei-fukusuu-multiple.json
+test('複数のは multiple と more than one が並び、more than one を押すと構文のカードが開く', async () => {
+  await search('複数の')
+  const card = page.locator('[data-waei-entry="複数の|ふくすうの"]')
+  assert.match(await card.innerText(), /multiple/)
+  assert.match(await card.innerText(), /more than one/)
+  assert.doesNotMatch(await card.innerText(), /applicant/)
+  if (process.env.WAEI_SHOT) await page.screenshot({ path: process.env.WAEI_SHOT })
+  await card.locator('[data-waei-item="phrase:curr_syn_gr_more_1_agree_02"] button').last().click()
+  await page.locator('[data-waei-study-phrase]').waitFor()
+  await page.evaluate(() => window.__dictTest.store.getState().navigate('home'))
+  await waitScreen('home')
+  await page.evaluate(() => window.__dictTest.store.getState().navigate('waeiDictionary'))
+  await waitScreen('waeiDictionary')
+})
+
 test('熟語はカードを開いて暗記へ進め、使い分けカードの語から戻るとカードが開いたまま', async () => {
   await search('みる')
   const card = page.locator('[data-waei-entry="見る|みる"]')

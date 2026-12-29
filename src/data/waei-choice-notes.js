@@ -3321,7 +3321,7 @@ export const WAEI_CHOICE_NOTES = Object.freeze({
   '製造業者|せいぞうぎょうしゃ': { 'word:manufacturer': '工場をもつ大きな会社。ややかたい', 'word:maker': '作る人や会社。会話でも' },
   '複写機|ふくしゃき': { 'word:copier': 'アメリカの会話で、短く', 'word:photocopier': '正式な言い方' },
   '複合の|ふくごうの': { 'word:compound': '二つ以上が合わさってできた', 'word:multiple': '数が多い。multiple choice' },
-  '複数の|ふくすうの': { 'word:plural': '単数に対して。文法や社会の話で', 'phrase:curr_syn_gr_more_1_agree_02': 'More than one は単数あつかいの例' },
+  '複数の|ふくすうの': { 'word:multiple': 'いちばんふつう。multiple＋複数形', 'word:plural': '単数に対して。文法や社会の話で', 'phrase:curr_syn_gr_more_1_agree_02': 'more than one＋単数形。動詞も単数に合わせる' },
   '複製|ふくせい': { 'word:duplication': '同じことを二度すること', 'word:replication': '実験や遺伝子を同じように作ること', 'word:copy': 'いちばんふつう。書類やデータの写し', 'word:duplicate': 'かぎや書類の、まったく同じもう一つ', 'word:reproduction': '絵や音を写したもの' },
   '複製する|ふくせいする': { 'word:replicate': '実験や結果をもう一度同じに作る', 'word:duplicate': 'まったく同じものをもう一つ作る', 'word:copy': '写しを作る。いちばんふつう', 'word:reproduce': '絵や音、記事を写して作る' },
   '複雑な|ふくざつな': { 'word:complicated': '説明しにくい・ややこしい。いちばんふつう', 'word:complex': '多くの部分からできている', 'word:intricate': 'もようやしくみがこまかい', 'word:labyrinthine': '道や規則が迷路のような。かたい' },

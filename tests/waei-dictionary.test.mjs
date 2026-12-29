@@ -98,6 +98,16 @@ test('見出しの中は、主な意味の語を先に、同じなら級のや�
   assert.equal(top('コンピューター').head, 'コンピュータ')
 })
 
+// 2026-12-29 の依頼（requests/2026-12-29-waei-fukusuu-multiple.json）。
+test('複数のは multiple・plural・more than one を引け、英文を丸ごと並べない', () => {
+  const entry = top('ふくすうの')
+  assert.equal(entry.head, '複数の')
+  assert.deepEqual(entry.items.map((item) => item.text).sort(), ['more than one', 'multiple', 'plural'])
+  assert.ok(entry.items.every((item) => item.note))
+  assert.ok(entry.items.every((item) => !item.meaning.includes('応募者')))
+  assert.ok(english(top('多数の')).includes('multiple'))
+})
+
 test('同じ字で読みがちがう語と、読みが2通りある語', () => {
   assert.deepEqual(english(top('かど')), ['corner'])
   assert.deepEqual(english(top('つの')), ['horn'])

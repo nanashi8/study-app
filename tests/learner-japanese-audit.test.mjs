@@ -1100,7 +1100,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-28、1文に2回ある熟語の2つ目22か所を熟語の当たりに足した・下線の意味の読み直しで +15（requests/2026-12-28-phrase-second-occurrence.json）。
   // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +98（requests/2026-12-16-pronunciation-guide-prototype.json）。
   // 2026-12-28、英和辞書の抜けの i〜z で +7,075（requests/2026-12-18-dictionary-basic-word-gaps.json）。
-  assert.equal(result.sourceJapaneseEntries, 98 + 7075 + 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
+  // 2026-12-29、和英辞書の「複数の」に multiple と more than one を足した見出し・意味・使い分けで +3（requests/2026-12-29-waei-fukusuu-multiple.json）。
+  assert.equal(result.sourceJapaneseEntries, 3 + 98 + 7075 + 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
     // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
     + 41879
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問（問題文・解き方・計算の経過のタイルの説明）を足して +5418（requests/2026-12-25-math-exam-expand.json）。

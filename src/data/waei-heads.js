@@ -515,6 +515,17 @@ export const WAEI_SENTENCE_HEADS = Object.freeze({
   curr_syn_gr_4_past_1: '〜した',
 })
 
+/** その語だけに足す見出し（英単語の id → 訳語 → 見出し）。同じ訳語のほかの語には足さない。 */
+export const WAEI_WORD_EXTRA_HEADS = Object.freeze({
+  // 2026-12-29：カードの意味は「多数の」だが、「複数の」を英語にするときにいちばんよく使う。
+  multiple: { 多数の: '複数の' },
+})
+
+/** 見出しがさすのが文の一部だけの構文を、文の代わりに見せる英語と意味。押すと、もとの構文のカードが開く。 */
+export const WAEI_PHRASE_LABELS = Object.freeze({
+  curr_syn_gr_more_1_agree_02: { text: 'more than one', meaning: '1つより多くの・複数の' },
+})
+
 /** 見出しにしない訳語と、その理由。 */
 export const WAEI_NOT_HEADS = Object.freeze({
   '（疑問・否定の助動詞）': '働きの説明で、訳語ではない',

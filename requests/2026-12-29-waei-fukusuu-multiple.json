@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-29-waei-fukusuu-multiple",
+  "title": "和英辞書の「複数の」で multiple と more than one を引けるようにし、例文の行を外す",
+  "asked": [
+    "複数のとは何か？",
+    "multiple を足しなさい。"
+  ],
+  "sessions": [
+    "af2d81df-bd53-4f4b-b3ac-aee8b3b867a7"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "fukusuu-items",
+      "text": "「複数の」を引くと multiple・plural・more than one が使い分けつきで出て、英文が丸ごと出る行はない（利用者が選んだ案「multiple を足す」：multiple と more than one が引けるようにし、例文の行は外す）。multiple は「多数の」でも今までどおり引ける",
+      "population": "和英辞書の見出し「複数の」の全行と、「多数の」の multiple の行",
+      "check": "node --test tests/waei-dictionary.test.mjs",
+      "status": "done",
+      "progress": "「複数の」3行中3行（plural・multiple・more than one）に使い分けがあり、英文の行は0。multiple は「多数の」でも引ける。375pxの画面でも確認"
+    },
+    {
+      "id": "others-unchanged",
+      "text": "ほかの見出しの読み・使い分け・記録がくずれない",
+      "population": "和英辞書の全見出し",
+      "check": "node --test tests/waei-dictionary.test.mjs tests/waei-choice-notes.test.mjs",
+      "status": "done",
+      "progress": "16,490見出し中16,490見出しで、読みの漏れ・使われない行・記録とのずれ0"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の変更すべて",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

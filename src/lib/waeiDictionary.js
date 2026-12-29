@@ -8,7 +8,7 @@ import { ALL_WORDS } from '../data/vocab.js'
 import { PHRASES } from '../data/phrases.js'
 import { LEVELS } from '../data/levels.js'
 import { ALL_USAGE_GUIDES } from '../data/usage-guides.js'
-import { WAEI_HEADS, WAEI_NOT_HEADS, WAEI_SENTENCE_HEADS } from '../data/waei-heads.js'
+import { WAEI_HEADS, WAEI_NOT_HEADS, WAEI_PHRASE_LABELS, WAEI_SENTENCE_HEADS, WAEI_WORD_EXTRA_HEADS } from '../data/waei-heads.js'
 import { WAEI_CHOICE_NOTES } from '../data/waei-choice-notes.js'
 import { WAEI_ALTERNATE_READINGS, WAEI_READINGS, WAEI_WORD_READINGS } from '../data/waei-readings.js'
 import { ruleHeads, splitMeaning } from './waeiHeads.js'
@@ -29,7 +29,11 @@ export function waeiSourcePieces() {
   const rows = []
   const add = (kind, id, piece, heads, tier) => rows.push({ kind, id, piece, heads, tier })
   for (const word of ALL_WORDS) {
-    word.meanings.forEach((piece, i) => add('word', word.id, piece, pieceHeads(piece), i ? LATER : FIRST))
+    const extra = WAEI_WORD_EXTRA_HEADS[word.id]
+    word.meanings.forEach((piece, i) => {
+      const heads = extra?.[piece] ? [...pieceHeads(piece), ...extra[piece].split('|')] : pieceHeads(piece)
+      add('word', word.id, piece, heads, i ? LATER : FIRST)
+    })
     for (const sense of word.otherSenses ?? []) {
       for (const piece of splitMeaning(sense.meaning)) add('word', word.id, piece, pieceHeads(piece), OTHER)
     }
@@ -105,7 +109,13 @@ function buildEntries() {
       // 同じ語が2つの訳語から同じ見出しに来たら、先に出る訳語のほうだけを残す。
       if (found && found.tier <= row.tier) continue
       const entry = row.kind === 'word' ? wordById.get(row.id) : phraseById.get(row.id)
-      items.set(key, { key, kind: row.kind, id: row.id, entry, tier: row.tier, order })
+      const label = row.kind === 'phrase' ? WAEI_PHRASE_LABELS[row.id] : null
+      items.set(key, {
+        key, kind: row.kind, id: row.id, entry, tier: row.tier, order,
+        // 行に見せる英語と意味。
+        text: label?.text ?? entry.word ?? entry.phrase,
+        meaning: label?.meaning ?? entry.meaning,
+      })
     }
   })
   const guidesByItem = new Map()

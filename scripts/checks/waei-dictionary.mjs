@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { PHRASES } from '../../src/data/phrases.js'
-import { WAEI_HEADS, WAEI_NOT_HEADS, WAEI_SENTENCE_HEADS } from '../../src/data/waei-heads.js'
+import { WAEI_HEADS, WAEI_NOT_HEADS, WAEI_PHRASE_LABELS, WAEI_SENTENCE_HEADS, WAEI_WORD_EXTRA_HEADS } from '../../src/data/waei-heads.js'
 import { WAEI_READINGS, WAEI_WORD_READINGS } from '../../src/data/waei-readings.js'
 import { WAEI_ENTRIES, WAEI_KANA_ROWS, waeiEntriesByKana, waeiSourcePieces } from '../../src/lib/waeiDictionary.js'
 
@@ -17,7 +17,7 @@ const NEEDS_READING = /[\p{Script=Han}々〆ヶ0-9A-Za-z]/u
 const needsReading = (head) => NEEDS_READING.test(head.replace(/(?<![A-Za-z])[AB](?![A-Za-z])/gu, ''))
 const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー〜…、。・—―\-?？AB]+$/u
 
-const english = (item) => item.entry.word ?? item.entry.phrase
+const english = (item) => item.text
 
 /** 台帳の誤り（なければ空）。 */
 export function waeiProblems() {
@@ -31,7 +31,13 @@ export function waeiProblems() {
     if (!usedPieces.has(piece)) problems.push(`使われていない訳語（data/waei-heads.js）:「${piece}」`)
   }
   const phraseIds = new Set(PHRASES.map((phrase) => phrase.id))
-  for (const id of Object.keys(WAEI_SENTENCE_HEADS)) if (!phraseIds.has(id)) problems.push(`ない構文の id（data/waei-heads.js）: ${id}`)
+  for (const id of [...Object.keys(WAEI_SENTENCE_HEADS), ...Object.keys(WAEI_PHRASE_LABELS)]) if (!phraseIds.has(id)) problems.push(`ない構文の id（data/waei-heads.js）: ${id}`)
+
+  for (const [id, extra] of Object.entries(WAEI_WORD_EXTRA_HEADS)) {
+    for (const piece of Object.keys(extra)) {
+      if (!pieces.some((row) => row.kind === 'word' && row.id === id && row.piece === piece)) problems.push(`使われていない見出しの追加（data/waei-heads.js）: ${id}「${piece}」`)
+    }
+  }
 
   const heads = new Set(WAEI_ENTRIES.map((entry) => entry.head))
   const split = new Set(Object.keys(WAEI_WORD_READINGS).map((key) => key.slice(key.indexOf('|') + 1)))
