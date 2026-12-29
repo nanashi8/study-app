@@ -157,12 +157,18 @@
 .vt-up { text-orientation: upright; letter-spacing: -0.04em; }
 .vt-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .vt-comma { font-size: 0; }
+.vt-sign { position: relative; left: 0.1em; }
+.vt-dot { display: inline-block; width: 0.15em; height: 0.15em; margin-top: -0.24em; margin-bottom: 0.09em; border-radius: 50%; background: currentColor; vertical-align: middle; position: relative; left: 0.13em; }
+.vt-number-2 > .vt-dot { left: 0.32em; }
 .vt-side { text-orientation: sideways; }
 /* ローマ数字は、丸ゴシックの「Ⅰ」がただの縦棒に見えるので、上下に横線のある明朝の字形にする。 */
 .vt-text .vt-roman { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+/* 縦書きでは、端末の丸ゴシックを M PLUS Rounded 1c より先に使う。M PLUS は縦組みの寸法（925・-629）が横組みの寸法（1075・-320）とちがい、
+   iPhone と同じ系統のブラウザは、漢字・かなだけを列の中心から右へずらして描く（数字・記号・絵・箱はずれないので、軸が合わない）。
+   requests/2026-12-30-kokugo-vertical-axis.json */
 /* 書体は和文を先にする。英文の書体が先だと、縦の列の中心が英文の字の寸法で決まり、和文の字が横の絵・点・数字の中心からずれる。 */
-.vt-text, .vt-text :where(.font-display, .font-sans, .font-mono), .study-app-surface[data-vertical] .study-app-rail-slot > header :is(h1, p), .vt-sheet-rail h3 {
-  font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", system-ui, sans-serif;
+.vt-text, .vt-text :where(.font-display, .font-sans, .font-mono), .vt-text :is(.koten-ruby, .subject-ruby) > rt, .study-app-surface[data-vertical] .study-app-rail-slot > header :is(h1, p), .vt-sheet-rail h3 {
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "M PLUS Rounded 1c", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", system-ui, sans-serif;
 }
 .vt-text :where(.font-serif) { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
 /* 開け閉めの矢印は、中身が続く左（開く）・右（閉じる）へ向ける。 */

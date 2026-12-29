@@ -111,24 +111,38 @@ export function scrollToStart(node, { smooth = false } = {}) {
 }
 
 // ── 算用数字・1字の英字・絵文字・図形の記号 ──
-// 1〜3桁の数字（「1.」のような番号は点も）・1字だけの英字・ローマ数字（Ⅰ。iPhone のブラウザは字の幅だけ送り、次の字に重ねる）・絵文字（字の列の中心から
+// 1〜3桁の数字（「14.5」のような小数も。「1.」のような番号の点は数字に添える）・1字だけの英字・ローマ数字（Ⅰ。iPhone のブラウザは字の幅だけ送り、次の字に重ねる）・絵文字（字の列の中心から
 // ずれ、次の字に重なる）は1字分の升に入れ（縦中横）、4桁以上の数は1字ずつ立てて詰める（桁区切りの「,」は出さない）。
-// つなぎの語の記号（▷◁・▷・◁）は、本文の図形と同じ向きに回す。1字だけの「−」（学習前の印）と「↑」「↓」（払う向き）は、向きが変わらないよう立てたままにする。
+// つなぎの語の記号（▷◁・▷・◁）は、本文の図形と同じ向きに回す。1字だけの「−」（学習前の印）と「↑」「↓」（払う向き。Android のブラウザは立てる指定だけだと「→」「←」に倒す）は、向きを変えない。
+// どの字も、描いた線の中心が和文の字の列の中心とそろう（tests/kokugo-vertical-axis.test.mjs が画素で測る）。
 // requests/2026-12-29-kokugo-vertical-alignment.json
 // CSS だけで数字を選ぶ指定は、iPhone のブラウザにない。文は多くの部品が出すので、描き終わった欄の文字を見て分ける。
 // React が持っている文字の部品はその場に残して空にし、分けた字をすぐ後ろに置く。React が書き直す・消すと、ここも作り直す・消す。
 const PIECE = 'data-vertical-piece'
 const EMOJI = String.raw`(?:\p{Emoji_Presentation}(?!\uFE0E)|\p{Extended_Pictographic}\uFE0F)(?:\p{Emoji_Modifier}|\uFE0F|\u200D\p{Extended_Pictographic})*`
-const RUNS = new RegExp(String.raw`(${EMOJI}|[0-9]{1,2}\.(?![0-9])|[0-9][0-9,]*|[A-Za-z]+|[\u2160-\u217f]|[▷◁]+|[%?!↑↓])`, 'u')
-const ONE_BOX = new RegExp(String.raw`^(?:${EMOJI}|[0-9]{1,2}\.|[0-9]{1,3}|[A-Za-z]|[\u2160-\u217f]|[%?!])$`, 'u')
+const RUNS = new RegExp(String.raw`(${EMOJI}|[0-9]{1,2}\.[0-9](?![0-9])|[0-9]{1,2}\.(?![0-9])|[0-9][0-9,]*|[A-Za-z]+|[\u2160-\u217f]|[▷◁]+|⬜\uFE0E|[%?!↑↓×✕]|[⇔⇒↔+/=()[\]—−-])`, 'u')
+const ONE_BOX = new RegExp(String.raw`^(?:${EMOJI}|[0-9]{1,2}\.[0-9]?|[0-9]{1,3}|[A-Za-z]|[\u2160-\u217f]|[%?!×✕↑↓])$`, 'u')
 const SKIP = `svg,rt,rp,.sr-only,[data-sentence-number],[data-gendai-logic-badge],[${PIECE}]`
+// 半角の幅で横に倒れる記号。英文の字の高さで置かれて列の中心から左へずれるので、中心へ寄せる（英語の語のとなりは、英語の字にそろえたまま）。
+const SIDE_SIGN = /^[⇔⇒↔+/=()[\]—−-]$/
+const WHITE_SQUARE = '⬜\uFE0E'
 const IS_EMOJI = new RegExp(`^${EMOJI}`, 'u')
 const uprightClass = (part) => {
   if (IS_EMOJI.test(part)) return 'vt-tcy vt-emoji'
   if (/^[\u2160-\u217f]$/.test(part)) return 'vt-tcy vt-roman'
   if (ONE_BOX.test(part)) return 'vt-tcy'
   if (/^[▷◁]/.test(part)) return 'vt-side'
-  return /^[0-9]/.test(part) || /^(?:\s*−\s*|[↑↓])$/.test(part) ? 'vt-up' : null
+  return /^[0-9]/.test(part) ? 'vt-up' : null
+}
+
+// 番号の点。字は残して見えなくし、点は図形で描く（字のままだと、iPhone と同じ系統のブラウザが上下の中央に置く）。
+const dotOf = () => {
+  const point = document.createElement('span')
+  point.className = 'vt-comma'
+  point.textContent = '.'
+  const dot = document.createElement('span')
+  dot.className = 'vt-dot'
+  return [point, dot]
 }
 
 /** skip … 縦書きの欄の中にある、横書きのままの部分（右の列の操作など） */
@@ -141,20 +155,57 @@ export function keepDigitsUpright(root, skip = '') {
   }
   const split = (node) => {
     if (!node.data || !node.parentElement || node.parentElement.closest(skipped)) return
-    const parts = node.data.split(RUNS).filter(Boolean)
-    if (!parts.some(uprightClass)) return
+    // 1字だけの「−」は学習前の印なので、倒さずに立てる。
+    const parts = /^\s*−\s*$/.test(node.data) ? [node.data] : node.data.split(RUNS).filter(Boolean)
+    // 番号の数字と点が、別々の文字の部品になっている所（{番号}. ）。点を、すぐ前の数字に添える。
+    const digits = /^\.(?![0-9])/.test(node.data) ? /(?:^|[^0-9])([0-9]{1,2})$/.exec(node.previousSibling?.textContent ?? '')?.[1] : null
+    if (digits) parts[0] = parts[0].slice(1)
+    if (!digits && !parts.some((part) => uprightClass(part) || part === WHITE_SQUARE || SIDE_SIGN.test(part))) return
     drop(node)
     // 分けた字は1つの入れ物にまとめる（絵と文を並べる箱の中で、分けた字の間まで空かないように）。
     const box = document.createElement('span')
     box.setAttribute(PIECE, '')
-    for (const part of parts) {
-      const upright = uprightClass(part)
+    if (digits) {
+      const number = document.createElement('span')
+      number.className = `vt-number${digits.length > 1 ? ' vt-number-2' : ''}`
+      number.append(...dotOf())
+      box.append(number)
+    }
+    for (const [index, part] of parts.entries()) {
+      const upright = parts.length === 1 && part.trim() === '−' ? 'vt-up' : uprightClass(part)
+      // 白い四角は、端末の代わりの書体で描かれて列の中心からずれるので、和文の書体の「□」で描く。
+      if (part === WHITE_SQUARE) {
+        const own = document.createElement('span')
+        own.className = 'vt-comma'
+        own.textContent = part
+        const square = document.createElement('span')
+        square.setAttribute('aria-hidden', 'true')
+        square.textContent = '□'
+        box.append(own, square)
+        continue
+      }
+      if (!upright && SIDE_SIGN.test(part) && ![parts[index - 1], parts[index + 1]].some((near) => /^[A-Za-z]{2,}$/.test(near ?? ''))) {
+        const sign = document.createElement('span')
+        sign.className = 'vt-sign'
+        sign.textContent = part
+        box.append(sign)
+        continue
+      }
       if (!upright) {
         box.append(part)
         continue
       }
       const span = document.createElement('span')
       span.className = upright
+      // 「2.」は、数字だけを列の中心に置き、点は数字の右下に添える（点の幅の分だけ数字が左へ寄らないように）。
+      if (/^[0-9]{1,2}\.$/.test(part)) {
+        const number = document.createElement('span')
+        number.className = `vt-number${part.length > 2 ? ' vt-number-2' : ''}`
+        span.textContent = part.slice(0, -1)
+        number.append(span, ...dotOf())
+        box.append(number)
+        continue
+      }
       if (upright === 'vt-up' && part.includes(',')) {
         part.split(/(,)/).forEach((digits) => {
           if (digits !== ',') return span.append(digits)

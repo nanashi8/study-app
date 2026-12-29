@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-29T13:57:19.638Z",
+  "auditedAt": "2026-12-29T18:14:23.542Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 47781,
     "storedAndGeneratedQuestionPathCount": 28412,
     "storedAndGeneratedChoicePathCount": 111666,
-    "overallContentSha256": "b5c5df5da23b016d73622da6cfc183f1bb3a5a78af084bfb4b1e58ba700f452f"
+    "overallContentSha256": "0643a65592827b7359f642da887c74c50399bec55f4af2703fbe25dbd567c047"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "bbf429b6359c91f0e9903b9e1f99ce6e74a6aa0468cef1f879ae44b7c6d6d666",
+    "sha256": "bb870deaf17e1991e7077ab30f6cd29c8eceaf7eedb2d9ce4cce9a1f2ba8f7cf",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -451,6 +451,7 @@
       "tests/kokugo-dictionary-reading.test.mjs",
       "tests/kokugo-dictionary.test.mjs",
       "tests/kokugo-vertical-app.test.mjs",
+      "tests/kokugo-vertical-axis.test.mjs",
       "tests/kokugo-vertical-fit-chromium.test.mjs",
       "tests/kokugo-vertical-fit-webkit.test.mjs",
       "tests/kokugo-vertical-marks.test.mjs",
@@ -1335,7 +1336,7 @@
       "quizItemCount": 131,
       "learningIdOrderSha256": "81ff389987a6a5317361e9fdab112bd8ffc0dcf0a5a22306d714e7583a12a8f6",
       "quizIdOrderSha256": "af8b45ee8672d840ff0c351fb612fc3fd44f7e08926da1242c742f8bf2f9effb",
-      "contentSha256": "ce87540320057119d91393cddce76d2523c4d664073d148f5ec1765b8a8ef530",
+      "contentSha256": "16f77dabb4d2eb3e28bd642a3bdb696a01d73f0df2ad16996076a0a0de5853cb",
       "auditGateIds": [
         "inventory",
         "coreData",

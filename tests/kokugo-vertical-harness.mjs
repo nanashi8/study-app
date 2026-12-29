@@ -3,6 +3,7 @@
 import net from 'node:net'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
+import { AXIS_CHARACTERS } from './kokugo-vertical-axis-characters.mjs'
 
 const freePort = () => new Promise((resolve, reject) => {
   const server = net.createServer()
@@ -27,7 +28,7 @@ export async function startVerticalServer() {
 }
 
 // ページの中で使う道具（window.__vt）。
-const pageTools = (store) => {
+const pageTools = (store, axisCharacters) => {
   const frame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
   const until = async (ready, what) => {
     const limit = performance.now() + 20_000
@@ -211,6 +212,9 @@ const pageTools = (store) => {
   // 図形と字のそろい（requests/2026-12-29-kokugo-vertical-alignment.json）。数字・絵文字・記号の組み方、絵と字の列の中心、
   // 絵と字の重なり、読みと字の間、透ける字の色、進み具合の数の付き方を全部見る。
   const EMOJI = /(?:\p{Emoji_Presentation}(?!\uFE0E)|\p{Extended_Pictographic}\uFE0F)/u
+  // 漢字・かな・句読点・訓点・ふりがなの外の字は、軸を画素で測ったもの（tests/kokugo-vertical-axis-characters.mjs）だけが出る。
+  const measured = new Set(axisCharacters)
+  const PLAIN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー、。「」『』〈〉［］々〆\u3099-\u309c\u3190-\u319f\s0-9A-Za-z.,\u2160-\u217f]|\p{Emoji_Presentation}|\p{Emoji_Modifier}|[\u200d\ufe0e\ufe0f]/u
   const alignment = () => {
     const found = new Set()
     const note = (what, node) => found.add(`${what}「${(node.closest('p,button,li,h1,h2,h3,div') ?? node).textContent.slice(0, 24)}」`)
@@ -235,7 +239,10 @@ const pageTools = (store) => {
         if (!node.data.trim() || !parent.getClientRects().length || parent.closest(SKIP)) continue
         const style = styleOf(parent)
         if (!style.writingMode.startsWith('vertical')) continue
-        const boxed = parent.closest('.vt-tcy, .vt-up')
+        if (!parent.closest('.vt-emoji')) for (const letter of node.data) if (!PLAIN.test(letter) && !measured.has(letter)) note(`軸を測っていない字「${letter}」`, parent)
+        if (/[0-9]$/.test(node.previousSibling?.textContent ?? '') && /^\.(?![0-9])/.test(node.data) && !parent.closest('.vt-comma, .vt-number')) note('番号の点が数字の下に落ちる', parent)
+        if (/^"?M PLUS/.test(style.fontFamily)) note('縦組みの寸法が合わない書体', parent)
+        const boxed = parent.closest('.vt-tcy, .vt-up, .vt-sign')
         if (!boxed && (/[0-9]/.test(node.data) || EMOJI.test(node.data) || /^\s*[−↑↓]\s*$/.test(node.data))) note('数字・絵文字・印が1字分の升にない', parent)
         if (/[▷◁]/.test(node.data) && !parent.closest('.vt-side')) note('記号の向きが本文の図形とちがう', parent)
         if (/[\u2160-\u217f]/.test(node.data) && !parent.closest('.vt-roman')) note('ローマ数字が縦棒に見える書体', parent)
@@ -408,13 +415,13 @@ export async function openVerticalPage(browser, base, { width = 375, height = 74
   await page.waitForSelector('.study-app-content', { timeout: 60_000 })
   // めくる・出てくる動きの途中を測らない。
   await page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important }' })
-  await page.evaluate(async (tools) => {
+  await page.evaluate(async ({ tools, characters }) => {
     const url = performance.getEntriesByType('resource').map((entry) => entry.name).find((name) => new URL(name).pathname === '/src/store/useStore.js')
     const { useStore } = await import(url)
     // 正解で自動で次へ進むと答え合わせの中身を読めないので、確かめる間は止める。
     useStore.getState().setContentSetting(null, 'autoAdvanceCorrect', false)
-    window.__vt = (0, eval)(`(${tools})`)(useStore)
-  }, pageTools.toString())
+    window.__vt = (0, eval)(`(${tools})`)(useStore, characters)
+  }, { tools: pageTools.toString(), characters: [...new Set(AXIS_CHARACTERS.join(''))] })
   return { page, errors, close: () => context.close() }
 }
 

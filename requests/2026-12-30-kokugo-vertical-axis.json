@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-30-kokugo-vertical-axis",
+  "title": "国語の縦書きで、数字・記号・英字の軸を和文の字の軸にそろえる",
+  "asked": [
+    "数字と数字以外の軸がずれていないか？",
+    "記号とそれ以外もずれている"
+  ],
+  "sessions": [
+    "a3046d7c-d498-4d26-85a5-89ad3613616b"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "axis-all-characters",
+      "text": "縦書きの中の数字・記号・英字・絵文字の、描かれた線の中心が、和文の字の列の中心とそろう",
+      "population": "国語アプリ以下の縦書きの画面に出る、漢字・かな以外の全部の字（数字・記号・英字・絵文字）と、その組み方・書体・太さの全部の組",
+      "check": "node --test tests/kokugo-vertical-axis.test.mjs",
+      "status": "done",
+      "progress": "画面に出る数字・記号・英字・絵文字の代表（AXIS_CHARACTERS）を、書体と太さの4組・WebKit と Chromium で画素から測り、ずれは字の大きさの5%以内（「1」は字形の払いの分で8%、✉️は6%）。一覧にない字が画面に出たら全項目の検査が落とす。"
+    },
+    {
+      "id": "marks-beside-text",
+      "text": "本文に重ねた図形・番号・札・アイコンが、並ぶ字の列の中心とそろう",
+      "population": "国語アプリ以下の縦書きの全31画面と全部の見方に出る図形・番号・札・アイコン",
+      "check": "node --test tests/kokugo-vertical-fit-webkit.test.mjs",
+      "status": "done",
+      "progress": "全31画面の全項目と見方3,855件を2ブラウザで開き、ずれ0件。原因は M PLUS Rounded 1c の縦組みの寸法が横組みとちがい、WebKit が漢字・かなだけを右へずらすこと。前の検査は外の書体を止めていて見えていなかった。"
+    },
+    {
+      "id": "published",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone の全教材監査と公開の処理"
+    }
+  ]
+}

@@ -207,7 +207,7 @@ async function checkExplanation(passage, lesson) {
   const explanation = page.locator(`[data-gendai-explanation="${questionId}"]`)
   await explanation.waitFor({ timeout: 5_000 })
   // 解説の中の 記号{語} は図形として描かれる（字は語だけが出る）。空白は図形の余白で変わるので、詰めて比べる。
-  const howText = markTextParts(lesson.how).map((part) => part.text ?? part.word ?? '').join('').replace(/\s/gu, '')
+  const howText = markTextParts(lesson.how).map((part) => part.text ?? (part.kind === 'example' ? `（${part.word}）` : part.word ?? '')).join('').replace(/\s/gu, '')
   assert.ok((await explanation.innerText()).replace(/\s/gu, '').includes(howText), `${questionId}: 当てはめ方`)
   if (lesson.paraphrase) assert.equal(await explanation.locator('[data-paraphrase-trail]').count(), 1, `${questionId}: 言い換えを追う図解`)
   if (lesson.type === 'extract') {
@@ -276,7 +276,7 @@ async function checkCollapse(passage, lesson, index) {
   await closeWith('top')
   await toggle('top').click()
   await explanation.waitFor({ timeout: 5_000 })
-  const howText = markTextParts(lesson.how).map((part) => part.text ?? part.word ?? '').join('').replace(/\s/gu, '')
+  const howText = markTextParts(lesson.how).map((part) => part.text ?? (part.kind === 'example' ? `（${part.word}）` : part.word ?? '')).join('').replace(/\s/gu, '')
   assert.ok((await explanation.innerText()).replace(/\s/gu, '').includes(howText), `${questionId}: 開き直しても解説が出ない`)
   await closeWith('bottom')
   await toggle('top').click()
