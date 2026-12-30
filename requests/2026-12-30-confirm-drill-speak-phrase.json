@@ -7,7 +7,7 @@
   "sessions": [
     "8d58d720-e4ea-4620-a045-bb0e2546205f"
   ],
-  "status": "open",
+  "status": "done",
   "decisions": [
     "置く場所は英単語の「確認」と同じ（並べる画面の全部の回と、最後の「まだ・覚えた」を選ぶ画面）",
     "読む文は熟語・構文の暗記カードの発音ボタンと同じ（熟語・表現は見出し、構文は完成した例文。phraseSpeechText）",
@@ -36,7 +36,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えた全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "変えた6ファイルを b4b9ba01 で main に push、全教材監査と公開の処理が成功"
     }
   ]
 }
