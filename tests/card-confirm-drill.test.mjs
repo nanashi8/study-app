@@ -33,6 +33,7 @@ import {
 } from '../src/lib/confirmRounds.js'
 import { STUDY_DOCK_PANELS, studyDockPanels } from '../src/lib/studyDock.js'
 import { CONTENT_SETTING_GROUPS, APP_MENU_SECTIONS } from '../src/lib/appMenu.js'
+import { heteronymFor, isAmbiguousSpeechText } from '../src/lib/speechGuard.js'
 import { normalizeContentOverrides } from '../src/lib/contentSettings.js'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -337,4 +338,26 @@ test('何回か使うキーは濃い：押せるキーの濃さは残りの回�
   assert.deepEqual(['b', 'a', 'n'].map((key) => confirmKeyShade(banana, 2, key)), [0, 2, 2])
   const drill = read('src/components/CardConfirmDrill.jsx')
   for (const shade of [1, 2, 3]) assert.match(drill, new RegExp(`shade === ${shade} && '`))
+})
+
+test('英単語の確認には、全見出し語で発音ボタン（使い方で発音が変わる語は注釈）を出し、つづりは再生パネルにも読み上げ名にも出さない（requests/2026-12-30-confirm-drill-speak-button.json）', () => {
+  let spoken = 0
+  let noted = 0
+  for (const word of ALL_WORDS) {
+    assert.ok(word.word.trim(), `${word.id}：読む語がない`)
+    // ボタンが出ない語には、必ず注釈が出る（何も出ない語を作らない）。
+    if (isAmbiguousSpeechText(word.word)) {
+      assert.ok(heteronymFor(word), `${word.word}：ボタンも注釈も出ない`)
+      noted += 1
+    } else spoken += 1
+  }
+  assert.equal(spoken + noted, ALL_WORDS.length)
+  assert.ok(spoken > 8000 && noted > 0)
+  const drill = read('src/components/CardConfirmDrill.jsx')
+  // 並べる画面（全部の回）と最後の画面の2か所。
+  assert.equal((drill.match(/\{speakable && <DrillSpeakButton word=\{item\} \/>\}/g) ?? []).length, 2)
+  assert.equal((drill.match(/\{speakable && <PronunciationNote word=\{item\} /g) ?? []).length, 2)
+  assert.match(drill, /const speakable = engine === 'word'/)
+  assert.match(drill, /name=\{HIDDEN_WORD_NAME\}\n\s*phrases=\{\[\{ label: HIDDEN_WORD_NAME, segments: \[\{ text: word\.word \}\] \}\]\}/)
+  assert.match(read('src/components/SpeakButton.jsx'), /aria-label=\{`「\$\{name\}」を読み上げる`\}/)
 })

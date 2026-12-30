@@ -13,7 +13,10 @@ import {
   confirmRoundShowsModel,
 } from '../lib/confirmDrill.js'
 import { confirmAdvanceDelay, normalizeConfirmRounds } from '../lib/confirmRounds.js'
+import { dismissSpeechPlayer, speechPlayerOwner } from '../lib/speech-player.js'
 import { MeaningText } from './MeaningText.jsx'
+import { PronunciationNote } from './PronunciationNote.jsx'
+import { SpeakButton } from './SpeakButton.jsx'
 import { Lightbulb } from './Icons.jsx'
 import { Button, cx } from './ui.jsx'
 
@@ -81,6 +84,21 @@ function DrillSlots({ puzzle, placed }) {
   )
 }
 
+// 英単語の発音ボタン（2026-12-30 の依頼）。見本のない回でもつづりが見えないように、下部の再生パネルの見出しと
+// 読み上げ名は「この単語」にする。使い方で発音が変わる語は音声がないので、SpeakButton は何も出さない（注釈を出す）。
+const HIDDEN_WORD_NAME = 'この単語'
+
+function DrillSpeakButton({ word }) {
+  return (
+    <SpeakButton
+      text={word.word}
+      name={HIDDEN_WORD_NAME}
+      phrases={[{ label: HIDDEN_WORD_NAME, segments: [{ text: word.word }] }]}
+      title="確認の書き取り"
+    />
+  )
+}
+
 // 意味の黒塗り。押すと見える。
 function MeaningBlackout({ meaning, shown, onShow }) {
   return (
@@ -126,12 +144,18 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
     return () => clearTimeout(timer.current)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // 発音ボタンで鳴らしたまま練習を終えたら、音を止めて再生パネルを空ける（暗記カードが自分の読み上げ列を入れ直す）。
+  useEffect(() => () => {
+    if (speechPlayerOwner() === null) dismissSpeechPlayer()
+  }, [])
+
   const extraKeys = useMemo(() => confirmExtraKeys(puzzle), [puzzle])
 
   if (!puzzle) return null
   const heading = headingOf(item, engine)
   const roundDone = placed >= puzzle.answer.length
   const meaning = confirmDrillMeaning(item)
+  const speakable = engine === 'word'
 
   const advance = () => {
     clearTimeout(timer.current)
@@ -205,14 +229,19 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
             <p className="text-xs font-extrabold text-ink/55" data-card-confirm-round={round + 1}>
               {round + 1}回目／{rounds}回
             </p>
-            {confirmRoundShowsModel(round) ? (
-              <div className="mt-2" data-card-confirm-model>
-                <p className="text-[11px] font-extrabold text-ink/45">見本</p>
-                <p lang="en" className="font-display text-2xl font-extrabold leading-snug text-ink">{heading}</p>
-              </div>
-            ) : (
-              <p className="mt-2 text-sm font-extrabold text-ink/55">見本なしで思い出して並べよう</p>
-            )}
+            {/* 発音ボタンは語（見本のない回は案内の文）の横に置き、キーボードとヒントを下へ押し出さない。 */}
+            <div className="mt-2 flex w-full items-center justify-center gap-3">
+              {confirmRoundShowsModel(round) ? (
+                <div className="min-w-0" data-card-confirm-model>
+                  <p className="text-[11px] font-extrabold text-ink/45">見本</p>
+                  <p lang="en" className="break-words font-display text-2xl font-extrabold leading-snug text-ink">{heading}</p>
+                </div>
+              ) : (
+                <p className="min-w-0 text-sm font-extrabold text-ink/55">見本なしで思い出して並べよう</p>
+              )}
+              {speakable && <DrillSpeakButton word={item} />}
+            </div>
+            {speakable && <PronunciationNote word={item} compact className="mt-1" />}
             <div className="mt-4 w-full">
               <DrillSlots puzzle={puzzle} placed={placed} />
             </div>
@@ -281,7 +310,11 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
       ) : (
         <div className="mx-auto mt-2 flex w-full max-w-xl flex-col items-center rounded-[2rem] bg-white p-5 text-center shadow-card">
           <p className="text-xs font-extrabold text-ink/55">{rounds}回の書き取りが終わりました</p>
-          <p lang="en" className="mt-2 font-display text-2xl font-extrabold leading-snug text-ink">{heading}</p>
+          <div className="mt-2 flex w-full items-center justify-center gap-3">
+            <p lang="en" className="min-w-0 break-words font-display text-2xl font-extrabold leading-snug text-ink">{heading}</p>
+            {speakable && <DrillSpeakButton word={item} />}
+          </div>
+          {speakable && <PronunciationNote word={item} className="mt-3 w-full" />}
           <div className="mt-3 w-full rounded-xl bg-amber-50 px-3 py-3 text-lg font-extrabold leading-relaxed text-ink" data-card-confirm-final-meaning>
             <MeaningText>{meaning}</MeaningText>
           </div>

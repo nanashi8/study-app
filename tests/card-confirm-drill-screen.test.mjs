@@ -15,11 +15,13 @@ import { chromium } from 'playwright'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { PHRASES } from '../src/data/phrases.js'
 import { spellingPuzzleForPhrase, spellingPuzzleForWord } from '../src/lib/spellingPuzzle.js'
+import { heteronymFor } from '../src/lib/speechGuard.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const longestBy = (items, size) => items.reduce((best, item) => (size(item) > size(best) ? item : best))
 const LONG_WORD = longestBy(ALL_WORDS, (word) => spellingPuzzleForWord(word).answer.length)
 const SHORT_WORD = ALL_WORDS.find((word) => word.word === 'apple')
+const HETERONYM = ALL_WORDS.find((word) => heteronymFor(word))
 const TEMPLATE = PHRASES.find((phrase) => phrase.phrase === 'not only A but also B')
 const OTHER_PHRASE = PHRASES.find((phrase) => phrase.kind === 'idiom' && phrase.id !== TEMPLATE.id)
 
@@ -331,4 +333,57 @@ test('下部の枠で「3秒」を選ぶと、回を終えて3秒たつまで移
   await page.waitForSelector('[data-card-confirm-step="choose"]', { timeout: 5000 })
   assert.ok(Date.now() - finishedAt >= 2900, '3秒より早く移った')
   assert.equal(await store(() => window.__confirmTest.store.getState().settings.byContent?.phrases?.confirmAdvance), 'slow')
+})
+
+// 発音ボタン（requests/2026-12-30-confirm-drill-speak-button.json の screen）。
+test('英単語の確認：全部の回と最後の画面で発音ボタンを押すとその語を読み、見本のない回につづりを出さず、カードへ戻るとパネルがカードの列に戻る', async () => {
+  await openStudy('vocabStudy', { source: { type: 'deck', ids: [SHORT_WORD.id, HETERONYM.id], preserveOrder: true }, title: '発音の代表' })
+  await chooseRounds(2)
+  await page.locator('[data-confirm-advance="quick"]').click()
+  await page.evaluate(() => {
+    window.__spoken = []
+    window.speechSynthesis.speak = (utterance) => window.__spoken.push(utterance.text)
+  })
+  const panel = page.locator('[data-study-dock-panel="speech"]')
+  const speakButton = page.locator('[data-card-confirm-drill] button[data-speech-text]')
+  const pressSpeak = async (label) => {
+    await page.evaluate(() => { window.__spoken = [] })
+    assert.equal(await speakButton.getAttribute('aria-label'), '「この単語」を読み上げる')
+    const box = await speakButton.boundingBox()
+    assert.ok(box.width >= 44 && box.height >= 44, `${label}：発音ボタンが小さい`)
+    await speakButton.click()
+    await page.waitForFunction(() => window.__spoken.length > 0)
+    assert.deepEqual(await page.evaluate(() => window.__spoken), [SHORT_WORD.word], `${label}：読む語が違う`)
+    const text = await panel.textContent()
+    assert.equal(text.split('この単語').length - 1, 1, `${label}：再生パネルの見出し`)
+    assert.ok(!text.includes(SHORT_WORD.word), `${label}：再生パネルにつづりが出る`)
+    await assertNoOverflow('[data-card-confirm-drill]', label)
+  }
+  expectedMeaning = null
+  const answer = spellingPuzzleForWord(SHORT_WORD).answer
+  await page.locator('[data-card-confirm-open]').click()
+  await page.waitForSelector('[data-card-confirm-round="1"]')
+  await pressSpeak('1回目')
+  await spellRound(answer, 1, 2, { model: true })
+  await page.waitForSelector('[data-card-confirm-round="2"]')
+  await pressSpeak('2回目')
+  assert.ok(!(await page.locator('[data-card-confirm-drill]').innerText()).includes(SHORT_WORD.word), '見本のない回につづりが見える')
+  // 途中でやめると、パネルは暗記カードの列（範囲を選べる）に戻る。
+  await page.locator('[data-card-confirm-cancel]').click()
+  await page.waitForSelector('[data-card-swipe-region]')
+  await panel.locator('[data-speech-console-range]').waitFor({ state: 'attached' })
+  assert.ok((await panel.textContent()).includes(SHORT_WORD.word))
+  // 最後の画面でも読める。
+  await page.locator('[data-card-confirm-open]').click()
+  for (let round = 1; round <= 2; round += 1) await spellRound(answer, round, 2, { model: round === 1 })
+  await page.waitForSelector('[data-card-confirm-step="choose"]')
+  await pressSpeak('最後の画面')
+  await page.locator('[data-card-confirm-answer="remembered"]').click()
+  // 使い方で発音が変わる語はボタンがなく、注釈だけを出す。
+  await page.waitForSelector(`[data-card-swipe-item="${HETERONYM.id}"]`)
+  await page.locator('[data-card-confirm-open]').click()
+  await page.waitForSelector('[data-card-confirm-round="1"]')
+  assert.equal(await speakButton.count(), 0)
+  assert.equal(await page.locator('[data-card-confirm-drill] [data-pronunciation-note-compact]').count(), 1)
+  await page.locator('[data-card-confirm-cancel]').click()
 })

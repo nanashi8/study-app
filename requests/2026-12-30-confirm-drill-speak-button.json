@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-30-confirm-drill-speak-button",
+  "title": "英単語の暗記の「確認」（書き取りの練習）に発音ボタンを置く",
+  "asked": [
+    "英単語の確認に発音ボタンを追加しなさい。"
+  ],
+  "sessions": [
+    "8d58d720-e4ea-4620-a045-bb0e2546205f"
+  ],
+  "status": "open",
+  "decisions": [
+    "「英単語の確認」は、英単語の暗記カードの「確認」（まだ・確認・覚えた の真ん中、書き取りの練習）とする。一覧を確認の行には発音ボタンがもうある",
+    "並べる画面の全部の回と、最後の「まだ・覚えた」を選ぶ画面に置く。見本のない回でもつづりが見えないよう、再生パネルの見出しと読み上げ名は「この単語」にする",
+    "使い方で発音が変わる語（heteronyms.js）は、今の決まりどおり音声を出さず、注釈を出す",
+    "熟語・構文の「確認」は依頼の文（英単語）の外なので変えない"
+  ],
+  "criteria": [
+    {
+      "id": "all-words-speak",
+      "text": "英単語の「確認」で、どの語にも発音ボタン（音声を出さない決まりの語は注釈）が出る",
+      "population": "英単語の全見出し語（ALL_WORDS）",
+      "check": "node --test tests/card-confirm-drill.test.mjs",
+      "status": "done",
+      "progress": "全見出し語 10,330語中 10,330語：発音ボタン 10,227語、使い方で発音が変わる 103語は注釈"
+    },
+    {
+      "id": "screen",
+      "text": "並べる画面の全部の回と最後の画面でボタンを押すとその語を読み、見本のない回でつづりが画面・再生パネル・読み上げ名に出ず、375pxではみ出さず、カードへ戻ると再生パネルがカードの列に戻る",
+      "population": "英単語の「確認」の画面（並べる画面の見本あり・見本なし、最後の画面、カードへ戻ったあと）。代表の語：いちばん長い語・apple・発音が変わる語",
+      "check": "node --test tests/card-confirm-drill-screen.test.mjs",
+      "status": "done",
+      "progress": "1回目（見本あり）・2回目（見本なし）・最後の画面・カードへ戻ったあとの4つを375pxで確認"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えた全ファイル",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "公開の道具（scripts/ship-from-clone.sh）の全教材監査・push・公開の処理の終わり"
+    }
+  ]
+}

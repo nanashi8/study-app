@@ -533,7 +533,7 @@ test('全画面共通の読み上げ再生パネルに6操作を一つずつ備�
   assert.match(speakButton, /visibleSpeechButtons/)
 })
 
-test('読み上げを持つ全36 UIモジュールが共通プレイヤー経由になる', () => {
+test('読み上げを持つ全37 UIモジュールが共通プレイヤー経由になる', () => {
   const files = ['components', 'screens'].flatMap((directory) =>
     readdirSync(new URL(`../src/${directory}/`, import.meta.url))
       .filter((filename) => filename.endsWith('.jsx'))
@@ -565,7 +565,8 @@ test('読み上げを持つ全36 UIモジュールが共通プレイヤー経由
   // 2026-12-18、場面の束（components/SceneBundles.jsx の語の発音ボタン）を読解の要点に置きかえてなくし、33（requests/2026-12-18-reading-key-points.json）。
   // 2026-12-23、会話表現の会話の画面（screens/ConversationPlay.jsx）と表現の一覧（screens/ConversationExpressions.jsx）で 35、画面は 19（requests/2026-12-23-conversation-story.json）。
   // 2026-12-25、和英辞書の英語の行（screens/WaeiDictionary.jsx の発音ボタン）で 36、画面は 20（requests/2026-12-25-waei-dictionary.json）。
-  assert.equal(speechUi.length, 36)
+  // 2026-12-30、英単語の暗記の「確認」（components/CardConfirmDrill.jsx の発音ボタン）で 37、画面は 20 のまま（requests/2026-12-30-confirm-drill-speak-button.json）。
+  assert.equal(speechUi.length, 37)
   assert.equal(screenCount, 20)
   assert.ok(speechUi.some(({ path }) => path === 'components/WordStudyCard.jsx'))
   assert.ok(speechUi.some(({ path }) => path === 'components/PhraseStudyCard.jsx'))

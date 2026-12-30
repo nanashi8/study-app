@@ -34,6 +34,8 @@ export function SpeakButton({
   // 暗記カードの見出し・例文のボタンは、カードの読み上げ列の持ち主（speechKey）を渡す。
   // 再生パネルに「範囲」が出て、変えるとこのカードの列が入れ替わる。
   speechKey = null,
+  // 読み上げ名に出す名前。つづりを見せない場面（確認の書き取り）では「この単語」などを渡す。
+  name = text,
 }) {
   const settings = useContentSettings()
   // 使い方で発音が変わる語（heteronyms.js）は、単語だけでは読み上げない。発音は画面の注釈で示す。
@@ -71,7 +73,7 @@ export function SpeakButton({
     <button
       onClick={handle}
       disabled={disabled}
-      aria-label={`「${text}」を読み上げる`}
+      aria-label={`「${name}」を読み上げる`}
       data-speech-text={text}
       data-speech-style={style}
       data-speech-lang={lang}
