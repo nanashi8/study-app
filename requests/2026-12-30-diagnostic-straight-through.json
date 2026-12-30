@@ -11,7 +11,7 @@
   "sessions": [
     "caadf140-fb61-4183-9c5e-6f5a5aa5139a"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "straight-through-all-units",
@@ -50,8 +50,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "検証用の clone での全教材監査と公開（scripts/ship-from-clone.sh）。ほかのセッションの重いテストの順番待ち"
+      "status": "done",
+      "progress": "f292adc7 で公開した（全教材監査は2回目で通過。1回目は記録をファイルに保存するテストの見本に新しい保存項目がなく1件落ちたので足した。公開のワークフローも成功）。"
     }
   ]
 }
