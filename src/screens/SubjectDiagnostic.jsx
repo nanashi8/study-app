@@ -1,11 +1,10 @@
 import { useScreenParam, useStore } from '../store/useStore.js'
 import { SUBJECTS, bookMeta, getSubjectQuestion } from '../data/subjects/index.js'
 import {
-  SUBJECT_DIAGNOSTIC_ROUND,
   SUBJECT_DIAGNOSTIC_SCOPES,
   SUBJECT_DIAGNOSTIC_VERDICTS,
   examFrequencyOf,
-  nextSubjectDiagnosticRound,
+  nextSubjectDiagnosticRun,
   readSubjectDiagnosticScope,
   subjectDiagnosticBooks,
   subjectDiagnosticHistory,
@@ -22,7 +21,7 @@ import { SubjectText } from '../components/SubjectText.jsx'
 import { Button, Card, cx } from '../components/ui.jsx'
 import { ArrowRight, BookOpen } from '../components/Icons.jsx'
 
-// 社会・理科の実力診断。始める → 演習の画面で5単元ずつの区切りで解く → 冊ごとのマップと一覧で弱点の単元を見つける。
+// 社会・理科の実力診断。始める → 演習の画面で全単元を通しで解く（途中で中断できる）→ 冊ごとのマップと一覧で弱点の単元を見つける。
 // 社会は、中学社会・高校地理・高校歴史の範囲を上の切り替えで選ぶ（記録は範囲ごと）。弱点の単元は、入試によく出る順に並べる。受けるたびに前の回と別の問題を出し、回ごとの成績を履歴から開ける。
 const VERDICT_TONE = Object.freeze({
   ok: 'bg-emerald-500 text-white',
@@ -33,7 +32,7 @@ const VERDICT_TONE = Object.freeze({
 })
 const LIST_SHOWN = 5
 const readView = (value) => (value === 'start' ? 'start' : 'result')
-const readList = (value) => (value === 'unsure' ? 'unsure' : 'weak')
+const readList = (value) => (['weak', 'unsure', 'unchecked'].includes(value) ? value : null)
 const readAttempt = (value) => (Number.isSafeInteger(value) ? value : null)
 const readText = (value) => (typeof value === 'string' ? value : null)
 const attemptLabel = (attempt) => `第${attempt + 1}回`
@@ -53,8 +52,8 @@ function SubjectDiagnosticScreen({ subject }) {
   const summary = attempt != null ? summarizeSubjectDiagnostic(record, scopeId, attempt) ?? current : current
   const history = subjectDiagnosticHistory(record, scopeId)
 
-  const startRound = () => {
-    const ids = nextSubjectDiagnosticRound(useStore.getState().subjectDiagnostics, scopeId)
+  const startRun = () => {
+    const ids = nextSubjectDiagnosticRun(useStore.getState().subjectDiagnostics, scopeId)
     if (!ids.length) return
     navigate(meta.screens.practice, {
       ids,
@@ -70,7 +69,7 @@ function SubjectDiagnosticScreen({ subject }) {
     startDiagnostic(scopeId)
     setAttempt(null)
     setView('result')
-    startRound()
+    startRun()
   }
 
   // 範囲を替えたら、その範囲の受けている回の結果（まだなら始める画面）から見る。
@@ -86,7 +85,7 @@ function SubjectDiagnosticScreen({ subject }) {
       switcher={switcher}
       summary={summary}
       history={history}
-      onNextRound={startRound}
+      onContinue={startRun}
       onRestart={() => setView('start')}
       onOpenAttempt={(next) => setAttempt(next === current?.attempt ? null : next)}
     />
@@ -97,7 +96,6 @@ function DiagnosticStart({ scope, switcher, current, onBegin, onBack }) {
   const allUnits = subjectDiagnosticUnits(scope.id)
   const books = subjectDiagnosticBooks(scope.id)
   const total = allUnits.length
-  const rounds = Math.ceil(total / SUBJECT_DIAGNOSTIC_ROUND)
   const nextAttempt = (current?.attempt ?? -1) + 1
   return (
     <div className="pb-6" data-subject-diagnostic-start={scope.id}>
@@ -114,10 +112,11 @@ function DiagnosticStart({ scope, switcher, current, onBegin, onBack }) {
         </Card>
         <Card className="space-y-2 p-4 text-sm font-bold text-ink/70">
           <h2 className="font-display text-base font-extrabold text-ink">{'すすめ方'}</h2>
-          <p>{`${scope.exam}の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問出します。${SUBJECT_DIAGNOSTIC_ROUND}単元ずつ、${rounds}回に分けて解けます。`}</p>
-          <p>{'1問でもまちがえた単元は、次の区切りの初めに確かめの問題をもう1問出します。'}</p>
+          <p>{`${scope.exam}の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問を通しで出します。`}</p>
+          <p>{'1問でもまちがえた単元は、数問あとに確かめの問題をもう1問出します。'}</p>
           <p>{'2問とも正解なら「できた」、確かめを入れた3問のうち2問正解なら「あやふや」、正解が1問か0問なら「弱点」です。'}</p>
-          <p>{'途中でやめても続きから解けます。わからない問題は「わからない」を押すと、結果が正確になります。'}</p>
+          <p>{'いつでも「中断して弱点を見る」を押せます。そこまでの弱点が見られ、続きからも解けます。'}</p>
+          <p>{'わからない問題は「わからない」を押すと、結果が正確になります。'}</p>
           <p>{'受け直すたびに、前の回と別の問題を出します。'}</p>
         </Card>
         {current && (
@@ -136,9 +135,11 @@ function DiagnosticStart({ scope, switcher, current, onBegin, onBack }) {
   )
 }
 
-function DiagnosticResult({ meta, scope, switcher, summary, history, onNextRound, onRestart, onOpenAttempt }) {
+function DiagnosticResult({ meta, scope, switcher, summary, history, onContinue, onRestart, onOpenAttempt }) {
   const navigate = useStore((state) => state.navigate)
-  const [list, setList] = useScreenParam('list', readList)
+  const [chosenList, setList] = useScreenParam('list', readList)
+  // 欄を選ぶまでは弱点。中断して、確かめ前の単元しかないときは、その欄から見せる。
+  const list = chosenList ?? (!summary.weak.length && summary.unchecked.length ? 'unchecked' : 'weak')
   const [selectedId, setSelectedId] = useScreenParam('unit', readText)
   const [more, setMore] = useScreenParam('more', (value) => value === true)
   const { counts } = summary
@@ -155,7 +156,7 @@ function DiagnosticResult({ meta, scope, switcher, summary, history, onNextRound
     title: `弱点の${summary.weak.length}単元`,
     returnTo,
   })
-  const rows = list === 'weak' ? summary.weak : summary.unsure
+  const rows = summary[list]
   const shown = more ? rows : rows.slice(0, LIST_SHOWN)
   const selected = selectedId ? subjectDiagnosticUnit(scope.id, selectedId) : null
 
@@ -171,9 +172,11 @@ function DiagnosticResult({ meta, scope, switcher, summary, history, onNextRound
             </p>
           )}
           <h2 className="font-display text-xl font-extrabold text-ink">
-            {summary.solved === 0
+            {summary.solved === 0 && !summary.unchecked.length
               ? 'まだ結果の出た単元はありません'
-              : `${summary.finished ? '' : 'ここまでの'}${counts.weak ? `弱点は ${counts.weak}単元` : '弱点の単元はありません'}`}
+              : summary.finished
+                ? counts.weak ? `弱点は ${counts.weak}単元` : '弱点の単元はありません'
+                : counts.weak ? `ここまでの弱点は ${counts.weak}単元` : 'ここまでに弱点と決まった単元はありません'}
           </h2>
           <div className="mt-3 grid grid-cols-3 gap-2">
             <Stat value={counts.ok} label="できた" className="text-emerald-600" />
@@ -183,10 +186,10 @@ function DiagnosticResult({ meta, scope, switcher, summary, history, onNextRound
           <p className="mt-3 text-xs font-bold text-ink/50">
             {summary.finished
               ? `${summary.total}単元すべてを解きました。`
-              : `${summary.total}単元中 ${summary.solved}単元の結果が出ました。${counts.pending ? `途中の単元が ${counts.pending}単元あります。` : ''}`}
+              : `${summary.total}単元中 ${summary.solved}単元の結果が出ました。${summary.unchecked.length ? `まちがえて確かめ前の単元が ${summary.unchecked.length}単元あります。` : ''}`}
           </p>
           {summary.isCurrent && !summary.finished && (
-            <Button full className="mt-3" onClick={onNextRound} data-subject-diagnostic-next>
+            <Button full className="mt-3" onClick={onContinue} data-subject-diagnostic-next>
               {counts.todo === summary.total ? '解き始める' : '続きを解く'} <ArrowRight size={18} />
             </Button>
           )}
@@ -199,10 +202,16 @@ function DiagnosticResult({ meta, scope, switcher, summary, history, onNextRound
 
         <Card className="p-4">
           <h2 className="font-display text-base font-extrabold text-ink">{'まず直す単元'}</h2>
-          <div className="mt-2 flex gap-2">
+          <div className="mt-2 flex flex-wrap gap-2">
             <ListTab active={list === 'weak'} tone="rose" onClick={() => { setList('weak'); setMore(false) }}>{`弱点 ${counts.weak}`}</ListTab>
             <ListTab active={list === 'unsure'} tone="amber" onClick={() => { setList('unsure'); setMore(false) }}>{`あやふや ${counts.unsure}`}</ListTab>
+            {(summary.unchecked.length > 0 || list === 'unchecked') && (
+              <ListTab active={list === 'unchecked'} tone="slate" onClick={() => { setList('unchecked'); setMore(false) }}>{`確かめ前 ${summary.unchecked.length}`}</ListTab>
+            )}
           </div>
+          {list === 'unchecked' && (
+            <p className="mt-2 text-xs font-bold text-ink/50">{'まちがえた単元のうち、確かめの問題がまだの単元です。続きを解くと、弱点かあやふやかが決まります。'}</p>
+          )}
           <p className="mt-2 text-xs font-bold text-ink/50">{`${scope.exam}によく出る単元から並べています。上から順に直すと、得点につながりやすくなります。`}</p>
           <ol className="mt-2 space-y-2">
             {shown.map((unit) => (
@@ -299,6 +308,7 @@ function ListTab({ active, tone, children, ...props }) {
         !active && 'border-slate-200 bg-white text-ink/55',
         active && tone === 'rose' && 'border-rose-300 bg-rose-50 text-rose-600',
         active && tone === 'amber' && 'border-amber-300 bg-amber-50 text-amber-700',
+        active && tone === 'slate' && 'border-slate-400 bg-slate-100 text-slate-700',
       )}
       {...props}
     >

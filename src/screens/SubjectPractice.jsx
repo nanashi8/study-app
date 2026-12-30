@@ -21,7 +21,7 @@ import {
   latestSubjectPractice,
   pressNumberKey,
 } from '../lib/subjectPractice.js'
-import { SUBJECT_DIAGNOSTIC_VERDICTS, readSubjectDiagnosticScope, summarizeSubjectDiagnosticRound } from '../lib/subjectDiagnostic.js'
+import { readSubjectDiagnosticScope, subjectDiagnosticRunAfter } from '../lib/subjectDiagnostic.js'
 import { limitQuizChoices, shuffledOrderItems, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
@@ -34,7 +34,8 @@ import { ArrowRight, BookOpen, Check, Close, Refresh } from '../components/Icons
 import { SessionCounter, useCarriedAnswers, useSessionSize } from '../components/SessionSize.jsx'
 import { StudyMixEmptyNotice, currentStudyMixShare, useStudyMixRebuild } from '../components/StudyMix.jsx'
 import { QuestionSessionControls, useIndexedSessionState } from '../components/QuestionSessionControls.jsx'
-import { playResultSound } from '../lib/soundEffects.js'
+import { playResultSound, playSound } from '../lib/soundEffects.js'
+import { DiagnosticStopButton } from '../components/DiagnosticStopButton.jsx'
 import { CompletionSound } from '../components/CompletionSound.jsx'
 import { ExamReference } from '../components/ExamReference.jsx'
 import { SUBJECT_REFERENCE_RANGES } from '../data/exam-references/subjects.js'
@@ -44,7 +45,7 @@ const REFERENCES = expandReferenceRanges(SUBJECT_REFERENCE_RANGES, '-q')
 
 // 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）・文で書く（書いてから模範解答と
 // 採点の観点を見て、観点ごとに自分で採点する）の4つの形。中学理科の文で書く問題は、札を並べて文にする（question.arrange）。
-// 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）・実力診断の1区切り（ids と、診断の範囲 diagnostic）。
+// 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）・実力診断の通し（残りの全単元の ids と、診断の範囲 diagnostic）。
 // 出題の順は、問題ごとの結果（contentQuizResults の social-practice / science-practice）から全教材共通の決まりで組む。
 // 答え合わせのあとは、正解・この問題の解説・出した選択肢すべての説明（計算は解き方、並べる問題は順の理由）を見せる。
 
@@ -212,7 +213,7 @@ function WrittenBoard({ question, draft, onChange, record }) {
   )
 }
 
-// 要点を読み直す単元の行。押すと単元の要点を開く。verdict は実力診断の出来（弱点・あやふや）。
+// 要点を読み直す単元の行。押すと単元の要点を開く。
 // 札を並べて文にする問題（中学理科の文で書く問題）の答える欄。札を押すと上の文につながり、並べた札を押すと外れる。
 // 外した所には印が残り、次に押した札がそこに入る（requests/2026-12-30-science-written-arrange-prototype.json）。
 function ArrangeBoard({ question, draft, onChange, record }) {
@@ -339,56 +340,23 @@ function ArrangeAnswer({ question, record }) {
   )
 }
 
-function ReviewUnitButton({ meta, subject, unit, verdict = null }) {
+function ReviewUnitButton({ meta, subject, unit }) {
   const navigate = useStore((state) => state.navigate)
   return (
     <button
       type="button"
       onClick={() => navigate(meta.screens.unit, { unitId: unit.id })}
-      className={cx(
-        'flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-transform active:scale-[0.98]',
-        verdict === 'unsure' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-rose-200 bg-rose-50 text-rose-800',
-      )}
+      className="flex w-full items-center gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50 p-3 text-left text-rose-800 transition-transform active:scale-[0.98]"
       data-subject-review-unit={unit.id}
-      data-verdict={verdict ?? undefined}
     >
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-extrabold"><SubjectText>{unit.title}</SubjectText></span>
         <span className="block text-[11px] font-bold opacity-75">
-          {`${verdict ? `${SUBJECT_DIAGNOSTIC_VERDICTS[verdict]}・` : ''}${bookMeta(subject, unit.book)?.label}・要点と重要語句`}
+          {`${bookMeta(subject, unit.book)?.label}・要点と重要語句`}
         </span>
       </span>
       <BookOpen size={18} />
     </button>
-  )
-}
-
-// 実力診断の1区切りの終わり。すすめる単元は診断の判定で決め、結果の画面の弱点・あやふやとそろえる。
-function DiagnosticRoundUnits({ meta, subject, scopeId, questionIds }) {
-  const diagnostics = useStore((state) => state.subjectDiagnostics)
-  const { weak, unsure, pending } = summarizeSubjectDiagnosticRound(diagnostics, scopeId, questionIds)
-  return (
-    <>
-      {weak.length + unsure.length > 0 && (
-        <section className="w-full space-y-2 text-left" data-subject-round-review>
-          <p className="px-1 text-xs font-extrabold text-rose-700">{'弱点・あやふやの単元の要点を読み直す'}</p>
-          {weak.map((unit) => <ReviewUnitButton key={unit.id} meta={meta} subject={subject} unit={unit} verdict="weak" />)}
-          {unsure.map((unit) => <ReviewUnitButton key={unit.id} meta={meta} subject={subject} unit={unit} verdict="unsure" />)}
-        </section>
-      )}
-      {pending.length > 0 && (
-        <section className="w-full rounded-2xl bg-white p-3 text-left shadow-card" data-subject-round-pending>
-          <p className="text-xs font-extrabold text-ink/60">{'次の区切りで確かめる単元'}</p>
-          <ul className="mt-1.5 space-y-1">
-            {pending.map((unit) => (
-              <li key={unit.id} className="text-sm font-bold leading-relaxed text-ink" data-subject-pending-unit={unit.id}>
-                <SubjectText>{unit.title}</SubjectText>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </>
   )
 }
 
@@ -408,7 +376,7 @@ function SubjectPracticeScreen({ subject }) {
   const practiceLog = useStore((state) => state[meta.practiceLogField])
   const recordPractice = useStore((state) => state.recordSubjectPractice)
   const recordDiagnosticAnswer = useStore((state) => state.recordSubjectDiagnosticAnswer)
-  // 実力診断の1区切り（SubjectDiagnostic から開く）。答えを診断の記録にも残す。
+  // 実力診断の通し（SubjectDiagnostic から開く）。答えを診断の記録にも残す。
   const diagnostic = readSubjectDiagnosticScope(subject, params.diagnostic)
   const mixed = Boolean(params.mixed)
   const pool = useMemo(() => practicePool({
@@ -512,15 +480,25 @@ function SubjectPracticeScreen({ subject }) {
     const seconds = Math.max(1, Math.round((Date.now() - (startedAt.current[index] ?? Date.now())) / 1000))
     playResultSound(result)
     recordPractice(subject, question.id, result, seconds)
-    if (diagnostic) recordDiagnosticAnswer(diagnostic, question.unitId, question.id, result === 'correct')
+    if (diagnostic) {
+      recordDiagnosticAnswer(diagnostic, question.unitId, question.id, result === 'correct')
+      // まちがえた単元の確かめの問題を、数問あとに入れる。
+      const ids = deck.map((item) => item.id)
+      const nextIds = subjectDiagnosticRunAfter(useStore.getState().subjectDiagnostics, diagnostic, ids, question.unitId, index)
+      if (nextIds !== ids) setDeck(nextIds.map(getSubjectQuestion))
+    }
     setRecord({ result, response })
     setTally((current) => ({ ...current, [result]: current[result] + 1 }))
     if (result !== 'correct') setMissedIds((ids) => [...new Set([...ids, question.id])])
   }
 
   const next = () => {
-    if (index + 1 >= deck.length) setDone(true)
-    else setIndex((current) => current + 1)
+    if (index + 1 < deck.length) setIndex((current) => current + 1)
+    else if (diagnostic) {
+      // 診断は、最後まで解いても中断しても、診断の結果（弱点）の画面へ移る。
+      playSound('complete')
+      leave()
+    } else setDone(true)
   }
 
   if (done) {
@@ -546,8 +524,7 @@ function SubjectPracticeScreen({ subject }) {
             ))}
           </div>
 
-          {diagnostic && <DiagnosticRoundUnits meta={meta} subject={subject} scopeId={diagnostic} questionIds={params.ids ?? []} />}
-          {!diagnostic && missedUnits.length > 0 && (
+          {missedUnits.length > 0 && (
             <section className="w-full space-y-2 text-left" data-subject-missed-units>
               <p className="px-1 text-xs font-extrabold text-rose-700">解き直す前に、単元の要点を読み直す</p>
               {missedUnits.map((item) => <ReviewUnitButton key={item.id} meta={meta} subject={subject} unit={item} />)}
@@ -558,7 +535,7 @@ function SubjectPracticeScreen({ subject }) {
             <Button variant="secondary" onClick={() => restart(missedIds)} disabled={!missedIds.length}>
               <Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}
             </Button>
-            <Button onClick={leave}>{diagnostic ? '診断の結果へ' : '戻る'}</Button>
+            <Button onClick={leave}>{'戻る'}</Button>
           </div>
         </div>
       </div>
@@ -592,6 +569,7 @@ function SubjectPracticeScreen({ subject }) {
         progressColor={meta.color}
         progressControl={(
           <SessionCounter
+            fixed={Boolean(diagnostic)}
             index={index}
             total={deck.length}
             max={poolSize}
@@ -616,6 +594,7 @@ function SubjectPracticeScreen({ subject }) {
           <WordBookToggle domain={meta.notebookPractice} itemId={question.id} itemLabel="この問題" />
         )}
       />
+      {diagnostic && <DiagnosticStopButton onStop={leave} />}
 
       <div className="flex-1 overflow-y-auto px-4 pb-4" data-return-scroll="subject-practice">
         {/* 資料のまとまりで解くとき：資料は設問の上に1回だけ出し、設問を続けて解く（requests/2026-12-01-material-sets.json）。 */}

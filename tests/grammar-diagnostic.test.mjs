@@ -10,14 +10,13 @@ import { GRAMMAR_EXAM_REFS } from '../src/data/grammar-exam/refs.js'
 import { grammarVariationKey } from '../src/lib/grammarDeck.js'
 import { grammarReferenceFor } from '../src/data/grammar-reference/index.js'
 import {
-  GRAMMAR_DIAGNOSTIC_ROUND,
   GRAMMAR_DIAGNOSTIC_SCOPES,
   GRAMMAR_DIAGNOSTIC_UNITS,
   grammarDiagnosticHistory,
   grammarDiagnosticPracticeIds,
   grammarDiagnosticUnitKey,
   grammarDiagnosticUnits,
-  nextGrammarDiagnosticRound,
+  nextGrammarDiagnosticRun,
   normalizeGrammarDiagnostic,
   pickGrammarDiagnosticQuestion,
   recordGrammarDiagnosticAnswer,
@@ -41,7 +40,7 @@ function solveAll(scopeId, { wrongFirst = (n) => n % 3 === 0, wrongSecond = (n) 
   const missedFirst = new Set()
   const missedSecond = new Set()
   for (let guard = 0; guard < 100; guard += 1) {
-    const ids = nextGrammarDiagnosticRound(record)
+    const ids = nextGrammarDiagnosticRun(record)
     if (!ids.length) break
     const round = { firsts: 0, seconds: 0, order: [] }
     for (const id of ids) {
@@ -90,19 +89,14 @@ test('診断の単元は grammar-strands.js の全127単元（25系統）で、�
 })
 
 for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
-  test(`${scope.label}：全${EXPECTED_UNITS[scope.id]}単元に1問目を1問ずつ、10単元ずつの区切りで、まちがえた単元にだけ別の問題の2問目`, () => {
+  test(`${scope.label}：全${EXPECTED_UNITS[scope.id]}単元に1問目を1問ずつ通しで出し、まちがえた単元にだけ別の問題の2問目`, () => {
     const units = grammarDiagnosticUnits(scope.id)
     const { record, rounds, firsts, seconds, missedFirst, missedSecond } = solveAll(scope.id)
     // 1問目：範囲の全単元にちょうど1問ずつ、範囲の順に。
     assert.deepEqual(firsts.map((entry) => entry.key), units.map((unit) => unit.key))
-    // 回：1問目は10単元ずつ（最後の回だけ少ない）。2問目は回の頭に出す。最後は2問目だけの回。
-    const firstCounts = rounds.map((round) => round.firsts).filter(Boolean)
-    assert.equal(firstCounts.length, Math.ceil(units.length / GRAMMAR_DIAGNOSTIC_ROUND))
-    assert.ok(firstCounts.slice(0, -1).every((count) => count === GRAMMAR_DIAGNOSTIC_ROUND))
-    for (const round of rounds) {
-      const firstAt = round.order.indexOf('first')
-      if (firstAt >= 0) assert.ok(!round.order.slice(firstAt).includes('second'), '2問目が1問目より後に出た')
-    }
+    // 始めるときの並びに全単元の1問目が入る（区切らない）。解く途中で確かめを入れなければ、2問目は残りに出る
+    // （途中で5問あとに入れる並びは tests/diagnostic-straight-through.test.mjs）。
+    assert.deepEqual(rounds.map((round) => [round.firsts, round.seconds]), [[units.length, 0], [0, missedFirst.size]])
     // 2問目：1問目をまちがえた単元にだけ、同じ単元の別の問題を1問。
     assert.deepEqual(seconds.map((entry) => entry.key).sort(), [...missedFirst].sort())
     for (const entry of seconds) {
@@ -143,31 +137,32 @@ for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
     // 解き終えた回は履歴に1行で残り、その回のまとめが同じになる。
     assert.equal(record.history.length, 1)
     assert.deepEqual(summarizeGrammarDiagnostic(record, record.history[0].attempt).counts, summary.counts)
-    assert.equal(nextGrammarDiagnosticRound(record).length, 0)
+    assert.equal(nextGrammarDiagnosticRun(record).length, 0)
   })
 }
 
-test('途中の結果：解いていない単元は「まだ」、2問目を待つ単元は「確かめ待ち」で、弱点には入れない', () => {
+test('途中の結果：解いていない単元は「まだ」、2問目を待つ単元は「確かめ前」で、弱点には入れない', () => {
   let record = startGrammarDiagnostic(null, 'kyotsu', 5)
-  const ids = nextGrammarDiagnosticRound(record)
-  assert.equal(ids.length, GRAMMAR_DIAGNOSTIC_ROUND)
-  ids.forEach((id, index) => { record = recordGrammarDiagnosticAnswer(record, id, index % 2 === 0) })
+  const ids = nextGrammarDiagnosticRun(record)
+  assert.equal(ids.length, 95)
+  ids.slice(0, 10).forEach((id, index) => { record = recordGrammarDiagnosticAnswer(record, id, index % 2 === 0) })
   const summary = summarizeGrammarDiagnostic(record)
   assert.equal(summary.answered, 10)
   assert.equal(summary.counts.pending, 5)
   assert.equal(summary.counts.todo, 85)
   assert.equal(summary.counts.weak, 0)
+  assert.equal(summary.unchecked.length, 5)
   assert.equal(summary.finished, false)
-  // 次の回は、確かめの5問を先に、続けて10単元。
-  assert.equal(nextGrammarDiagnosticRound(record).length, 15)
+  // 続きは、確かめの5問を先に、続けて残りの85単元。
+  assert.equal(nextGrammarDiagnosticRun(record).length, 90)
 })
 
 test('選び直し：同じ問題の答えは置き換え、1問目を正解に直したら2問目は要らない', () => {
   let record = startGrammarDiagnostic(null, 'high', 0)
-  const [id] = nextGrammarDiagnosticRound(record)
+  const [id] = nextGrammarDiagnosticRun(record)
   const key = keyOf(getGrammar(id))
   record = recordGrammarDiagnosticAnswer(record, id, false)
-  const second = nextGrammarDiagnosticRound(record)[0]
+  const second = nextGrammarDiagnosticRun(record)[0]
   assert.equal(keyOf(getGrammar(second)), key)
   record = recordGrammarDiagnosticAnswer(record, second, false)
   assert.equal(summarizeGrammarDiagnostic(record).verdictOf({ key }), 'weak')
@@ -217,7 +212,7 @@ for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
       assert.equal(record.current.attempt, attempt)
       const asked = []
       for (let guard = 0; guard < 40; guard += 1) {
-        const ids = nextGrammarDiagnosticRound(record)
+        const ids = nextGrammarDiagnosticRun(record)
         if (!ids.length) break
         for (const id of ids) {
           asked.push(id)
@@ -242,20 +237,20 @@ test('回ごとの履歴：解き終えた回・途中で受け直した回・�
   // 第1回：高校入試を解き終える（1問目は3問に1問まちがい、2問目も全部まちがい）。
   let record = startGrammarDiagnostic(null, 'high', 10)
   for (let guard = 0; guard < 20; guard += 1) {
-    const ids = nextGrammarDiagnosticRound(record)
+    const ids = nextGrammarDiagnosticRun(record)
     if (!ids.length) break
     ids.forEach((id, index) => { record = recordGrammarDiagnosticAnswer(record, id, index % 3 !== 0 && Boolean(record.current.units[keyOf(getGrammar(id))]?.first) === false, 10) })
   }
   const first = summarizeGrammarDiagnostic(record)
   assert.equal(first.finished, true)
-  // 第2回：共通テストを1区切りだけ解いて、受け直す（途中の回として残る）。
+  // 第2回：共通テストを10問だけ解いて、受け直す（途中の回として残る）。
   record = startGrammarDiagnostic(record, 'kyotsu', 11)
-  for (const id of nextGrammarDiagnosticRound(record)) record = recordGrammarDiagnosticAnswer(record, id, true, 11)
+  for (const id of nextGrammarDiagnosticRun(record).slice(0, 10)) record = recordGrammarDiagnosticAnswer(record, id, true, 11)
   // 第3回：高校入試を全部正解で解き終える。
   record = startGrammarDiagnostic(record, 'high', 12)
   assert.equal(record.current.attempt, 2)
   for (let guard = 0; guard < 20; guard += 1) {
-    const ids = nextGrammarDiagnosticRound(record)
+    const ids = nextGrammarDiagnosticRun(record)
     if (!ids.length) break
     for (const id of ids) record = recordGrammarDiagnosticAnswer(record, id, true, 12)
   }
@@ -305,10 +300,10 @@ test('文法モードへのつなぎ：入口・文法テストでの記録・�
   const quiz = read('src/screens/GrammarQuiz.jsx')
   assert.match(quiz, /const diagnostic = params\.source\?\.diagnostic === true/)
   // 最初の答えと選び直しの両方で、診断の記録に入れる。
-  assert.equal((quiz.match(/if \(diagnostic\) recordDiagnosticAnswer\(item\.id, answer === 'correct'\)/g) ?? []).length, 2)
+  assert.equal((quiz.match(/if \(diagnostic\) recordDiagnostic\(answer\)/g) ?? []).length, 2)
   const screen = read('src/screens/GrammarDiagnostic.jsx')
   assert.match(screen, /source: \{ type: 'grammarList', ids, preserveOrder: true, diagnostic: true \}/)
-  assert.match(screen, /continueTo: \{ screen: 'grammarDiagnostic'/)
+  assert.match(screen, /returnTo: \{ screen: 'grammarDiagnostic', params: \{ view: 'result' \} \}/)
   assert.match(screen, /navigate\('grammarReference', \{ unitId: page\.id \}\)/)
   assert.match(screen, /source: \{ type: 'grammar', level: unit\.level, topic: unit\.topic, questionType: 'mixed' \}/)
   assert.match(screen, /source: \{ type: 'grammarList', ids: grammarDiagnosticPracticeIds\(summary\.weak\) \}/)
@@ -325,9 +320,9 @@ test('記録の保存：端末の保存・進捗コード・同期・記録の�
   assert.deepEqual(normalizeGrammarDiagnostic({ current: { scope: 'nope', units: {} }, history: 'x' }), { current: null, history: [] })
   // 途中まで解いた記録を保存の形（JSON）で往復しても、続きから同じ問題が出る。
   let record = startGrammarDiagnostic(null, 'nankan', 3)
-  for (const id of nextGrammarDiagnosticRound(record)) record = recordGrammarDiagnosticAnswer(record, id, false)
+  for (const id of nextGrammarDiagnosticRun(record).slice(0, 10)) record = recordGrammarDiagnosticAnswer(record, id, false)
   const restored = normalizeGrammarDiagnostic(JSON.parse(JSON.stringify(record)))
-  assert.deepEqual(nextGrammarDiagnosticRound(restored), nextGrammarDiagnosticRound(record))
+  assert.deepEqual(nextGrammarDiagnosticRun(restored), nextGrammarDiagnosticRun(record))
   assert.equal(summarizeGrammarDiagnostic(restored).answered, 10)
 })
 
@@ -336,7 +331,7 @@ const askAll = (record) => {
   const firsts = []
   const seconds = []
   for (let guard = 0; guard < 40; guard += 1) {
-    const ids = nextGrammarDiagnosticRound(record)
+    const ids = nextGrammarDiagnosticRun(record)
     if (!ids.length) break
     for (const id of ids) {
       const isSecond = Boolean(record.current.units[keyOf(getGrammar(id))]?.first)
@@ -386,7 +381,7 @@ for (const scope of GRAMMAR_DIAGNOSTIC_SCOPES) {
       record = startGrammarDiagnostic(record, scope.id, attempt, (attempt + 1) * 7919)
       let asked = 0
       for (let guard = 0; guard < 40; guard += 1) {
-        const ids = nextGrammarDiagnosticRound(record)
+        const ids = nextGrammarDiagnosticRun(record)
         if (!ids.length) break
         for (const id of ids) {
           const item = getGrammar(id)
@@ -419,8 +414,8 @@ test('アプリの記録の消去のあとに始め直すと、問題の組が�
       assert.deepEqual(useStore.getState().grammarDiagnostic, { current: null, history: [] })
       useStore.getState().startGrammarDiagnostic(scope.id)
       const { grammarDiagnostic: record, srs } = useStore.getState()
-      const ids = nextGrammarDiagnosticRound(record, { srs })
-      assert.deepEqual(nextGrammarDiagnosticRound(JSON.parse(JSON.stringify(record)), { srs }), ids)
+      const ids = nextGrammarDiagnosticRun(record, { srs })
+      assert.deepEqual(nextGrammarDiagnosticRun(JSON.parse(JSON.stringify(record)), { srs }), ids)
       sets.push(ids.join())
     }
     assert.equal(new Set(sets).size, sets.length, `${scope.id} で消去のあとに同じ問題の組が出た`)
@@ -428,7 +423,7 @@ test('アプリの記録の消去のあとに始め直すと、問題の組が�
   useStore.getState().resetProgress()
 })
 
-// 直す前の版（de4fe88c）が、高校入試の第1回の最初の区切りに出した10問。
+// 直す前の版（de4fe88c）が、高校入試の第1回の初めに出した10問。
 const OLD_FIRST_ROUND = [
   'gr_auto_5_be_plural_006',
   'gr_auto_5_third_present_018',
@@ -444,8 +439,8 @@ const OLD_FIRST_ROUND = [
 
 test('種を持たない前の版の途中の回は、直す前と同じ問題で続く。壊れた種は使わない', () => {
   const current = { scope: 'high', attempt: 0, startedDay: 0, units: {} }
-  const old = nextGrammarDiagnosticRound({ current, history: [] })
-  assert.deepEqual(old, OLD_FIRST_ROUND)
+  const old = nextGrammarDiagnosticRun({ current, history: [] })
+  assert.deepEqual(old.slice(0, 10), OLD_FIRST_ROUND)
   for (const seed of [-1, 1.5, 'x', 0x100000000]) {
     assert.equal(normalizeGrammarDiagnostic({ current: { ...current, seed }, history: [] }).current.seed, null)
   }

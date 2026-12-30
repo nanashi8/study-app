@@ -47,7 +47,9 @@ import {
   useRevisitedAnswer,
   useUnfinishedSessionRecord,
 } from '../components/QuestionSessionControls.jsx'
-import { playResultSound } from '../lib/soundEffects.js'
+import { playResultSound, playSound } from '../lib/soundEffects.js'
+import { grammarDiagnosticRunAfter } from '../lib/grammarDiagnostic.js'
+import { DiagnosticStopButton } from '../components/DiagnosticStopButton.jsx'
 import { scrollScreenToTop } from '../lib/screenScroll.js'
 
 const EMPTY_ORDER_DRAFT = Object.freeze({ text: '', complete: false })
@@ -56,10 +58,11 @@ export function GrammarQuizScreen() {
   const params = useStore((s) => s.params)
   const navigate = useStore((s) => s.navigate)
   const back = useStore((s) => s.back)
+  const returnTo = useStore((s) => s.returnTo)
   const review = useStore((s) => s.review)
   const reviseReview = useStore((s) => s.reviseReview)
   const recordDiagnosticAnswer = useStore((s) => s.recordGrammarDiagnosticAnswer)
-  // 文法の実力診断の1回分。答え（選び直しを含む）を診断の記録にも残す。
+  // 文法の実力診断（残りの全単元を通しで解く）。答え（選び直しを含む）を診断の記録にも残す。
   const diagnostic = params.source?.diagnostic === true
   const color = params.levelColor ?? '#6366f1'
 
@@ -165,6 +168,16 @@ export function GrammarQuizScreen() {
     || questionType === 'usage'
     || grammarQuestionNeedsMeaningCue(item)
 
+  // 診断は、中断しても最後まで解いても、診断の結果（弱点）の画面へ移る。答えた分の学習記録は画面が変わるときに残る。
+  const leaveDiagnostic = () => returnTo(params.returnTo?.screen ?? 'grammarDiagnostic', params.returnTo?.params ?? {})
+  const recordDiagnostic = (answer) => {
+    recordDiagnosticAnswer(item.id, answer === 'correct')
+    const state = useStore.getState()
+    const ids = deck.map((question) => question.id)
+    const next = grammarDiagnosticRunAfter(state.grammarDiagnostic, ids, item.id, Math.max(i, answeredIndexes.at(-1) ?? 0), { srs: state.srs })
+    if (next !== ids) setDeck(next.map((id) => deck.find((question) => question.id === id) ?? getGrammar(id)))
+  }
+
   const finish = () => {
     handOffSession()
     navigate('sessionResult', {
@@ -199,14 +212,14 @@ export function GrammarQuizScreen() {
       playResultSound(answer)
       receipts.set(i, reviseReview(receipts.get(i), answer))
       reviseQuizTally(results.current, item.id, resultOf(selected), answer)
-      if (diagnostic) recordDiagnosticAnswer(item.id, answer === 'correct')
+      if (diagnostic) recordDiagnostic(answer)
       setSelected(opt)
       return
     }
     setSelected(opt)
     playResultSound(answer)
     receipts.set(i, review(item.id, answer, 'grammar'))
-    if (diagnostic) recordDiagnosticAnswer(item.id, answer === 'correct')
+    if (diagnostic) recordDiagnostic(answer)
     results.current[answer]++
     if (answer === 'correct') {
       autoAdvanceSequence.current += 1
@@ -225,8 +238,11 @@ export function GrammarQuizScreen() {
   const activeOrderDraft = rearranging ? rearrangeDraft : orderDraft
 
   const next = () => {
-    if (i + 1 >= deck.length) finish()
-    else setI(i + 1)
+    if (i + 1 < deck.length) setI(i + 1)
+    else if (diagnostic) {
+      playSound('complete')
+      leaveDiagnostic()
+    } else finish()
   }
 
   return (
@@ -242,6 +258,7 @@ export function GrammarQuizScreen() {
         progressColor={color}
         progressControl={(
           <SessionCounter
+            fixed={diagnostic}
             index={i}
             total={deck.length}
             max={poolSize}
@@ -269,6 +286,7 @@ export function GrammarQuizScreen() {
           <WordBookToggle domain="grammar" itemId={item.id} itemLabel={`${item.topic}の問題`} />
         )}
       />
+      {diagnostic && <DiagnosticStopButton onStop={leaveDiagnostic} />}
 
       <div className="flex-1 overflow-y-auto px-4 pb-4">
         <div className="mt-2 rounded-[2rem] bg-white p-6 text-center shadow-card">

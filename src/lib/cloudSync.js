@@ -4,6 +4,7 @@
 //
 // データ構造（先生用ダッシュボードもここを読む）：
 //   /students/{uid} = { email, updatedAt, srs, learningNotebook, readingsDone, stats, settings }
+import { normalizeDiagnosticProgress } from './diagnosticRun.js'
 import { ref, get, set, serverTimestamp } from 'firebase/database'
 import { db } from './firebase.js'
 import {
@@ -132,6 +133,8 @@ export function progressStateFromCloud(data = {}, current = useStore.getState())
       && data.diagnosticSeed <= 0xffffffff
       ? data.diagnosticSeed
       : null,
+    // 古いクラウド保存にこの項目が無い場合、端末で解いている途中の学習診断を消さない。
+    diagnosticProgress: normalizeDiagnosticProgress(data.diagnosticProgress === undefined ? current.diagnosticProgress : data.diagnosticProgress),
     engPos: data.engPos ?? null,
     grammarStrandPos: data.grammarStrandPos ?? {},
     grammarDiagnostic: deferredData().normalizeGrammarDiagnostic(data.grammarDiagnostic),

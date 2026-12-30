@@ -12,17 +12,19 @@ import {
   buildDiagnosticAnswerReview,
   buildDiagnosticGuidance,
   scoreDiagnostic,
+  summarizeStoppedDiagnostic,
   UNKNOWN_DIAGNOSTIC_ANSWER,
 } from '../lib/diagnostic.js'
 import { grammarWhysForQuestion } from '../data/grammar-whys/index.js'
 import { GrammarWhys } from '../components/GrammarWhys.jsx'
-import { buildDiagnosticQuestions, diagnosticChoiceNoteFor } from '../lib/diagnosticQuestions.js'
+import { buildDiagnosticQuestions, diagnosticChoiceNoteFor, resumeDiagnostic } from '../lib/diagnosticQuestions.js'
 import { analyzeLearning } from '../lib/learningAnalytics.js'
 import { ScreenHeader } from '../components/AppShell.jsx'
 import { SpeakButton } from '../components/SpeakButton.jsx'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
+import { DiagnosticStopButton } from '../components/DiagnosticStopButton.jsx'
 import { StatusDistributionBar } from '../components/LearningStatusBars.jsx'
-import { Button, Card, Chip, IconButton, ProgressBar, ProgressRing, cx } from '../components/ui.jsx'
+import { Button, Card, Chip, ProgressBar, ProgressRing, cx } from '../components/ui.jsx'
 import { ArrowRight, Check, Close, Sparkles, Target, Trophy } from '../components/Icons.jsx'
 import { getGrammar } from '../data/grammar.js'
 import { GrammarChoiceExplanations } from '../components/GrammarChoiceExplanations.jsx'
@@ -97,6 +99,62 @@ const REPORT_MARK = {
     symbol: '—',
     className: 'border-slate-200 bg-slate-50 text-slate-400',
   },
+}
+
+// 級 × 分野の成績表。途中で止めたときは、まだ解いていないマスを emptyLabel で読み上げる。
+function ScoreMatrix({ report, emptyLabel = REPORT_MARK.empty.label }) {
+  return (
+    <div
+      className="mt-3 grid grid-cols-[4.4rem_repeat(4,minmax(0,1fr))] gap-1.5"
+      role="table"
+      aria-label="英検級と英語分野を交差した成績表"
+      data-diagnostic-matrix
+    >
+      <div role="columnheader" className="px-1 text-[9px] font-extrabold text-ink/35">
+        英検級
+      </div>
+      {DIAGNOSTIC_SKILLS.map((skill) => (
+        <div
+          key={skill.id}
+          role="columnheader"
+          className="text-center text-[9px] font-extrabold leading-tight text-ink/45"
+        >
+          <span className="block text-sm">{skill.emoji}</span>
+          {skill.shortLabel}
+        </div>
+      ))}
+
+      {report.matrix.map((row) => (
+        <div key={row.id} role="row" className="contents">
+          <div
+            role="rowheader"
+            className="flex min-h-11 flex-col justify-center rounded-xl bg-paper px-2"
+          >
+            <span className="text-[11px] font-extrabold text-ink">{row.label}</span>
+            <span className="text-[9px] font-bold text-ink/40">{row.correct}/{row.total}問</span>
+          </div>
+          {row.cells.map((cell) => {
+            const mark = REPORT_MARK[cell.mark]
+            const skill = SKILL_BY_ID[cell.skillId]
+            return (
+              <div
+                key={cell.skillId}
+                role="cell"
+                aria-label={`英検${row.label} ${skill?.label}: ${cell.mark === 'empty' ? emptyLabel : mark.label}`}
+                className={cx(
+                  'flex min-h-11 items-center justify-center rounded-xl border-2 font-display text-lg font-extrabold',
+                  mark.className,
+                )}
+                data-diagnostic-matrix-cell={`${row.id}:${cell.skillId}:${cell.mark}`}
+              >
+                {mark.symbol}
+              </div>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
 }
 
 function PerformanceReport({ result, guidance }) {
@@ -175,56 +233,7 @@ function PerformanceReport({ result, guidance }) {
           </span>
         </div>
 
-        <div
-          className="mt-3 grid grid-cols-[4.4rem_repeat(4,minmax(0,1fr))] gap-1.5"
-          role="table"
-          aria-label="英検級と英語分野を交差した成績表"
-          data-diagnostic-matrix
-        >
-          <div role="columnheader" className="px-1 text-[9px] font-extrabold text-ink/35">
-            英検級
-          </div>
-          {DIAGNOSTIC_SKILLS.map((skill) => (
-            <div
-              key={skill.id}
-              role="columnheader"
-              className="text-center text-[9px] font-extrabold leading-tight text-ink/45"
-            >
-              <span className="block text-sm">{skill.emoji}</span>
-              {skill.shortLabel}
-            </div>
-          ))}
-
-          {report.matrix.map((row) => (
-            <div key={row.id} role="row" className="contents">
-              <div
-                role="rowheader"
-                className="flex min-h-11 flex-col justify-center rounded-xl bg-paper px-2"
-              >
-                <span className="text-[11px] font-extrabold text-ink">{row.label}</span>
-                <span className="text-[9px] font-bold text-ink/40">{row.correct}/{row.total}問</span>
-              </div>
-              {row.cells.map((cell) => {
-                const mark = REPORT_MARK[cell.mark]
-                const skill = SKILL_BY_ID[cell.skillId]
-                return (
-                  <div
-                    key={cell.skillId}
-                    role="cell"
-                    aria-label={`英検${row.label} ${skill?.label}: ${mark.label}`}
-                    className={cx(
-                      'flex min-h-11 items-center justify-center rounded-xl border-2 font-display text-lg font-extrabold',
-                      mark.className,
-                    )}
-                    data-diagnostic-matrix-cell={`${row.id}:${cell.skillId}:${cell.mark}`}
-                  >
-                    {mark.symbol}
-                  </div>
-                )
-              })}
-            </div>
-          ))}
-        </div>
+        <ScoreMatrix report={report} />
 
         <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[9px] font-bold text-ink/45">
           <span className="text-emerald-700">✓ 正解</span>
@@ -483,7 +492,7 @@ function LatestResultCard({ result, history }) {
   )
 }
 
-function Intro({ history, onStart }) {
+function Intro({ history, stopped, onStart, onOpenStopped }) {
   const latest = history[0]
 
   return (
@@ -508,6 +517,14 @@ function Intro({ history, onStart }) {
           </div>
         </div>
 
+        {stopped && (
+          <Card className="p-4" data-diagnostic-stopped-entry>
+            <h2 className="font-display text-base font-extrabold text-ink">{'途中の診断があります'}</h2>
+            <p className="mt-1 text-xs font-bold text-ink/55">{`${stopped.questions.length}問中 ${stopped.index}問を解きました。`}</p>
+            <Button full className="mt-3" onClick={onOpenStopped}>{'弱点と続きを見る'} <ArrowRight size={18} /></Button>
+          </Card>
+        )}
+
         <LatestResultCard result={latest} history={history} />
 
         <Card className="p-4">
@@ -531,11 +548,12 @@ function Intro({ history, onStart }) {
             <li className="flex gap-2"><Check size={16} className="shrink-0 text-emerald-500" />辞書や翻訳を使わず、今の力で答える</li>
             <li className="flex gap-2"><Check size={16} className="shrink-0 text-emerald-500" />迷ったら「わからない」を選んで進む</li>
             <li className="flex gap-2"><Check size={16} className="shrink-0 text-emerald-500" />途中では正解を表示せず、結果画面でまとめて答え合わせ</li>
+            <li className="flex gap-2"><Check size={16} className="shrink-0 text-emerald-500" />{'いつでも中断でき、そこまでの弱点と答え合わせを見て、続きから解ける'}</li>
           </ul>
         </Card>
 
         <Button full size="lg" onClick={onStart}>
-          {latest ? 'もう一度診断する' : '診断テストをはじめる'} <ArrowRight size={19} />
+          {stopped ? '最初から診断し直す' : latest ? 'もう一度診断する' : '診断テストをはじめる'} <ArrowRight size={19} />
         </Button>
 
         {history.length > 1 && (
@@ -557,7 +575,7 @@ function Intro({ history, onStart }) {
   )
 }
 
-function TestQuestion({ questions, index, answers, onSelect, onNext, onCancel }) {
+function TestQuestion({ questions, index, answers, onSelect, onNext, onStop }) {
   const bodyRef = useRef(null)
   const item = questions[index]
   const selected = answers[item.id]
@@ -574,9 +592,6 @@ function TestQuestion({ questions, index, answers, onSelect, onNext, onCancel })
     <div className="flex h-full flex-col">
       <div className="relative z-20 shrink-0 bg-white/90 px-3 pb-3 pt-2 backdrop-blur">
         <div className="flex items-center gap-3">
-          <IconButton onClick={onCancel} aria-label="診断を中断">
-            <Close size={22} />
-          </IconButton>
           <div className="flex-1">
             <ProgressBar
               value={(index + 1) / questions.length}
@@ -592,6 +607,8 @@ function TestQuestion({ questions, index, answers, onSelect, onNext, onCancel })
           <Chip color={level.color}>英検{level.label}</Chip>
         </div>
       </div>
+
+      <DiagnosticStopButton onStop={onStop} />
 
       <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4">
         {item.passage && (
@@ -882,11 +899,75 @@ function Result({
   )
 }
 
+// 中断したときの画面。解いた所までの弱点の分野・成績表・答え合わせを見せ、続きから解ける。
+function StoppedResult({ stopped, onResume, onIntro, onOpenSkill }) {
+  const { solved, total, report, weak } = summarizeStoppedDiagnostic(stopped.questions, stopped.answers)
+  return (
+    <div className="pb-8" data-diagnostic-stopped>
+      <ScreenHeader title="学習診断" subtitle="途中までの弱点" />
+      <div className="space-y-4 px-4">
+        <Card className="p-4">
+          <h2 className="font-display text-xl font-extrabold text-ink">
+            {!solved.length
+              ? 'まだ解いていません'
+              : weak.length ? `ここまでの弱点は ${weak.length}分野` : 'ここまでにまちがえた分野はありません'}
+          </h2>
+          <p className="mt-2 text-xs font-bold leading-relaxed text-ink/50">
+            {`${total}問中 ${solved.length}問を解きました。偏差値と英検級の目安は、${total}問を解き終えると出ます。`}
+          </p>
+          <Button full className="mt-3" onClick={onResume} data-diagnostic-resume>
+            {'続きを解く'} <ArrowRight size={18} />
+          </Button>
+        </Card>
+
+        {weak.length > 0 && (
+          <Card className="p-4">
+            <h2 className="font-display text-base font-extrabold text-ink">{'まず直す分野'}</h2>
+            <ol className="mt-3 space-y-2">
+              {weak.map((skill) => (
+                <li key={skill.id} className="rounded-2xl border border-slate-200 p-3" data-diagnostic-weak-skill={skill.id}>
+                  <p className="flex items-baseline justify-between gap-2">
+                    <span className="font-extrabold text-ink">{`${SKILL_BY_ID[skill.id].emoji} ${skill.label}`}</span>
+                    <span className="shrink-0 text-xs font-extrabold text-ink/50">{`正解 ${skill.correct}/${skill.total}問`}</span>
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold text-ink/55">{`まちがえた級：${skill.missedLevels.join('・')}`}</p>
+                  <Button full size="sm" variant="secondary" className="mt-2" onClick={() => onOpenSkill(skill.screen)}>
+                    {'この分野を学習'}
+                  </Button>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        )}
+
+        {solved.length > 0 && (
+          <Card className="p-4">
+            <h2 className="font-display text-base font-extrabold text-ink">{'級 × 分野'}</h2>
+            <ScoreMatrix report={report} emptyLabel="まだ" />
+            <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-ink/55">
+              <span className="text-emerald-700">{'✓ 正解'}</span>
+              <span className="text-rose-600">{'× 不正解'}</span>
+              <span className="text-amber-700">{'？ わからない'}</span>
+              <span>{'— まだ'}</span>
+            </div>
+          </Card>
+        )}
+
+        {solved.length > 0 && <AnswerReview questions={solved} answers={stopped.answers} />}
+
+        <Button full variant="secondary" onClick={onIntro}>{'診断のはじめの画面へ'}</Button>
+      </div>
+    </div>
+  )
+}
+
 export function DiagnosticScreen() {
   const navigate = useStore((state) => state.navigate)
   const goHome = useStore((state) => state.goHome)
   const history = useStore((state) => state.diagnosticHistory)
   const beginDiagnosticAttempt = useStore((state) => state.beginDiagnosticAttempt)
+  const progress = useStore((state) => state.diagnosticProgress)
+  const recordDiagnosticAnswer = useStore((state) => state.recordDiagnosticAnswer)
   const recordDiagnosticResult = useStore((state) => state.recordDiagnosticResult)
   const learningAnalytics = useStore((state) => state.learningAnalytics)
   const srs = useStore((state) => state.srs)
@@ -920,6 +1001,9 @@ export function DiagnosticScreen() {
     [answers, learningAnalysis, questions, result],
   )
 
+  // 解きかけの診断（「次の問題へ」で確定した答えまで）。
+  const stopped = useMemo(() => (phase === 'test' ? null : resumeDiagnostic(progress)), [phase, progress])
+
   // 導入・結果は AppShell の main がスクロール要素。場面が変わるたびに先頭へ戻す。
   // （テスト中は画面内でスクロールするので、そちらは TestQuestion が受け持つ）
   useEffect(() => {
@@ -945,14 +1029,34 @@ export function DiagnosticScreen() {
   const next = () => {
     const item = questions[index]
     if (!(item.id in answers)) return
+    recordDiagnosticAnswer(item.id, answers[item.id])
     if (index + 1 < questions.length) {
       setIndex((value) => value + 1)
       return
     }
-    const scored = scoreDiagnostic(answers, { questions, formNumber })
+    complete(questions, answers, formNumber)
+  }
+
+  const complete = (askedQuestions, givenAnswers, number) => {
+    const scored = scoreDiagnostic(givenAnswers, { questions: askedQuestions, formNumber: number })
     recordDiagnosticResult(scored)
     setResult(scored)
     setPhase('result')
+  }
+
+  // 中断した所から続ける。記録から同じ問題を作り直すので、画面を離れたあとでも続く。
+  const resume = () => {
+    if (!stopped) return
+    setQuestions(stopped.questions)
+    setFormNumber(progress.attemptNumber)
+    setAnswers(stopped.answers)
+    if (stopped.index >= stopped.questions.length) {
+      complete(stopped.questions, stopped.answers, progress.attemptNumber)
+      return
+    }
+    setIndex(stopped.index)
+    setResult(null)
+    setPhase('test')
   }
 
   if (phase === 'test') {
@@ -964,7 +1068,20 @@ export function DiagnosticScreen() {
           answers={answers}
           onSelect={select}
           onNext={next}
-          onCancel={() => setPhase('intro')}
+          onStop={() => setPhase('stopped')}
+        />
+      </div>
+    )
+  }
+
+  if (phase === 'stopped' && stopped) {
+    return (
+      <div ref={rootRef} className="min-h-full">
+        <StoppedResult
+          stopped={stopped}
+          onResume={resume}
+          onIntro={() => setPhase('intro')}
+          onOpenSkill={(screen) => navigate(screen)}
         />
       </div>
     )
@@ -990,7 +1107,12 @@ export function DiagnosticScreen() {
 
   return (
     <div ref={rootRef} className="min-h-full">
-      <Intro history={safeHistory} onStart={start} />
+      <Intro
+        history={safeHistory}
+        stopped={stopped?.index > 0 ? stopped : null}
+        onStart={start}
+        onOpenStopped={() => setPhase('stopped')}
+      />
     </div>
   )
 }

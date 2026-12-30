@@ -160,6 +160,7 @@ import {
   settingsScopeFor,
 } from '../lib/contentSettings.js'
 import { appendGrammarReferenceLog, normalizeGrammarReferenceLog } from '../lib/grammarReferenceLog.js'
+import { normalizeDiagnosticProgress } from '../lib/diagnosticRun.js'
 import { emptyGrammarDiagnostic } from '../lib/grammarDiagnosticEmpty.js'
 import { emptySubjectDiagnostics } from '../lib/subjectDiagnosticEmpty.js'
 import { appendMathStoryLog, normalizeMathStoryLog } from '../lib/mathStoryLog.js'
@@ -366,6 +367,7 @@ export const createInitialLearningState = () => ({
   learningAnalytics: createLearningAnalytics(), // 時刻・反復間隔・正誤の匿名集計
   diagnosticHistory: [], // 学習診断の新しい順の結果（最大5件）
   diagnosticAttempt: 0, // 学習診断を開始した回数。問題候補を重複なしで順送りする
+  diagnosticProgress: null, // 学習診断の途中の答え（解き終えると null）
   diagnosticSeed: null, // 端末ごとの問題候補の並びを再現する符号なし32bit整数
   engPos: null, // 適応バトルの現在ポジション(0=5級…6=1級, 小数可)。null=未配置（初回に推定）
   // 文法の系統ごとの現在地。{ 系統id: その系統の級配列の添字(小数可) }。
@@ -714,6 +716,7 @@ export function progressStateFromPayload(payload = {}) {
     diagnosticHistory: payload.diagnosticHistory ?? [],
     diagnosticAttempt: payload.diagnosticAttempt ?? 0,
     diagnosticSeed: payload.diagnosticSeed ?? null,
+    diagnosticProgress: normalizeDiagnosticProgress(payload.diagnosticProgress),
     engPos: payload.engPos ?? null,
     grammarStrandPos: payload.grammarStrandPos ?? {},
     grammarDiagnostic: deferredData().normalizeGrammarDiagnostic(payload.grammarDiagnostic),
@@ -1780,9 +1783,15 @@ export const useStore = create(
           ? st.diagnosticSeed >>> 0
           : Math.floor(Math.random() * 0x100000000) >>> 0
         const attemptNumber = previousAttempt + 1
-        set({ diagnosticAttempt: attemptNumber, diagnosticSeed: seed })
+        set({ diagnosticAttempt: attemptNumber, diagnosticSeed: seed, diagnosticProgress: { attemptNumber, seed, answers: {} } })
         return { attemptNumber, seed }
       },
+
+      // 学習診断の1問ごとの答えを残す。中断しても、画面を離れても、続きから解ける。
+      recordDiagnosticAnswer: (questionId, answer) =>
+        set((st) => (st.diagnosticProgress
+          ? { diagnosticProgress: { ...st.diagnosticProgress, answers: { ...st.diagnosticProgress.answers, [questionId]: answer } } }
+          : {})),
 
       // 学習診断を保存し、同時に学習マップの分野別成績へ反映する。
       // 初めて現在地を決める場合だけ、診断した英検級を適応バトルの初期位置にも使う。
@@ -1822,6 +1831,7 @@ export const useStore = create(
 
           return {
             diagnosticHistory: [result, ...history].slice(0, 5),
+            diagnosticProgress: null,
             skillStats,
             learningAnalytics: recordLearningEvents(
               st.learningAnalytics,

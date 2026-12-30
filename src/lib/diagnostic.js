@@ -273,6 +273,24 @@ export function buildDiagnosticPerformanceReport(questions, answers) {
   return { skills, levels, matrix }
 }
 
+// 学習診断を途中で止めたときのまとめ。解いた問題（questions の初めから answers の分）だけで、
+// まちがいのある分野を正答率の低い順に並べる。偏差値と級の目安は、28問そろわないと出さない。
+export function summarizeStoppedDiagnostic(questions, answers) {
+  const solved = questions.filter((item) => item.id in answers)
+  const report = buildDiagnosticPerformanceReport(solved, answers)
+  const weak = report.skills
+    .filter((skill) => skill.correct < skill.total)
+    .sort((a, b) => a.accuracy - b.accuracy)
+    .map((skill) => ({
+      ...skill,
+      screen: DIAGNOSTIC_SKILLS.find((item) => item.id === skill.id).screen,
+      missedLevels: report.matrix
+        .filter((row) => ['incorrect', 'unknown'].includes(row.cells.find((cell) => cell.skillId === skill.id).mark))
+        .map((row) => row.label),
+    }))
+  return { solved, total: questions.length, report, weak }
+}
+
 const STUDY_ACTIONS = {
   vocab: {
     routeLabel: '級別英単語',

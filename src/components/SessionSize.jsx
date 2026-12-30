@@ -80,6 +80,8 @@ export function SessionCounter({
   onResize,
   className = '',
   label = '問題',
+  // 実力診断のように出す数が決まっている回は、押して変えられない数字だけを出す。
+  fixed = false,
 }) {
   const [open, setOpen] = useState(false)
   const setSetting = useStore((state) => state.setSetting)
@@ -108,6 +110,17 @@ export function SessionCounter({
 
   // 「1/10」の作り方は全画面で同じ。remaining を渡す暗記カードだけ「位置/残り枚数」になる。
   const display = sessionCounterDisplay({ index, total, remaining, position })
+
+  if (fixed) {
+    return (
+      <span
+        className={cx('inline-flex min-h-9 shrink-0 items-center whitespace-nowrap px-1.5 text-sm font-extrabold tabular-nums text-ink/50', className)}
+        data-session-counter-fixed
+      >
+        {display.text}
+      </span>
+    )
+  }
 
   return (
     <>

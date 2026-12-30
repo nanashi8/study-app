@@ -12,7 +12,7 @@ import {
 import { PHRASES } from '../data/phrases.js'
 import { etymologyCardsForWord, pickDistractors, wordsByLevel } from '../data/vocab.js'
 import { pickPhraseDistractors } from './session.js'
-import { limitQuizChoices, QUIZ_CHOICE_COUNT } from './quizChoices.js'
+import { limitQuizChoices, QUIZ_CHOICE_COUNT, UNKNOWN_CHOICE_ID } from './quizChoices.js'
 import { DIAGNOSTIC_CHOICE_NOTES } from '../data/diagnostic-choice-notes.js'
 
 // 答え合わせで選択肢1件ずつに添える説明。自動で作る単語・熟語の問題は選択肢の元の語から、それ以外は台帳から引く。
@@ -236,6 +236,21 @@ function readingQuestion(level, attemptNumber, seed) {
     answer: item.answer,
     explain: item.explain,
   })
+}
+
+// 途中の記録から、同じ28問と、初めから続けて答えた分の答えを作り直す。次に解くのは index 番目
+// （教材が変わって選択肢にない答えが残っていたら、その問題から解き直す）。
+export function resumeDiagnostic(progress) {
+  if (!progress) return null
+  const questions = buildDiagnosticQuestions(progress)
+  const answered = (item) => progress.answers[item.id] === UNKNOWN_CHOICE_ID || item.choices.includes(progress.answers[item.id])
+  const open = questions.findIndex((item) => !answered(item))
+  const index = open < 0 ? questions.length : open
+  return {
+    questions,
+    index,
+    answers: Object.fromEntries(questions.slice(0, index).map((item) => [item.id, progress.answers[item.id]])),
+  }
 }
 
 export function buildDiagnosticQuestions({

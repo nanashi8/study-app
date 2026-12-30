@@ -98,37 +98,38 @@ test('高校入試の全43単元を文法テストの画面で解き、結果の
 
   const answered = {} // 単元 → [1問目の正誤, 2問目の正誤]
   const seen = new Set()
-  let rounds = 0
-  for (let guard = 0; guard < 20; guard += 1) {
-    await waitScreen('grammarQuiz')
-    rounds += 1
-    if (rounds === 1) assert.deepEqual(await overflow(), [], 'テストの画面')
-    const ids = await page.evaluate(() => window.__diagnosticTest.store.getState().params.source.ids)
-    for (let index = 0; index < ids.length; index += 1) {
-      const { key, answer, type } = await page.evaluate((id) => {
-        const item = window.__diagnosticTest.grammar.getGrammar(id)
-        return { key: `${item.level}|${item.topic}`, answer: item.answer, type: item.type ?? null }
-      }, ids[index])
-      assert.ok(!seen.has(ids[index]), `同じ問題 ${ids[index]} が2回出た`)
-      seen.add(ids[index])
-      const slot = answered[key] ? 1 : 0
-      // まちがえる問題：1問目は3問に1問、2問目は2問に1問。
-      const count = Object.values(answered).flat().length
-      const right = slot === 0 ? count % 3 !== 0 : count % 2 !== 0
-      const choice = page.locator('.study-app-content button.border-2', { hasText: answer }).filter({ hasText: new RegExp(`^${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) })
-      const canPick = right && await choice.count() === 1
-      if (canPick) await choice.click()
-      else await page.locator('.study-app-content button', { hasText: 'わからない' }).click()
-      ;(answered[key] ??= []).push(canPick)
-      await page.locator('.study-app-content ~ * button, .study-app-content button').filter({ hasText: /^(次へ|結果を見る)/ }).last().click()
-    }
-    await waitScreen('sessionResult')
-    await page.locator('button', { hasText: '診断の結果へ' }).click()
-    await waitScreen('grammarDiagnostic')
-    if (!await page.locator('[data-grammar-diagnostic-next]').count()) break
-    await page.click('[data-grammar-diagnostic-next]')
+  await waitScreen('grammarQuiz')
+  assert.deepEqual(await overflow(), [], 'テストの画面')
+  // 途中で増える確かめの問題は、画面と同じ部品で並びを追う。
+  let ids = await page.evaluate(() => window.__diagnosticTest.store.getState().params.source.ids)
+  assert.equal(ids.length, 43)
+  for (let index = 0; index < ids.length; index += 1) {
+    await page.waitForFunction((text) => document.querySelector('[data-session-counter-fixed]')?.innerText === text, `${index + 1}/${ids.length}`)
+    const { key, answer } = await page.evaluate((id) => {
+      const item = window.__diagnosticTest.grammar.getGrammar(id)
+      return { key: `${item.level}|${item.topic}`, answer: item.answer }
+    }, ids[index])
+    assert.ok(!seen.has(ids[index]), `同じ問題 ${ids[index]} が2回出た`)
+    seen.add(ids[index])
+    const slot = answered[key] ? 1 : 0
+    // まちがえる問題：1問目は3問に1問、2問目は2問に1問。
+    const count = Object.values(answered).flat().length
+    const right = slot === 0 ? count % 3 !== 0 : count % 2 !== 0
+    const choice = page.locator('.study-app-content button.border-2', { hasText: answer }).filter({ hasText: new RegExp(`^${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) })
+    const canPick = right && await choice.count() === 1
+    if (canPick) await choice.click()
+    else await page.locator('.study-app-content button', { hasText: 'わからない' }).click()
+    ;(answered[key] ??= []).push(canPick)
+    ids = await page.evaluate(([list, at]) => {
+      const { store, diagnostic } = window.__diagnosticTest
+      const { grammarDiagnostic, srs } = store.getState()
+      return diagnostic.grammarDiagnosticRunAfter(grammarDiagnostic, list, list[at], at, { srs })
+    }, [ids, index])
+    await page.locator('.study-app-content button').filter({ hasText: /^(次へ|結果を見る)/ }).last().click()
   }
-  assert.equal(rounds, 6, '5回＋確かめだけの最後の回')
+  // 区切りの結果をはさまず、最後の問題のあとに診断の結果が開く。
+  await waitScreen('grammarDiagnostic')
+  assert.equal(await page.locator('[data-grammar-diagnostic-next]').count(), 0)
   assert.equal(Object.keys(answered).length, 43)
   assert.ok(Object.values(answered).every((list) => list.length === (list[0] ? 1 : 2)), '2問目はまちがえた単元にだけ')
 
@@ -184,19 +185,23 @@ test('受け直すと前の回と別の問題が出て、これまでの回の�
   await page.click('[data-grammar-diagnostic-begin]')
   await waitScreen('grammarQuiz')
   const ids = await page.evaluate(() => window.__diagnosticTest.store.getState().params.source.ids)
-  assert.equal(ids.length, 10)
+  assert.equal(ids.length, 43)
   assert.deepEqual(ids.filter((id) => firstAttempt.ids.has(id)), [], '第1回と同じ問題が出た')
-  for (let index = 0; index < ids.length; index += 1) {
+  for (let index = 0; index < 5; index += 1) {
     await page.locator('.study-app-content button', { hasText: 'わからない' }).click()
     await page.locator('.study-app-content button').filter({ hasText: /^(次へ|結果を見る)/ }).last().click()
   }
-  await waitScreen('sessionResult')
-  await page.locator('button', { hasText: '診断の結果へ' }).click()
+  // 5問で中断すると、まちがえた5単元が「確かめ前」の欄に出る。
+  await page.click('[data-diagnostic-stop]')
   await waitScreen('grammarDiagnostic')
+  assert.equal(await page.locator('button[aria-pressed="true"]', { hasText: '確かめ前 5' }).count(), 1)
+  assert.equal(await page.locator('[data-grammar-diagnostic-unit]').count(), 5)
+  assert.deepEqual(await overflow(), [], '確かめ前の一覧')
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/grammar-stopped.png` })
   // これまでの回：第2回（途中）と第1回。
   const rows = await page.$$eval('[data-grammar-diagnostic-attempt]', (buttons) => buttons.map((button) => [button.dataset.grammarDiagnosticAttempt, button.innerText]))
   assert.deepEqual(rows.map(([attempt]) => attempt), ['1', '0'])
-  assert.match(rows[0][1], /第2回・高校入試[\s\S]*途中 10\/43単元/)
+  assert.match(rows[0][1], /第2回・高校入試[\s\S]*途中 5\/43単元/)
   const firstWeak = Object.values(firstAttempt.expected).filter((verdict) => verdict === 'weak').length
   assert.match(rows[1][1], new RegExp(`第1回・高校入試[\\s\\S]*弱点 ${firstWeak}[\\s\\S]*43単元・正答率`))
   // 第1回を開くと、その回の答えのままのマップ。
@@ -211,7 +216,7 @@ test('受け直すと前の回と別の問題が出て、これまでの回の�
   await page.locator('button', { hasText: 'いまの回の結果へ戻る' }).click()
   await settle()
   assert.equal(await page.locator('[data-grammar-diagnostic-next]').count(), 1)
-  assert.equal(await page.locator('[data-grammar-diagnostic-cell][data-verdict="todo"]').count(), 33)
+  assert.equal(await page.locator('[data-grammar-diagnostic-cell][data-verdict="todo"]').count(), 38)
 })
 
 test('難関大の全127単元・25系統・7級のマップが375pxに収まる', async () => {
@@ -219,7 +224,7 @@ test('難関大の全127単元・25系統・7級のマップが375pxに収まる
     const { store, diagnostic } = window.__diagnosticTest
     let record = diagnostic.startGrammarDiagnostic(null, 'nankan', 0)
     for (let n = 0; n < 40; n += 1) {
-      const ids = diagnostic.nextGrammarDiagnosticRound(record)
+      const ids = diagnostic.nextGrammarDiagnosticRun(record)
       if (!ids.length) break
       ids.forEach((id, index) => { record = diagnostic.recordGrammarDiagnosticAnswer(record, id, index % 4 !== 0) })
     }

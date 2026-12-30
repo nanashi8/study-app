@@ -7,10 +7,10 @@ import { readFileSync } from 'node:fs'
 import { getSubjectQuestion, isHighSchoolBook, subjectUnits } from '../src/data/subjects/index.js'
 import { EXAM_FREQUENCY } from '../src/data/subjects/examFrequency.js'
 import {
-  SUBJECT_DIAGNOSTIC_ROUND,
+  SUBJECT_DIAGNOSTIC_BLOCK,
   SUBJECT_DIAGNOSTIC_SCOPES,
   examFrequencyOf,
-  nextSubjectDiagnosticRound,
+  nextSubjectDiagnosticRun,
   pickSubjectDiagnosticQuestion,
   readSubjectDiagnosticScope,
   subjectDiagnosticHistory,
@@ -20,7 +20,6 @@ import {
   subjectDiagnosticScopeOfBook,
   subjectDiagnosticUnits,
   summarizeSubjectDiagnostic,
-  summarizeSubjectDiagnosticRound,
 } from '../src/lib/subjectDiagnostic.js'
 import {
   emptySubjectDiagnostics,
@@ -41,7 +40,7 @@ function runAttempt(record, subject, okOf) {
   const asked = {}
   const rounds = []
   for (let guard = 0; guard < 100; guard += 1) {
-    const ids = nextSubjectDiagnosticRound(next, subject)
+    const ids = nextSubjectDiagnosticRun(next, subject)
     if (!ids.length) return { record: next, asked, rounds }
     rounds.push(ids)
     for (const id of ids) {
@@ -73,9 +72,9 @@ for (const [subject, total] of Object.entries(SUBJECTS)) {
     else assert.ok(units.every((unit) => !isHighSchoolBook(unit.book)))
     const order = subjectDiagnosticOrder(subject)
     assert.deepEqual(order.map((unit) => unit.id).sort(), units.map((unit) => unit.id).sort())
-    // どの区切りで止めても、冊の進み方の差が1割を超えない。
+    // どこで止めても、冊の進み方の差が1割を超えない。
     const books = [...new Set(units.map((unit) => unit.book))]
-    for (let end = SUBJECT_DIAGNOSTIC_ROUND * 2; end < total; end += SUBJECT_DIAGNOSTIC_ROUND) {
+    for (let end = SUBJECT_DIAGNOSTIC_BLOCK * 2; end < total; end += SUBJECT_DIAGNOSTIC_BLOCK) {
       const shares = books.map((book) => order.slice(0, end).filter((unit) => unit.book === book).length / units.filter((unit) => unit.book === book).length)
       assert.ok(Math.max(...shares) - Math.min(...shares) <= 0.1, `${end}単元で ${shares}`)
     }
@@ -121,46 +120,11 @@ for (const [subject, total] of Object.entries(SUBJECTS)) {
       }
       // マップの四角は全単元に1つずつ。
       assert.deepEqual(summary.books.flatMap((row) => row.parts.flatMap((part) => part.units.map((unit) => unit.id))), units.map((unit) => unit.id))
-      // 1区切り目は10問で、同じ単元の2問は続かない。
-      assert.equal(rounds[0].length, SUBJECT_DIAGNOSTIC_ROUND * 2)
+      // 始めるときの並びに全単元の2問が入り（区切らない）、同じ単元の2問は続かない。
+      assert.equal(rounds[0].length, total * 2)
       for (const ids of rounds) {
         const seen = ids.map((id) => getSubjectQuestion(id).unitId)
         if (new Set(seen).size > 1) assert.ok(seen.every((id, index) => index === 0 || id !== seen[index - 1]), seen.join())
-      }
-    }
-  })
-
-  // 2026-12-27：区切りの終わりが「まちがえた単元」をすすめ、弱点・あやふやと食い違っていた。
-  test(`${subject}：どの区切りの終わりも、全${total}単元ですすめる単元が判定の弱点・あやふやと同じ`, () => {
-    for (let shift = 0; shift < PATTERNS.length; shift += 1) {
-      const patternOf = new Map(units.map((unit, index) => [unit.id, PATTERNS[(index + shift) % PATTERNS.length]]))
-      let record = startSubjectDiagnostic(emptySubjectDiagnostics(), subject, 100, 2000 + shift)
-      const slots = {}
-      const told = { weak: [], unsure: [] }
-      let waiting = []
-      for (let ids = nextSubjectDiagnosticRound(record, subject); ids.length; ids = nextSubjectDiagnosticRound(record, subject)) {
-        // 前の区切りで「次に確かめる」とした単元が、同じ順でこの区切りの初めに出る。
-        assert.deepEqual(ids.slice(0, waiting.length).map((id) => getSubjectQuestion(id).unitId), waiting)
-        for (const id of ids) {
-          const { unitId } = getSubjectQuestion(id)
-          const slot = slots[unitId] ?? 0
-          slots[unitId] = slot + 1
-          record = answer(record, subject, id, patternOf.get(unitId).answers[slot])
-        }
-        const round = summarizeSubjectDiagnosticRound(record, subject, ids)
-        const summary = summarizeSubjectDiagnostic(record, subject)
-        const asked = new Set(ids.map((id) => getSubjectQuestion(id).unitId))
-        for (const verdict of ['weak', 'unsure']) {
-          assert.deepEqual(round[verdict].map((unit) => unit.id), summary[verdict].filter((unit) => asked.has(unit.id)).map((unit) => unit.id))
-          told[verdict].push(...round[verdict].map((unit) => unit.id))
-        }
-        waiting = round.pending.map((unit) => unit.id)
-        assert.deepEqual([...waiting].sort(), units.filter((unit) => summary.verdictOf(unit) === 'pending').map((unit) => unit.id).sort())
-      }
-      assert.deepEqual(waiting, [])
-      // 1回を通すと、弱点・あやふやの全単元を1度ずつすすめる。
-      for (const verdict of ['weak', 'unsure']) {
-        assert.deepEqual(told[verdict].sort(), units.filter((unit) => patternOf.get(unit.id).verdict === verdict).map((unit) => unit.id).sort())
       }
     }
   })
@@ -222,26 +186,28 @@ test('範囲ごとに記録が分かれ、中学だけの前の版の記録に�
 
 test('単元の1問目だけ解いてやめても、同じ問題の続きから解ける', () => {
   const started = startSubjectDiagnostic(emptySubjectDiagnostics(), 'social', 1, 42)
-  const first = nextSubjectDiagnosticRound(started, 'social')
-  assert.deepEqual(nextSubjectDiagnosticRound(started, 'social'), first)
+  const first = nextSubjectDiagnosticRun(started, 'social')
+  assert.deepEqual(nextSubjectDiagnosticRun(started, 'social'), first)
   const partial = answer(answer(started, 'social', first[0], true), 'social', first[1], false)
-  const next = nextSubjectDiagnosticRound(partial, 'social')
+  const next = nextSubjectDiagnosticRun(partial, 'social')
   assert.deepEqual([...next].sort(), first.slice(2).sort())
 })
 
-test('確かめの問題は、次の区切りの初めに出る', () => {
+test('中断する前にまちがえた単元の確かめの問題は、続きの初めに出る', () => {
   let record = startSubjectDiagnostic(emptySubjectDiagnostics(), 'science', 1, 42)
-  const first = nextSubjectDiagnosticRound(record, 'science')
-  first.forEach((id, index) => { record = answer(record, 'science', id, index !== 2) })
-  const missed = getSubjectQuestion(first[2]).unitId
-  const next = nextSubjectDiagnosticRound(record, 'science')
-  assert.equal(next.length, 11)
+  const run = nextSubjectDiagnosticRun(record, 'science')
+  assert.equal(run.length, 88)
+  run.slice(0, 10).forEach((id, index) => { record = answer(record, 'science', id, index !== 2) })
+  const missed = getSubjectQuestion(run[2]).unitId
+  const next = nextSubjectDiagnosticRun(record, 'science')
+  assert.equal(next.length, 79)
   assert.equal(getSubjectQuestion(next[0]).unitId, missed)
+  assert.deepEqual(summarizeSubjectDiagnostic(record, 'science').unchecked.map((unit) => unit.id), [missed])
 })
 
 test('解き直しは診断の記録を変えず、ほかの教科・ない単元の答えは受け付けない', () => {
   const started = startSubjectDiagnostic(emptySubjectDiagnostics(), 'social', 1, 7)
-  const [id] = nextSubjectDiagnosticRound(started, 'social')
+  const [id] = nextSubjectDiagnosticRun(started, 'social')
   const missed = answer(started, 'social', id, false)
   assert.deepEqual(answer(missed, 'social', id, true), missed)
   assert.deepEqual(recordSubjectDiagnosticAnswer(missed, 'social', 'gso-01', 'gso-01-q01', true), missed)
@@ -251,7 +217,7 @@ test('解き直しは診断の記録を変えず、ほかの教科・ない単�
 
 test('途中で受け直しても前の回は履歴に残り、回の番号が重ならない', () => {
   let record = startSubjectDiagnostic(emptySubjectDiagnostics(), 'science', 1, 7)
-  record = answer(record, 'science', nextSubjectDiagnosticRound(record, 'science')[0], true)
+  record = answer(record, 'science', nextSubjectDiagnosticRun(record, 'science')[0], true)
   record = startSubjectDiagnostic(record, 'science', 2, 8)
   assert.equal(record.science.current.attempt, 1)
   assert.deepEqual(record.science.history.map((entry) => entry.attempt), [0])
@@ -299,5 +265,5 @@ test('保存・クラウド同期・持ち運び・記録を消す画面・入�
   assert.match(app, /socialDiagnostic: SocialDiagnosticScreen/u)
   assert.match(app, /scienceDiagnostic: ScienceDiagnosticScreen/u)
   assert.match(read('src/screens/SubjectHome.jsx'), /navigate\(meta\.screens\.diagnostic, \{ scope: diagnosticScope\.id \}\)/u)
-  assert.match(read('src/screens/SubjectPractice.jsx'), /if \(diagnostic\) recordDiagnosticAnswer\(diagnostic, question\.unitId, question\.id, result === 'correct'\)/u)
+  assert.match(read('src/screens/SubjectPractice.jsx'), /recordDiagnosticAnswer\(diagnostic, question\.unitId, question\.id, result === 'correct'\)/u)
 })

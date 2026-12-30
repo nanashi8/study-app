@@ -363,7 +363,7 @@ test('学習記録の全永続項目は端末保存・画面発行・クラウ�
   assert.match(storeSource, /partialize:\s*selectProgressState/)
 })
 
-test('履歴リセットの7分類は全57永続項目を漏れなく一度だけ扱う', () => {
+test('履歴リセットの7分類は全59永続項目を漏れなく一度だけ扱う', () => {
   const groupIds = PROGRESS_RESET_GROUPS.map((group) => group.id)
   const combinedFields = [
     ...RESETTABLE_PROGRESS_FIELDS,
@@ -379,11 +379,12 @@ test('履歴リセットの7分類は全57永続項目を漏れなく一度だ�
   // 会話表現の滞在の記録（conversationStory）を足した（2026-12-23、requests/2026-12-23-conversation-story.json）。
   // 2026-12-27、漢文の読解の記録（kanbunReadingSrs）を足した（requests/2026-12-27-university-exam-gaps.json）。
   // 2026-12-27、社会・理科の実力診断の記録（subjectDiagnostics）を足した（requests/2026-12-27-junior-subject-diagnostic.json）。
-  assert.equal(PERSISTED_PROGRESS_FIELDS.length, 58)
+  // 2026-12-30、学習診断の途中の答え（diagnosticProgress）を足した（requests/2026-12-30-diagnostic-straight-through.json）。
+  assert.equal(PERSISTED_PROGRESS_FIELDS.length, 59)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('myList'), false)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('kotenWordList'), false)
   assert.equal(PERSISTED_PROGRESS_FIELDS.includes('kanbunCultureList'), false)
-  assert.equal(RESETTABLE_PROGRESS_FIELDS.length, 55) // subjectDiagnostics を「診断・テスト結果」で消す（2026-12-27）。 conversationStory を「学習を終えた記録」で消す（2026-12-23）。 spellingSrs・kokugoVocabSrs を「復習の記録と予定」で消す（2026-12-11）
+  assert.equal(RESETTABLE_PROGRESS_FIELDS.length, 56) // diagnosticProgress を「診断・テスト結果」で消す（2026-12-30）。 subjectDiagnostics を「診断・テスト結果」で消す（2026-12-27）。 conversationStory を「学習を終えた記録」で消す（2026-12-23）。 spellingSrs・kokugoVocabSrs を「復習の記録と予定」で消す（2026-12-11）
   assert.equal(RESET_PRESERVED_PROGRESS_FIELDS.length, 3)
   assert.equal(new Set(combinedFields).size, combinedFields.length, '保存項目を二重分類しない')
   assert.deepEqual(

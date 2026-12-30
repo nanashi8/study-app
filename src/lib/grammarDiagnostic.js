@@ -1,14 +1,13 @@
 // 文法の実力診断：受ける入試の範囲の全単元から1問ずつ出し、まちがえた単元にだけ確かめの2問目を出して、
 // 弱い単元を系統×級のマップで見つける。問題は文法テストと同じ在庫（GRAMMAR_PRACTICE）から選び、
-// 1回分は文法テストの画面（GrammarQuiz）で解く。
+// 残りの全単元を文法テストの画面（GrammarQuiz）で通しで解く。
 import { LEVELS } from '../data/levels.js'
 import { getGrammar, grammarPracticeByTopic } from '../data/grammar.js'
 import { grammarQuestionType } from '../data/grammar-format-expansion.js'
 import { GRAMMAR_STRANDS } from '../data/grammar-strands.js'
 import { grammarVariationKey } from './grammarDeck.js'
+import { insertDiagnosticCheck } from './diagnosticRun.js'
 import { emptyGrammarDiagnostic } from './grammarDiagnosticEmpty.js'
-
-export const GRAMMAR_DIAGNOSTIC_ROUND = 10
 
 const LEVEL_ORDER = LEVELS.map((level) => level.id)
 const levelIndex = (level) => LEVEL_ORDER.indexOf(level)
@@ -198,12 +197,12 @@ export const GRAMMAR_DIAGNOSTIC_VERDICTS = Object.freeze({
   ok: 'できた',
   unsure: 'あやふや',
   weak: '弱点',
-  pending: '確かめ待ち',
+  pending: '確かめ前',
   todo: 'まだ',
 })
 
-// 次の1回分：前の回でまちがえた単元の確かめの2問目を先に、続けてまだ解いていない単元を10単元。
-export function nextGrammarDiagnosticRound(record, { srs = {} } = {}) {
+// 通しで解く残りの全部：中断する前にまちがえた単元の確かめの2問目を先に、続けてまだ解いていない全単元。
+export function nextGrammarDiagnosticRun(record, { srs = {} } = {}) {
   const current = normalizeGrammarDiagnostic(record).current
   if (!current) return []
   const units = grammarDiagnosticUnits(current.scope)
@@ -220,9 +219,35 @@ export function nextGrammarDiagnosticRound(record, { srs = {} } = {}) {
     }))
   const firsts = units
     .filter((unit) => !current.units[unit.key]?.first)
-    .slice(0, GRAMMAR_DIAGNOSTIC_ROUND)
     .map((unit) => pickGrammarDiagnosticQuestion(unit, { attempt: current.attempt, seed: current.seed, slot: 0, srs, usage }))
   return [...seconds, ...firsts].filter(Boolean).map((item) => item.id)
+}
+
+// 通しの途中で itemId に答えたあとの並び。まちがえた単元の確かめの2問目を5問あとに入れる。
+// 前へ戻って正解に選び直したら、まだ見ていない確かめの問題を抜く（いま見ている問題は抜かない）。
+export function grammarDiagnosticRunAfter(record, ids, itemId, lastAnswered, { srs = {} } = {}) {
+  const base = normalizeGrammarDiagnostic(record)
+  const item = getGrammar(itemId)
+  const unit = item && grammarDiagnosticUnit(grammarDiagnosticUnitKey(item.level, item.topic))
+  const unitRecord = unit && base.current?.units[unit.key]
+  if (!unitRecord) return ids
+  const inUnit = (id) => {
+    const other = getGrammar(id)
+    return other?.level === unit.level && other.topic === unit.topic
+  }
+  const ahead = ids.findIndex((id, index) => index > lastAnswered && inUnit(id))
+  const verdict = grammarDiagnosticVerdict(unitRecord)
+  if (verdict === 'ok' && ahead > lastAnswered + 1) return ids.filter((_, index) => index !== ahead)
+  if (verdict !== 'pending' || ahead >= 0) return ids
+  const check = pickGrammarDiagnosticQuestion(unit, {
+    attempt: base.current.attempt,
+    seed: base.current.seed,
+    slot: 1,
+    srs,
+    exclude: [unitRecord.first.id, ...ids.filter(inUnit)],
+    usage: grammarDiagnosticUsage(base),
+  })
+  return check ? insertDiagnosticCheck(ids, lastAnswered, check.id) : ids
 }
 
 // 答えを記録する。同じ問題を選び直したときは、その答えを置き換える。
@@ -296,6 +321,8 @@ export function summarizeGrammarDiagnostic(record, attempt = null) {
     strands,
     weak: units.filter((unit) => verdictOf(unit) === 'weak').sort(byEase),
     unsure: units.filter((unit) => verdictOf(unit) === 'unsure').sort(byEase),
+    // まちがえたが、確かめの問題をまだ解いていない単元（中断したときに残る）。
+    unchecked: units.filter((unit) => verdictOf(unit) === 'pending').sort(byEase),
   }
 }
 

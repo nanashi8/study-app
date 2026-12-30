@@ -1,0 +1,57 @@
+{
+  "id": "2026-12-30-diagnostic-straight-through",
+  "title": "全部の実力診断を通しで解き、任意に中断したときも途中までの弱点を見られるようにする",
+  "asked": [
+    "全ての実力診断は通しで実施して、任意に中断する場合は、途中でも弱点を確認できるようにしなさい。不明点は私に確認しなさい。",
+    "（確認への答え）答え合わせと解説：今のまま1問ごとに出す",
+    "（確認への答え）まちがえた単元の確かめの問題：数問あとに出す",
+    "（確認への答え）中断したとき、確かめの問題がまだの単元：別の欄に分けて見せる",
+    "（確認への答え）英語の学習診断（28問）：対象に入れる"
+  ],
+  "sessions": [
+    "caadf140-fb61-4183-9c5e-6f5a5aa5139a"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "straight-through-all-units",
+      "text": "診断を始める・続きを解くと、残りの全単元が1つの続きで出て、区切りで結果に戻らない。まちがえた単元の確かめの問題は、同じ続きの中で5問あと（残りが少なければ最後）に入る",
+      "population": "単元別の実力診断の全7範囲：文法3（43・95・127単元）、中学社会58・高校地理49・高校歴史90・中学理科44単元。全問正解・全問まちがい・まちがいまじりの3通りの答え方",
+      "check": "node --test tests/diagnostic-straight-through.test.mjs",
+      "status": "done",
+      "progress": "7範囲中7範囲（文法43・95・127単元、中学社会58・中学理科44・高校地理49・高校歴史90単元）×答え方3通りで、1回始めると全単元が続けて出た。確かめは5問あと、残りが少なければ最後。"
+    },
+    {
+      "id": "weak-visible-at-any-stop",
+      "text": "どこで中断しても、そこまでの弱点・あやふや・確かめ前（まちがえたが確かめがまだ）の単元が分かれて数えられ、続きを解くと残りだけが出て最後まで終わる",
+      "population": "同じ全7範囲の、解く途中のすべての位置（1問答えるごと）",
+      "check": "node --test tests/diagnostic-straight-through.test.mjs",
+      "status": "done",
+      "progress": "同じ7範囲で、1問答えるごとの全部の位置で中断して確かめた。弱点・あやふや・確かめ前が分かれて数えられ、続きは残りだけが出て最後まで終わる。"
+    },
+    {
+      "id": "learning-diagnostic-stop",
+      "text": "英語の学習診断（28問）を中断しても答えが消えず、分野別・級別の正誤と答え合わせが見られ、画面を離れても続きから解ける",
+      "population": "28問の途中のすべての位置（1〜27問目のあと）",
+      "check": "node --test tests/diagnostic-straight-through.test.mjs",
+      "status": "done",
+      "progress": "途中の27か所中27か所で、解いた分の弱点と答え合わせが出て、同じ問題の続きから解ける。偏差値と級の目安は28問を解き終えたときだけ出す。"
+    },
+    {
+      "id": "screens",
+      "text": "解く画面に中断のボタンがあり、押すと弱点の画面が開く。最後の問題のあとも同じ結果の画面が開く",
+      "population": "診断の画面3種類（文法・社会と理科・学習診断）。社会と理科は同じ部品の4範囲（中学社会・中学理科・高校地理・高校歴史）",
+      "check": "node --test tests/diagnostic-straight-through-screen.test.mjs tests/grammar-diagnostic-screen.test.mjs tests/subject-diagnostic-screen.test.mjs",
+      "status": "done",
+      "progress": "3種類中3種類を375pxの画面で動かした。社会・理科は代表だけでなく4範囲（中学社会・中学理科・高校地理・高校歴史）とも、中断→結果→続き、最後の問題→結果を確かめた。"
+    },
+    {
+      "id": "publish",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "検証用の clone での全教材監査と公開（scripts/ship-from-clone.sh）。ほかのセッションの重いテストの順番待ち"
+    }
+  ]
+}

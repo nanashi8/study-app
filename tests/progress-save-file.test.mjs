@@ -83,6 +83,9 @@ function fillWithActions() {
   store.recordSubjectDiagnosticAnswer('social', 'geo-01', 'geo-01-q30', true)
   store.startSubjectDiagnostic('science')
   store.recordDiagnosticResult(scoreDiagnostic(Object.fromEntries(DIAGNOSTIC_QUESTIONS.map((question) => [question.id, question.answer]))))
+  // 解き終えると途中の答えは消えるので、次の回を1問だけ解いた形で入れる（requests/2026-12-30-diagnostic-straight-through.json）。
+  store.beginDiagnosticAttempt()
+  store.recordDiagnosticAnswer(DIAGNOSTIC_QUESTIONS[0].id, DIAGNOSTIC_QUESTIONS[0].answer)
   store.recordDragonVeinSession({ sessionId: 'save-1', source: 'vocab', correct: 3, answered: 4 })
 }
 const plain = (value) => JSON.parse(JSON.stringify(value))

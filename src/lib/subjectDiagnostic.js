@@ -1,6 +1,6 @@
 // 社会・理科の実力診断：入試の範囲の全単元から2問ずつ出し、まちがえた単元にだけ確かめの1問を足して、
 // 弱点の単元を見つける。範囲（scope）は、高校入試の中学社会・中学理科と、共通テストの高校地理・高校歴史の4つ。問題は演習と同じ「入試」の段の、自動で採点できる形（選ぶ・数を入れる・並べる）だけを使い、
-// 1区切りずつ演習の画面（SubjectPractice）で解く。記録の形と出来の決め方は subjectDiagnosticRecord.js。
+// 残りの全単元を演習の画面（SubjectPractice）で通しで解く。記録の形と出来の決め方は subjectDiagnosticRecord.js。
 import {
   SUBJECTS,
   examBasedQuestions,
@@ -9,6 +9,7 @@ import {
   subjectUnits,
 } from '../data/subjects/index.js'
 import { EXAM_FREQUENCY } from '../data/subjects/examFrequency.js'
+import { insertDiagnosticCheck } from './diagnosticRun.js'
 import {
   SUBJECT_DIAGNOSTIC_BASE,
   normalizeSubjectDiagnostics,
@@ -16,8 +17,8 @@ import {
   subjectDiagnosticVerdict,
 } from './subjectDiagnosticRecord.js'
 
-/** 1区切りに新しく出す単元の数（1単元2問なので10問）。 */
-export const SUBJECT_DIAGNOSTIC_ROUND = 5
+/** 1問目と2問目を離すために、まとめて出す単元の数。 */
+export const SUBJECT_DIAGNOSTIC_BLOCK = 5
 
 export const SUBJECT_DIAGNOSTIC_VERDICTS = Object.freeze({
   ok: 'できた',
@@ -133,9 +134,17 @@ export function pickSubjectDiagnosticQuestion(unit, { seed = 0, exclude = [], us
   return ranked[0]?.question ?? null
 }
 
-// 次の1区切り：前の区切りでまちがえた単元の確かめの問題を先に、続けて新しい5単元を2問ずつ
-// （5単元の1問目のあとに2問目を出し、同じ単元を続けて出さない）。途中でやめた単元は残りの問題から続ける。
-export function nextSubjectDiagnosticRound(record, scopeId) {
+// 新しい単元を5単元ずつの組に分ける。最後の組が2単元以下なら前の組に入れ、同じ単元の2問を続けて出さない。
+function inBlocks(units) {
+  const blocks = []
+  for (let index = 0; index < units.length; index += SUBJECT_DIAGNOSTIC_BLOCK) blocks.push(units.slice(index, index + SUBJECT_DIAGNOSTIC_BLOCK))
+  if (blocks.length > 1 && blocks.at(-1).length <= 2) blocks.at(-2).push(...blocks.pop())
+  return blocks
+}
+
+// 通しで解く残りの全部：中断する前にまちがえた単元の確かめの問題を先に、続けて残りの全単元を2問ずつ
+// （5単元の1問目のあとに2問目を出し、次の5単元へ進む）。途中でやめた単元は残りの問題から続ける。
+export function nextSubjectDiagnosticRun(record, scopeId) {
   const mine = normalizeSubjectDiagnostics(record)[scopeId]
   if (!mine?.current) return []
   const { seed, units } = mine.current
@@ -144,24 +153,44 @@ export function nextSubjectDiagnosticRound(record, scopeId) {
   const answersOf = (unit) => units[unit.id] ?? []
   const pick = (unit, exclude) => pickSubjectDiagnosticQuestion(unit, { seed, exclude, usage })?.id ?? null
   const checks = order
-    .filter((unit) => answersOf(unit).length >= SUBJECT_DIAGNOSTIC_BASE && answersOf(unit).length < subjectDiagnosticNeed(answersOf(unit)))
+    .filter((unit) => needsSubjectCheck(answersOf(unit)))
     .map((unit) => pick(unit, answersOf(unit).map((answer) => answer.id)))
   const open = order.filter((unit) => answersOf(unit).length < SUBJECT_DIAGNOSTIC_BASE)
   // 1問だけ解いた単元を先に片付ける。
-  const started = open.filter((unit) => answersOf(unit).length)
-  const fresh = [...started, ...open.filter((unit) => !answersOf(unit).length)].slice(0, SUBJECT_DIAGNOSTIC_ROUND)
-  const firsts = []
-  const seconds = []
-  for (const unit of fresh) {
-    const done = answersOf(unit).map((answer) => answer.id)
-    if (!done.length) {
-      const first = pick(unit, [])
-      if (first) firsts.push(first)
-      done.push(first)
+  const fresh = [...open.filter((unit) => answersOf(unit).length), ...open.filter((unit) => !answersOf(unit).length)]
+  const rest = inBlocks(fresh).flatMap((block) => {
+    const firsts = []
+    const seconds = []
+    for (const unit of block) {
+      const done = answersOf(unit).map((answer) => answer.id)
+      if (!done.length) {
+        const first = pick(unit, [])
+        if (first) firsts.push(first)
+        done.push(first)
+      }
+      seconds.push(pick(unit, done))
     }
-    seconds.push(pick(unit, done))
-  }
-  return [...checks, ...firsts, ...seconds].filter(Boolean)
+    return [...firsts, ...seconds]
+  })
+  return [...checks, ...rest].filter(Boolean)
+}
+
+/** 2問を解いて、まちがいがあり、確かめの問題がまだの単元か。 */
+const needsSubjectCheck = (answers) => answers.length >= SUBJECT_DIAGNOSTIC_BASE && answers.length < subjectDiagnosticNeed(answers)
+
+// 通しの途中で単元の問題に答えたあとの並び。2問のうちまちがいがあれば、確かめの問題を5問あとに入れる。
+export function subjectDiagnosticRunAfter(record, scopeId, ids, unitId, lastAnswered) {
+  const mine = normalizeSubjectDiagnostics(record)[scopeId]
+  const answers = mine?.current?.units[unitId] ?? []
+  const unit = subjectDiagnosticUnit(scopeId, unitId)
+  const waiting = ids.slice(lastAnswered + 1).some((id) => getSubjectQuestion(id)?.unitId === unitId)
+  if (!unit || waiting || !needsSubjectCheck(answers)) return ids
+  const check = pickSubjectDiagnosticQuestion(unit, {
+    seed: mine.current.seed,
+    exclude: answers.map((answer) => answer.id),
+    usage: usageOf(mine),
+  })
+  return check ? insertDiagnosticCheck(ids, lastAnswered, check.id) : ids
 }
 
 /** 弱点・あやふやの単元を並べる順：入試の出題が多い順、同じなら教科書の順。 */
@@ -210,20 +239,8 @@ export function summarizeSubjectDiagnostic(record, scopeId, attempt = null) {
     books,
     weak: byExamFrequency(units.filter((unit) => verdictOf(unit) === 'weak')),
     unsure: byExamFrequency(units.filter((unit) => verdictOf(unit) === 'unsure')),
-  }
-}
-
-// 1区切りを解き終えたときのまとめ。その区切りに出た単元を、診断の判定で分ける（まちがえた問題の有無では決めない）。
-// 弱点・あやふやは結果の画面と同じ順、判定がまだの単元（途中）は次の区切りに出る順。
-export function summarizeSubjectDiagnosticRound(record, scopeId, questionIds) {
-  const summary = summarizeSubjectDiagnostic(record, scopeId)
-  if (!summary) return { weak: [], unsure: [], pending: [] }
-  const asked = new Set(questionIds.map((id) => getSubjectQuestion(id)?.unitId))
-  const inRound = (unit) => asked.has(unit.id)
-  return {
-    weak: summary.weak.filter(inRound),
-    unsure: summary.unsure.filter(inRound),
-    pending: subjectDiagnosticOrder(scopeId).filter((unit) => inRound(unit) && summary.verdictOf(unit) === 'pending'),
+    // 1問でもまちがえたが、判定がまだの単元（中断したときに残る）。
+    unchecked: byExamFrequency(units.filter((unit) => verdictOf(unit) === 'pending' && answersOf(unit).some((answer) => !answer.ok))),
   }
 }
 

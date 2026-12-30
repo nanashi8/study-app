@@ -1,5 +1,5 @@
 // 社会・理科の実力診断を、375px の Chromium で動かす（依頼台帳 requests/2026-12-27-junior-subject-diagnostic.json）。
-// 画面では代表だけを開く：入口から始めて1区切りを解く・結果から要点と演習へ進んで戻る・受け直しと前の回・全単元を解き終えた結果。
+// 画面では代表だけを開く：入口から始めて途中で中断する・結果から要点と演習へ進んで戻る・受け直しと前の回・全単元を解き終えた結果。
 // 高校の社会の2つの範囲（requests/2026-12-30-high-school-social-diagnostic.json）も同じ流れで動かす。
 // 全241単元の出題・出来・並び順は tests/subject-diagnostic.test.mjs で確かめる。
 import test, { after, before } from 'node:test'
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { startSubjectScreens } from './subject-screen-harness.mjs'
 import { getSubjectQuestion } from '../src/data/subjects/index.js'
 import { emptySubjectDiagnostics, recordSubjectDiagnosticAnswer, startSubjectDiagnostic } from '../src/lib/subjectDiagnosticRecord.js'
-import { nextSubjectDiagnosticRound, summarizeSubjectDiagnostic, summarizeSubjectDiagnosticRound } from '../src/lib/subjectDiagnostic.js'
+import { nextSubjectDiagnosticRun, subjectDiagnosticRunAfter, summarizeSubjectDiagnostic } from '../src/lib/subjectDiagnostic.js'
 
 let screens
 
@@ -61,7 +61,7 @@ const SCOPES = [
 ]
 
 for (const [subject, app, label, total, book] of SCOPES) {
-  test(`${label}：トップの入口から始めて1区切り解くと、解いた単元の結果が出て、要点と演習へ進んで戻れる`, async () => {
+  test(`${label}：トップの入口から通しで解き、途中で中断すると、解いた単元の結果が出て、要点と演習へ進んで戻れる`, async () => {
     const { page } = screens
     await screens.open(`${app}Home`, { book })
     assert.deepEqual(await screens.overflow('トップ'), [])
@@ -74,10 +74,12 @@ for (const [subject, app, label, total, book] of SCOPES) {
     await page.click('[data-subject-diagnostic-begin]')
     await waitScreen(`${app}Practice`)
     const { ids } = await state('params')
-    assert.equal(ids.length, 10)
-    for (const [index, id] of ids.entries()) await solve(id, index % 5 !== 1)
-    await page.waitForSelector('[data-subject-practice-result]')
-    await page.locator('button', { hasText: '診断の結果へ' }).click()
+    assert.equal(ids.length, total * 2)
+    assert.equal(await page.locator('[data-session-counter-fixed]').innerText(), `1/${total * 2}`)
+    assert.deepEqual(await screens.overflow('解く画面'), [])
+    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/${subject}-run.png` })
+    for (const [index, id] of ids.slice(0, 10).entries()) await solve(id, index % 5 !== 1)
+    await page.click('[data-diagnostic-stop]')
     await waitScreen(`${app}Diagnostic`)
     assert.deepEqual(await screens.overflow('結果の画面'), [])
 
@@ -87,6 +89,12 @@ for (const [subject, app, label, total, book] of SCOPES) {
     assert.equal(summary.counts.todo, total - 5)
     const missed = summary.units.find((unit) => summary.answersOf(unit).length === 2 && summary.answersOf(unit).every((answer) => !answer.ok))
     assert.ok(missed, '2問ともまちがえた単元')
+    // 中断した所では、まちがえた単元は「確かめ前」の欄に分かれて出る。
+    assert.equal(await page.locator('button[aria-pressed="true"]', { hasText: `確かめ前 ${summary.unchecked.length}` }).count(), 1)
+    assert.deepEqual(await page.$$eval('[data-subject-diagnostic-unit]', (rows) => rows.map((row) => row.dataset.subjectDiagnosticUnit)), summary.unchecked.map((unit) => unit.id).slice(0, 5))
+    assert.deepEqual(await screens.overflow('確かめ前の一覧'), [])
+    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/${subject}-stopped.png` })
+    await page.locator('button', { hasText: /^弱点 / }).click()
 
     // 続きは確かめの問題から。まちがえると弱点になる。
     await page.click('[data-subject-diagnostic-next]')
@@ -125,7 +133,7 @@ for (const [subject, app, label, total, book] of SCOPES) {
     const { page } = screens
     let record = startSubjectDiagnostic(emptySubjectDiagnostics(), subject, 20_000, 3)
     let count = 0
-    for (let ids = nextSubjectDiagnosticRound(record, subject); ids.length; ids = nextSubjectDiagnosticRound(record, subject)) {
+    for (let ids = nextSubjectDiagnosticRun(record, subject); ids.length; ids = nextSubjectDiagnosticRun(record, subject)) {
       for (const id of ids) record = recordSubjectDiagnosticAnswer(record, subject, getSubjectQuestion(id).unitId, id, count++ % 3 === 0)
     }
     const summary = summarizeSubjectDiagnostic(record, subject)
@@ -164,69 +172,46 @@ for (const [subject, app, label, total, book] of SCOPES) {
     if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/${subject}-past.png` })
   })
 
-  test(`${label}：区切りの終わりは、判定の弱点・あやふやと次に確かめる単元を分けて出し、ふだんの演習は今までどおり`, async () => {
+  test(`${label}：最後の単元をまちがえると確かめの問題が続けて出て、終わると診断の結果へ移る。ふだんの演習の終わりは今までどおり`, async () => {
     const { page } = screens
-    const listed = () => page.$$eval('[data-subject-review-unit]', (rows) => rows.map((row) => [row.dataset.verdict ?? null, row.dataset.subjectReviewUnit]))
-    const pendingUnits = () => page.$$eval('[data-subject-pending-unit]', (rows) => rows.map((row) => row.dataset.subjectPendingUnit))
-    // 1区切り目を、全単元で2問ともまちがい・1問だけまちがいがまざるように解いた記録から、2区切り目を始める。
-    // 確かめに選ぶ問題（画面で正解を押せる）が2つ以上出る種を使う。
-    let record
-    let ids
-    let choiceChecks = []
-    let half
-    for (let seed = 1; choiceChecks.length < 2 || !half.has(getSubjectQuestion(choiceChecks[0]).unitId); seed += 1) {
-      assert.ok(seed < 500, '確かめの問題の形がそろう種がない')
-      record = startSubjectDiagnostic(emptySubjectDiagnostics(), subject, 20_000, seed)
-      half = new Set()
-      nextSubjectDiagnosticRound(record, subject).forEach((id, index) => {
-        const ok = index < 5 && index % 2 === 0
-        if (ok) half.add(getSubjectQuestion(id).unitId)
-        record = recordSubjectDiagnosticAnswer(record, subject, getSubjectQuestion(id).unitId, id, ok)
-      })
-      ids = nextSubjectDiagnosticRound(record, subject)
-      choiceChecks = ids.slice(0, 5).filter((id) => getSubjectQuestion(id).kind === 'choice')
+    // 最後の1単元を残して解いた記録から始める。
+    let record = startSubjectDiagnostic(emptySubjectDiagnostics(), subject, 20_000, 3)
+    for (const id of nextSubjectDiagnosticRun(record, subject)) {
+      const { unitId } = getSubjectQuestion(id)
+      if (Object.keys(record[subject].current.units).length === total - 1 && !record[subject].current.units[unitId]) continue
+      record = recordSubjectDiagnosticAnswer(record, subject, unitId, id, true)
     }
     await page.evaluate((value) => window.__subjectTest.store.setState({ subjectDiagnostics: value }), record)
     await screens.open(`${app}Diagnostic`, { scope: subject })
     await page.click('[data-subject-diagnostic-next]')
     await waitScreen(`${app}Practice`)
-    assert.deepEqual((await state('params')).ids, ids)
-    // 確かめの選ぶ問題は正解し（1問だけまちがえた単元はあやふや、2問ともまちがえた単元は弱点）、ほかは全部まちがえる。
-    for (const id of ids) await solve(id, choiceChecks.includes(id))
-    await page.waitForSelector('[data-subject-practice-result]')
-    const round = summarizeSubjectDiagnosticRound(await state('subjectDiagnostics'), subject, ids)
-    assert.ok(round.weak.length && round.unsure.length && round.pending.length === 5)
-    const expected = ['weak', 'unsure'].flatMap((verdict) => round[verdict].map((unit) => [verdict, unit.id]))
-    assert.deepEqual(await listed(), expected)
-    assert.deepEqual(await pendingUnits(), round.pending.map((unit) => unit.id))
-    assert.equal(await page.locator('[data-subject-missed-units]').count(), 0)
-    assert.deepEqual(await screens.overflow('区切りの終わり'), [])
-    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/${subject}-round.png` })
-
-    // まちがえた問題を解き直しても、診断の判定とすすめる単元は変わらない。
-    await page.locator('button', { hasText: /^\s*解き直す/ }).click()
-    for (const id of ids.filter((item) => !choiceChecks.includes(item))) await solve(id, true)
-    await page.waitForSelector('[data-subject-practice-result]')
-    assert.deepEqual(await listed(), expected)
-
-    // すすめた単元は、結果の画面の弱点の一覧にも同じ順で出る。
-    await page.locator('button', { hasText: '診断の結果へ' }).click()
+    let { ids } = await state('params')
+    assert.equal(ids.length, 2)
+    const { unitId } = getSubjectQuestion(ids[0])
+    for (let index = 0; index < ids.length; index += 1) {
+      await page.waitForFunction((text) => document.querySelector('[data-session-counter-fixed]')?.innerText === text, `${index + 1}/${ids.length}`)
+      await solve(ids[index], false)
+      ids = subjectDiagnosticRunAfter(await state('subjectDiagnostics'), subject, ids, unitId, index)
+    }
+    assert.equal(ids.length, 3)
     await waitScreen(`${app}Diagnostic`)
-    assert.deepEqual(await page.$$eval('[data-subject-diagnostic-unit]', (rows) => rows.map((row) => row.dataset.subjectDiagnosticUnit)), round.weak.map((unit) => unit.id).slice(0, 5))
+    assert.match(await page.locator('[data-subject-diagnostic-summary] h2').innerText(), /^弱点は 1単元$/)
+    assert.equal(await page.locator('[data-subject-diagnostic-next]').count(), 0)
+    assert.equal(await page.locator('button', { hasText: '確かめ前' }).count(), 0)
 
-    // ふだんの演習の終わりは、まちがえた単元をすすめる。
+    // ふだんの演習の終わりは、まちがえた単元をすすめる。診断の中断のボタンは出ない。
     await screens.open(`${app}Practice`, { ids: [ids[0]], preserveOrder: true })
+    assert.equal(await page.locator('[data-diagnostic-stop]').count(), 0)
     await solve(ids[0], false)
     await page.waitForSelector('[data-subject-missed-units]')
-    assert.deepEqual(await listed(), [[null, getSubjectQuestion(ids[0]).unitId]])
-    assert.equal(await page.locator('[data-subject-round-review], [data-subject-round-pending]').count(), 0)
+    assert.deepEqual(await page.$$eval('[data-subject-review-unit]', (rows) => rows.map((row) => row.dataset.subjectReviewUnit)), [unitId])
   })
 }
 
 test('社会：上の切り替えで範囲を替えると、その範囲の記録だけが出る。理科には切り替えがない', async () => {
   const { page } = screens
   let record = startSubjectDiagnostic(emptySubjectDiagnostics(), 'highGeography', 20_000, 3)
-  for (const id of nextSubjectDiagnosticRound(record, 'highGeography')) {
+  for (const id of nextSubjectDiagnosticRun(record, 'highGeography').slice(0, 10)) {
     record = recordSubjectDiagnosticAnswer(record, 'highGeography', getSubjectQuestion(id).unitId, id, true)
   }
   await page.evaluate((value) => window.__subjectTest.store.setState({ subjectDiagnostics: value }), record)

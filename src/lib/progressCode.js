@@ -1,6 +1,7 @@
 // 進捗コードの発行・読込。
 // 学習状態を JSON → lz-string で圧縮し、URIセーフな文字列にする。
 // 静的サイト（github.io）でもバックエンド無しで進捗を持ち運べる。
+import { normalizeDiagnosticProgress } from './diagnosticRun.js'
 import LZString from 'lz-string'
 import {
   MAX_BATTLE_STARS,
@@ -89,6 +90,7 @@ export const PERSISTED_PROGRESS_FIELDS = Object.freeze([
   'diagnosticHistory',
   'diagnosticAttempt',
   'diagnosticSeed',
+  'diagnosticProgress',
   'engPos',
   'grammarStrandPos',
   'grammarDiagnostic',
@@ -364,6 +366,13 @@ export function decodeProgress(code) {
     && (!Number.isSafeInteger(payload.diagnosticAttempt) || payload.diagnosticAttempt < 0)
   ) {
     throw new Error('コードの diagnosticAttempt が不正です。')
+  }
+  if (
+    'diagnosticProgress' in payload
+    && payload.diagnosticProgress !== null
+    && !normalizeDiagnosticProgress(payload.diagnosticProgress)
+  ) {
+    throw new Error('コードの diagnosticProgress が不正です。')
   }
   if (
     'diagnosticSeed' in payload

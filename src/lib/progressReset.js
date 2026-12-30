@@ -58,6 +58,7 @@ export const PROGRESS_RESET_GROUPS = Object.freeze([
       'diagnosticHistory',
       'diagnosticAttempt',
       'diagnosticSeed',
+      'diagnosticProgress',
       'engPos',
       'grammarStrandPos',
       'grammarDiagnostic',

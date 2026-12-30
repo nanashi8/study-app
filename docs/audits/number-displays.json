@@ -46,14 +46,14 @@
   }
  ],
  "counts": {
-  "record": 146,
-  "data-count": 403,
+  "record": 149,
+  "data-count": 406,
   "session-position": 211,
-  "result": 159,
+  "result": 160,
   "selection": 44,
   "list-count": 59,
   "figure": 169,
-  "not-shown": 65
+  "not-shown": 66
  },
  "sites": [
   {
@@ -1981,7 +1981,7 @@
   {
    "id": "8ce6a64180ae",
    "file": "src/components/SessionSize.jsx",
-   "line": 118,
+   "line": 131,
    "kind": "session-position",
    "verdict": "ok",
    "text": "? `${label}数を変更する（残り${display.remaining}枚の${display.position}枚目／全${total}枚）`"
@@ -1989,7 +1989,7 @@
   {
    "id": "9be58033f76d",
    "file": "src/components/SessionSize.jsx",
-   "line": 119,
+   "line": 132,
    "kind": "data-count",
    "verdict": "ok",
    "text": ": `${label}数を変更する（現在 ${total}問）`}"
@@ -4631,9 +4631,17 @@
    "text": "<li className=\"text-[11px] font-bold leading-relaxed text-amber-900\">{`ほか${pending.warnings.length - 20}件`}</li>"
   },
   {
+   "id": "1a9ad5984625",
+   "file": "src/screens/Diagnostic.jsx",
+   "line": 134,
+   "kind": "result",
+   "verdict": "ok",
+   "text": "<span className=\"text-[9px] font-bold text-ink/40\">{row.correct}/{row.total}問</span>"
+  },
+  {
    "id": "65fa68eb28cb",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 125,
+   "line": 183,
    "kind": "result",
    "verdict": "ok",
    "text": "? `${strength.correct}/${strength.total}問`"
@@ -4641,7 +4649,7 @@
   {
    "id": "09de2f5c7cb8",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 144,
+   "line": 202,
    "kind": "result",
    "verdict": "ok",
    "text": "{strengthScore}"
@@ -4649,7 +4657,7 @@
   {
    "id": "88e931018d67",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 158,
+   "line": 216,
    "kind": "result",
    "verdict": "ok",
    "text": "? `${weakest.correct}/${weakest.total}問`"
@@ -4657,23 +4665,15 @@
   {
    "id": "699a4479acba",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 174,
+   "line": 232,
    "kind": "result",
    "verdict": "ok",
    "text": "全{result.total}問"
   },
   {
-   "id": "1a9ad5984625",
-   "file": "src/screens/Diagnostic.jsx",
-   "line": 205,
-   "kind": "result",
-   "verdict": "ok",
-   "text": "<span className=\"text-[9px] font-bold text-ink/40\">{row.correct}/{row.total}問</span>"
-  },
-  {
    "id": "9085a38491d8",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 256,
+   "line": 265,
    "kind": "result",
    "verdict": "ok",
    "text": "{skill.correct}/{skill.total}問"
@@ -4681,7 +4681,7 @@
   {
    "id": "e12c83f41a8f",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 271,
+   "line": 280,
    "kind": "data-count",
    "verdict": "ok",
    "text": "不正解のうち「わからない」{skill.unknown}問"
@@ -4689,7 +4689,7 @@
   {
    "id": "05b5322d8029",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 400,
+   "line": 409,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -4697,7 +4697,7 @@
   {
    "id": "0095a45d0851",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 467,
+   "line": 476,
    "kind": "result",
    "verdict": "ok",
    "text": "{formatCompletedAt(result.completedAt)}・{result.score}/{result.total}問正解"
@@ -4705,15 +4705,23 @@
   {
    "id": "4d3011e37d30",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 477,
+   "line": 486,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"font-display text-sm font-extrabold text-ink\">{Math.round(skill.accuracy * 100)}%</div>"
   },
   {
+   "id": "b27b8159a704",
+   "file": "src/screens/Diagnostic.jsx",
+   "line": 523,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<p className=\"mt-1 text-xs font-bold text-ink/55\">{`${stopped.questions.length}問中 ${stopped.index}問を解きました。`}</p>"
+  },
+  {
    "id": "4f8c6fbdb48c",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 582,
+   "line": 597,
    "kind": "session-position",
    "verdict": "ok",
    "text": "value={(index + 1) / questions.length}"
@@ -4721,7 +4729,7 @@
   {
    "id": "7518a7551ed9",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 587,
+   "line": 602,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}/{questions.length}"
@@ -4729,7 +4737,7 @@
   {
    "id": "f6391db8a1ae",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 678,
+   "line": 695,
    "kind": "result",
    "verdict": "ok",
    "text": "? `全${reviewItems.length}問を表示しています。正解${correctCount}問、要確認${needsReview.length}問です。`"
@@ -4737,7 +4745,7 @@
   {
    "id": "55e8d23e75a4",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 847,
+   "line": 864,
    "kind": "result",
    "verdict": "ok",
    "text": "{result.score}/{result.total}問正解"
@@ -4745,10 +4753,42 @@
   {
    "id": "a295cb466570",
    "file": "src/screens/Diagnostic.jsx",
-   "line": 850,
+   "line": 867,
    "kind": "result",
    "verdict": "ok",
    "text": "正答率 {Math.round(result.accuracy * 100)}%"
+  },
+  {
+   "id": "61914c7f6977",
+   "file": "src/screens/Diagnostic.jsx",
+   "line": 904,
+   "kind": "not-shown",
+   "verdict": "ok",
+   "text": "const { solved, total, report, weak } = summarizeStoppedDiagnostic(stopped.questions, stopped.answers)"
+  },
+  {
+   "id": "642d8ac9f425",
+   "file": "src/screens/Diagnostic.jsx",
+   "line": 913,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": ": weak.length ? `ここまでの弱点は ${weak.length}分野` : 'ここまでにまちがえた分野はありません'}"
+  },
+  {
+   "id": "a723fce49f27",
+   "file": "src/screens/Diagnostic.jsx",
+   "line": 916,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "{`${total}問中 ${solved.length}問を解きました。偏差値と英検級の目安は、${total}問を解き終えると出ます。`}"
+  },
+  {
+   "id": "de0630e6bcb8",
+   "file": "src/screens/Diagnostic.jsx",
+   "line": 931,
+   "kind": "result",
+   "verdict": "ok",
+   "text": "<span className=\"shrink-0 text-xs font-extrabold text-ink/50\">{`正解 ${skill.correct}/${skill.total}問`}</span>"
   },
   {
    "id": "1c0eec5463df",
@@ -5499,15 +5539,23 @@
   {
    "id": "35947cefaaa4",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 119,
+   "line": 116,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"font-display text-lg font-extrabold text-ink\">{count}<span className=\"ml-0.5 text-xs\">{'単元'}</span></span>"
   },
   {
+   "id": "cc6d23116dcc",
+   "file": "src/screens/GrammarDiagnostic.jsx",
+   "line": 139,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<p>{`1単元1問ずつ、易しい級から${units.length}単元を通しで出します。`}</p>"
+  },
+  {
    "id": "4b827d1220c1",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 152,
+   "line": 150,
    "kind": "record",
    "verdict": "ok",
    "text": ": `いまの${attemptLabel(current.attempt)}（${grammarDiagnosticScope(current.scope).label}・${current.answered}/${current.total}単元）は、途中のまま履歴に残り、新しい回は最初からになります。`}"
@@ -5531,31 +5579,39 @@
   {
    "id": "99c514d746ca",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 221,
+   "line": 223,
    "kind": "record",
    "verdict": "ok",
    "text": "? `${summary.total}単元すべてを解きました。`"
   },
   {
-   "id": "58f25c92199b",
+   "id": "fcb00b995708",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 222,
+   "line": 224,
    "kind": "record",
    "verdict": "ok",
-   "text": ": `${summary.total}単元中 ${summary.answered}単元を解きました。${restUnits ? `残り ${restUnits}単元。` : ''}${counts.pending ? `確かめの問題が ${counts.pending}問あります。` : ''}`}"
+   "text": ": `${summary.total}単元中 ${summary.answered}単元を解きました。${restUnits ? `残り ${restUnits}単元。` : ''}${counts.pending ? `まちがえて確かめ前の単元が ${counts.pending}単元あります。` : ''}`}"
   },
   {
    "id": "04cf96c098a7",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 249,
+   "line": 251,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "style={{ gridTemplateColumns: `minmax(5.5rem, 1.4fr) repeat(${levels.length}, minmax(1.8rem, 1fr))` }}"
   },
   {
+   "id": "f125424e22f0",
+   "file": "src/screens/GrammarDiagnostic.jsx",
+   "line": 279,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "<ListTab active={list === 'unchecked'} tone=\"slate\" onClick={() => { setList('unchecked'); setMore(false) }}>{`確かめ前 ${summary.unchecked.length}`}</ListTab>"
+  },
+  {
    "id": "bfa54dfc2381",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 302,
+   "line": 310,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`残り ${rows.length - LIST_SHOWN}単元も見る`}"
@@ -5563,7 +5619,7 @@
   {
    "id": "370af8dbdee5",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 307,
+   "line": 315,
    "kind": "record",
    "verdict": "ok",
    "text": "{`弱点の${summary.weak.length}単元をまとめてテスト`}"
@@ -5571,7 +5627,7 @@
   {
    "id": "7d1207891650",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 354,
+   "line": 363,
    "kind": "result",
    "verdict": "ok",
    "text": "{rate == null ? '–' : `${rate}%`}"
@@ -5579,7 +5635,7 @@
   {
    "id": "a772c0a36cac",
    "file": "src/screens/GrammarDiagnostic.jsx",
-   "line": 443,
+   "line": 452,
    "kind": "result",
    "verdict": "ok",
    "text": "{row.finished ? `${row.total}単元・正答率 ${Math.round((row.rate ?? 0) * 100)}%` : `途中 ${row.answered}/${row.total}単元`}"
@@ -5587,7 +5643,7 @@
   {
    "id": "2a92d8d6732c",
    "file": "src/screens/GrammarQuiz.jsx",
-   "line": 236,
+   "line": 252,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -5595,7 +5651,7 @@
   {
    "id": "2a92d8d6732c-1",
    "file": "src/screens/GrammarQuiz.jsx",
-   "line": 246,
+   "line": 263,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -5603,7 +5659,7 @@
   {
    "id": "50189633be89",
    "file": "src/screens/GrammarQuiz.jsx",
-   "line": 417,
+   "line": 435,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1}"
@@ -8905,23 +8961,23 @@
   {
    "id": "f6f3701e8a5c",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 111,
+   "line": 109,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<Stat key={book.id} value={allUnits.filter((unit) => unit.book === book.id).length} label={`${book.label}の単元`} className=\"text-ink\" />"
   },
   {
-   "id": "578680795000",
+   "id": "4911746c979f",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 117,
+   "line": 115,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "<p>{`${scope.exam}の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問出します。${SUBJECT_DIAGNOSTIC_ROUND}単元ずつ、${rounds}回に分けて解けます。`}</p>"
+   "text": "<p>{`${scope.exam}の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問を通しで出します。`}</p>"
   },
   {
    "id": "fcd3d3e95f99",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 127,
+   "line": 126,
    "kind": "record",
    "verdict": "ok",
    "text": ": `いまの${attemptLabel(current.attempt)}（${current.solved}/${current.total}単元）は途中のまま残り、新しい回は最初からになります。`}"
@@ -8929,7 +8985,7 @@
   {
    "id": "ec37c6402331",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 155,
+   "line": 156,
    "kind": "record",
    "verdict": "ok",
    "text": "title: `弱点の${summary.weak.length}単元`,"
@@ -8937,7 +8993,7 @@
   {
    "id": "4df0e972c2f2",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 164,
+   "line": 165,
    "kind": "record",
    "verdict": "ok",
    "text": "<ScreenHeader title={`${scope.label}の実力診断`} subtitle={`${attemptLabel(summary.attempt)}・${scope.exam}・${summary.total}単元`} />"
@@ -8945,31 +9001,39 @@
   {
    "id": "eb2b5b7d35ad",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 185,
+   "line": 188,
    "kind": "record",
    "verdict": "ok",
    "text": "? `${summary.total}単元すべてを解きました。`"
   },
   {
-   "id": "bd3d10b95a26",
+   "id": "105f55607ef3",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 186,
+   "line": 189,
    "kind": "record",
    "verdict": "ok",
-   "text": ": `${summary.total}単元中 ${summary.solved}単元の結果が出ました。${counts.pending ? `途中の単元が ${counts.pending}単元あります。` : ''}`}"
+   "text": ": `${summary.total}単元中 ${summary.solved}単元の結果が出ました。${summary.unchecked.length ? `まちがえて確かめ前の単元が ${summary.unchecked.length}単元あります。` : ''}`}"
   },
   {
    "id": "227933402acd",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 190,
+   "line": 193,
    "kind": "record",
    "verdict": "ok",
    "text": "{counts.todo === summary.total ? '解き始める' : '続きを解く'} <ArrowRight size={18} />"
   },
   {
+   "id": "eb15408f2107",
+   "file": "src/screens/SubjectDiagnostic.jsx",
+   "line": 209,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "<ListTab active={list === 'unchecked'} tone=\"slate\" onClick={() => { setList('unchecked'); setMore(false) }}>{`確かめ前 ${summary.unchecked.length}`}</ListTab>"
+  },
+  {
    "id": "6d8e2d08b8bb",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 218,
+   "line": 227,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`残り ${rows.length - LIST_SHOWN}単元も見る`}"
@@ -8977,7 +9041,7 @@
   {
    "id": "f1b58fc2b7db",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 223,
+   "line": 232,
    "kind": "record",
    "verdict": "ok",
    "text": "{`弱点の${summary.weak.length}単元をまとめて演習`}"
@@ -8985,7 +9049,7 @@
   {
    "id": "4a06d1fe00c3",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 344,
+   "line": 354,
    "kind": "result",
    "verdict": "ok",
    "text": "<span className=\"text-[11px] font-bold text-ink/50\">{rate == null ? 'まだ' : `できた ${rate}%・弱点 ${row.weak}単元`}</span>"
@@ -8993,7 +9057,7 @@
   {
    "id": "ce2ce7da23d6",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 439,
+   "line": 449,
    "kind": "record",
    "verdict": "ok",
    "text": "{!row.finished && <span className=\"text-ink/45\">{`途中 ${row.solved}/${row.total}単元`}</span>}"
@@ -9137,7 +9201,7 @@
   {
    "id": "44d9bebff738",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 112,
+   "line": 113,
    "kind": "session-position",
    "verdict": "ok",
    "text": "aria-label={item ? `${position + 1}番目：${item}（押すと外す）` : `${position + 1}番目は空き`}"
@@ -9145,7 +9209,7 @@
   {
    "id": "85ced9d0ab13",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 116,
+   "line": 117,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{position + 1}"
@@ -9153,7 +9217,7 @@
   {
    "id": "9abec918cca0",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 165,
+   "line": 166,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-0.5 block px-1 text-right text-[10px] font-bold text-ink/40\">{`${[...text].length}字`}</span>"
@@ -9161,7 +9225,7 @@
   {
    "id": "2db949e49a2d",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 268,
+   "line": 269,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`使わない札が${question.arrange.extras.length}枚まじっている。並べた札を押すと外れ、次の札はその場所に入る。`}"
@@ -9169,7 +9233,7 @@
   {
    "id": "924146e095d9",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 296,
+   "line": 297,
    "kind": "data-count",
    "verdict": "ok",
    "text": "const { extraCount, missing } = gradeArrange(question, record.response)"
@@ -9177,7 +9241,7 @@
   {
    "id": "fcc9a8caa30d",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 300,
+   "line": 301,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{!unknown && extraCount > 0 && <p>{`使わない札が${extraCount}枚入っている。`}</p>}"
@@ -9185,7 +9249,7 @@
   {
    "id": "2e3e139ba3c6",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 309,
+   "line": 310,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const { points } = gradeArrange(question, record.response)"
@@ -9193,7 +9257,7 @@
   {
    "id": "c174d38bbbd0",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 321,
+   "line": 322,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className={cx('shrink-0 font-extrabold', points[index] ? 'text-emerald-700' : 'text-rose-700')}>{points[index] ? '○ できた' : '× まだ'}</span>"
@@ -9201,7 +9265,7 @@
   {
    "id": "260d35182491",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 535,
+   "line": 513,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{tally.correct === total ? '🏆' : tally.correct * 2 >= total ? '✨' : '📚'}</div>"
@@ -9209,7 +9273,7 @@
   {
    "id": "2203311098d2",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 538,
+   "line": 516,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-display text-2xl font-extrabold text-ink\">{`${tally.correct} / ${total}問 正解`}</p>"
@@ -9217,7 +9281,7 @@
   {
    "id": "5edc5f07a038",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 559,
+   "line": 536,
    "kind": "result",
    "verdict": "ok",
    "text": "<Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}"
@@ -9225,7 +9289,7 @@
   {
    "id": "fff970552b35",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 588,
+   "line": 565,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9233,7 +9297,7 @@
   {
    "id": "fff970552b35-1",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 596,
+   "line": 574,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9241,7 +9305,7 @@
   {
    "id": "1b18f8366f52",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 624,
+   "line": 603,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<p className=\"text-[11px] font-extrabold text-ink/45\" data-subject-material-progress>{`資料　設問 ${index + 1}／${deck.length}`}</p>"
@@ -9249,7 +9313,7 @@
   {
    "id": "e15289af6303",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 756,
+   "line": 735,
    "kind": "data-count",
    "verdict": "ok",
    "text": ": `観点 ${question.rubric.length}つのうち ${(record.response?.checks ?? []).filter(Boolean).length}つを書けた。`}"
@@ -9257,7 +9321,7 @@
   {
    "id": "05627adf0f36",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 823,
+   "line": 802,
    "kind": "session-position",
    "verdict": "ok",
    "text": "heading: `${position + 1}. ${item}`,"
@@ -9265,7 +9329,7 @@
   {
    "id": "a71346282829",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 848,
+   "line": 827,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />"
