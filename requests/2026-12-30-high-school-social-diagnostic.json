@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-30-high-school-social-diagnostic",
+  "title": "高校の社会にも、弱点の単元が分かる実力診断を作る",
+  "asked": [
+    "大学入試の地理探究は、総合の内容も出るのか？",
+    "高校の社会の実力診断も実装しなさい。"
+  ],
+  "sessions": [
+    "0fbe49ee-cd28-4653-b7d4-3258fa7a08d1"
+  ],
+  "status": "open",
+  "note": "範囲は共通テストの科目に合わせ、高校地理（地理総合＋地理探究）と高校歴史（歴史総合＋日本史探究）の2つ。判定・出題の形・並べ方は、中学の社会・理科の診断で利用者が決めたもの（requests/2026-12-27-junior-subject-diagnostic.json）と同じ。",
+  "criteria": [
+    {
+      "id": "exam-frequency-all-items",
+      "text": "「共通テストによく出る順」の根拠として、台帳にある共通テストの全小問に単元があり、単元ごとの出題数が画面のデータと同じ",
+      "population": "令和7・8年度の本試験・追試験の「地理総合，地理探究」4回と「歴史総合，日本史探究」4回の全252小問",
+      "check": "node --test tests/junior-exam-frequency.test.mjs",
+      "status": "done",
+      "progress": "全8回・252小問中252小問に単元があり、49単元＋90単元の出題数が画面のデータと一致。"
+    },
+    {
+      "id": "deck-covers-every-unit",
+      "text": "診断が高校の社会の全単元から2問ずつ出し、1問でもまちがえた単元にだけ確かめの別の1問を出す。問題は入試の段の自動で採点できる形だけ。判定が決めたとおりになり、受け直すと前の回と別の問題になる。区切りの終わりにすすめる単元が判定と同じ",
+      "population": "高校の社会4冊の全139単元（地理総合20・地理探究29・歴史総合38・日本史探究52）と、出来の全7型",
+      "check": "node --test tests/subject-diagnostic.test.mjs",
+      "status": "done",
+      "progress": "139単元中139単元で確かめた。同じ問題が戻らないのは続けて4回まで（対象の問題が15問の単元があり、5回目は一部の単元で前に出した問題が戻る）。"
+    },
+    {
+      "id": "works-in-app",
+      "text": "社会アプリのトップと診断の画面から高校地理・高校歴史の診断を選んで始められ、演習の画面で解き、弱点マップ・よく出る順の一覧・要点・演習・これまでの回が使える。中学の社会・理科の診断は今までどおり動く",
+      "population": "診断の4つの範囲（中学社会・中学理科・高校地理・高校歴史）の、入口・始める画面・解く画面・区切りの終わり・結果",
+      "check": "node --test tests/subject-diagnostic-screen.test.mjs",
+      "status": "done",
+      "progress": "4つの範囲すべてを375pxの画面で、始める→解く→区切りの終わり→結果→受け直しまで動かした。範囲の切り替えも確かめた。"
+    },
+    {
+      "id": "saved",
+      "text": "記録が範囲ごとに分かれて保存・記録のファイル・同期・記録の消去に入り、今までの中学の記録が残る",
+      "population": "診断の4つの範囲の記録",
+      "check": "node --test tests/subject-diagnostic.test.mjs tests/progress-save-file.test.mjs tests/regressions.test.mjs",
+      "status": "done",
+      "progress": "4つの範囲中4つ。中学だけの前の記録に高校の記録を足しても、中学の記録は変わらない。"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "全教材監査の全段と、公開の全ワークフロー",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "裏で流している公開の道具（全教材監査→push→公開の処理の確認）の終わり"
+    }
+  ]
+}

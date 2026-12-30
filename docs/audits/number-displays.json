@@ -8927,25 +8927,25 @@
    "text": "{ id: 'teacher', label: `💮 先生の記憶 ${normalized.teacherVictories.length}/${teacherSlots.length}` },"
   },
   {
-   "id": "5d37cd5c736f",
+   "id": "f6f3701e8a5c",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 98,
+   "line": 111,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "<Stat key={book.id} value={subjectDiagnosticUnits(subject).filter((unit) => unit.book === book.id).length} label={`${book.label}の単元`} className=\"text-ink\" />"
+   "text": "<Stat key={book.id} value={allUnits.filter((unit) => unit.book === book.id).length} label={`${book.label}の単元`} className=\"text-ink\" />"
   },
   {
-   "id": "2e7edea8750b",
+   "id": "578680795000",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 104,
+   "line": 117,
    "kind": "data-count",
    "verdict": "ok",
-   "text": "<p>{`高校入試の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問出します。${SUBJECT_DIAGNOSTIC_ROUND}単元ずつ、${rounds}回に分けて解けます。`}</p>"
+   "text": "<p>{`${scope.exam}の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問出します。${SUBJECT_DIAGNOSTIC_ROUND}単元ずつ、${rounds}回に分けて解けます。`}</p>"
   },
   {
    "id": "fcd3d3e95f99",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 114,
+   "line": 127,
    "kind": "record",
    "verdict": "ok",
    "text": ": `いまの${attemptLabel(current.attempt)}（${current.solved}/${current.total}単元）は途中のまま残り、新しい回は最初からになります。`}"
@@ -8953,23 +8953,23 @@
   {
    "id": "ec37c6402331",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 141,
+   "line": 155,
    "kind": "record",
    "verdict": "ok",
    "text": "title: `弱点の${summary.weak.length}単元`,"
   },
   {
-   "id": "42930195f8b5",
+   "id": "4df0e972c2f2",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 150,
+   "line": 164,
    "kind": "record",
    "verdict": "ok",
-   "text": "<ScreenHeader title={`${meta.label}の実力診断`} subtitle={`${attemptLabel(summary.attempt)}・高校入試・${summary.total}単元`} />"
+   "text": "<ScreenHeader title={`${scope.label}の実力診断`} subtitle={`${attemptLabel(summary.attempt)}・${scope.exam}・${summary.total}単元`} />"
   },
   {
    "id": "eb2b5b7d35ad",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 170,
+   "line": 185,
    "kind": "record",
    "verdict": "ok",
    "text": "? `${summary.total}単元すべてを解きました。`"
@@ -8977,7 +8977,7 @@
   {
    "id": "bd3d10b95a26",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 171,
+   "line": 186,
    "kind": "record",
    "verdict": "ok",
    "text": ": `${summary.total}単元中 ${summary.solved}単元の結果が出ました。${counts.pending ? `途中の単元が ${counts.pending}単元あります。` : ''}`}"
@@ -8985,7 +8985,7 @@
   {
    "id": "227933402acd",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 175,
+   "line": 190,
    "kind": "record",
    "verdict": "ok",
    "text": "{counts.todo === summary.total ? '解き始める' : '続きを解く'} <ArrowRight size={18} />"
@@ -8993,7 +8993,7 @@
   {
    "id": "6d8e2d08b8bb",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 203,
+   "line": 218,
    "kind": "list-count",
    "verdict": "ok",
    "text": "{`残り ${rows.length - LIST_SHOWN}単元も見る`}"
@@ -9001,7 +9001,7 @@
   {
    "id": "f1b58fc2b7db",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 208,
+   "line": 223,
    "kind": "record",
    "verdict": "ok",
    "text": "{`弱点の${summary.weak.length}単元をまとめて演習`}"
@@ -9009,7 +9009,7 @@
   {
    "id": "4a06d1fe00c3",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 304,
+   "line": 344,
    "kind": "result",
    "verdict": "ok",
    "text": "<span className=\"text-[11px] font-bold text-ink/50\">{rate == null ? 'まだ' : `できた ${rate}%・弱点 ${row.weak}単元`}</span>"
@@ -9017,7 +9017,7 @@
   {
    "id": "ce2ce7da23d6",
    "file": "src/screens/SubjectDiagnostic.jsx",
-   "line": 399,
+   "line": 439,
    "kind": "record",
    "verdict": "ok",
    "text": "{!row.finished && <span className=\"text-ink/45\">{`途中 ${row.solved}/${row.total}単元`}</span>}"
@@ -9031,25 +9031,25 @@
    "text": "return { ...learning, quiz: practice.counts, quizTotal: practice.total }"
   },
   {
-   "id": "1781ace3344e",
-   "file": "src/screens/SubjectHome.jsx",
-   "line": 143,
-   "kind": "record",
-   "verdict": "ok",
-   "text": "? diagnostic.finished ? `弱点 ${diagnostic.counts.weak}単元` : `${diagnostic.solved}/${diagnostic.total}単元`"
-  },
-  {
-   "id": "6897995dcb69",
+   "id": "7811b438ef94",
    "file": "src/screens/SubjectHome.jsx",
    "line": 144,
+   "kind": "record",
+   "verdict": "ok",
+   "text": "? diagnostic.finished ? `${diagnosticScope.label}・弱点 ${diagnostic.counts.weak}単元` : `${diagnosticScope.label}・${diagnostic.solved}/${diagnostic.total}単元`"
+  },
+  {
+   "id": "5a5caa44bbca",
+   "file": "src/screens/SubjectHome.jsx",
+   "line": 145,
    "kind": "data-count",
    "verdict": "ok",
-   "text": ": `高校入試・${subjectDiagnosticUnits(subject).length}単元`"
+   "text": ": `${diagnosticScope.label}・${subjectDiagnosticUnits(diagnosticScope.id).length}単元`"
   },
   {
    "id": "edb829b633f1",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 191,
+   "line": 192,
    "kind": "record",
    "verdict": "ok",
    "text": "due={review.dueItems.length}"
@@ -9057,7 +9057,7 @@
   {
    "id": "53af2dc28734",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 202,
+   "line": 203,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={`今日の演習。${book.label}の復習${dueCount}問、まだ解いていない問題${freshCount}問`}"
@@ -9065,7 +9065,7 @@
   {
    "id": "dfeced44e303",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 207,
+   "line": 208,
    "kind": "data-count",
    "verdict": "ok",
    "text": "detail={`${book.label}：復習${dueCount}問・まだ解いていない問題${freshCount}問`}"
@@ -9073,7 +9073,7 @@
   {
    "id": "f34d661c451d",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 212,
+   "line": 213,
    "kind": "result",
    "verdict": "ok",
    "text": "aria-label={retryIds.length ? `解き直し。${retryIds.length}問` : '解き直し。まだありません'}"
@@ -9081,7 +9081,7 @@
   {
    "id": "f18e4eccebe1",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 218,
+   "line": 219,
    "kind": "result",
    "verdict": "ok",
    "text": "? `不正解・わからなかった問題 ${retryIds.length}問`"
@@ -9089,7 +9089,7 @@
   {
    "id": "2d43c35351ce",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 228,
+   "line": 229,
    "kind": "data-count",
    "verdict": "ok",
    "text": "aria-label={`重要語句の一覧で探す。全${allTerms.length}語句`}"
@@ -9097,7 +9097,7 @@
   {
    "id": "4b0d998ee6b7",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 233,
+   "line": 234,
    "kind": "data-count",
    "verdict": "ok",
    "text": "全{allTerms.length}語句"
@@ -9105,7 +9105,7 @@
   {
    "id": "569b86221657",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 257,
+   "line": 258,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`${units.length}単元`}"
@@ -9113,7 +9113,7 @@
   {
    "id": "39251ba4f5b2",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 261,
+   "line": 262,
    "kind": "data-count",
    "verdict": "ok",
    "text": "studyAriaLabel={`${book.label}の重要語句${bookTerms.length}語句を暗記`}"
@@ -9121,7 +9121,7 @@
   {
    "id": "f3935347e53f",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 270,
+   "line": 271,
    "kind": "data-count",
    "verdict": "ok",
    "text": "browseAriaLabel={`${book.label}の単元を混ぜて演習（${bookQuestions.length}問）`}"
@@ -9129,7 +9129,7 @@
   {
    "id": "ffa90de47eb7",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 307,
+   "line": 308,
    "kind": "data-count",
    "verdict": "ok",
    "text": "countLabel={`${unit.questions.length}問`}"
@@ -9137,7 +9137,7 @@
   {
    "id": "984593aa0ea3",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 318,
+   "line": 319,
    "kind": "data-count",
    "verdict": "ok",
    "text": "studyAriaLabel={`${unit.title}の重要語句${unit.terms.length}語句を暗記`}"
@@ -9145,7 +9145,7 @@
   {
    "id": "3b66bf856724",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 322,
+   "line": 323,
    "kind": "data-count",
    "verdict": "ok",
    "text": "quizAriaLabel={`${unit.title}の演習（基礎・標準・入試 ${unit.questions.length}問）`}"
@@ -9153,7 +9153,7 @@
   {
    "id": "bc0ebe707d12",
    "file": "src/screens/SubjectHome.jsx",
-   "line": 381,
+   "line": 382,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"mb-2 px-1 text-xs font-bold text-ink/45\">{catalogTerms.length}語句</p>"

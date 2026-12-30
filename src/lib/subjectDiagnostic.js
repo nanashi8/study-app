@@ -1,5 +1,5 @@
-// 社会・理科の実力診断：高校入試の範囲（中学の全単元）から2問ずつ出し、まちがえた単元にだけ確かめの1問を足して、
-// 弱点の単元を見つける。問題は演習と同じ「入試」の段の、自動で採点できる形（選ぶ・数を入れる・並べる）だけを使い、
+// 社会・理科の実力診断：入試の範囲の全単元から2問ずつ出し、まちがえた単元にだけ確かめの1問を足して、
+// 弱点の単元を見つける。範囲（scope）は、高校入試の中学社会・中学理科と、共通テストの高校地理・高校歴史の4つ。問題は演習と同じ「入試」の段の、自動で採点できる形（選ぶ・数を入れる・並べる）だけを使い、
 // 1区切りずつ演習の画面（SubjectPractice）で解く。記録の形と出来の決め方は subjectDiagnosticRecord.js。
 import {
   SUBJECTS,
@@ -27,21 +27,50 @@ export const SUBJECT_DIAGNOSTIC_VERDICTS = Object.freeze({
   todo: 'まだ',
 })
 
-export const subjectDiagnosticBooks = (subject) => SUBJECTS[subject].books.filter((book) => !isHighSchoolBook(book.id))
+const juniorBooks = (subject) => SUBJECTS[subject].books.filter((book) => !isHighSchoolBook(book.id)).map((book) => book.id)
+const scope = (id, subject, label, exam, range, bookIds) => Object.freeze({ id, subject, label, exam, range, bookIds: Object.freeze(bookIds) })
 
-/** 中学の全単元（教科書の順）。 */
-export const subjectDiagnosticUnits = (subject) => subjectDiagnosticBooks(subject).flatMap((book) => subjectUnits(subject, book.id))
+// 診断の範囲。ID は記録（subjectDiagnosticEmpty.js）と出題数の表（examFrequency.js）の見出しと同じ。
+// 高校は共通テストの科目に合わせ、探究に総合をふくめる（requests/2026-12-30-high-school-social-diagnostic.json）。
+export const SUBJECT_DIAGNOSTIC_SCOPES = Object.freeze({
+  social: scope('social', 'social', '中学社会', '高校入試', '高校入試の範囲', juniorBooks('social')),
+  highGeography: scope('highGeography', 'social', '高校地理', '共通テスト', '共通テスト「地理総合，地理探究」の範囲', ['geoSogo', 'geoTankyu']),
+  highHistory: scope('highHistory', 'social', '高校歴史', '共通テスト', '共通テスト「歴史総合，日本史探究」の範囲', ['hisSogo', 'jhsTankyu']),
+  science: scope('science', 'science', '中学理科', '高校入試', '高校入試の範囲', juniorBooks('science')),
+})
 
-export const subjectDiagnosticUnit = (subject, unitId) => subjectDiagnosticUnits(subject).find((unit) => unit.id === unitId) ?? null
+/** 教科のアプリで選べる範囲。 */
+export const subjectDiagnosticScopes = (subject) => Object.values(SUBJECT_DIAGNOSTIC_SCOPES).filter((item) => item.subject === subject)
+
+/** 冊をふくむ範囲。中学総合や、診断のない冊（高校の物理・化学）では、教科の中学の範囲。 */
+export const subjectDiagnosticScopeOfBook = (subject, bookId) => (
+  subjectDiagnosticScopes(subject).find((item) => item.bookIds.includes(bookId)) ?? SUBJECT_DIAGNOSTIC_SCOPES[subject])
+
+/** 画面から渡された範囲の ID。教科にない範囲なら null。true は、範囲が教科ごとに1つだったときの開き方（途中からの再開で残る）。 */
+export const readSubjectDiagnosticScope = (subject, value) => {
+  if (value === true) return subject
+  return subjectDiagnosticScopes(subject).some((item) => item.id === value) ? value : null
+}
+
+export const subjectDiagnosticBooks = (scopeId) => {
+  const { subject, bookIds } = SUBJECT_DIAGNOSTIC_SCOPES[scopeId]
+  return SUBJECTS[subject].books.filter((book) => bookIds.includes(book.id))
+}
+
+/** 範囲の全単元（教科書の順）。 */
+export const subjectDiagnosticUnits = (scopeId) => subjectDiagnosticBooks(scopeId)
+  .flatMap((book) => subjectUnits(SUBJECT_DIAGNOSTIC_SCOPES[scopeId].subject, book.id))
+
+export const subjectDiagnosticUnit = (scopeId, unitId) => subjectDiagnosticUnits(scopeId).find((unit) => unit.id === unitId) ?? null
 
 /** 入試で単元が問われた小問の数。 */
-export const examFrequencyOf = (unit) => EXAM_FREQUENCY[unit.subject]?.[unit.id] ?? 0
+export const examFrequencyOf = (unit) => EXAM_FREQUENCY[subjectDiagnosticScopeOfBook(unit.subject, unit.book).id]?.[unit.id] ?? 0
 
 // 出す順：冊の中は教科書の順のまま、冊どうしを均等にまぜる。途中でやめても、どの冊も同じくらい見られる。
-export function subjectDiagnosticOrder(subject) {
-  return subjectDiagnosticBooks(subject)
+export function subjectDiagnosticOrder(scopeId) {
+  return subjectDiagnosticBooks(scopeId)
     .flatMap((book, bookIndex) => {
-      const units = subjectUnits(subject, book.id)
+      const units = subjectUnits(SUBJECT_DIAGNOSTIC_SCOPES[scopeId].subject, book.id)
       return units.map((unit, index) => ({ unit, bookIndex, place: (index + 0.5) / units.length }))
     })
     .sort((a, b) => a.place - b.place || a.bookIndex - b.bookIndex)
@@ -106,12 +135,12 @@ export function pickSubjectDiagnosticQuestion(unit, { seed = 0, exclude = [], us
 
 // 次の1区切り：前の区切りでまちがえた単元の確かめの問題を先に、続けて新しい5単元を2問ずつ
 // （5単元の1問目のあとに2問目を出し、同じ単元を続けて出さない）。途中でやめた単元は残りの問題から続ける。
-export function nextSubjectDiagnosticRound(record, subject) {
-  const mine = normalizeSubjectDiagnostics(record)[subject]
+export function nextSubjectDiagnosticRound(record, scopeId) {
+  const mine = normalizeSubjectDiagnostics(record)[scopeId]
   if (!mine?.current) return []
   const { seed, units } = mine.current
   const usage = usageOf(mine)
-  const order = subjectDiagnosticOrder(subject)
+  const order = subjectDiagnosticOrder(scopeId)
   const answersOf = (unit) => units[unit.id] ?? []
   const pick = (unit, exclude) => pickSubjectDiagnosticQuestion(unit, { seed, exclude, usage })?.id ?? null
   const checks = order
@@ -139,18 +168,18 @@ export function nextSubjectDiagnosticRound(record, subject) {
 const byExamFrequency = (units) => [...units].sort((a, b) => examFrequencyOf(b) - examFrequencyOf(a) || a.order - b.order)
 
 // 結果のまとめ。attempt を渡すと、履歴に残ったその回のまとめ（渡さなければ受けている回）。
-export function summarizeSubjectDiagnostic(record, subject, attempt = null) {
-  const { current, history } = normalizeSubjectDiagnostics(record)[subject]
+export function summarizeSubjectDiagnostic(record, scopeId, attempt = null) {
+  const { current, history } = normalizeSubjectDiagnostics(record)[scopeId]
   const entry = attempt == null || attempt === current?.attempt
     ? current
     : history.find((item) => item.attempt === attempt) ?? null
   if (!entry) return null
-  const units = subjectDiagnosticUnits(subject)
+  const units = subjectDiagnosticUnits(scopeId)
   const answersOf = (unit) => entry.units[unit.id] ?? []
   const verdictOf = (unit) => subjectDiagnosticVerdict(answersOf(unit))
   const counts = { ok: 0, unsure: 0, weak: 0, pending: 0, todo: 0 }
   for (const unit of units) counts[verdictOf(unit)] += 1
-  const books = subjectDiagnosticBooks(subject).map((book) => {
+  const books = subjectDiagnosticBooks(scopeId).map((book) => {
     const mine = units.filter((unit) => unit.book === book.id)
     const solved = mine.filter((unit) => ['ok', 'unsure', 'weak'].includes(verdictOf(unit)))
     const parts = []
@@ -167,7 +196,7 @@ export function summarizeSubjectDiagnostic(record, subject, attempt = null) {
     }
   })
   return {
-    subject,
+    scopeId,
     attempt: entry.attempt,
     day: entry.day,
     isCurrent: entry.attempt === current?.attempt,
@@ -186,22 +215,22 @@ export function summarizeSubjectDiagnostic(record, subject, attempt = null) {
 
 // 1区切りを解き終えたときのまとめ。その区切りに出た単元を、診断の判定で分ける（まちがえた問題の有無では決めない）。
 // 弱点・あやふやは結果の画面と同じ順、判定がまだの単元（途中）は次の区切りに出る順。
-export function summarizeSubjectDiagnosticRound(record, subject, questionIds) {
-  const summary = summarizeSubjectDiagnostic(record, subject)
+export function summarizeSubjectDiagnosticRound(record, scopeId, questionIds) {
+  const summary = summarizeSubjectDiagnostic(record, scopeId)
   if (!summary) return { weak: [], unsure: [], pending: [] }
   const asked = new Set(questionIds.map((id) => getSubjectQuestion(id)?.unitId))
   const inRound = (unit) => asked.has(unit.id)
   return {
     weak: summary.weak.filter(inRound),
     unsure: summary.unsure.filter(inRound),
-    pending: subjectDiagnosticOrder(subject).filter((unit) => inRound(unit) && summary.verdictOf(unit) === 'pending'),
+    pending: subjectDiagnosticOrder(scopeId).filter((unit) => inRound(unit) && summary.verdictOf(unit) === 'pending'),
   }
 }
 
 /** 回ごとの成績（新しい回から）。どちらも解き終えた回なら、前の回から弱点がいくつ増減したかをつける。 */
-export function subjectDiagnosticHistory(record, subject) {
+export function subjectDiagnosticHistory(record, scopeId) {
   const base = normalizeSubjectDiagnostics(record)
-  const rows = base[subject].history.map((entry) => summarizeSubjectDiagnostic(base, subject, entry.attempt))
+  const rows = base[scopeId].history.map((entry) => summarizeSubjectDiagnostic(base, scopeId, entry.attempt))
   return rows.map((row) => {
     const previous = row.finished ? rows.filter((other) => other.finished && other.attempt < row.attempt).at(-1) : null
     return { ...row, change: previous ? { attempt: previous.attempt, weak: row.counts.weak - previous.counts.weak } : null }

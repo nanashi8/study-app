@@ -2,12 +2,15 @@ import { useScreenParam, useStore } from '../store/useStore.js'
 import { SUBJECTS, bookMeta, getSubjectQuestion } from '../data/subjects/index.js'
 import {
   SUBJECT_DIAGNOSTIC_ROUND,
+  SUBJECT_DIAGNOSTIC_SCOPES,
   SUBJECT_DIAGNOSTIC_VERDICTS,
   examFrequencyOf,
   nextSubjectDiagnosticRound,
+  readSubjectDiagnosticScope,
   subjectDiagnosticBooks,
   subjectDiagnosticHistory,
   subjectDiagnosticPracticeIds,
+  subjectDiagnosticScopes,
   subjectDiagnosticUnit,
   subjectDiagnosticUnits,
   summarizeSubjectDiagnostic,
@@ -20,7 +23,7 @@ import { Button, Card, cx } from '../components/ui.jsx'
 import { ArrowRight, BookOpen } from '../components/Icons.jsx'
 
 // 社会・理科の実力診断。始める → 演習の画面で5単元ずつの区切りで解く → 冊ごとのマップと一覧で弱点の単元を見つける。
-// 弱点の単元は、入試によく出る順に並べる。受けるたびに前の回と別の問題を出し、回ごとの成績を履歴から開ける。
+// 社会は、中学社会・高校地理・高校歴史の範囲を上の切り替えで選ぶ（記録は範囲ごと）。弱点の単元は、入試によく出る順に並べる。受けるたびに前の回と別の問題を出し、回ごとの成績を履歴から開ける。
 const VERDICT_TONE = Object.freeze({
   ok: 'bg-emerald-500 text-white',
   unsure: 'bg-amber-300 text-amber-950',
@@ -40,40 +43,47 @@ function SubjectDiagnosticScreen({ subject }) {
   const navigate = useStore((state) => state.navigate)
   const record = useStore((state) => state.subjectDiagnostics)
   const startDiagnostic = useStore((state) => state.startSubjectDiagnostic)
+  const replaceParams = useStore((state) => state.replaceParams)
+  const [scopeId] = useScreenParam('scope', (value) => readSubjectDiagnosticScope(subject, value) ?? subject)
+  const scope = SUBJECT_DIAGNOSTIC_SCOPES[scopeId]
   const [view, setView] = useScreenParam('view', readView)
   const [attempt, setAttempt] = useScreenParam('attempt', readAttempt)
-  const current = summarizeSubjectDiagnostic(record, subject)
+  const current = summarizeSubjectDiagnostic(record, scopeId)
   // 履歴から開いた回（受けている回なら、いつもの結果）。
-  const summary = attempt != null ? summarizeSubjectDiagnostic(record, subject, attempt) ?? current : current
-  const history = subjectDiagnosticHistory(record, subject)
+  const summary = attempt != null ? summarizeSubjectDiagnostic(record, scopeId, attempt) ?? current : current
+  const history = subjectDiagnosticHistory(record, scopeId)
 
   const startRound = () => {
-    const ids = nextSubjectDiagnosticRound(useStore.getState().subjectDiagnostics, subject)
+    const ids = nextSubjectDiagnosticRound(useStore.getState().subjectDiagnostics, scopeId)
     if (!ids.length) return
     navigate(meta.screens.practice, {
       ids,
       size: ids.length,
       preserveOrder: true,
       mixed: true,
-      diagnostic: true,
-      title: `${meta.label}の実力診断`,
-      returnTo: { screen: meta.screens.diagnostic, params: { view: 'result' } },
+      diagnostic: scopeId,
+      title: `${scope.label}の実力診断`,
+      returnTo: { screen: meta.screens.diagnostic, params: { scope: scopeId, view: 'result' } },
     })
   }
   const begin = () => {
-    startDiagnostic(subject)
+    startDiagnostic(scopeId)
     setAttempt(null)
     setView('result')
     startRound()
   }
 
+  // 範囲を替えたら、その範囲の受けている回の結果（まだなら始める画面）から見る。
+  const switcher = <ScopeSwitch subject={subject} value={scopeId} onChange={(next) => replaceParams({ scope: next })} />
+
   if (view === 'start' || !summary) {
-    return <DiagnosticStart meta={meta} subject={subject} current={current} onBegin={begin} onBack={current ? () => setView('result') : null} />
+    return <DiagnosticStart scope={scope} switcher={switcher} current={current} onBegin={begin} onBack={current ? () => setView('result') : null} />
   }
   return (
     <DiagnosticResult
       meta={meta}
-      subject={subject}
+      scope={scope}
+      switcher={switcher}
       summary={summary}
       history={history}
       onNextRound={startRound}
@@ -83,25 +93,28 @@ function SubjectDiagnosticScreen({ subject }) {
   )
 }
 
-function DiagnosticStart({ meta, subject, current, onBegin, onBack }) {
-  const total = subjectDiagnosticUnits(subject).length
+function DiagnosticStart({ scope, switcher, current, onBegin, onBack }) {
+  const allUnits = subjectDiagnosticUnits(scope.id)
+  const books = subjectDiagnosticBooks(scope.id)
+  const total = allUnits.length
   const rounds = Math.ceil(total / SUBJECT_DIAGNOSTIC_ROUND)
   const nextAttempt = (current?.attempt ?? -1) + 1
   return (
-    <div className="pb-6" data-subject-diagnostic-start={subject}>
-      <ScreenHeader title={`${meta.label}の実力診断`} subtitle="高校入試の範囲の全単元を解いて、弱点の単元を見つける" />
+    <div className="pb-6" data-subject-diagnostic-start={scope.id}>
+      <ScreenHeader title={`${scope.label}の実力診断`} subtitle={`${scope.range}の全単元を解いて、弱点の単元を見つける`} />
       <div className="space-y-3 px-4 pt-3">
+        {switcher}
         <Card className="p-4">
           <h2 className="font-display text-base font-extrabold text-ink">{'範囲'}</h2>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {subjectDiagnosticBooks(subject).map((book) => (
-              <Stat key={book.id} value={subjectDiagnosticUnits(subject).filter((unit) => unit.book === book.id).length} label={`${book.label}の単元`} className="text-ink" />
+          <div className={cx('mt-3 grid gap-2', books.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}>
+            {books.map((book) => (
+              <Stat key={book.id} value={allUnits.filter((unit) => unit.book === book.id).length} label={`${book.label}の単元`} className="text-ink" />
             ))}
           </div>
         </Card>
         <Card className="space-y-2 p-4 text-sm font-bold text-ink/70">
           <h2 className="font-display text-base font-extrabold text-ink">{'すすめ方'}</h2>
-          <p>{`高校入試の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問出します。${SUBJECT_DIAGNOSTIC_ROUND}単元ずつ、${rounds}回に分けて解けます。`}</p>
+          <p>{`${scope.exam}の形の問題を、1単元2問ずつ、${total}単元で${total * 2}問出します。${SUBJECT_DIAGNOSTIC_ROUND}単元ずつ、${rounds}回に分けて解けます。`}</p>
           <p>{'1問でもまちがえた単元は、次の区切りの初めに確かめの問題をもう1問出します。'}</p>
           <p>{'2問とも正解なら「できた」、確かめを入れた3問のうち2問正解なら「あやふや」、正解が1問か0問なら「弱点」です。'}</p>
           <p>{'途中でやめても続きから解けます。わからない問題は「わからない」を押すと、結果が正確になります。'}</p>
@@ -123,15 +136,16 @@ function DiagnosticStart({ meta, subject, current, onBegin, onBack }) {
   )
 }
 
-function DiagnosticResult({ meta, subject, summary, history, onNextRound, onRestart, onOpenAttempt }) {
+function DiagnosticResult({ meta, scope, switcher, summary, history, onNextRound, onRestart, onOpenAttempt }) {
   const navigate = useStore((state) => state.navigate)
   const [list, setList] = useScreenParam('list', readList)
   const [selectedId, setSelectedId] = useScreenParam('unit', readText)
   const [more, setMore] = useScreenParam('more', (value) => value === true)
   const { counts } = summary
+  const { subject } = scope
   const returnTo = {
     screen: meta.screens.diagnostic,
-    params: { view: 'result', list, unit: selectedId, more, attempt: summary.isCurrent ? null : summary.attempt },
+    params: { scope: scope.id, view: 'result', list, unit: selectedId, more, attempt: summary.isCurrent ? null : summary.attempt },
   }
   const openUnit = (unit) => navigate(meta.screens.unit, { unitId: unit.id })
   const practiceUnit = (unit) => navigate(meta.screens.practice, { unitId: unit.id, title: `${unit.title}の演習`, returnTo })
@@ -143,12 +157,13 @@ function DiagnosticResult({ meta, subject, summary, history, onNextRound, onRest
   })
   const rows = list === 'weak' ? summary.weak : summary.unsure
   const shown = more ? rows : rows.slice(0, LIST_SHOWN)
-  const selected = selectedId ? subjectDiagnosticUnit(subject, selectedId) : null
+  const selected = selectedId ? subjectDiagnosticUnit(scope.id, selectedId) : null
 
   return (
-    <div className="pb-6" data-subject-diagnostic-result={subject}>
-      <ScreenHeader title={`${meta.label}の実力診断`} subtitle={`${attemptLabel(summary.attempt)}・高校入試・${summary.total}単元`} />
+    <div className="pb-6" data-subject-diagnostic-result={scope.id}>
+      <ScreenHeader title={`${scope.label}の実力診断`} subtitle={`${attemptLabel(summary.attempt)}・${scope.exam}・${summary.total}単元`} />
       <div className="space-y-3 px-4 pt-3">
+        {switcher}
         <Card className="p-4" data-subject-diagnostic-summary data-attempt={summary.attempt}>
           {!summary.isCurrent && (
             <p className="mb-2 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-ink/60" data-subject-diagnostic-past>
@@ -188,11 +203,11 @@ function DiagnosticResult({ meta, subject, summary, history, onNextRound, onRest
             <ListTab active={list === 'weak'} tone="rose" onClick={() => { setList('weak'); setMore(false) }}>{`弱点 ${counts.weak}`}</ListTab>
             <ListTab active={list === 'unsure'} tone="amber" onClick={() => { setList('unsure'); setMore(false) }}>{`あやふや ${counts.unsure}`}</ListTab>
           </div>
-          <p className="mt-2 text-xs font-bold text-ink/50">{'高校入試によく出る単元から並べています。上から順に直すと、得点につながりやすくなります。'}</p>
+          <p className="mt-2 text-xs font-bold text-ink/50">{`${scope.exam}によく出る単元から並べています。上から順に直すと、得点につながりやすくなります。`}</p>
           <ol className="mt-2 space-y-2">
             {shown.map((unit) => (
               <li key={unit.id} className="rounded-2xl border border-slate-200 p-3" data-subject-diagnostic-unit={unit.id}>
-                <UnitName subject={subject} unit={unit} />
+                <UnitName scope={scope} unit={unit} />
                 <UnitActions unit={unit} onRead={openUnit} onPractice={practiceUnit} />
               </li>
             ))}
@@ -225,7 +240,7 @@ function DiagnosticResult({ meta, subject, summary, history, onNextRound, onRest
             {summary.books.map((row) => (
               <BookMap key={row.book.id} row={row} summary={summary} selectedId={selected?.id ?? null} onSelect={setSelectedId}>
                 {selected?.book === row.book.id && (
-                  <UnitSheet subject={subject} unit={selected} summary={summary} onRead={openUnit} onPractice={practiceUnit} />
+                  <UnitSheet scope={scope} unit={selected} summary={summary} onRead={openUnit} onPractice={practiceUnit} />
                 )}
               </BookMap>
             ))}
@@ -236,6 +251,31 @@ function DiagnosticResult({ meta, subject, summary, history, onNextRound, onRest
 
         <Button full variant="secondary" onClick={onRestart} data-subject-diagnostic-restart>{'もう一度、最初から診断する'}</Button>
       </div>
+    </div>
+  )
+}
+
+// 範囲の切り替え（社会だけ。範囲が1つの理科には出さない）。
+function ScopeSwitch({ subject, value, onChange }) {
+  const scopes = subjectDiagnosticScopes(subject)
+  if (scopes.length < 2) return null
+  return (
+    <div className="grid grid-cols-3 gap-1 rounded-2xl bg-brand-50 p-1" role="group" aria-label="診断の範囲を選ぶ">
+      {scopes.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => { if (item.id !== value) onChange(item.id) }}
+          aria-pressed={item.id === value}
+          className={cx(
+            'min-h-11 rounded-xl px-1 py-1.5 font-display text-sm font-extrabold transition-colors',
+            item.id === value ? 'bg-white text-brand-700 shadow-sm' : 'text-ink/55 active:bg-white/70',
+          )}
+          data-subject-diagnostic-scope={item.id}
+        >
+          {item.label}
+        </button>
+      ))}
     </div>
   )
 }
@@ -267,8 +307,8 @@ function ListTab({ active, tone, children, ...props }) {
   )
 }
 
-function UnitName({ subject, unit, verdict = null }) {
-  const book = bookMeta(subject, unit.book)
+function UnitName({ scope, unit, verdict = null }) {
+  const book = bookMeta(scope.subject, unit.book)
   return (
     <>
       <p className="font-extrabold leading-relaxed text-ink">
@@ -276,7 +316,7 @@ function UnitName({ subject, unit, verdict = null }) {
         {verdict && <span className="ml-2 text-xs font-bold text-ink/50">{SUBJECT_DIAGNOSTIC_VERDICTS[verdict]}</span>}
       </p>
       <p className="mt-0.5 text-[11px] font-bold text-ink/50">
-        {`${book.label}・入試での出題 ${examFrequencyOf(unit)}問`}
+        {`${book.label}・${scope.exam === '共通テスト' ? '共通テスト' : '入試'}での出題 ${examFrequencyOf(unit)}問`}
       </p>
     </>
   )
@@ -342,11 +382,11 @@ const answerText = (question) => (question.kind === 'number'
   ? formatNumberAnswer(question)
   : question.kind === 'order' ? question.items.join(' → ') : question.answer)
 
-function UnitSheet({ subject, unit, summary, onRead, onPractice }) {
+function UnitSheet({ scope, unit, summary, onRead, onPractice }) {
   const answers = summary.answersOf(unit)
   return (
     <div className="mt-3 rounded-2xl border border-slate-200 p-3" data-subject-diagnostic-sheet={unit.id}>
-      <UnitName subject={subject} unit={unit} verdict={summary.verdictOf(unit)} />
+      <UnitName scope={scope} unit={unit} verdict={summary.verdictOf(unit)} />
       <div className="mt-2 space-y-2">
         {!answers.length && <p className="text-xs font-bold text-ink/45">{'まだ解いていません。'}</p>}
         {answers.map(({ id, ok }) => {

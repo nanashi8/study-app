@@ -14,7 +14,7 @@ import { summarizeQuizItems, summarizeSrsItems } from '../lib/contentProgress.js
 import { contentReviewSummary, reviewTargetItems } from '../lib/contentReview.js'
 import { STUDY_ORDER_STAGE, rankQuestionsForStudy } from '../lib/studyOrder.js'
 import { retrySubjectPracticeIds } from '../lib/subjectPractice.js'
-import { subjectDiagnosticUnits, summarizeSubjectDiagnostic } from '../lib/subjectDiagnostic.js'
+import { subjectDiagnosticScopeOfBook, subjectDiagnosticUnits, summarizeSubjectDiagnostic } from '../lib/subjectDiagnostic.js'
 import { readChoice, readListView, readOpen, readOpenId, readText } from '../lib/screenParams.js'
 import { scrollScreenToTop } from '../lib/screenScroll.js'
 import { subjectTextForSearch } from '../lib/subjectText.js'
@@ -137,11 +137,12 @@ function SubjectHomeScreen({ subject }) {
   const dueCount = ranked.filter((entry) => entry.stage <= STUDY_ORDER_STAGE.review).length
   const freshCount = ranked.filter((entry) => entry.stage === STUDY_ORDER_STAGE.fresh).length
   const retryIds = retrySubjectPracticeIds(practiceLog, allQuestions.map((question) => question.id))
-  // 実力診断の入口：受けている回があれば、解いた単元の数か弱点の数を出す。
-  const diagnostic = summarizeSubjectDiagnostic(diagnostics, subject)
+  // 実力診断の入口：選んでいる冊の範囲を開く。受けている回があれば、解いた単元の数か弱点の数を出す。
+  const diagnosticScope = subjectDiagnosticScopeOfBook(subject, bookId)
+  const diagnostic = summarizeSubjectDiagnostic(diagnostics, diagnosticScope.id)
   const diagnosticDetail = diagnostic
-    ? diagnostic.finished ? `弱点 ${diagnostic.counts.weak}単元` : `${diagnostic.solved}/${diagnostic.total}単元`
-    : `高校入試・${subjectDiagnosticUnits(subject).length}単元`
+    ? diagnostic.finished ? `${diagnosticScope.label}・弱点 ${diagnostic.counts.weak}単元` : `${diagnosticScope.label}・${diagnostic.solved}/${diagnostic.total}単元`
+    : `${diagnosticScope.label}・${subjectDiagnosticUnits(diagnosticScope.id).length}単元`
   const bookStatus = subjectStatus({
     terms: bookTerms,
     questions: bookQuestions,
@@ -233,9 +234,9 @@ function SubjectHomeScreen({ subject }) {
             全{allTerms.length}語句
           </ChooserTile>
           <ChooserTile
-            onClick={() => navigate(meta.screens.diagnostic)}
-            data-subject-diagnostic-entry={subject}
-            aria-label={`${meta.label}の実力診断。${diagnosticDetail}`}
+            onClick={() => navigate(meta.screens.diagnostic, { scope: diagnosticScope.id })}
+            data-subject-diagnostic-entry={diagnosticScope.id}
+            aria-label={`実力診断。${diagnosticDetail}`}
             icon={<Target size={19} />}
             iconClassName="bg-rose-100 text-rose-600"
             label="実力診断"

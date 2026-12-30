@@ -1,19 +1,23 @@
 // 社会・理科の実力診断（依頼台帳 requests/2026-12-27-junior-subject-diagnostic.json の
-// deck-covers-every-unit・result-finds-weak-units・connected-and-saved）。中学の全102単元で確かめる。
+// deck-covers-every-unit・result-finds-weak-units・connected-and-saved）。中学の全102単元と、高校の社会の全139単元
+// （requests/2026-12-30-high-school-social-diagnostic.json）で確かめる。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { getSubjectQuestion, isHighSchoolBook } from '../src/data/subjects/index.js'
+import { getSubjectQuestion, isHighSchoolBook, subjectUnits } from '../src/data/subjects/index.js'
 import { EXAM_FREQUENCY } from '../src/data/subjects/examFrequency.js'
 import {
   SUBJECT_DIAGNOSTIC_ROUND,
+  SUBJECT_DIAGNOSTIC_SCOPES,
   examFrequencyOf,
   nextSubjectDiagnosticRound,
   pickSubjectDiagnosticQuestion,
+  readSubjectDiagnosticScope,
   subjectDiagnosticHistory,
   subjectDiagnosticOrder,
   subjectDiagnosticPool,
   subjectDiagnosticPracticeIds,
+  subjectDiagnosticScopeOfBook,
   subjectDiagnosticUnits,
   summarizeSubjectDiagnostic,
   summarizeSubjectDiagnosticRound,
@@ -26,7 +30,9 @@ import {
   subjectDiagnosticVerdict,
 } from '../src/lib/subjectDiagnosticRecord.js'
 
-const SUBJECTS = { social: 58, science: 44 }
+// 範囲ごとの単元の数。社会は3つの範囲で、社会アプリの全単元を1回ずつふくむ。
+const SUBJECTS = { social: 58, science: 44, highGeography: 49, highHistory: 90 }
+const HIGH_BOOKS = { highGeography: ['geoSogo', 'geoTankyu'], highHistory: ['hisSogo', 'jhsTankyu'] }
 const answer = (record, subject, id, ok) => recordSubjectDiagnosticAnswer(record, subject, getSubjectQuestion(id).unitId, id, ok)
 
 // 1回を最後まで解く。okOf(単元 id, その単元の何問目か) で正誤を決める。
@@ -61,12 +67,13 @@ const PATTERNS = [
 for (const [subject, total] of Object.entries(SUBJECTS)) {
   const units = subjectDiagnosticUnits(subject)
 
-  test(`${subject}：中学の全${total}単元だけを1回ずつ出し、高校の冊は入れない`, () => {
+  test(`${subject}：範囲の冊の全${total}単元だけを1回ずつ出す`, () => {
     assert.equal(units.length, total)
-    assert.ok(units.every((unit) => !isHighSchoolBook(unit.book)))
+    if (HIGH_BOOKS[subject]) assert.deepEqual([...new Set(units.map((unit) => unit.book))], HIGH_BOOKS[subject])
+    else assert.ok(units.every((unit) => !isHighSchoolBook(unit.book)))
     const order = subjectDiagnosticOrder(subject)
     assert.deepEqual(order.map((unit) => unit.id).sort(), units.map((unit) => unit.id).sort())
-    // どの区切りで止めても、3冊の進み方の差が1割を超えない。
+    // どの区切りで止めても、冊の進み方の差が1割を超えない。
     const books = [...new Set(units.map((unit) => unit.book))]
     for (let end = SUBJECT_DIAGNOSTIC_ROUND * 2; end < total; end += SUBJECT_DIAGNOSTIC_ROUND) {
       const shares = books.map((book) => order.slice(0, end).filter((unit) => unit.book === book).length / units.filter((unit) => unit.book === book).length)
@@ -158,10 +165,12 @@ for (const [subject, total] of Object.entries(SUBJECTS)) {
     }
   })
 
-  test(`${subject}：続けて5回受けても、全単元で前の回までと同じ問題が出ない`, () => {
+  // 高校の単元は対象の問題が15問の所があり、同じ資料・同じ答えを避けると5回目に前の問題が戻る。
+  const freshAttempts = HIGH_BOOKS[subject] ? 4 : 5
+  test(`${subject}：続けて${freshAttempts}回受けても、全単元で前の回までと同じ問題が出ない`, () => {
     let record = emptySubjectDiagnostics()
     const seen = new Set()
-    for (let attempt = 0; attempt < 5; attempt += 1) {
+    for (let attempt = 0; attempt < freshAttempts; attempt += 1) {
       const result = runAttempt(startSubjectDiagnostic(record, subject, 100 + attempt, attempt * 77 + 5), subject, () => false)
       for (const id of Object.values(result.asked).flat()) {
         assert.ok(!seen.has(id), `第${attempt + 1}回に ${id} がまた出た`)
@@ -169,10 +178,10 @@ for (const [subject, total] of Object.entries(SUBJECTS)) {
       }
       record = result.record
     }
-    assert.equal(seen.size, total * 3 * 5)
+    assert.equal(seen.size, total * 3 * freshAttempts)
     const history = subjectDiagnosticHistory(record, subject)
-    assert.deepEqual(history.map((row) => row.attempt), [4, 3, 2, 1, 0])
-    assert.deepEqual(history[0].change, { attempt: 3, weak: 0 })
+    assert.deepEqual(history.map((row) => row.attempt), Array.from({ length: freshAttempts }, (_, index) => freshAttempts - 1 - index))
+    assert.deepEqual(history[0].change, { attempt: freshAttempts - 2, weak: 0 })
   })
 
   test(`${subject}：弱点の単元の要点と演習に、全${total}単元で中身がある`, () => {
@@ -183,6 +192,33 @@ for (const [subject, total] of Object.entries(SUBJECTS)) {
     }
   })
 }
+
+test('範囲は社会アプリの全単元を1回ずつふくみ、冊から範囲が決まり、記録・出題数の表と同じ ID を使う', () => {
+  assert.deepEqual(Object.keys(SUBJECT_DIAGNOSTIC_SCOPES).sort(), Object.keys(SUBJECTS).sort())
+  assert.deepEqual(Object.keys(emptySubjectDiagnostics()).sort(), Object.keys(SUBJECTS).sort())
+  assert.deepEqual(Object.keys(EXAM_FREQUENCY).sort(), Object.keys(SUBJECTS).sort())
+  const social = ['social', 'highGeography', 'highHistory'].flatMap(subjectDiagnosticUnits).map((unit) => unit.id)
+  assert.deepEqual(social.sort(), subjectUnits('social').map((unit) => unit.id).sort())
+  for (const scopeId of Object.keys(SUBJECTS)) {
+    for (const unit of subjectDiagnosticUnits(scopeId)) assert.equal(subjectDiagnosticScopeOfBook(unit.subject, unit.book).id, scopeId, unit.id)
+  }
+  assert.equal(subjectDiagnosticScopeOfBook('social', 'junior').id, 'social')
+  assert.equal(subjectDiagnosticScopeOfBook('science', 'physics').id, 'science')
+  // 前の版の開き方（true）は中学の範囲。ほかの教科の範囲・知らない値は受け付けない。
+  assert.equal(readSubjectDiagnosticScope('social', true), 'social')
+  assert.equal(readSubjectDiagnosticScope('social', 'highHistory'), 'highHistory')
+  for (const value of [undefined, null, false, 'science', 'x', 'toString']) assert.equal(readSubjectDiagnosticScope('social', value), null)
+})
+
+test('範囲ごとに記録が分かれ、中学だけの前の版の記録に高校の記録を足しても中学の記録は変わらない', () => {
+  const { record } = runAttempt(startSubjectDiagnostic(emptySubjectDiagnostics(), 'social', 3, 9), 'social', () => true)
+  const old = { social: record.social, science: record.science }
+  const { record: next } = runAttempt(startSubjectDiagnostic(old, 'highGeography', 4, 1), 'highGeography', () => false)
+  assert.deepEqual(next.social, record.social)
+  assert.deepEqual(next.highHistory, { current: null, history: [] })
+  assert.equal(summarizeSubjectDiagnostic(next, 'highGeography').counts.weak, 49)
+  assert.deepEqual(recordSubjectDiagnosticAnswer(next, 'highGeography', 'hso-01', 'hso-01-q09', true), next)
+})
 
 test('単元の1問目だけ解いてやめても、同じ問題の続きから解ける', () => {
   const started = startSubjectDiagnostic(emptySubjectDiagnostics(), 'social', 1, 42)
@@ -225,14 +261,14 @@ test('途中で受け直しても前の回は履歴に残り、回の番号が�
 test('壊れた記録・前の版の記録を読んでも落ちず、正しい記録は変わらない', () => {
   for (const value of [undefined, null, [], 'x', { social: 1 }, { social: { current: { attempt: 'a' }, history: [null, { attempt: 0, units: { 'geo-01': 'x', no: [] } }] } }]) {
     const record = normalizeSubjectDiagnostics(value)
-    assert.deepEqual(Object.keys(record), ['social', 'science'])
+    assert.deepEqual(Object.keys(record).sort(), Object.keys(SUBJECTS).sort())
     assert.equal(summarizeSubjectDiagnostic(record, 'social'), null)
   }
   const { record } = runAttempt(startSubjectDiagnostic(emptySubjectDiagnostics(), 'social', 3, 9), 'social', (id, slot) => slot > 0)
   assert.deepEqual(normalizeSubjectDiagnostics(JSON.parse(JSON.stringify(record))), record)
 })
 
-test('20回分の全単元の記録が、社会と理科を合わせて300KBに収まる', () => {
+test('20回分の全単元の記録が、中学の社会と理科で300KB、4つの範囲を合わせて700KBに収まる', () => {
   let record = emptySubjectDiagnostics()
   for (const subject of Object.keys(SUBJECTS)) {
     for (let attempt = 0; attempt < 22; attempt += 1) {
@@ -243,7 +279,9 @@ test('20回分の全単元の記録が、社会と理科を合わせて300KBに�
     }
     assert.equal(record[subject].history.length, 20)
   }
-  assert.ok(JSON.stringify(record).length < 300_000, String(JSON.stringify(record).length))
+  const size = (ids) => JSON.stringify(ids.map((id) => record[id])).length
+  assert.ok(size(['social', 'science']) < 300_000, String(size(['social', 'science'])))
+  assert.ok(size(Object.keys(SUBJECTS)) < 700_000, String(size(Object.keys(SUBJECTS))))
 })
 
 test('出来の決め方', () => {
@@ -260,6 +298,6 @@ test('保存・クラウド同期・持ち運び・記録を消す画面・入�
   const app = read('src/App.jsx')
   assert.match(app, /socialDiagnostic: SocialDiagnosticScreen/u)
   assert.match(app, /scienceDiagnostic: ScienceDiagnosticScreen/u)
-  assert.match(read('src/screens/SubjectHome.jsx'), /navigate\(meta\.screens\.diagnostic\)/u)
-  assert.match(read('src/screens/SubjectPractice.jsx'), /if \(diagnostic\) recordDiagnosticAnswer\(subject, question\.unitId, question\.id, result === 'correct'\)/u)
+  assert.match(read('src/screens/SubjectHome.jsx'), /navigate\(meta\.screens\.diagnostic, \{ scope: diagnosticScope\.id \}\)/u)
+  assert.match(read('src/screens/SubjectPractice.jsx'), /if \(diagnostic\) recordDiagnosticAnswer\(diagnostic, question\.unitId, question\.id, result === 'correct'\)/u)
 })

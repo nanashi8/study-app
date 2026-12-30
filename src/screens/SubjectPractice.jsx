@@ -21,7 +21,7 @@ import {
   latestSubjectPractice,
   pressNumberKey,
 } from '../lib/subjectPractice.js'
-import { SUBJECT_DIAGNOSTIC_VERDICTS, summarizeSubjectDiagnosticRound } from '../lib/subjectDiagnostic.js'
+import { SUBJECT_DIAGNOSTIC_VERDICTS, readSubjectDiagnosticScope, summarizeSubjectDiagnosticRound } from '../lib/subjectDiagnostic.js'
 import { limitQuizChoices, shuffledOrderItems, UNKNOWN_CHOICE_ID } from '../lib/quizChoices.js'
 import { answeredQuizIndexes, growDeck, restartSessionCount } from '../lib/session.js'
 import { UnknownChoiceButton } from '../components/UnknownChoiceButton.jsx'
@@ -44,7 +44,7 @@ const REFERENCES = expandReferenceRanges(SUBJECT_REFERENCE_RANGES, '-q')
 
 // 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）・文で書く（書いてから模範解答と
 // 採点の観点を見て、観点ごとに自分で採点する）の4つの形。中学理科の文で書く問題は、札を並べて文にする（question.arrange）。
-// 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）・実力診断の1区切り（ids と diagnostic）。
+// 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）・実力診断の1区切り（ids と、診断の範囲 diagnostic）。
 // 出題の順は、問題ごとの結果（contentQuizResults の social-practice / science-practice）から全教材共通の決まりで組む。
 // 答え合わせのあとは、正解・この問題の解説・出した選択肢すべての説明（計算は解き方、並べる問題は順の理由）を見せる。
 
@@ -364,9 +364,9 @@ function ReviewUnitButton({ meta, subject, unit, verdict = null }) {
 }
 
 // 実力診断の1区切りの終わり。すすめる単元は診断の判定で決め、結果の画面の弱点・あやふやとそろえる。
-function DiagnosticRoundUnits({ meta, subject, questionIds }) {
+function DiagnosticRoundUnits({ meta, subject, scopeId, questionIds }) {
   const diagnostics = useStore((state) => state.subjectDiagnostics)
-  const { weak, unsure, pending } = summarizeSubjectDiagnosticRound(diagnostics, subject, questionIds)
+  const { weak, unsure, pending } = summarizeSubjectDiagnosticRound(diagnostics, scopeId, questionIds)
   return (
     <>
       {weak.length + unsure.length > 0 && (
@@ -409,7 +409,7 @@ function SubjectPracticeScreen({ subject }) {
   const recordPractice = useStore((state) => state.recordSubjectPractice)
   const recordDiagnosticAnswer = useStore((state) => state.recordSubjectDiagnosticAnswer)
   // 実力診断の1区切り（SubjectDiagnostic から開く）。答えを診断の記録にも残す。
-  const diagnostic = params.diagnostic === true
+  const diagnostic = readSubjectDiagnosticScope(subject, params.diagnostic)
   const mixed = Boolean(params.mixed)
   const pool = useMemo(() => practicePool({
     subject,
@@ -512,7 +512,7 @@ function SubjectPracticeScreen({ subject }) {
     const seconds = Math.max(1, Math.round((Date.now() - (startedAt.current[index] ?? Date.now())) / 1000))
     playResultSound(result)
     recordPractice(subject, question.id, result, seconds)
-    if (diagnostic) recordDiagnosticAnswer(subject, question.unitId, question.id, result === 'correct')
+    if (diagnostic) recordDiagnosticAnswer(diagnostic, question.unitId, question.id, result === 'correct')
     setRecord({ result, response })
     setTally((current) => ({ ...current, [result]: current[result] + 1 }))
     if (result !== 'correct') setMissedIds((ids) => [...new Set([...ids, question.id])])
@@ -546,7 +546,7 @@ function SubjectPracticeScreen({ subject }) {
             ))}
           </div>
 
-          {diagnostic && <DiagnosticRoundUnits meta={meta} subject={subject} questionIds={params.ids ?? []} />}
+          {diagnostic && <DiagnosticRoundUnits meta={meta} subject={subject} scopeId={diagnostic} questionIds={params.ids ?? []} />}
           {!diagnostic && missedUnits.length > 0 && (
             <section className="w-full space-y-2 text-left" data-subject-missed-units>
               <p className="px-1 text-xs font-extrabold text-rose-700">解き直す前に、単元の要点を読み直す</p>

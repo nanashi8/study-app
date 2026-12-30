@@ -559,7 +559,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 4
    + 1
     // 2026-12-30、中学理科の文で書く296問を札を並べる形にした画面の文言と、札・使わない札の理由・順の考え方のデータ（src/data/subjects/science1Arrange.js・science2Arrange.js・science3Arrange.js・scienceArrangeForms.js）で（requests/2026-12-30-science-written-arrange-prototype.json）。
-    + 18)
+    + 18
+    // 2026-12-30、社会の実力診断に高校地理・高校歴史の範囲を足した画面の文言と処理・出題数の表で（requests/2026-12-30-high-school-social-diagnostic.json）。
+    + 17)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -745,7 +747,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
    + 1
     // 2026-12-30、中学理科の文で書く296問を札を並べる形にした画面の文言と、札・使わない札の理由・順の考え方のデータ（src/data/subjects/science1Arrange.js・science2Arrange.js・science3Arrange.js・scienceArrangeForms.js）で（requests/2026-12-30-science-written-arrange-prototype.json）。
-    + 15)
+    + 15
+    // 2026-12-30、社会の実力診断に高校地理・高校歴史の範囲を足した画面の文言と処理・出題数の表で（requests/2026-12-30-high-school-social-diagnostic.json）。
+    + 8)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -1423,7 +1427,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 4
    + 1294
     // 2026-12-30、中学理科の文で書く296問を札を並べる形にした画面の文言と、札・使わない札の理由・順の考え方のデータ（src/data/subjects/science1Arrange.js・science2Arrange.js・science3Arrange.js・scienceArrangeForms.js）で（requests/2026-12-30-science-written-arrange-prototype.json）。
-    + 1797)
+    + 1797
+    // 2026-12-30、社会の実力診断に高校地理・高校歴史の範囲を足した画面の文言と処理・出題数の表で（requests/2026-12-30-high-school-social-diagnostic.json）。
+    + 17)
   assert.equal(result.issues.length, 0)
 })
 
