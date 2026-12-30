@@ -234,6 +234,7 @@ export function PhraseStudyScreen() {
         key={`${i}:${item.id}`}
         item={item}
         engine="phrase"
+        hiddenName={`この${itemKind(item).label}`}
         onComplete={(remembered) => {
           setConfirming(null)
           answer(remembered)

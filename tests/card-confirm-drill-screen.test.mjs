@@ -15,6 +15,7 @@ import { chromium } from 'playwright'
 import { ALL_WORDS } from '../src/data/vocab.js'
 import { PHRASES } from '../src/data/phrases.js'
 import { spellingPuzzleForPhrase, spellingPuzzleForWord } from '../src/lib/spellingPuzzle.js'
+import { phraseSpeechText } from '../src/lib/phrase-speech.js'
 import { heteronymFor } from '../src/lib/speechGuard.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -386,4 +387,69 @@ test('英単語の確認：全部の回と最後の画面で発音ボタンを�
   assert.equal(await speakButton.count(), 0)
   assert.equal(await page.locator('[data-card-confirm-drill] [data-pronunciation-note-compact]').count(), 1)
   await page.locator('[data-card-confirm-cancel]').click()
+})
+
+// 熟語・構文の発音ボタン（requests/2026-12-30-confirm-drill-speak-phrase.json の screen）。
+test('熟語・構文の確認：全部の回と最後の画面で発音ボタンを押すと暗記カードと同じ文を読み、見本のない回に英語を出さず、カードへ戻るとパネルがカードの列に戻る', async () => {
+  const IDIOM = PHRASES.find((phrase) => phrase.phrase === 'look forward to')
+    ?? PHRASES.find((phrase) => phrase.kind === 'idiom' && phrase.category !== 'expression' && phrase.phrase.length < 14)
+  const SYNTAX = PHRASES.find((phrase) => phrase.phrase === 'as soon as ~')
+  const LONGEST = longestBy(PHRASES, (phrase) => phrase.phrase.length)
+  const cases = [
+    { item: IDIOM, name: 'この熟語' },
+    { item: SYNTAX, name: 'この構文' },
+    { item: LONGEST, name: 'この構文' },
+  ]
+  await openStudy('phraseStudy', { source: { type: 'phraseList', ids: cases.map(({ item }) => item.id), preserveOrder: true }, title: '発音の代表' })
+  await chooseRounds(2)
+  await page.locator('[data-confirm-advance="quick"]').click()
+  await page.evaluate(() => {
+    window.__spoken = []
+    window.speechSynthesis.speak = (utterance) => window.__spoken.push(utterance.text)
+  })
+  expectedMeaning = null
+  const panel = page.locator('[data-study-dock-panel="speech"]')
+  const words = (text) => text.toLowerCase().match(/[a-z]+/g) ?? []
+  for (const { item, name } of cases) {
+    const speech = phraseSpeechText(item)
+    const pressSpeak = async (label) => {
+      await page.evaluate(() => { window.__spoken = [] })
+      const button = page.locator('[data-card-confirm-drill] button[data-speech-text]')
+      assert.equal(await button.getAttribute('aria-label'), `「${name}」を読み上げる`)
+      const box = await button.boundingBox()
+      assert.ok(box.width >= 44 && box.height >= 44, `${label}：発音ボタンが小さい`)
+      await button.click()
+      await page.waitForFunction(() => window.__spoken.length > 0)
+      const spoken = await page.evaluate(() => window.__spoken)
+      // 長い文は声に渡すときに区切られることがあるので、語の並びの始まりで比べる。
+      assert.deepEqual(words(spoken.join(' ')), words(speech).slice(0, words(spoken.join(' ')).length), `${label}：読む文が違う`)
+      const text = await panel.textContent()
+      assert.equal(text.split(name).length - 1, 1, `${label}：再生パネルの見出し`)
+      assert.ok(!text.includes(item.phrase) && !text.includes(speech), `${label}：再生パネルに英語が出る`)
+      await assertNoOverflow('[data-card-confirm-drill]', label)
+    }
+    await page.waitForSelector(`[data-card-swipe-item="${item.id}"]`)
+    const answer = spellingPuzzleForPhrase(item).answer
+    await page.locator('[data-card-confirm-open]').click()
+    await page.waitForSelector('[data-card-confirm-round="1"]')
+    await pressSpeak(`${item.phrase}の1回目`)
+    await spellRound(answer, 1, 2, { model: true })
+    await page.waitForSelector('[data-card-confirm-round="2"]')
+    await pressSpeak(`${item.phrase}の2回目`)
+    const drillText = await page.locator('[data-card-confirm-drill]').innerText()
+    assert.ok(!drillText.includes(item.phrase) && !drillText.includes(speech), `${item.phrase}：見本のない回に英語が見える`)
+    if (item === IDIOM) {
+      // 途中でやめると、パネルは暗記カードの列（範囲を選べる）に戻る。
+      await page.locator('[data-card-confirm-cancel]').click()
+      await page.waitForSelector('[data-card-swipe-region]')
+      await panel.locator('[data-speech-console-range]').waitFor({ state: 'attached' })
+      assert.ok((await panel.textContent()).includes(item.phrase))
+      await page.locator('[data-card-confirm-open]').click()
+      await spellRound(answer, 1, 2, { model: true })
+    }
+    await spellRound(answer, 2, 2, { model: false })
+    await page.waitForSelector('[data-card-confirm-step="choose"]')
+    await pressSpeak(`${item.phrase}の最後の画面`)
+    await page.locator('[data-card-confirm-answer="remembered"]').click()
+  }
 })

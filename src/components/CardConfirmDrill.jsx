@@ -13,6 +13,7 @@ import {
   confirmRoundShowsModel,
 } from '../lib/confirmDrill.js'
 import { confirmAdvanceDelay, normalizeConfirmRounds } from '../lib/confirmRounds.js'
+import { phraseSpeechText } from '../lib/phrase-speech.js'
 import { dismissSpeechPlayer, speechPlayerOwner } from '../lib/speech-player.js'
 import { MeaningText } from './MeaningText.jsx'
 import { PronunciationNote } from './PronunciationNote.jsx'
@@ -84,16 +85,18 @@ function DrillSlots({ puzzle, placed }) {
   )
 }
 
-// 英単語の発音ボタン（2026-12-30 の依頼）。見本のない回でもつづりが見えないように、下部の再生パネルの見出しと
-// 読み上げ名は「この単語」にする。使い方で発音が変わる語は音声がないので、SpeakButton は何も出さない（注釈を出す）。
-const HIDDEN_WORD_NAME = 'この単語'
-
-function DrillSpeakButton({ word }) {
+// 発音ボタン（2026-12-30 の依頼、熟語・構文は同じ日の2つ目の依頼）。見本のない回でもつづりが見えないように、下部の
+// 再生パネルの見出しと読み上げ名は「この単語」「この熟語」などにする。使い方で発音が変わる語は音声がないので、
+// SpeakButton は何も出さない（注釈を出す）。熟語・構文は暗記カードと同じ文を読む（構文は完成した例文）。
+function DrillSpeakButton({ item, engine, hiddenName }) {
+  const phrase = engine === 'phrase'
+  const text = phrase ? phraseSpeechText(item) : item.word
+  const style = phrase ? (item.kind === 'syntax' ? 'sentence' : 'phrase') : 'auto'
   return (
     <SpeakButton
-      text={word.word}
-      name={HIDDEN_WORD_NAME}
-      phrases={[{ label: HIDDEN_WORD_NAME, segments: [{ text: word.word }] }]}
+      text={text}
+      name={hiddenName}
+      phrases={[{ label: hiddenName, segments: [{ text, style }] }]}
       title="確認の書き取り"
     />
   )
@@ -121,9 +124,9 @@ function MeaningBlackout({ meaning, shown, onShow }) {
 /**
  * 「確認」の練習。スペルを決めた回数だけ、キーボードの配列（a〜z の26字）のキーで1文字ずつ入れる（1回目だけ見本あり）。並べる画面には意味の黒塗りを一緒に出し、
  * 回ごとに黒塗りへ戻す。並べ終えて黒塗りを押して意味を確かめたら次の回へ。最後の回のあとは語と意味を見せて
- * 「まだ」「覚えた」を選ぶ。onComplete(覚えたなら true) で画面が記録し、onCancel では何も記録せずカードへ戻る。
+ * 「まだ」「覚えた」を選ぶ。hiddenName は、つづりを伏せて発音ボタンと再生パネルに出す名前。onComplete(覚えたなら true) で画面が記録し、onCancel では何も記録せずカードへ戻る。
  */
-export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
+export function CardConfirmDrill({ item, engine, hiddenName = 'この単語', onComplete, onCancel }) {
   // 練習の途中で下部の枠の回数を変えても、始めたときの回数で数える。
   const [rounds] = useState(() => normalizeConfirmRounds(currentContentSettings().confirmRounds))
   const puzzle = useMemo(() => confirmDrillPuzzle(item, engine), [item, engine])
@@ -155,7 +158,6 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
   const heading = headingOf(item, engine)
   const roundDone = placed >= puzzle.answer.length
   const meaning = confirmDrillMeaning(item)
-  const speakable = engine === 'word'
 
   const advance = () => {
     clearTimeout(timer.current)
@@ -239,9 +241,9 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
               ) : (
                 <p className="min-w-0 text-sm font-extrabold text-ink/55">見本なしで思い出して並べよう</p>
               )}
-              {speakable && <DrillSpeakButton word={item} />}
+              <DrillSpeakButton item={item} engine={engine} hiddenName={hiddenName} />
             </div>
-            {speakable && <PronunciationNote word={item} compact className="mt-1" />}
+            {engine === 'word' && <PronunciationNote word={item} compact className="mt-1" />}
             <div className="mt-4 w-full">
               <DrillSlots puzzle={puzzle} placed={placed} />
             </div>
@@ -312,9 +314,9 @@ export function CardConfirmDrill({ item, engine, onComplete, onCancel }) {
           <p className="text-xs font-extrabold text-ink/55">{rounds}回の書き取りが終わりました</p>
           <div className="mt-2 flex w-full items-center justify-center gap-3">
             <p lang="en" className="min-w-0 break-words font-display text-2xl font-extrabold leading-snug text-ink">{heading}</p>
-            {speakable && <DrillSpeakButton word={item} />}
+            <DrillSpeakButton item={item} engine={engine} hiddenName={hiddenName} />
           </div>
-          {speakable && <PronunciationNote word={item} className="mt-3 w-full" />}
+          {engine === 'word' && <PronunciationNote word={item} className="mt-3 w-full" />}
           <div className="mt-3 w-full rounded-xl bg-amber-50 px-3 py-3 text-lg font-extrabold leading-relaxed text-ink" data-card-confirm-final-meaning>
             <MeaningText>{meaning}</MeaningText>
           </div>

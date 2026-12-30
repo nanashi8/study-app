@@ -33,6 +33,7 @@ import {
 } from '../src/lib/confirmRounds.js'
 import { STUDY_DOCK_PANELS, studyDockPanels } from '../src/lib/studyDock.js'
 import { CONTENT_SETTING_GROUPS, APP_MENU_SECTIONS } from '../src/lib/appMenu.js'
+import { phraseSpeechText } from '../src/lib/phrase-speech.js'
 import { heteronymFor, isAmbiguousSpeechText } from '../src/lib/speechGuard.js'
 import { normalizeContentOverrides } from '../src/lib/contentSettings.js'
 
@@ -355,9 +356,22 @@ test('英単語の確認には、全見出し語で発音ボタン（使い方�
   assert.ok(spoken > 8000 && noted > 0)
   const drill = read('src/components/CardConfirmDrill.jsx')
   // 並べる画面（全部の回）と最後の画面の2か所。
-  assert.equal((drill.match(/\{speakable && <DrillSpeakButton word=\{item\} \/>\}/g) ?? []).length, 2)
-  assert.equal((drill.match(/\{speakable && <PronunciationNote word=\{item\} /g) ?? []).length, 2)
-  assert.match(drill, /const speakable = engine === 'word'/)
-  assert.match(drill, /name=\{HIDDEN_WORD_NAME\}\n\s*phrases=\{\[\{ label: HIDDEN_WORD_NAME, segments: \[\{ text: word\.word \}\] \}\]\}/)
+  assert.equal((drill.match(/<DrillSpeakButton item=\{item\} engine=\{engine\} hiddenName=\{hiddenName\} \/>/g) ?? []).length, 2)
+  assert.equal((drill.match(/\{engine === 'word' && <PronunciationNote word=\{item\} /g) ?? []).length, 2)
+  assert.match(drill, /hiddenName = 'この単語'/)
+  assert.match(drill, /name=\{hiddenName\}\n\s*phrases=\{\[\{ label: hiddenName, segments: \[\{ text, style \}\] \}\]\}/)
   assert.match(read('src/components/SpeakButton.jsx'), /aria-label=\{`「\$\{name\}」を読み上げる`\}/)
+})
+
+test('熟語・構文の確認には、全件で発音ボタンを出し、暗記カードの発音ボタンと同じ文を読む。英語は再生パネルにも読み上げ名にも出さない（requests/2026-12-30-confirm-drill-speak-phrase.json）', () => {
+  const silent = PHRASES.filter((phrase) => !phraseSpeechText(phrase).trim() || isAmbiguousSpeechText(phraseSpeechText(phrase)))
+  assert.deepEqual(silent.map((phrase) => phrase.phrase), [], '発音ボタンが出ない熟語・構文')
+  // 伏せる名前は熟語・構文・表現のどれかで、英字を含まない。
+  const drill = read('src/components/CardConfirmDrill.jsx')
+  assert.match(drill, /phrase \? phraseSpeechText\(item\) : item\.word/)
+  assert.match(read('src/screens/PhraseStudy.jsx'), /engine="phrase"\n\s*hiddenName=\{`この\$\{itemKind\(item\)\.label\}`\}/)
+  // 暗記カードの発音ボタンと同じ文・同じ読み方（構文は文、熟語は句）。
+  assert.match(read('src/components/PhraseStudyCard.jsx'), /text=\{phraseSpeechText\(item\)\}/)
+  assert.match(read('src/screens/PhraseStudy.jsx'), /headStyle: item\.kind === 'syntax' \? 'sentence' : 'phrase'/)
+  assert.match(drill, /item\.kind === 'syntax' \? 'sentence' : 'phrase'/)
 })
