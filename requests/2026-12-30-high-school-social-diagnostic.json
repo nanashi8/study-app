@@ -8,7 +8,7 @@
   "sessions": [
     "0fbe49ee-cd28-4653-b7d4-3258fa7a08d1"
   ],
-  "status": "open",
+  "status": "done",
   "note": "範囲は共通テストの科目に合わせ、高校地理（地理総合＋地理探究）と高校歴史（歴史総合＋日本史探究）の2つ。判定・出題の形・並べ方は、中学の社会・理科の診断で利用者が決めたもの（requests/2026-12-27-junior-subject-diagnostic.json）と同じ。",
   "criteria": [
     {
@@ -48,8 +48,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "全教材監査の全段と、公開の全ワークフロー",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "裏で流している公開の道具（全教材監査→push→公開の処理の確認）の終わり"
+      "status": "done",
+      "progress": "314e2f4c で公開した（全教材監査1回で通過、公開のワークフローも成功）。"
     }
   ]
 }
