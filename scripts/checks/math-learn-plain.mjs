@@ -1,9 +1,10 @@
 // 数学の単元ページ「①この単元で学ぶこと」に出る文が、中学生でも分かる平易な文かを確かめる
 // （requests/2026-12-08-math-learn-plain.json）。
-//   集める文 … 身につける考え方（math-unit-guide.js の idea）、読み物の見出しとリード文（math-unit-articles.js）、
+//   集める文 … 生まれたきっかけ・役に立つところ（math-unit-articles.js）、②に出す考え方（math-unit-guide.js の idea）、
 //              単元につながる歴史の話の見出し・困っていたこと・発見の筋道の全段落・今の使われ方（math-history）、
 //              道具箱の道具すべて（単元の図 math-intros.js・確かめの道具 math-unit-tools.js・歴史の話の図）の
 //              題・案内・操作の名前と選ぶもの・値の表し方・いま図に出ている関係の文（図の値のすべての組み合わせ）。
+//              2026-12-30 から、歴史の話の全文と道具は①の下の1行に畳んである（開けば読むので、続けて確かめる）。
 //              2026-12-10 に①を読み物と道具箱にしたとき（requests/2026-12-10-math-learn-article.json）、読み物と道具箱の文を足した。
 //   確かめること
 //     ・1文（。！？で区切る）が、数式 $…$ を除いて60字以内
@@ -68,8 +69,13 @@ export function collectLearnTexts() {
     const guide = MATH_UNIT_GUIDE[unit.id]
     guide.idea.forEach((line, index) => add(`idea:${unit.id}:${index}`, `${unit.title}の考え方`, line))
     const article = MATH_UNIT_ARTICLES[unit.id]
-    add(`article-headline:${unit.id}`, `${unit.title}の読み物の見出し`, article?.headline)
-    add(`article-lead:${unit.id}`, `${unit.title}の読み物のリード文`, article?.lead)
+    add(`article-when:${unit.id}`, `${unit.title}の生まれた時と場所`, article?.when)
+    add(`article-born:${unit.id}`, `${unit.title}の生まれたきっかけ`, article?.born)
+    add(`article-point:${unit.id}`, `${unit.title}の役に立つところ`, article?.point)
+    article?.uses.forEach((use, index) => {
+      add(`article-use-title:${unit.id}:${index}`, `${unit.title}の例の題`, use.title)
+      add(`article-use:${unit.id}:${index}`, `${unit.title}の例「${use.title}」`, use.text)
+    })
     const intro = MATH_INTROS[unit.id]
     const chapters = chaptersForUnit(unit.id)
     for (const chapter of chapters) {

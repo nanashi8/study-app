@@ -1,5 +1,5 @@
 // 数学の単元ページ「①この単元で学ぶこと」の文が、中学生でも分かる平易な文か（requests/2026-12-08-math-learn-plain.json）。
-//   全45単元の①に出る文（考え方・読み物の見出しとリード文・つながる歴史の話の見出し／困っていたこと／発見の筋道の全段落／
+//   全45単元の①に出る文（考え方・生まれたきっかけ・役に立つところ・つながる歴史の話の見出し／困っていたこと／発見の筋道の全段落／
 //   今の使われ方・道具箱の道具すべての問い／案内／操作の名前／図の値のすべての組み合わせの文）について、
 //   （2026-12-10 に①を読み物と道具箱にしたとき、読み物と道具箱の文を足した。requests/2026-12-10-math-learn-article.json）
 //   ・1文が数式を除いて60字以内
@@ -13,7 +13,7 @@ import { introForUnit } from '../src/data/math-intros.js'
 import { toolboxForUnit } from '../src/data/math-unit-tools.js'
 import { collectLearnTexts, plainIssues, HARD_WORDS, MAX_SENTENCE, sentencesOf } from '../scripts/checks/math-learn-plain.mjs'
 
-test('①に出る文を、全45単元の考え方・読み物・つながる歴史の話の全段落・道具箱の道具すべてから集めている', () => {
+test('①に出る文を、全45単元の考え方・生まれたきっかけ・役に立つところ・つながる歴史の話の全段落・道具箱の道具すべてから集めている', () => {
   const items = collectLearnTexts()
   const keys = new Set(items.map((item) => item.key))
   for (const unit of MATH_UNITS) {
@@ -25,7 +25,8 @@ test('①に出る文を、全45単元の考え方・読み物・つながる歴
       for (const use of chapter.uses) assert.ok(keys.has(`history-use:${chapter.id}:${use.title}`), `${chapter.id}: 使われ方「${use.title}」がない`)
       chapter.story.slice(1).forEach((_, index) => assert.ok(keys.has(`history-story:${chapter.id}:${index + 1}`), `${chapter.id}: ${index + 2}段落目がない`))
     }
-    for (const kind of ['headline', 'lead']) assert.ok(keys.has(`article-${kind}:${unit.id}`), `${unit.id}: 読み物の ${kind} がない`)
+    for (const kind of ['when', 'born', 'point']) assert.ok(keys.has(`article-${kind}:${unit.id}`), `${unit.id}: ${kind} がない`)
+    for (const index of [0, 1]) assert.ok(keys.has(`article-use:${unit.id}:${index}`), `${unit.id}: 例${index + 1}がない`)
     for (const tool of toolboxForUnit(unit.id, introForUnit(unit.id), chaptersForUnit(unit.id)).filter((item) => item.source !== 'intro')) {
       for (const kind of ['title', 'instruction']) assert.ok(keys.has(`tool:${tool.key}:${kind}`), `${unit.id}: 道具 ${tool.key} の ${kind} がない`)
       assert.ok(items.some((item) => item.key.startsWith(`tool:${tool.key}:insight:`)), `${unit.id}: 道具 ${tool.key} の関係の文がない`)

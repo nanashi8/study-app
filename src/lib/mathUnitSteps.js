@@ -1,5 +1,6 @@
 // 数学の単元を「①この単元で学ぶこと ②例題 ③問題演習」の3段で進める。段ごとの進み具合を数える。
-//  learn     … 単元につながる歴史の話のうち「理解した」を押した話の数（mathStoryLog）
+//  learn     … ①を読んだか（読んで②へ進むと mathStoryLog に単元の記録が付く。0か1）。
+//              前の版で、単元につながる歴史の話を全部「理解した」にした人も、読んだものとして数える
 //  examples  … 例題（誘導問題）のうち解き終えた問題の数（mathDone）
 //  practice  … 問題演習（入試演習）のうち、いちばん新しい結果が「自力で正解」の問題の数（mathExamLog）
 import { problemsForUnit } from '../data/math.js'
@@ -7,9 +8,10 @@ import { chaptersForUnit } from '../data/math-history.js'
 import { mathExamProblemsForUnit } from '../data/math-exam.js'
 import { latestStudyLog } from './studyLog.js'
 import { latestMathExamAttempt } from './mathExamLog.js'
+import { mathUnitLearnId } from './mathStoryLog.js'
 
 export const MATH_UNIT_STEPS = Object.freeze([
-  Object.freeze({ id: 'learn', number: '①', label: '学ぶこと', title: 'この単元で学ぶこと', unit: '話' }),
+  Object.freeze({ id: 'learn', number: '①', label: '学ぶこと', title: 'この単元で学ぶこと', unit: '' }),
   Object.freeze({ id: 'examples', number: '②', label: '例題', title: '例題で用語と考え方を確かめる', unit: '問' }),
   Object.freeze({ id: 'practice', number: '③', label: '問題演習', title: '問題演習を段階的に解く', unit: '問' }),
 ])
@@ -39,11 +41,10 @@ export function mathUnitStepProgress(unitId, { mathStoryLog, mathDone, mathExamL
   const examples = problemsForUnit(unitId)
   const practice = mathExamProblemsForUnit(unitId)
   const doneSet = new Set(mathDone ?? [])
+  const understood = (pageId) => latestStudyLog(mathStoryLog, pageId)?.result === 'understood'
+  const read = understood(mathUnitLearnId(unitId)) || (chapters.length > 0 && chapters.every((chapter) => understood(chapter.id)))
   return {
-    learn: {
-      done: chapters.filter((chapter) => latestStudyLog(mathStoryLog, chapter.id)?.result === 'understood').length,
-      total: chapters.length,
-    },
+    learn: { done: read ? 1 : 0, total: 1 },
     examples: {
       done: examples.filter((problem) => doneSet.has(problem.id)).length,
       total: examples.length,
@@ -54,6 +55,9 @@ export function mathUnitStepProgress(unitId, { mathStoryLog, mathDone, mathExamL
     },
   }
 }
+
+/** 段の進み具合の表し方。①は1ページなので「読んだ／まだ」、②③は「解いた数/全部」。 */
+export const mathUnitStepCount = (step, { done, total }) => (step.id === 'learn' ? (done >= total ? '読んだ' : 'まだ') : `${done}/${total}`)
 
 /** 3段のうち、まだ終わっていない最初の段（全部終わっていれば null）。 */
 export function nextMathUnitStep(progress) {

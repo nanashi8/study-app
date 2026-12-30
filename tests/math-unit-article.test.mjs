@@ -1,74 +1,82 @@
-// 数学の単元ページ「①学ぶこと」の読み物（requests/2026-12-10-math-learn-article.json）。
-//   データ … 全45単元に、人が書いた記事の見出しとリード文があり、見出し・リード文に数式の記号（$ \）を入れていない。
-//            リード文は2文以上で、つながる歴史の話の人物・年代と食いちがう新しい史実を足していない（話にない人名を書かない）。
-//   画面   … MathIntro.jsx の①が、見出し → リード文 → 年表（話が2つ以上のとき）→ 話ごとの困っていたこと・発見の筋道の全段落・
-//            いまの使われ方 → まとめ（考え方）→ 理解したかの記録 → 道具箱 の順に組まれている（構文で並びを確かめる）。
-//            画面で全45単元を開く確かめは tests/math-unit-steps.test.mjs。
+// 数学の単元ページ「①学ぶこと」（requests/2026-12-30-math-learn-origin-use.json）。
+//   データ … 全45単元に、生まれたきっかけ（いつ・どこ・2〜3文）と、役に立つところ（1文と、身近な例2つ）がある。
+//            年代と人名は、その単元につながる歴史の話（史実を確かめてある）に出てくるものだけ。数式の記号（$ \\）は入れない。
+//   画面   … ①で最初から見えるのは、この2つの欄と、閉じた1行だけ（構文で確かめる。実際の画面は tests/math-unit-steps.test.mjs）。
+//   記録   … ②へ進むと読んだ記録が付き、歴史の話の「理解した」の数には入らない。前の版で話を全部理解した人は、読んだまま。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { MATH_UNITS } from '../src/data/math.js'
-import { chaptersForUnit } from '../src/data/math-history.js'
+import { MATH_HISTORY_CHAPTERS, chaptersForUnit } from '../src/data/math-history.js'
 import { MATH_UNIT_ARTICLES, mathUnitArticle } from '../src/data/math-unit-articles.js'
+import { appendMathStoryLog, mathUnitLearnId, normalizeMathStoryLog, understoodMathStories } from '../src/lib/mathStoryLog.js'
+import { mathUnitStepProgress } from '../src/lib/mathUnitSteps.js'
 import { sentencesOf } from '../scripts/checks/math-learn-plain.mjs'
 
-test('全45単元に、記事の見出しとリード文がある（余分な単元はない）', () => {
+const textsOf = (article) => [article.when, article.born, article.point, ...article.uses.flatMap((use) => [use.title, use.text])]
+
+test('全45単元に、生まれたきっかけと役に立つところ（例は2つ）がある', () => {
+  assert.equal(MATH_UNITS.length, 45)
   assert.deepEqual(Object.keys(MATH_UNIT_ARTICLES).sort(), MATH_UNITS.map((unit) => unit.id).sort())
   for (const unit of MATH_UNITS) {
     const article = mathUnitArticle(unit.id)
-    assert.ok(article?.headline?.length >= 6, `${unit.id}: 見出しが短い`)
-    assert.ok(!/[$\\]/.test(article.headline), `${unit.id}: 見出しに数式の記号がある`)
-    assert.ok(!/[$\\]/.test(article.lead), `${unit.id}: リード文に数式の記号がある`)
-    assert.ok(sentencesOf(article.lead).length >= 2, `${unit.id}: リード文が1文しかない`)
-    assert.notEqual(article.headline, unit.title, `${unit.id}: 見出しが単元名のまま`)
+    assert.match(article.when, /(世紀|年|年代).*/, `${unit.id}: いつかがない`)
+    assert.ok([2, 3].includes(sentencesOf(article.born).length), `${unit.id}: きっかけが${sentencesOf(article.born).length}文`)
+    assert.ok(article.born.length <= 90, `${unit.id}: きっかけが${article.born.length}字で長い`)
+    assert.equal(sentencesOf(article.point).length, 1, `${unit.id}: 役に立つところが1文でない`)
+    assert.equal(article.uses.length, 2, `${unit.id}: 例が2つでない`)
+    for (const use of article.uses) assert.ok(use.emoji && use.title && use.text.length >= 12 && use.text.length <= 45, `${unit.id}: 例「${use.title}」が${use.text.length}字`)
+    for (const text of textsOf(article)) assert.ok(!/[$\\]/.test(text), `${unit.id}: 数式の記号がある「${text}」`)
+  }
+  for (const key of ['born', 'point']) {
+    const all = MATH_UNITS.map((unit) => mathUnitArticle(unit.id)[key])
+    assert.equal(new Set(all).size, all.length, `${key} が同じ単元がある`)
   }
 })
 
-test('見出しはどれも別々で、リード文も単元ごとにちがう', () => {
-  const headlines = MATH_UNITS.map((unit) => mathUnitArticle(unit.id).headline)
-  const leads = MATH_UNITS.map((unit) => mathUnitArticle(unit.id).lead)
-  assert.equal(new Set(headlines).size, headlines.length)
-  assert.equal(new Set(leads).size, leads.length)
-})
-
-// リード文に出てくる人名は、その単元につながる歴史の話の人物か本文に出てくる人だけ（新しい史実を足さない）。
-const PEOPLE_IN_LEADS = ['パスカル', 'フェルマー', 'ユークリッド', 'テューキー', 'ガリレオ', 'ラプラス', 'ブール', 'ベン', 'ゴールトン',
-  'デカルト', 'フーリエ', 'ネイピア', 'ニュートン', 'ライプニッツ', 'アルキメデス', 'ケプラー', 'タレス']
-test('リード文の人名は、つながる歴史の話に出てくる人だけ', () => {
+test('年代と人名は、その単元につながる歴史の話に出てくるものだけ', () => {
+  // 話に出てくる人の名前（かたかな）を全部集め、①の文に出たら、その単元の話にもあるかを見る。
+  const names = [...new Set(MATH_HISTORY_CHAPTERS.flatMap((chapter) => chapter.people).map((name) => name.replace(/（.*/, '')).filter((name) => name.length >= 2))]
+  let people = 0
+  let years = 0
   for (const unit of MATH_UNITS) {
-    const lead = mathUnitArticle(unit.id).lead
-    const storyText = chaptersForUnit(unit.id).map((chapter) => [chapter.people.join(' '), chapter.headline, ...chapter.story].join(' ')).join(' ')
-    for (const name of PEOPLE_IN_LEADS) {
-      if (lead.includes(name)) assert.ok(storyText.includes(name), `${unit.id}: リード文の「${name}」が話にない`)
+    const story = chaptersForUnit(unit.id).map((chapter) => [chapter.era, chapter.people.join(' '), chapter.headline, ...chapter.story].join(' ')).join(' ')
+    const text = textsOf(mathUnitArticle(unit.id)).join(' ')
+    for (const name of names.filter((item) => text.includes(item))) {
+      people += 1
+      assert.ok(story.includes(name), `${unit.id}: 「${name}」がつながる話にない`)
+    }
+    for (const year of text.match(/\d{3,4}(?=年(?!代|後))/g) ?? []) {
+      if (text.includes(`約${year}年`)) continue
+      years += 1
+      assert.ok(story.includes(year), `${unit.id}: ${year}年がつながる話にない`)
     }
   }
+  assert.ok(people >= 20 && years >= 10, `照合した人名${people}・年代${years}が少ない`)
 })
 
-test('①の画面は、見出し → リード文 → 年表 → 話の全段落 → 使われ方 → まとめ → 記録 → 道具箱 の順に組まれている', () => {
+test('①で最初から見えるのは2つの欄だけで、図と話の全文は閉じた1行の中にある', () => {
   const source = readFileSync(new URL('../src/screens/MathIntro.jsx', import.meta.url), 'utf8')
-  const order = [
-    'data-math-unit-article={unit.id}',
-    'data-math-unit-article-headline',
-    'data-math-unit-article-lead',
-    'data-math-unit-timeline',
-    'data-math-unit-story={chapter.id}',
-    'data-math-unit-story-question',
-    'chapter.story.map(',
-    'data-math-unit-uses',
-    'data-math-unit-idea={unit.id}',
-    'data-math-unit-article-check',
-    'data-math-unit-toolbox={tools.length}',
-  ]
-  // LearnStep は UnitArticle のあとに道具箱を置くので、UnitArticle の定義から並びを読み、道具箱は LearnStep の中で記事のあとかを見る。
-  const article = source.slice(source.indexOf('function UnitArticle('))
-  let at = 0
-  for (const marker of order.slice(0, -1)) {
-    const next = article.indexOf(marker, at)
-    assert.ok(next >= 0, `「${marker}」が並びの順にない`)
-    at = next
+  const learn = source.slice(source.indexOf('function LearnStep('), source.indexOf('function LearnMore('))
+  const more = source.slice(source.indexOf('function LearnMore('), source.indexOf('function ToolCard('))
+  assert.equal(learn.match(/<section/g).length, 2)
+  assert.ok(learn.indexOf('data-math-unit-origin') < learn.indexOf('data-math-unit-useful'))
+  assert.ok(!/ToolCard|chapter|guide/.test(learn))
+  assert.match(more, /useScreenParam\('more', readOpen\)/)
+  assert.ok(more.indexOf('{open && (') < more.indexOf('data-math-unit-story-open') && more.indexOf('{open && (') < more.indexOf('<ToolCard'))
+})
+
+test('①を読んだ記録は単元ごとに1つで、保存して読み直しても残り、歴史の話の数には入らない', () => {
+  const ids = MATH_UNITS.map((unit) => mathUnitLearnId(unit.id))
+  assert.equal(new Set(ids).size, MATH_UNITS.length)
+  assert.ok(MATH_HISTORY_CHAPTERS.every((chapter) => !chapter.id.startsWith('mh-unit-')))
+  for (const unit of MATH_UNITS) {
+    assert.deepEqual(mathUnitStepProgress(unit.id, {}).learn, { done: 0, total: 1 })
+    const log = normalizeMathStoryLog(JSON.parse(JSON.stringify(appendMathStoryLog({}, mathUnitLearnId(unit.id), 'understood', 20000))))
+    assert.deepEqual(mathUnitStepProgress(unit.id, { mathStoryLog: log }).learn, { done: 1, total: 1 }, unit.id)
+    assert.deepEqual(understoodMathStories(log), [])
+    let old = {}
+    for (const chapter of chaptersForUnit(unit.id)) old = appendMathStoryLog(old, chapter.id, 'understood', 20000)
+    assert.equal(mathUnitStepProgress(unit.id, { mathStoryLog: old }).learn.done, 1, `${unit.id}: 前の版の記録`)
   }
-  const learn = source.slice(source.indexOf('function LearnStep('), source.indexOf('function UnitArticle('))
-  assert.ok(learn.indexOf('<UnitArticle') >= 0 && learn.indexOf('<UnitArticle') < learn.indexOf(order.at(-1)), '道具箱が読み物のあとにない')
-  // 話は書き出しだけでなく、すべての段落を出す。
-  assert.match(article, /chapter\.story\.map\(\(paragraph, paragraphIndex\)/)
 })

@@ -13,7 +13,7 @@ import { MATH_EXAM_PROBLEMS } from '../data/math-exam.js'
 import { mathExamStatusCounts } from '../lib/mathExamLog.js'
 import { MATH_CALC_PER_UNIT, MATH_CALC_UNIT_IDS, mathCalcSolvedCount } from '../lib/mathCalc.js'
 import { studyLogStatusCounts } from '../lib/studyLog.js'
-import { MATH_UNIT_STEPS, mathUnitStepProgress } from '../lib/mathUnitSteps.js'
+import { MATH_UNIT_STEPS, mathUnitStepCount, mathUnitStepProgress } from '../lib/mathUnitSteps.js'
 
 const MATH_ITEMS = Object.freeze(Object.values(MATH_PROBLEMS).flat())
 
@@ -39,16 +39,11 @@ export function MathMapScreen() {
   const stepsByUnit = Object.fromEntries(MATH_UNITS.map((u) => [u.id, mathUnitStepProgress(u.id, { mathStoryLog, mathDone, mathExamLog })]))
   const stepTotals = { learn: { done: 0, total: 0 }, examples: { done: 0, total: 0 }, practice: { done: 0, total: 0 } }
   for (const progress of Object.values(stepsByUnit)) {
-    for (const id of ['examples', 'practice']) {
+    for (const id of ['learn', 'examples', 'practice']) {
       stepTotals[id].done += progress[id].done
       stepTotals[id].total += progress[id].total
     }
   }
-  // 歴史の話は複数の単元につながるので、話ごとに1回だけ数える。
-  const unitChapterIds = MATH_HISTORY_CHAPTERS.filter((chapter) => chapter.units.length > 0).map((chapter) => chapter.id)
-  const unitStoryCounts = studyLogStatusCounts(mathStoryLog, unitChapterIds)
-  stepTotals.learn = { done: unitStoryCounts.understood, total: unitChapterIds.length }
-
   // 弱点ナビ：着手済みの単元が前提にしている弱点単元（土台の復習おすすめ）。
   const suggestions = reviewSuggestions(mathDone, mathMastery).slice(0, 3)
 
@@ -72,7 +67,7 @@ export function MathMapScreen() {
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
-          <Stat label="①学んだ話" value={`${stepTotals.learn.done}`} sub={`/ ${stepTotals.learn.total}`} />
+          <Stat label="①読んだ単元" value={`${stepTotals.learn.done}`} sub={`/ ${stepTotals.learn.total}`} />
           <Stat label="②解いた例題" value={`${stepTotals.examples.done}`} sub={`/ ${stepTotals.examples.total}`} />
           <Stat label="③正解した演習" value={`${stepTotals.practice.done}`} sub={`/ ${stepTotals.practice.total}`} />
         </div>
@@ -306,7 +301,7 @@ function UnitNode({ unit, color, last, steps, mathDone, mathMastery, onOpen, onO
                     )}
                   >
                     <span className="block">{`${step.number}${step.label}`}</span>
-                    <span className="block">{`${done}/${total}`}</span>
+                    <span className="block">{mathUnitStepCount(step, { done, total })}</span>
                   </span>
                 )
               })}

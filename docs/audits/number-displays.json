@@ -47,8 +47,8 @@
  ],
  "counts": {
   "record": 146,
-  "data-count": 405,
-  "session-position": 212,
+  "data-count": 403,
+  "session-position": 211,
   "result": 159,
   "selection": 44,
   "list-count": 59,
@@ -7572,7 +7572,7 @@
   {
    "id": "421a289e8f06",
    "file": "src/screens/MathIntro.jsx",
-   "line": 91,
+   "line": 98,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: `例題を順に解く（${examples.length}問）`,"
@@ -7580,7 +7580,7 @@
   {
    "id": "f48dfb7cc373",
    "file": "src/screens/MathIntro.jsx",
-   "line": 95,
+   "line": 102,
    "kind": "data-count",
    "verdict": "ok",
    "text": "label: `基礎から順に解く（${practice.length}問）`,"
@@ -7588,47 +7588,23 @@
   {
    "id": "34a06f7e9e64",
    "file": "src/screens/MathIntro.jsx",
-   "line": 145,
+   "line": 152,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const { done, total } = progress[item.id]"
   },
   {
-   "id": "b5b0d0f84124",
+   "id": "0cc32f722a25",
    "file": "src/screens/MathIntro.jsx",
-   "line": 163,
+   "line": 170,
    "kind": "record",
    "verdict": "ok",
-   "text": "{`${done}/${total}${item.unit}`}"
-  },
-  {
-   "id": "03420b62343e",
-   "file": "src/screens/MathIntro.jsx",
-   "line": 218,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "<h3 className=\"mt-0.5 font-display text-lg font-extrabold\">{`道具箱（${tools.length}個）`}</h3>"
-  },
-  {
-   "id": "8562eea6cdc5",
-   "file": "src/screens/MathIntro.jsx",
-   "line": 249,
-   "kind": "data-count",
-   "verdict": "ok",
-   "text": "<span className=\"text-ink/45\">{`・読む時間 約${minutes}分`}</span>"
-  },
-  {
-   "id": "29717d215984",
-   "file": "src/screens/MathIntro.jsx",
-   "line": 280,
-   "kind": "session-position",
-   "verdict": "ok",
-   "text": "{`${stories.length > 1 ? `話${index + 1}・` : ''}${chapter.era}・${chapter.place}`}"
+   "text": "{`${mathUnitStepCount(item, { done, total })}${item.unit}`}"
   },
   {
    "id": "4c62a305d6a6",
    "file": "src/screens/MathIntro.jsx",
-   "line": 434,
+   "line": 368,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h3 className=\"text-sm font-extrabold text-violet-800\">{`この単元の用語（${guide.terms.length}語）`}</h3>"
@@ -7636,7 +7612,7 @@
   {
    "id": "4acf172157ea",
    "file": "src/screens/MathIntro.jsx",
-   "line": 446,
+   "line": 380,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<h3 className=\"px-1 text-sm font-extrabold text-violet-800\">{`例題（${examples.length}問）`}</h3>"
@@ -7644,7 +7620,7 @@
   {
    "id": "27c929dc7511",
    "file": "src/screens/MathIntro.jsx",
-   "line": 455,
+   "line": 389,
    "kind": "session-position",
    "verdict": "ok",
    "text": "onClick={() => navigate('mathSolve', { unitId: unit.id, problemIds: [problem.id], title: `${unit.title}の例題${index + 1}`, returnTo: returnHere })}"
@@ -7652,7 +7628,7 @@
   {
    "id": "0728305413df",
    "file": "src/screens/MathIntro.jsx",
-   "line": 461,
+   "line": 395,
    "kind": "session-position",
    "verdict": "ok",
    "text": "aria-label={done ? `例題${index + 1}（解いた）` : `例題${index + 1}`}"
@@ -7660,7 +7636,7 @@
   {
    "id": "4ac0aee4c9ed",
    "file": "src/screens/MathIntro.jsx",
-   "line": 463,
+   "line": 397,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{done ? <Check size={14} /> : index + 1}"
@@ -7668,7 +7644,7 @@
   {
    "id": "beabe0660be9",
    "file": "src/screens/MathIntro.jsx",
-   "line": 517,
+   "line": 451,
    "kind": "session-position",
    "verdict": "ok",
    "text": "title: `${unit.title}：${level.label}${index + 1}`,"
@@ -7676,7 +7652,7 @@
   {
    "id": "92cf2fdcebd3",
    "file": "src/screens/MathIntro.jsx",
-   "line": 523,
+   "line": 457,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<span className=\"mt-0.5 shrink-0 text-xs font-extrabold\" style={{ color: level.color }}>{`${level.label}${index + 1}`}</span>"
@@ -7684,7 +7660,7 @@
   {
    "id": "ec7e961bb55f",
    "file": "src/screens/MathIntro.jsx",
-   "line": 542,
+   "line": 476,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<Chip color=\"#0f766e\" className=\"shrink-0 whitespace-nowrap\">{`段階${levels.length + 1}：入試の計算`}</Chip>"
@@ -7692,7 +7668,7 @@
   {
    "id": "657ca72501c5",
    "file": "src/screens/MathIntro.jsx",
-   "line": 559,
+   "line": 493,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"block text-[11px] font-bold text-ink/55\">{`紙と鉛筆なしで解く・正解 ${mathCalcSolvedCount(mathExamLog, unit.id)}/${MATH_CALC_PER_UNIT}`}</span>"
@@ -7700,7 +7676,7 @@
   {
    "id": "11fe602a3838",
    "file": "src/screens/MathIntro.jsx",
-   "line": 582,
+   "line": 516,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "style={control.options.length > 4 ? undefined : { gridTemplateColumns: `repeat(${control.options.length}, minmax(0, 1fr))` }}"
@@ -7708,23 +7684,23 @@
   {
    "id": "1917b8115f45",
    "file": "src/screens/MathMap.jsx",
-   "line": 68,
+   "line": 63,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<p className=\"text-xs font-bold text-white/80\">中学〜高校 数III・全{MATH_UNITS.length}単元</p>"
   },
   {
-   "id": "c79c2c205b70",
+   "id": "d2ee5d19508f",
    "file": "src/screens/MathMap.jsx",
-   "line": 75,
+   "line": 70,
    "kind": "record",
    "verdict": "ok",
-   "text": "<Stat label=\"①学んだ話\" value={`${stepTotals.learn.done}`} sub={`/ ${stepTotals.learn.total}`} />"
+   "text": "<Stat label=\"①読んだ単元\" value={`${stepTotals.learn.done}`} sub={`/ ${stepTotals.learn.total}`} />"
   },
   {
    "id": "ebb2b96e4222",
    "file": "src/screens/MathMap.jsx",
-   "line": 76,
+   "line": 71,
    "kind": "record",
    "verdict": "ok",
    "text": "<Stat label=\"②解いた例題\" value={`${stepTotals.examples.done}`} sub={`/ ${stepTotals.examples.total}`} />"
@@ -7732,7 +7708,7 @@
   {
    "id": "5c3457c5cac4",
    "file": "src/screens/MathMap.jsx",
-   "line": 77,
+   "line": 72,
    "kind": "record",
    "verdict": "ok",
    "text": "<Stat label=\"③正解した演習\" value={`${stepTotals.practice.done}`} sub={`/ ${stepTotals.practice.total}`} />"
@@ -7740,7 +7716,7 @@
   {
    "id": "e1605bf781ef",
    "file": "src/screens/MathMap.jsx",
-   "line": 130,
+   "line": 125,
    "kind": "record",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-bold text-ink/60\">{`3段を終えた単元 ${sDone}/${units.length}`}</span>"
@@ -7748,7 +7724,7 @@
   {
    "id": "5b06d6219b63",
    "file": "src/screens/MathMap.jsx",
-   "line": 168,
+   "line": 163,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`数えることから微分・積分まで全${MATH_HISTORY_CHAPTERS.length}話。発見の話を読み、図を動かして確かめる`}"
@@ -7756,7 +7732,7 @@
   {
    "id": "e7c1d09e70a5",
    "file": "src/screens/MathMap.jsx",
-   "line": 171,
+   "line": 166,
    "kind": "record",
    "verdict": "ok",
    "text": "{`理解した ${storyCounts.understood}/${MATH_HISTORY_CHAPTERS.length}話`}"
@@ -7764,7 +7740,7 @@
   {
    "id": "44fd65791538",
    "file": "src/screens/MathMap.jsx",
-   "line": 191,
+   "line": 186,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`全${MATH_UNITS.length}単元の基礎〜標準問題${MATH_EXAM_PROBLEMS.length}問。紙に計算せず、計算の経過を1行ずつタイルで埋めて解く`}"
@@ -7772,7 +7748,7 @@
   {
    "id": "948eedbac7f8",
    "file": "src/screens/MathMap.jsx",
-   "line": 194,
+   "line": 189,
    "kind": "record",
    "verdict": "ok",
    "text": "{`自力で正解 ${examCounts.solved}/${MATH_EXAM_PROBLEMS.length}問`}"
@@ -7780,7 +7756,7 @@
   {
    "id": "dcef7803d568",
    "file": "src/screens/MathMap.jsx",
-   "line": 214,
+   "line": 209,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`計算の${MATH_CALC_UNIT_IDS.length}単元に${MATH_CALC_PER_UNIT}問ずつ。紙と鉛筆なしで、次の一手を選んで考え方を復習する`}"
@@ -7788,7 +7764,7 @@
   {
    "id": "3148104bbcfd",
    "file": "src/screens/MathMap.jsx",
-   "line": 217,
+   "line": 212,
    "kind": "data-count",
    "verdict": "ok",
    "text": "{`正解 ${mathCalcSolvedCount(mathExamLog)}/${MATH_CALC_UNIT_IDS.length * MATH_CALC_PER_UNIT}問`}"
@@ -7796,7 +7772,7 @@
   {
    "id": "572955264ac8",
    "file": "src/screens/MathMap.jsx",
-   "line": 236,
+   "line": 231,
    "kind": "record",
    "verdict": "ok",
    "text": "<span className=\"text-xs font-extrabold text-ink/45\">全{mathProgress.total}問</span>"
@@ -7804,7 +7780,7 @@
   {
    "id": "5a60c1bf752e",
    "file": "src/screens/MathMap.jsx",
-   "line": 274,
+   "line": 269,
    "kind": "record",
    "verdict": "ok",
    "text": "<ProgressRing value={totalSum ? doneSum / totalSum : 0} size={44} stroke={5} color={ringColor} track=\"#e9e7ff\">"
@@ -7812,18 +7788,18 @@
   {
    "id": "267e8bca37ee",
    "file": "src/screens/MathMap.jsx",
-   "line": 298,
+   "line": 293,
    "kind": "not-shown",
    "verdict": "ok",
    "text": "const { done, total } = steps[step.id]"
   },
   {
-   "id": "7cf089d5fd24",
+   "id": "911871192e2f",
    "file": "src/screens/MathMap.jsx",
-   "line": 309,
+   "line": 304,
    "kind": "record",
    "verdict": "ok",
-   "text": "<span className=\"block\">{`${done}/${total}`}</span>"
+   "text": "<span className=\"block\">{mathUnitStepCount(step, { done, total })}</span>"
   },
   {
    "id": "89c68a66a583",
@@ -7890,12 +7866,12 @@
    "text": "const { done, total } = steps[step.id]"
   },
   {
-   "id": "48b86cc141b7",
+   "id": "8edc4f4cea4d",
    "file": "src/screens/MathUnits.jsx",
    "line": 77,
    "kind": "record",
    "verdict": "ok",
-   "text": "<span className=\"block\">{`${done}/${total}`}</span>"
+   "text": "<span className=\"block\">{mathUnitStepCount(step, { done, total })}</span>"
   },
   {
    "id": "17c1d3f150a1",
@@ -8247,7 +8223,7 @@
   {
    "id": "ef92c6c45e04",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 252,
+   "line": 253,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8255,7 +8231,7 @@
   {
    "id": "4f264d654dbd",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 257,
+   "line": 258,
    "kind": "session-position",
    "verdict": "ok",
    "text": "progress={ringProgress(deck.length, recordedAnswers)}"
@@ -8263,7 +8239,7 @@
   {
    "id": "299ba95b8942",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 258,
+   "line": 259,
    "kind": "session-position",
    "verdict": "ok",
    "text": "statusLabel={`残り${ringRemaining(deck.length, recordedAnswers)}枚の${ringPosition(i, deck.length, recordedAnswers)}枚目`}"
@@ -8271,7 +8247,7 @@
   {
    "id": "ef92c6c45e04-1",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 264,
+   "line": 265,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -8279,7 +8255,7 @@
   {
    "id": "73360e208aae",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 266,
+   "line": 267,
    "kind": "session-position",
    "verdict": "ok",
    "text": "position={ringPosition(i, deck.length, recordedAnswers)}"
@@ -8287,7 +8263,7 @@
   {
    "id": "ef92c6c45e04-2",
    "file": "src/screens/PhraseStudy.jsx",
-   "line": 304,
+   "line": 305,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"

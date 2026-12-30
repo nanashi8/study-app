@@ -121,7 +121,7 @@ const ANSWER_SITES = Object.freeze({
   'src/screens/GrammarReference.jsx': { sounds: [], why: '「理解した」「まだまだ」は GrammarStudyRecord が鳴らす' },
   'src/screens/GrammarStrandReference.jsx': { sounds: [], why: '「理解した」「まだまだ」は GrammarStudyRecord が鳴らす' },
   'src/screens/MathStory.jsx': { sounds: [], why: '「理解した」「まだまだ」は GrammarStudyRecord が鳴らす' },
-  'src/screens/MathIntro.jsx': { sounds: [], why: '「理解した」「まだまだ」は GrammarStudyRecord が鳴らす' },
+  'src/screens/MathIntro.jsx': { sounds: [], why: '①を読んで②へ進むボタン。答えや印ではないので鳴らさない' },
   'src/screens/Diagnostic.jsx': { sounds: [], why: '実力診断は1問ずつ正誤を見せない（音で答えが分かってしまう）。結果で CompletionSound' },
   'src/screens/SessionResult.jsx': { sounds: [], why: '結果の画面。答えの記録はせず、CompletionSound だけ' },
 })

@@ -1,6 +1,6 @@
 import { useStore } from '../store/useStore.js'
 import { unitsByGrade } from '../data/math.js'
-import { MATH_UNIT_STEPS, mathUnitStepProgress } from '../lib/mathUnitSteps.js'
+import { MATH_UNIT_STEPS, mathUnitStepCount, mathUnitStepProgress } from '../lib/mathUnitSteps.js'
 import { Chip, cx } from '../components/ui.jsx'
 import { SpeechSettingsButton } from '../components/SpeechSettingsButton.jsx'
 import { ArrowRight, Check, ChevronLeft } from '../components/Icons.jsx'
@@ -74,7 +74,7 @@ export function MathUnitsScreen() {
                               )}
                             >
                               <span className="block">{`${step.number}${step.label}`}</span>
-                              <span className="block">{`${done}/${total}`}</span>
+                              <span className="block">{mathUnitStepCount(step, { done, total })}</span>
                             </span>
                           )
                         })}
