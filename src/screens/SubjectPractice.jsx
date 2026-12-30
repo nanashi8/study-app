@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSessionItems, useSessionRef, useSessionState } from '../lib/useSessionResume.js'
 import { useStore } from '../store/useStore.js'
 import {
-  PRACTICE_KINDS,
+  practiceKindLabel,
   PRACTICE_LEVELS,
   SUBJECTS,
   bookMeta,
@@ -13,8 +13,11 @@ import {
 } from '../data/subjects/index.js'
 import {
   SUBJECT_PRACTICE_RESULTS,
+  arrangeTileOrder,
+  arrangeTileTexts,
   checkSubjectPractice,
   formatNumberAnswer,
+  gradeArrange,
   latestSubjectPractice,
   pressNumberKey,
 } from '../lib/subjectPractice.js'
@@ -40,7 +43,7 @@ import { expandReferenceRanges } from '../lib/examReferences.js'
 const REFERENCES = expandReferenceRanges(SUBJECT_REFERENCE_RANGES, '-q')
 
 // 社会・理科の演習。選ぶ（3択＋わからない）・数を入れる（数字キー）・並べる（順に押す）・文で書く（書いてから模範解答と
-// 採点の観点を見て、観点ごとに自分で採点する）の4つの形。
+// 採点の観点を見て、観点ごとに自分で採点する）の4つの形。中学理科の文で書く問題は、札を並べて文にする（question.arrange）。
 // 開き方：1つの単元（unitId、段階 level）・冊（bookId、mixed で単元を混ぜる）・選んだ問題（ids）・実力診断の1区切り（ids と diagnostic）。
 // 出題の順は、問題ごとの結果（contentQuizResults の social-practice / science-practice）から全教材共通の決まりで組む。
 // 答え合わせのあとは、正解・この問題の解説・出した選択肢すべての説明（計算は解き方、並べる問題は順の理由）を見せる。
@@ -210,6 +213,132 @@ function WrittenBoard({ question, draft, onChange, record }) {
 }
 
 // 要点を読み直す単元の行。押すと単元の要点を開く。verdict は実力診断の出来（弱点・あやふや）。
+// 札を並べて文にする問題（中学理科の文で書く問題）の答える欄。札を押すと上の文につながり、並べた札を押すと外れる。
+// 外した所には印が残り、次に押した札がそこに入る（requests/2026-12-30-science-written-arrange-prototype.json）。
+function ArrangeBoard({ question, draft, onChange, record }) {
+  const texts = arrangeTileTexts(question)
+  const size = question.arrange.tiles.length
+  const placed = record ? (Array.isArray(record.response) ? record.response : []) : draft.placed
+  const caret = record ? -1 : draft.caret
+  const bank = arrangeTileOrder(question).filter((tile) => !placed.includes(tile))
+  const mark = <li key="caret" aria-hidden="true" className="h-8 w-1 rounded-full bg-amber-500" data-subject-arrange-caret />
+  return (
+    <div className="space-y-3" data-subject-arrange-board>
+      <section className={cx('min-h-28 rounded-2xl border-2 bg-white px-3 py-2.5', record ? 'border-slate-200' : 'border-emerald-300')}>
+        <div className="flex min-h-11 items-center justify-between gap-2">
+          <p className="text-xs font-extrabold text-ink/55">あなたの答え</p>
+          {!record && (
+            <button
+              type="button"
+              disabled={!placed.length}
+              onClick={() => onChange({ placed: [], caret: 0 })}
+              className="min-h-11 px-2 text-xs font-extrabold text-emerald-700 disabled:text-ink/35"
+              data-subject-arrange-clear
+            >
+              全部外す
+            </button>
+          )}
+        </div>
+        <ol className="flex flex-wrap items-center gap-x-1 gap-y-1.5" aria-label="並べた札">
+          {placed.flatMap((tile, position) => [
+            ...(position === caret ? [mark] : []),
+            <li key={tile} className="min-w-0 max-w-full">
+              <button
+                type="button"
+                disabled={Boolean(record)}
+                onClick={() => onChange({ placed: placed.filter((entry) => entry !== tile), caret: position })}
+                aria-label={record ? `${texts[tile]}${tile >= size ? '（使わない札）' : ''}` : `${texts[tile]}（押すと外す）`}
+                className={cx(
+                  'min-h-11 max-w-full rounded-xl px-2.5 py-1.5 text-left text-sm font-bold leading-relaxed text-ink',
+                  record && tile >= size ? 'bg-wrong-soft line-through decoration-rose-600' : 'bg-emerald-100',
+                )}
+                data-subject-arrange-placed={tile}
+              >
+                <SubjectText>{texts[tile]}</SubjectText>
+              </button>
+            </li>,
+          ])}
+          {caret === placed.length && mark}
+          {!placed.length && <li className="text-sm font-bold text-ink/55">{record ? '札を並べていない' : '下の札を順に押すと、ここで文になる'}</li>}
+        </ol>
+      </section>
+      {!record && (
+        <>
+          <p className="px-1 text-xs font-bold leading-relaxed text-ink/60">
+            {`使わない札が${question.arrange.extras.length}枚まじっている。並べた札を押すと外れ、次の札はその場所に入る。`}
+          </p>
+          <div className="flex flex-wrap gap-2" aria-label="札">
+            {bank.map((tile) => (
+              <button
+                key={tile}
+                type="button"
+                onClick={() => {
+                  const next = [...placed.slice(0, caret), tile, ...placed.slice(caret)]
+                  // 使う札の数だけ並んだら、続きは文の終わりに足す
+                  onChange({ placed: next, caret: next.length >= size ? next.length : caret + 1 })
+                }}
+                className="min-h-11 max-w-full rounded-xl bg-white px-2.5 py-1.5 text-left text-sm font-bold leading-relaxed text-ink shadow-sm active:bg-emerald-50"
+                data-subject-arrange-tile={tile}
+              >
+                <SubjectText>{texts[tile]}</SubjectText>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+// 札を並べて文にする問題の答え合わせ：どこがちがうか（結果の下）と、模範解答・観点・使わない札の理由。
+function ArrangeFeedback({ question, record }) {
+  const unknown = record.response === UNKNOWN_CHOICE_ID
+  const { extraCount, missing } = gradeArrange(question, record.response)
+  if (record.result === 'correct') return null
+  return (
+    <div className="mt-2 space-y-1 text-sm font-bold leading-relaxed text-ink/75" data-subject-arrange-feedback>
+      {!unknown && extraCount > 0 && <p>{`使わない札が${extraCount}枚入っている。`}</p>}
+      {!unknown && missing.length > 0 && <p><SubjectText>{`足りない札：${missing.map((text) => `「${text}」`).join('')}`}</SubjectText></p>}
+      {!unknown && !extraCount && !missing.length && <p>札は全部合っている。並べる順がちがう。</p>}
+      <p><SubjectText>{question.arrange.hint}</SubjectText></p>
+    </div>
+  )
+}
+
+function ArrangeAnswer({ question, record }) {
+  const { points } = gradeArrange(question, record.response)
+  const otherOrder = record.result === 'correct' && Array.isArray(record.response) && record.response.some((tile, index) => tile !== index)
+  return (
+    <>
+      <section className="rounded-2xl bg-white p-4 shadow-card" data-subject-arrange-model>
+        <p className="text-xs font-extrabold text-emerald-700">模範解答</p>
+        <p className="mt-0.5 text-sm font-extrabold leading-relaxed text-emerald-900"><SubjectText>{question.model}</SubjectText></p>
+        {otherOrder && <p className="mt-1 text-xs font-bold leading-relaxed text-ink/60">あなたの並べ方でも、同じ意味の正しい文になる。</p>}
+        <p className="mt-3 text-xs font-extrabold text-ink/55">採点の観点</p>
+        <ul className="mt-1 space-y-1.5">
+          {question.rubric.map(([point], index) => (
+            <li key={point} className="flex gap-2 text-sm font-bold leading-relaxed text-ink" data-subject-arrange-point={points[index] ? 'yes' : 'no'}>
+              <span className={cx('shrink-0 font-extrabold', points[index] ? 'text-emerald-700' : 'text-rose-700')}>{points[index] ? '○ できた' : '× まだ'}</span>
+              <span className="min-w-0"><SubjectText>{point}</SubjectText></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="rounded-2xl bg-white p-4 shadow-card" data-subject-arrange-extras>
+        <p className="text-xs font-extrabold text-emerald-700">使わない札の理由</p>
+        <ul className="mt-1.5 space-y-2.5">
+          {question.arrange.extras.map(([text, reason]) => (
+            <li key={text} className="leading-relaxed">
+              <p className="text-sm font-extrabold text-ink"><SubjectText>{text}</SubjectText></p>
+              <p className="text-sm font-bold text-ink/70"><SubjectText>{reason}</SubjectText></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )
+}
+
 function ReviewUnitButton({ meta, subject, unit, verdict = null }) {
   const navigate = useStore((state) => state.navigate)
   return (
@@ -264,6 +393,12 @@ function DiagnosticRoundUnits({ meta, subject, questionIds }) {
 }
 
 const emptyWrittenDraft = (question) => ({ text: '', revealed: false, checks: question.rubric.map(() => null) })
+
+const emptyDraft = (question) => {
+  if (question.arrange) return { placed: [], caret: 0 }
+  if (question.kind === 'written') return emptyWrittenDraft(question)
+  return question.kind === 'order' ? [] : ''
+}
 
 function SubjectPracticeScreen({ subject }) {
   const meta = SUBJECTS[subject]
@@ -363,7 +498,9 @@ function SubjectPracticeScreen({ subject }) {
     setDone(false)
   }
 
-  const draft = drafts[index] ?? (question.kind === 'order' ? [] : question.kind === 'written' ? emptyWrittenDraft(question) : '')
+  // 途中からの再開で、前の形（打ちこんだ文）の入力が残っていたら、札の並びは空から始める。
+  const savedDraft = question.arrange && !Array.isArray(drafts[index]?.placed) ? null : drafts[index]
+  const draft = savedDraft ?? emptyDraft(question)
   const setDraft = (value) => setDrafts((current) => ({ ...current, [index]: value }))
 
   const finish = (response) => {
@@ -436,7 +573,9 @@ function SubjectPracticeScreen({ subject }) {
     ? limitQuizChoices(question.choices, question.answer, { seed: question.id, balanceLength: true })
     : []
   const resultRow = record ? SUBJECT_PRACTICE_RESULTS[record.result] : null
-  const filled = question.kind === 'number' || question.kind === 'written'
+  const filled = question.arrange
+    ? checkSubjectPractice(question, draft.placed).filled
+    : question.kind === 'number' || question.kind === 'written'
     ? checkSubjectPractice(question, draft).filled
     : question.kind === 'order'
       ? draft.length === question.items.length
@@ -491,7 +630,7 @@ function SubjectPracticeScreen({ subject }) {
         <section className="mt-3 rounded-[1.75rem] bg-white p-5 shadow-card" data-subject-practice-question={question.id}>
           <div className="flex flex-wrap items-center gap-2">
             <Chip color={level.color}>{level.label}</Chip>
-            <span className="text-[11px] font-extrabold text-ink/45">{PRACTICE_KINDS[question.kind].label}</span>
+            <span className="text-[11px] font-extrabold text-ink/45">{practiceKindLabel(question)}</span>
             {revealUnit && unit && (
               <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-extrabold text-slate-500">
                 {book?.label}・<SubjectText>{unit.title}</SubjectText>
@@ -570,7 +709,11 @@ function SubjectPracticeScreen({ subject }) {
             )
           )}
 
-          {question.kind === 'written' && (
+          {question.arrange && (
+            <ArrangeBoard question={question} draft={draft} onChange={setDraft} record={record} />
+          )}
+
+          {question.kind === 'written' && !question.arrange && (
             <WrittenBoard question={question} draft={draft} onChange={setDraft} record={record} />
           )}
 
@@ -605,7 +748,8 @@ function SubjectPracticeScreen({ subject }) {
                 </p>
               </div>
               )}
-              {question.kind === 'written' && (
+              {question.arrange && <ArrangeFeedback question={question} record={record} />}
+              {question.kind === 'written' && !question.arrange && (
                 <p className="mt-2 text-xs font-bold leading-relaxed text-ink/60" data-subject-written-summary>
                   {record.response === UNKNOWN_CHOICE_ID
                     ? '模範解答と採点の観点を読んで、もう一度書いてみよう。'
@@ -619,6 +763,8 @@ function SubjectPracticeScreen({ subject }) {
                 </div>
               )}
             </div>
+
+            {question.arrange && <ArrangeAnswer question={question} record={record} />}
 
             {question.read.length > 0 && (
               <section className="rounded-2xl bg-white p-4 shadow-card" data-subject-practice-read aria-label="図の読み取り方">
@@ -703,7 +849,7 @@ function SubjectPracticeScreen({ subject }) {
           </Button>
         ) : question.kind === 'choice' ? (
           <p className="py-2 text-center text-xs font-bold text-ink/45">答えを選ぶと、答え合わせをします。</p>
-        ) : question.kind === 'written' && !draft.revealed ? (
+        ) : question.kind === 'written' && !question.arrange && !draft.revealed ? (
           <div className="grid grid-cols-[auto_1fr] gap-2">
             <Button variant="secondary" onClick={() => finish(UNKNOWN_CHOICE_ID)} data-subject-practice-unknown>
               わからない
@@ -712,7 +858,7 @@ function SubjectPracticeScreen({ subject }) {
               模範解答と見比べる
             </Button>
           </div>
-        ) : question.kind === 'written' ? (
+        ) : question.kind === 'written' && !question.arrange ? (
           <Button full size="lg" disabled={!filled} onClick={() => finish({ text: draft.text, checks: draft.checks })} data-subject-practice-check>
             {filled ? '採点する' : '観点ごとに選ぶ'}
           </Button>
@@ -721,7 +867,7 @@ function SubjectPracticeScreen({ subject }) {
             <Button variant="secondary" onClick={() => finish(UNKNOWN_CHOICE_ID)} data-subject-practice-unknown>
               わからない
             </Button>
-            <Button disabled={!filled} onClick={() => finish(draft)} data-subject-practice-check>
+            <Button disabled={!filled} onClick={() => finish(question.arrange ? draft.placed : draft)} data-subject-practice-check>
               答え合わせ
             </Button>
           </div>

@@ -59,6 +59,7 @@ export const questionTexts = (question) => [
   question.model ?? '',
   (question.rubric ?? []).flat(),
   question.items ?? [],
+  question.arrange ? [question.arrange.tiles, question.arrange.extras.flat(), question.arrange.hint] : [],
 ]
 
 /** 社会・理科の演習の問題の代表：教科・形・段階・図の種類・読み取り方の有無ごとに、いちばん長い文・いちばん長い切れない並び・いちばん長い選択肢と説明。 */

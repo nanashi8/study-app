@@ -177,6 +177,10 @@ test('入試の段の代表（中学の全102単元の全問から、形ごと�
         const choice = await correctChoice(question.answer)
         assert.ok(choice !== undefined, `${question.id}: 正解の選択肢が見つからない`)
         await page.click(`[data-subject-choice="${choice}"]`)
+      } else if (question.arrange) {
+        // 中学理科の文で書く問題は、札を正しい順に押して並べる。
+        for (const tile of question.arrange.orders[0]) await page.click(`[data-subject-arrange-tile="${tile}"]`)
+        await page.click('[data-subject-practice-check]')
       } else if (question.kind === 'written') {
         // 模範解答を書き写し、見比べて、観点をすべて「書けた」にする。
         await page.fill('[data-subject-written-input]', question.model)
@@ -207,7 +211,10 @@ test('入試の段の代表（中学の全102単元の全問から、形ごと�
       if (question.kind === 'order' && review.explanations !== question.items.length) problems.push(`${question.id}: 順の理由が ${review.explanations}/${question.items.length}`)
       if (question.kind === 'number' && review.steps !== question.steps.length) problems.push(`${question.id}: 解き方が ${review.steps}/${question.steps.length}`)
       if (question.read?.length && review.read !== question.read.length) problems.push(`${question.id}: 図の読み取り方が ${review.read}/${question.read.length}`)
-      if (question.kind === 'written') {
+      if (question.arrange) {
+        const points = await page.locator('[data-subject-arrange-point="yes"]').count()
+        if (points !== question.rubric.length) problems.push(`${question.id}: できた観点が ${points}/${question.rubric.length}`)
+      } else if (question.kind === 'written') {
         const shownModel = await page.evaluate(() => document.querySelector('[data-subject-written-model]')?.innerText ?? '')
         if (!shownModel.includes('模範解答')) problems.push(`${question.id}: 答え合わせのあとに模範解答が出ない`)
         if (!/観点 \d+つのうち \d+つを書けた/.test(review.text)) problems.push(`${question.id}: 書けた観点の数が出ない`)

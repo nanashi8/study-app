@@ -1,4 +1,4 @@
-// 社会・理科の演習：答え合わせ（選ぶ・数を入れる・並べる・文で書く）、数字キーの入力、問題ごとの記録。
+// 社会・理科の演習：答え合わせ（選ぶ・数を入れる・並べる・文で書く・札を並べて文にする）、数字キーの入力、問題ごとの記録。
 //
 //   記録 log : { [問題ID]: [{ day, result, seconds }, ...] }  古い順。1問あたり新しい10回まで
 //   result は correct（正解）・wrong（不正解）・unknown（わからない）。
@@ -43,6 +43,48 @@ export function pressNumberKey(current = '', key) {
 
 const closeEnough = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b))
 
+// ── 札を並べて文にする問題 ─────────────────────────────────────
+// 札の番号は、0〜 が文に使う札（question.arrange.tiles）、そのあとが使わない札（question.arrange.extras）。
+
+/** 札の文を番号順に並べたもの（使う札 → 使わない札）。 */
+export const arrangeTileTexts = ({ arrange }) => [...arrange.tiles, ...arrange.extras.map(([text]) => text)]
+
+/** 札を出す順（問題ごとにいつも同じ）。正しい順に続く2枚が2組以上残る混ぜ方は使わない。 */
+export function arrangeTileOrder(question) {
+  const size = arrangeTileTexts(question).length
+  let state = [...question.id].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)) % 2147483647, 7)
+  for (;;) {
+    const order = Array.from({ length: size }, (_, index) => index)
+    for (let index = size - 1; index > 0; index -= 1) {
+      state = (state * 48271) % 2147483647
+      const other = state % (index + 1)
+      ;[order[index], order[other]] = [order[other], order[index]]
+    }
+    if (order.filter((tile, index) => order[index + 1] === tile + 1).length < 2) return order
+  }
+}
+
+/** 並べた札（番号の並び）の答え合わせ：正しい文か、観点ごとにできたか、使わない札の数、足りない札。 */
+export function gradeArrange({ arrange }, response) {
+  const placed = Array.isArray(response) ? response : []
+  const size = arrange.tiles.length
+  const points = arrange.points.map((tiles) => {
+    const own = new Set(tiles)
+    const at = placed.flatMap((tile, index) => (own.has(tile) ? [index] : []))
+    if (at.length !== tiles.length) return false
+    // 観点の札の間に使わない札がなく、札どうしの順が、正しい並べ方のどれかと同じ
+    if (placed.slice(at[0], at.at(-1) + 1).some((tile) => tile >= size)) return false
+    const order = at.map((index) => placed[index]).join()
+    return arrange.orders.some((entry) => entry.filter((tile) => own.has(tile)).join() === order)
+  })
+  return {
+    correct: arrange.orders.some((entry) => entry.join() === placed.join()),
+    points,
+    extraCount: placed.filter((tile) => tile >= size).length,
+    missing: arrange.tiles.filter((_, tile) => !placed.includes(tile)),
+  }
+}
+
 // ── 答え合わせ ──────────────────────────────────────────────────
 
 /**
@@ -54,6 +96,11 @@ export function checkSubjectPractice(question, response) {
   if (question.kind === 'number') {
     const value = parseNumberEntry(response)
     return { filled: value !== null, correct: value !== null && closeEnough(value, question.answer) }
+  }
+  if (question.arrange) {
+    // 札を並べて文にする問題：response は並べた札の番号の並び。2枚から答え合わせができる。
+    const filled = Array.isArray(response) && response.length >= 2
+    return { filled, correct: filled && gradeArrange(question, response).correct }
   }
   if (question.kind === 'written') {
     // 文で書く問題：response は { text: 書いた答え, checks: [観点ごとに満たしたか] }。観点をすべて採点したら答えがそろう。

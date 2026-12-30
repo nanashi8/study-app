@@ -179,6 +179,8 @@ export const PRACTICE_KINDS = Object.freeze({
   order: Object.freeze({ id: 'order', label: '並べる' }),
   written: Object.freeze({ id: 'written', label: '文で書く' }),
 })
+/** 問題の形の名前。文で書く問題のうち札があるもの（中学理科）は、札を並べて文にする。 */
+export const practiceKindLabel = (question) => (question.arrange ? '札を並べて文にする' : PRACTICE_KINDS[question.kind].label)
 
 // 1つの単元に置く問題の数（段階ごと）。基礎・標準は3問。入試は3問に、実際の公立高校入試の問題をもとにした問題を足す
 // （理科の3冊は23問で計26問、社会の3冊は17問で計20問）。高校の4冊は各4問。tests/junior-social-science.test.mjs が全単元で確かめる。

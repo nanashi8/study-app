@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-29T18:14:23.542Z",
+  "auditedAt": "2026-12-30T02:01:40.620Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -12,7 +12,7 @@
     "quizItemCount": 47781,
     "storedAndGeneratedQuestionPathCount": 28412,
     "storedAndGeneratedChoicePathCount": 111666,
-    "overallContentSha256": "0643a65592827b7359f642da887c74c50399bec55f4af2703fbe25dbd567c047"
+    "overallContentSha256": "40738da7601f8484887b5ed6c234b0657e2f437799d724e6cf6c426a8ee27918"
   },
   "completionCriteria": [
     "全34教材カテゴリのID・母数・重複・内容ハッシュが一致する",
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "bb870deaf17e1991e7077ab30f6cd29c8eceaf7eedb2d9ce4cce9a1f2ba8f7cf",
+    "sha256": "b56910edaa0ab3de01f08ad96f99ea5bd43ad1e56b72410c33c266ce08a4ca91",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -635,6 +635,8 @@
       "tests/rpg.test.mjs",
       "tests/safe-area.test.mjs",
       "tests/school-life-visuals.test.mjs",
+      "tests/science-arrange-screen.test.mjs",
+      "tests/science-arrange.test.mjs",
       "tests/science-question-answer-match.test.mjs",
       "tests/screen-return-place.test.mjs",
       "tests/scroll-back-from-bottom.test.mjs",
@@ -1543,7 +1545,7 @@
       "quizItemCount": 3174,
       "learningIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
       "quizIdOrderSha256": "6335d4ee590f4a7a209198b88223e7a7ec77be7cf739250ef0d58fab7df7383d",
-      "contentSha256": "721a86098ab352e79dbf110f62becf432d60c16848828499e9b7b3e65acbcae3",
+      "contentSha256": "a79092ec70a29a9309cdff5d3fd9145dfd0767e798ef4bf84f42571e7c468051",
       "auditGateIds": [
         "inventory",
         "coreData",

@@ -9,8 +9,10 @@ import { checkSubjectPractice } from '../src/lib/subjectPractice.js'
 import { startSubjectScreens } from './subject-screen-harness.mjs'
 
 const written = ALL_SUBJECT_QUESTIONS.filter((question) => question.kind === 'written')
-const twoPoints = written.filter((question) => question.rubric.length === 2)
-const onePoint = written.filter((question) => question.rubric.length === 1)
+// 中学理科の文で書く問題は札を並べて答える（tests/science-arrange.test.mjs）。ここでは打ちこんで自分で採点する問題を見る。
+const typed = written.filter((question) => !question.arrange)
+const twoPoints = typed.filter((question) => question.rubric.length === 2)
+const onePoint = typed.filter((question) => question.rubric.length === 1)
 
 test('文で書く形：演習の形の1つで、すべての文で書く問題に模範解答と観点がある', () => {
   assert.equal(PRACTICE_KINDS.written?.label, '文で書く')
@@ -22,7 +24,8 @@ test('文で書く形：演習の形の1つで、すべての文で書く問題�
 })
 
 test('文で書く形の採点：観点をすべて選ぶまで答えがそろわず、全部を満たせば正解・一部なら不正解', () => {
-  for (const question of written) {
+  assert.ok(typed.length >= 580)
+  for (const question of typed) {
     const size = question.rubric.length
     assert.deepEqual(checkSubjectPractice(question, { text: '答え', checks: [] }), { filled: false, correct: false }, question.id)
     assert.deepEqual(checkSubjectPractice(question, { text: '答え', checks: Array(size).fill(true) }), { filled: true, correct: true }, question.id)

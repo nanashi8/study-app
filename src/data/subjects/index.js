@@ -44,6 +44,9 @@ import { SCIENCE1_ADDED_QUESTIONS, SCIENCE1_ADDED_TERMS } from './science1Added.
 import { SCIENCE2_ADDED_QUESTIONS, SCIENCE2_ADDED_TERMS } from './science2Added.js'
 import { SCIENCE3_ADDED_QUESTIONS, SCIENCE3_ADDED_TERMS } from './science3Added.js'
 import { SCIENCE_DIAGRAM_QUESTIONS } from './scienceAddedDiagrams.js'
+import { SCIENCE1_ARRANGE } from './science1Arrange.js'
+import { SCIENCE2_ARRANGE } from './science2Arrange.js'
+import { SCIENCE3_ARRANGE } from './science3Arrange.js'
 import { SCIENCE_GAP_QUESTIONS, SCIENCE_GAP_TERMS } from './scienceGapFill.js'
 import { GEOGRAPHY_EXTRA_TERMS } from './geographyTerms.js'
 import { HISTORY_EXTRA_TERMS } from './historyTerms.js'
@@ -259,6 +262,9 @@ function leakFixedFigure(id, figure) {
   return { ...figure, caption: fix[1] }
 }
 
+// 中学理科の「文で書く」問題は、文の札を並べて答える（requests/2026-12-30-science-written-arrange-prototype.json）。
+const WRITTEN_ARRANGE = Object.freeze({ ...SCIENCE1_ARRANGE, ...SCIENCE2_ARRANGE, ...SCIENCE3_ARRANGE })
+
 function finalizeQuestion(unit, question, index) {
   const kind = question.kind ?? 'choice'
   const base = {
@@ -296,6 +302,7 @@ function finalizeQuestion(unit, question, index) {
       ...base,
       model: question.model,
       rubric: Object.freeze(question.rubric.map(([point, note]) => Object.freeze([point, note]))),
+      ...(WRITTEN_ARRANGE[base.id] ? { arrange: WRITTEN_ARRANGE[base.id] } : {}),
     })
   }
   if (kind === 'number') {

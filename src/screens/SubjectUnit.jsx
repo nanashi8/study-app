@@ -3,7 +3,7 @@ import { useSessionState } from '../lib/useSessionResume.js'
 import { createPortal } from 'react-dom'
 import { useScreenParam, useStore } from '../store/useStore.js'
 import {
-  PRACTICE_KINDS,
+  practiceKindLabel,
   TERM_WRITE_SUBJECTS,
   PRACTICE_LEVELS,
   PRACTICE_LEVEL_IDS,
@@ -358,7 +358,7 @@ function SubjectUnitScreen({ subject }) {
                           <span className="min-w-0 flex-1">
                             <span className="flex flex-wrap items-center gap-1.5">
                               <Chip color={levelMeta.color}>{levelMeta.label}</Chip>
-                              <span className="text-[11px] font-extrabold text-ink/45">{PRACTICE_KINDS[question.kind].label}</span>
+                              <span className="text-[11px] font-extrabold text-ink/45">{practiceKindLabel(question)}</span>
                               {latest && (
                                 <span className="text-[11px] font-extrabold" style={{ color: SUBJECT_PRACTICE_RESULTS[latest.result].color }}>
                                   {`前回：${SUBJECT_PRACTICE_RESULTS[latest.result].short}`}

@@ -47,13 +47,13 @@
  ],
  "counts": {
   "record": 146,
-  "data-count": 401,
+  "data-count": 405,
   "session-position": 212,
   "result": 159,
   "selection": 44,
   "list-count": 59,
   "figure": 169,
-  "not-shown": 64
+  "not-shown": 65
  },
  "sites": [
   {
@@ -9161,7 +9161,7 @@
   {
    "id": "44d9bebff738",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 109,
+   "line": 112,
    "kind": "session-position",
    "verdict": "ok",
    "text": "aria-label={item ? `${position + 1}番目：${item}（押すと外す）` : `${position + 1}番目は空き`}"
@@ -9169,7 +9169,7 @@
   {
    "id": "85ced9d0ab13",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 113,
+   "line": 116,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{position + 1}"
@@ -9177,15 +9177,55 @@
   {
    "id": "9abec918cca0",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 162,
+   "line": 165,
    "kind": "data-count",
    "verdict": "ok",
    "text": "<span className=\"mt-0.5 block px-1 text-right text-[10px] font-bold text-ink/40\">{`${[...text].length}字`}</span>"
   },
   {
+   "id": "2db949e49a2d",
+   "file": "src/screens/SubjectPractice.jsx",
+   "line": 268,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "{`使わない札が${question.arrange.extras.length}枚まじっている。並べた札を押すと外れ、次の札はその場所に入る。`}"
+  },
+  {
+   "id": "924146e095d9",
+   "file": "src/screens/SubjectPractice.jsx",
+   "line": 296,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "const { extraCount, missing } = gradeArrange(question, record.response)"
+  },
+  {
+   "id": "fcc9a8caa30d",
+   "file": "src/screens/SubjectPractice.jsx",
+   "line": 300,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "{!unknown && extraCount > 0 && <p>{`使わない札が${extraCount}枚入っている。`}</p>}"
+  },
+  {
+   "id": "2e3e139ba3c6",
+   "file": "src/screens/SubjectPractice.jsx",
+   "line": 309,
+   "kind": "not-shown",
+   "verdict": "ok",
+   "text": "const { points } = gradeArrange(question, record.response)"
+  },
+  {
+   "id": "c174d38bbbd0",
+   "file": "src/screens/SubjectPractice.jsx",
+   "line": 321,
+   "kind": "data-count",
+   "verdict": "ok",
+   "text": "<span className={cx('shrink-0 font-extrabold', points[index] ? 'text-emerald-700' : 'text-rose-700')}>{points[index] ? '○ できた' : '× まだ'}</span>"
+  },
+  {
    "id": "260d35182491",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 398,
+   "line": 535,
    "kind": "result",
    "verdict": "ok",
    "text": "<div className=\"text-6xl\">{tally.correct === total ? '🏆' : tally.correct * 2 >= total ? '✨' : '📚'}</div>"
@@ -9193,7 +9233,7 @@
   {
    "id": "2203311098d2",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 401,
+   "line": 538,
    "kind": "result",
    "verdict": "ok",
    "text": "<p className=\"mt-1 font-display text-2xl font-extrabold text-ink\">{`${tally.correct} / ${total}問 正解`}</p>"
@@ -9201,7 +9241,7 @@
   {
    "id": "5edc5f07a038",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 422,
+   "line": 559,
    "kind": "result",
    "verdict": "ok",
    "text": "<Refresh size={17} /> {missedIds.length ? `解き直す（${missedIds.length}問）` : '解き直しなし'}"
@@ -9209,7 +9249,7 @@
   {
    "id": "fff970552b35",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 449,
+   "line": 588,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9217,7 +9257,7 @@
   {
    "id": "fff970552b35-1",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 457,
+   "line": 596,
    "kind": "session-position",
    "verdict": "ok",
    "text": "total={deck.length}"
@@ -9225,7 +9265,7 @@
   {
    "id": "1b18f8366f52",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 485,
+   "line": 624,
    "kind": "session-position",
    "verdict": "ok",
    "text": "<p className=\"text-[11px] font-extrabold text-ink/45\" data-subject-material-progress>{`資料　設問 ${index + 1}／${deck.length}`}</p>"
@@ -9233,7 +9273,7 @@
   {
    "id": "e15289af6303",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 612,
+   "line": 756,
    "kind": "data-count",
    "verdict": "ok",
    "text": ": `観点 ${question.rubric.length}つのうち ${(record.response?.checks ?? []).filter(Boolean).length}つを書けた。`}"
@@ -9241,7 +9281,7 @@
   {
    "id": "05627adf0f36",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 677,
+   "line": 823,
    "kind": "session-position",
    "verdict": "ok",
    "text": "heading: `${position + 1}. ${item}`,"
@@ -9249,7 +9289,7 @@
   {
    "id": "a71346282829",
    "file": "src/screens/SubjectPractice.jsx",
-   "line": 702,
+   "line": 848,
    "kind": "session-position",
    "verdict": "ok",
    "text": "{index + 1 >= deck.length ? '結果を見る' : '次の問題へ'} <ArrowRight size={18} />"

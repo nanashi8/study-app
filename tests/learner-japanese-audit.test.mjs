@@ -557,7 +557,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-29、国語アプリ以下の全画面の縦書きで、行を払う向き（上・下）の文が横書きの文と分かれて +3、縦書きの窓の閉じるボタンで +1（requests/2026-12-29-kokugo-all-vertical.json）。
     + 4
-   + 1)
+   + 1
+    // 2026-12-30、中学理科の文で書く296問を札を並べる形にした画面の文言と、札・使わない札の理由・順の考え方のデータ（src/data/subjects/science1Arrange.js・science2Arrange.js・science3Arrange.js・scienceArrangeForms.js）で（requests/2026-12-30-science-written-arrange-prototype.json）。
+    + 18)
   // 2026-10-26、語源カード詳細と語根の一覧の単語の行に級の印（badgeFor）を足し、2画面の行の属性の並びが同じ文になったので、
   // 重複なしが 13752 から 13751 になった（見える文は変わらない。requests/2026-10-26-etymology-word-levels.json）。
   // 2026-10-26、似た語の行の「ほか◯語」を、語のカードの下のボタン「ほか◯語も見る」にした。文の数は同じで、
@@ -741,7 +743,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-29、国語アプリ以下の全画面の縦書きで、行を払う向き（上・下）の文が横書きの文と分かれて（requests/2026-12-29-kokugo-all-vertical.json）。
     + 2
-   + 1)
+   + 1
+    // 2026-12-30、中学理科の文で書く296問を札を並べる形にした画面の文言と、札・使わない札の理由・順の考え方のデータ（src/data/subjects/science1Arrange.js・science2Arrange.js・science3Arrange.js・scienceArrangeForms.js）で（requests/2026-12-30-science-written-arrange-prototype.json）。
+    + 15)
   // 2026-10-24、続き表示の共通の部品（src/components/LoadMoreButton.jsx）でソース全体が 867 から 868 ファイルになった
   // （requests/2026-10-24-load-more-on-scroll.json）。
   // 2026-10-25、数学の歴史のテストの画面と計算しない問いの検査を外して 868 から 867 ファイルになった。
@@ -994,7 +998,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 1
     // 2026-12-28、英和辞書の抜けの i〜l の見出し語のファイル（src/data/words147.js・words148.js）で +2（requests/2026-12-18-dictionary-basic-word-gaps.json）。
     + 2
-   + 2)
+   + 2
+    // 2026-12-30、中学理科の文で書く296問を札を並べる形にした画面の文言と、札・使わない札の理由・順の考え方のデータ（src/data/subjects/science1Arrange.js・science2Arrange.js・science3Arrange.js・scienceArrangeForms.js）で（requests/2026-12-30-science-written-arrange-prototype.json）。
+    + 4)
   // 2026-10-23、カタカナ語の台帳（src/data/loanword-hints.js）を全見出し語 8,929語で読み直して 1,550 語から約 2,950 語に増やし、
   // 注意書きの日本語でソース全体の日本語が 258252 から 260042 になった（学習者画面の日本語は変わらない。requests/2026-10-23-loanword-katakana-expand.json）。
   // 自作カードの「ー」の6文は、あとから足したのでソース全体は 260042 から 260048。
@@ -1415,7 +1421,9 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2139
     // 2026-12-29、国語アプリ以下の全画面の縦書きの文で（requests/2026-12-29-kokugo-all-vertical.json）。
     + 4
-   + 1294)
+   + 1294
+    // 2026-12-30、中学理科の文で書く296問を札を並べる形にした画面の文言と、札・使わない札の理由・順の考え方のデータ（src/data/subjects/science1Arrange.js・science2Arrange.js・science3Arrange.js・scienceArrangeForms.js）で（requests/2026-12-30-science-written-arrange-prototype.json）。
+    + 1797)
   assert.equal(result.issues.length, 0)
 })
 

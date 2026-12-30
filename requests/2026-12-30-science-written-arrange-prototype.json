@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-30-science-written-arrange-prototype",
+  "title": "中学理科の「文で書く」を、文の部品を並べて答える形だけにする（試作のあと、全問をアプリに入れる）",
+  "asked": [
+    "中学理科の文で書くは、文章を並べる形で試作してみなさい。",
+    "並べる形だけにしなさい。"
+  ],
+  "sessions": [
+    "e1fb88c1-be9c-46f9-af25-b5c7e5b75484"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "prototype-works",
+      "text": "札を並べて文を作り、答え合わせ・模範解答・観点・使わない札の理由・解説まで動く試作を、実際の問題と模範解答で作る",
+      "population": "試作に入れた8問（中学理科の文で書く全296問のうち。1年3・2年3・3年2。理由・方法・ちがい・はたらき・しくみの型。図のある問題は入れない）",
+      "check": "node --test tests/science-arrange.test.mjs",
+      "status": "done",
+      "progress": "8問中8問（全296問のうち）。模範解答と札のつながりが一字も違わない。幅320・375・768px で答え合わせ204回が全部期待どおり（Chromium）"
+    },
+    {
+      "id": "adopt-decision",
+      "text": "この形をアプリに入れるかを決める",
+      "population": "中学理科の文で書く全296問",
+      "check": "node --test tests/junior-science-expand.test.mjs",
+      "status": "done",
+      "progress": "利用者が「並べる形だけにしなさい。」と決めた"
+    },
+    {
+      "id": "all-questions-arranged",
+      "text": "全問に札（つなぐと模範解答と一字も違わない）・使わない札と理由・正しい別の並べ方・観点と札の対応を持たせ、1問ずつ読んで確かめる",
+      "population": "中学理科の文で書く全296問（44単元。図のある問題も含む）",
+      "check": "node --test tests/science-arrange.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "screen-arrange-only",
+      "text": "演習の画面で、中学理科の文で書く問題は並べる形だけにする（打ちこむ欄と自分で選ぶ採点を出さない）。答え合わせ・記録・前の問題へ戻る・途中からの再開が働く。社会は今までどおり",
+      "population": "文で書く問題が出る全部の入口（単元の演習・まとめての演習・診断など）と社会・理科の両方",
+      "check": "node --test tests/science-arrange-screen.test.mjs",
+      "status": "done"
+    },
+    {
+      "id": "published",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えた全ファイル",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ]
+}

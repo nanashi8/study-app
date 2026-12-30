@@ -12,10 +12,11 @@ import { limitQuizChoices } from '../src/lib/quizChoices.js'
 import { creditDisplays } from './credit-display.mjs'
 import { longestUnbreakable, questionTexts } from './representatives.mjs'
 
-// 画面テストが押していた答え（選ぶ：正解の選択肢、数：答えの数字のキー、並べる：正しい順、書く：観点をすべて「書けた」）。
+// 画面テストが押していた答え（選ぶ：正解の選択肢、数：答えの数字のキー、並べる：正しい順、書く：観点をすべて「書けた」・理科は札を正しい順）。
 const correctResponse = (question) => {
   if (question.kind === 'number') return String(question.answer)
   if (question.kind === 'order') return [...question.items]
+  if (question.arrange) return [...question.arrange.orders[0]]
   if (question.kind === 'written') return { text: question.model, checks: question.rubric.map(() => true) }
   return question.answer
 }

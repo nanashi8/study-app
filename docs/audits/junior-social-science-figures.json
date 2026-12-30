@@ -1,6 +1,6 @@
 {
   "readMe": "社会・理科の全要点と全演習を1件ずつ読み、図表（表・グラフ・地図・年表・流れ図・図解・雨温図）で詳しく説明できるかを判断した記録。figure＝図と図の読み方（要点）・図の読み取り方（演習）を付けた、none＝付けない（要点は理由を noFigure に書く）。sha256 は判断したときの中身の指紋。確認は node scripts/checks/junior-social-science-figures.mjs、押し直しは --stamp <単元ID>。",
-  "reviewedOn": "2026-12-28",
+  "reviewedOn": "2026-12-30",
   "points": {
     "chm-01#1": {
       "decision": "figure",
@@ -47006,7 +47006,7 @@
     },
     "sc2-15-q34": {
       "decision": "none",
-      "sha256": "86342f314e9167b5b609e3553474c0b83edf2055ffe13363273a440bf26c7a81"
+      "sha256": "6774a82dbf3680df4bedcfa357a8908ec8624735ad0dd99607e2d24115e1bcda"
     },
     "sc2-15-q35": {
       "decision": "none",
