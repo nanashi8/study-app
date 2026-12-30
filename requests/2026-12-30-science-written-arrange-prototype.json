@@ -8,7 +8,7 @@
   "sessions": [
     "e1fb88c1-be9c-46f9-af25-b5c7e5b75484"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "prototype-works",
@@ -45,7 +45,7 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えた全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }
