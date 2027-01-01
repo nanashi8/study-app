@@ -7,7 +7,7 @@
   "sessions": [
     "caadf140-fb61-4183-9c5e-6f5a5aa5139a"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "balance-all-types",
@@ -30,8 +30,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼の全変更",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "waiting",
-      "waitingFor": "全教材監査と公開の処理（scripts/ship-from-clone.sh を裏で実行中）"
+      "status": "done",
+      "progress": "679e4891 で公開した（全教材監査は1回で通過。公開のワークフローも成功）。"
     }
   ]
 }
