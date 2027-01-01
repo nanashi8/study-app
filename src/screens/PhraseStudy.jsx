@@ -11,7 +11,7 @@ import {
   restartSessionCount,
   reviseStudyAnswer,
 } from '../lib/session.js'
-import { cardSpeechItems } from '../lib/cardSpeech.js'
+import { cardSpeechItems, hideSpeechItemLabels } from '../lib/cardSpeech.js'
 import { phraseSpeechText } from '../lib/phrase-speech.js'
 import { useCardAutoSpeech } from '../components/useCardAutoSpeech.js'
 import { RevealAnswersToggle } from '../components/RevealAnswers.jsx'
@@ -112,6 +112,7 @@ export function PhraseStudyScreen() {
   const item = deck[i]
   // 「確認」はスペルを並べられる項目にだけ出す（英字のない自作単語には出さない）。
   const confirmable = Boolean(confirmDrillPuzzle(item, 'phrase'))
+  const drilling = confirming === i && confirmable
   const entry = useStore((state) => (item ? state.srs[item.id] : null))
   const leave = () => params.returnTo
     ? returnTo(params.returnTo.screen, params.returnTo.params ?? {})
@@ -141,9 +142,10 @@ export function PhraseStudyScreen() {
   // カードが変わるたび自動で読み上げ、カードを開いたら意味から続きを読む。下の再生パネルは閉じず、
   // 自動で読まないときもこのカードの列を「再生」できるように置く。英語を隠しているあいだは読まず、
   // パネルにも英文を出さない。カードを開いて英語が見えたら、そこで読み上げる。
+  // 「確認」の書き取りのあいだは、下の再生パネルに答えの英語を出さない（読む中身は同じ）。
   useCardAutoSpeech({
     speechKey,
-    items: phraseSpeechItems,
+    items: drilling ? hideSpeechItemLabels(phraseSpeechItems, `この${itemKind(item).label}`) : phraseSpeechItems,
     spellingHidden,
     answerOpen: flipped,
     title: '熟語・構文カード',
@@ -227,7 +229,7 @@ export function PhraseStudyScreen() {
   // 残っているカードだけを回り、末尾まで行ったら先頭へ戻る。
   const turnRing = (direction) => moveToCard(ringIndexAfter(i, deck.length, recordedAnswers, direction))
 
-  if (confirming === i && confirmable) {
+  if (drilling) {
     // 「確認」の書き取り。スペルを決めた回数だけ並べ、回ごとに黒塗りの意味を確かめ、最後に選んだ「まだ」「覚えた」を記録する。
     return (
       <CardConfirmDrill

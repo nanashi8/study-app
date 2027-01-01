@@ -416,7 +416,8 @@ test('英単語・熟語・構文の暗記カードは、見出しのボタン�
     const source = read(path)
     assert.match(source, new RegExp(`const ${items} = (?:word|item)\\n\\s*\\? cardSpeechItems\\(\\{`), path)
     assert.match(source, /range: settings\.speechRange,\n\s*answerOpen: flipped,/, path)
-    assert.match(source, new RegExp(`useCardAutoSpeech\\(\\{[\\s\\S]*?items: ${items},[\\s\\S]*?title: '${title}',`), path)
+    // 「確認」の書き取りのあいだだけ、同じ列の見出しを伏せて渡す（requests/2027-01-01-confirm-drill-speech-panel-hide.json）。
+    assert.match(source, new RegExp(`useCardAutoSpeech\\(\\{[\\s\\S]*?items: drilling \\? hideSpeechItemLabels\\(${items}[^\\n]*\\) : ${items},[\\s\\S]*?title: '${title}',`), path)
     // カードは共通の部品（暗記と辞書・一覧の詳細で同じもの）。読み上げ列とその持ち主を部品へ渡す。
     assert.match(source, new RegExp(`speechItems=\\{${items}\\}\\n\\s*speechKey=\\{speechKey\\}`), path)
     assert.match(source, /const speechKey = (?:word|item) \? `\$\{i\}:\$\{(?:word|item)\.id\}` : null/, path)

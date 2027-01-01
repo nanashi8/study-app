@@ -100,6 +100,24 @@ async function chooseRounds(rounds) {
 // 半分の回は先に黒塗りを押してから並べ、残りの回は並べ終えてから黒塗りを押す（どちらの順でも、両方そろうまで進まない）。
 let expectedMeaning = null
 
+// 発音ボタンを押す前から、下部の「音声」の枠に答えの英語を出さない。「次へ」で例文へ移っても出さない
+// （requests/2027-01-01-confirm-drill-speech-panel-hide.json）。暗記カードの列のまま（「範囲」がある）で見る。
+async function assertPanelHidesEnglish(name, label) {
+  const panel = page.locator('[data-study-dock-panel="speech"]')
+  await page.locator('[data-study-dock-tab="speech"]').click()
+  assert.equal(await panel.locator('[data-speech-console-range]').count(), 1, `${label}：暗記カードの列でない`)
+  const heading = () => panel.locator('[data-speech-console] p').innerText()
+  assert.ok((await heading()).startsWith(name), `${label}：再生パネルの見出し ${await heading()}`)
+  assert.doesNotMatch(await heading(), /[A-Za-z]/, `${label}：再生パネルに英語が出る`)
+  const next = panel.getByRole('button', { name: '次へ', exact: true })
+  if (await next.isEnabled()) {
+    await next.click()
+    assert.ok((await heading()).startsWith(`${name}の例文`), `${label}：例文の見出し ${await heading()}`)
+    assert.doesNotMatch(await heading(), /[A-Za-z]/, `${label}：例文の英語が出る`)
+    await panel.getByRole('button', { name: '前へ', exact: true }).click()
+  }
+}
+
 async function spellRound(answer, round, rounds, { model }) {
   await page.waitForSelector(`[data-card-confirm-round="${round}"]`)
   assert.match(await page.locator('[data-card-confirm-round]').innerText(), new RegExp(`${round}回目／${rounds}回`))
@@ -364,6 +382,16 @@ test('英単語の確認：全部の回と最後の画面で発音ボタンを�
   const answer = spellingPuzzleForWord(SHORT_WORD).answer
   await page.locator('[data-card-confirm-open]').click()
   await page.waitForSelector('[data-card-confirm-round="1"]')
+  await assertPanelHidesEnglish('この単語', '1回目')
+  await spellRound(answer, 1, 2, { model: true })
+  await page.waitForSelector('[data-card-confirm-round="2"]')
+  await assertPanelHidesEnglish('この単語', '2回目')
+  // 押さずにやめても、暗記カードの見出しに戻る。
+  await page.locator('[data-card-confirm-cancel]').click()
+  await page.waitForSelector('[data-card-swipe-region]')
+  assert.ok((await panel.textContent()).includes(SHORT_WORD.word))
+  await page.locator('[data-card-confirm-open]').click()
+  await page.waitForSelector('[data-card-confirm-round="1"]')
   await pressSpeak('1回目')
   await spellRound(answer, 1, 2, { model: true })
   await page.waitForSelector('[data-card-confirm-round="2"]')
@@ -432,9 +460,10 @@ test('熟語・構文の確認：全部の回と最後の画面で発音ボタ�
     const answer = spellingPuzzleForPhrase(item).answer
     await page.locator('[data-card-confirm-open]').click()
     await page.waitForSelector('[data-card-confirm-round="1"]')
-    await pressSpeak(`${item.phrase}の1回目`)
+    await assertPanelHidesEnglish(name, `${item.phrase}の1回目`)
     await spellRound(answer, 1, 2, { model: true })
     await page.waitForSelector('[data-card-confirm-round="2"]')
+    await assertPanelHidesEnglish(name, `${item.phrase}の2回目`)
     await pressSpeak(`${item.phrase}の2回目`)
     const drillText = await page.locator('[data-card-confirm-drill]').innerText()
     assert.ok(!drillText.includes(item.phrase) && !drillText.includes(speech), `${item.phrase}：見本のない回に英語が見える`)

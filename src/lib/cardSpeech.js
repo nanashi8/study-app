@@ -240,6 +240,17 @@ export function cardSpeechItems({
 }
 
 /**
+ * 読み上げる中身は変えずに、再生パネルに出る見出しだけを伏せた列。
+ * 「確認」の書き取りのあいだは、下部の再生パネルに答えの英語（見出し・例文）を出さない（2027-01-01 の依頼）。
+ */
+export function hideSpeechItemLabels(items, hiddenLabel = 'この単語') {
+  return (items ?? []).map((item) => ({
+    ...item,
+    label: item.id === 'example' ? `${hiddenLabel}の例文` : hiddenLabel,
+  }))
+}
+
+/**
  * 読み上げ列の中身を1つの文字列にしたもの。カードを開いた・範囲を変えた・スペルを隠したで列が変わったかを見分ける。
  * 読まない部分（silent）と見出しの名前も含める（スペルを隠すと、同じ文でも読まなくなり、名前も変わる）。
  */

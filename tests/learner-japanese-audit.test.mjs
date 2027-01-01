@@ -569,6 +569,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-30、熟語・構文の「確認」の発音ボタンに渡す名前（この熟語・この構文・この表現）で +1（requests/2026-12-30-confirm-drill-speak-phrase.json）。
     + 1
+    // 2027-01-01、「確認」のあいだ下部の「音声」の枠の英語を伏せて出す名前（この単語・この熟語など・◯◯の例文）で +3（requests/2027-01-01-confirm-drill-speech-panel-hide.json）。
+    + 3
     // 2026-12-30、数学の単元ページの①を「生まれたきっかけ」「役に立つところ」の2つだけにして（requests/2026-12-30-math-learn-origin-use.json）。
     - 13
     // 2026-12-30、実力診断を通しで出し、途中で中断しても弱点を見られるようにした画面の文言と処理で（requests/2026-12-30-diagnostic-straight-through.json）。
@@ -678,6 +680,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +12（requests/2026-12-16-pronunciation-guide-prototype.json）。
   // 2027-01-01、並び替えの問題で、指示文と重なる「単語を押して、英文の先頭から組み立てよう」を消して -1（requests/2027-01-01-diagnostic-text-balance.json）。
   assert.equal(result.learnerUniqueJapaneseEntries, -1 + 12 + 14479 + 3 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1 + 2
+    // 2027-01-01、「確認」のあいだ「音声」の枠に出す名前のうち、新しい文は「◯◯の例文」の1つ（requests/2027-01-01-confirm-drill-speech-panel-hide.json）。
+    + 1
     // 2026-12-25、上の文言のうち重複しないもので +23（requests/2026-12-25-waei-dictionary.json）。
     + 23
     // 2026-12-18、「下線を消す」とコードの断片の分かれで 2 増えた（requests/2026-12-18-reading-gloss-clear.json）。
@@ -1453,6 +1457,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
     + 2
     // 2026-12-30、熟語・構文の「確認」の発音ボタンに渡す名前（この熟語・この構文・この表現）で +1（requests/2026-12-30-confirm-drill-speak-phrase.json）。
     + 1
+    // 2027-01-01、「確認」のあいだ下部の「音声」の枠の英語を伏せて出す名前（この単語・この熟語など・◯◯の例文）で +3（requests/2027-01-01-confirm-drill-speech-panel-hide.json）。
+    + 3
     // 2026-12-30、数学の単元ページの①を「生まれたきっかけ」「役に立つところ」の2つだけにして（requests/2026-12-30-math-learn-origin-use.json）。
     + 212
     // 2026-12-30、実力診断を通しで出し、途中で中断しても弱点を見られるようにした画面の文言と処理で（requests/2026-12-30-diagnostic-straight-through.json）。

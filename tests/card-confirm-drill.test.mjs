@@ -33,6 +33,7 @@ import {
 } from '../src/lib/confirmRounds.js'
 import { STUDY_DOCK_PANELS, studyDockPanels } from '../src/lib/studyDock.js'
 import { CONTENT_SETTING_GROUPS, APP_MENU_SECTIONS } from '../src/lib/appMenu.js'
+import { cardSpeechItems, hideSpeechItemLabels } from '../src/lib/cardSpeech.js'
 import { phraseSpeechText } from '../src/lib/phrase-speech.js'
 import { heteronymFor, isAmbiguousSpeechText } from '../src/lib/speechGuard.js'
 import { normalizeContentOverrides } from '../src/lib/contentSettings.js'
@@ -374,4 +375,30 @@ test('熟語・構文の確認には、全件で発音ボタンを出し、暗�
   assert.match(read('src/components/PhraseStudyCard.jsx'), /text=\{phraseSpeechText\(item\)\}/)
   assert.match(read('src/screens/PhraseStudy.jsx'), /headStyle: item\.kind === 'syntax' \? 'sentence' : 'phrase'/)
   assert.match(drill, /item\.kind === 'syntax' \? 'sentence' : 'phrase'/)
+})
+
+test('「確認」のあいだ、下部の再生パネルの見出しに答えの英語を出さない（英単語の全見出し語と熟語・構文の全件。読む中身は変えない。requests/2027-01-01-confirm-drill-speech-panel-hide.json）', () => {
+  const check = (items, name, key) => {
+    const hidden = hideSpeechItemLabels(items, name)
+    assert.deepEqual(hidden.map((item) => item.segments), items.map((item) => item.segments), `${key}：読む中身が変わった`)
+    for (const item of hidden) {
+      assert.ok(item.label.startsWith(name), key)
+      for (const label of [item.label, ...item.segments.map((segment) => segment.label ?? '')]) {
+        assert.doesNotMatch(label, /[A-Za-z]/, `${key}：見出しに英語が出る`)
+      }
+    }
+  }
+  let count = 0
+  // 伏せる名前そのもの（この単語・この熟語・この構文・この表現）にも英語は入らない（名前の元は PhraseStudyCard.jsx の phraseCardKind）。
+  for (const word of ALL_WORDS) {
+    check(cardSpeechItems({ id: word.id, head: word.word, meanings: word.meanings, meaningReadings: true, example: word.example, range: 'example', answerOpen: true }), 'この単語', word.word)
+    count += 1
+  }
+  for (const phrase of PHRASES) {
+    check(cardSpeechItems({ id: phrase.id, head: phraseSpeechText(phrase), meanings: phrase.meanings, example: phrase.example, range: 'example', answerOpen: true }), 'この熟語', phrase.phrase)
+    count += 1
+  }
+  assert.equal(count, ALL_WORDS.length + PHRASES.length)
+  assert.match(read('src/screens/VocabStudy.jsx'), /items: drilling \? hideSpeechItemLabels\(wordSpeechItems\) : wordSpeechItems,/)
+  assert.match(read('src/screens/PhraseStudy.jsx'), /items: drilling \? hideSpeechItemLabels\(phraseSpeechItems, `この\$\{itemKind\(item\)\.label\}`\) : phraseSpeechItems,/)
 })

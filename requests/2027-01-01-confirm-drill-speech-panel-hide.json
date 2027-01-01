@@ -1,0 +1,42 @@
+{
+  "id": "2027-01-01-confirm-drill-speech-panel-hide",
+  "title": "「確認」の見本のない回で、下の枠の「音声」に答えの英語を出さない",
+  "asked": [
+    "この「音声」の枠でも英語を伏せて、「この単語」「この熟語」と出すように直しましょうか？\n意味がわからない。見本を試作しなさい。",
+    "見本のとおりに直して進めなさい。"
+  ],
+  "sessions": [
+    "8d58d720-e4ea-4620-a045-bb0e2546205f"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "mock",
+      "text": "今の画面と、直したあとの画面を並べた見本を見せる（アプリは変えない）",
+      "population": "「確認」の見本のない回で「音声」を開いた画面：英単語・熟語の2種類",
+      "check": "node --test tests/card-confirm-drill-screen.test.mjs",
+      "status": "done",
+      "progress": "英単語 important・熟語 look forward to の2種類中2種類で、今と直したあとを並べた画像を作った。「音声」の枠は「確認」を開いた時点で前に出ていて、切り替えなくても英語が見える"
+    },
+    {
+      "id": "hide-in-panel",
+      "text": "「確認」の見本のない回で、下の枠の「音声」に英語を出さず「この単語」「この熟語」などと出す",
+      "population": "英単語・熟語・構文・表現の「確認」の、見本のない全部の回",
+      "check": "node --test tests/card-confirm-drill.test.mjs tests/card-confirm-drill-screen.test.mjs",
+      "status": "done",
+      "progress": "英単語 10,330語中10,330語、熟語・構文・表現 2,348件中2,348件で、伏せた見出しに英字なし・読む中身は同じ。画面は英単語1語・熟語1件・構文2件で、1回目・2回目・「次へ」で例文へ移ったあとを375pxで確認"
+    },
+    {
+      "id": "shipped",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼で変えた全ファイル",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "todo"
+    }
+  ],
+  "decisions": [
+    "「確認」を開いている間は、見本のある1回目と最後の画面でも伏せる（発音ボタンの名前と同じ）",
+    "「次へ」で例文へ移ったときは「この単語の例文」などと出す（例文にも答えの英語が入るため）",
+    "読む音・ボタンの並びは変えない"
+  ]
+}
