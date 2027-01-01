@@ -8,7 +8,7 @@
   "sessions": [
     "8d58d720-e4ea-4620-a045-bb0e2546205f"
   ],
-  "status": "open",
+  "status": "done",
   "criteria": [
     {
       "id": "mock",
@@ -31,7 +31,8 @@
       "text": "全教材監査を通して main に push し、公開の処理を確かめる",
       "population": "この依頼で変えた全ファイル",
       "check": "node --test tests/content-audit-ledger.test.mjs",
-      "status": "todo"
+      "status": "done",
+      "progress": "変えた8ファイルを bbf280c2 で main に push、全教材監査と公開の処理が成功"
     }
   ],
   "decisions": [
