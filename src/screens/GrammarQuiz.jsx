@@ -289,16 +289,31 @@ export function GrammarQuizScreen() {
       {diagnostic && <DiagnosticStopButton onStop={leaveDiagnostic} />}
 
       <div className="flex-1 overflow-y-auto px-4 pb-4">
-        <div className="mt-2 rounded-[2rem] bg-white p-6 text-center shadow-card">
+        {/* 大きくするのは問題の中身（英文・並び替えの和文）だけ。指示は小さく添える。どの形も同じ大きさ・左寄せ。 */}
+        <div className="mt-2 rounded-[2rem] bg-white p-5 text-left shadow-card">
           <Chip color={color} className="self-start">{item.topic}・{questionTypeMeta.short}</Chip>
-          {isGrammarExamLayout(item) ? <GrammarExamQuestion item={item} className="mt-3" /> : (
-            <h2 className="mt-3 font-display text-2xl font-extrabold leading-relaxed text-ink">
-              {orderQuestion ? item.q : <BlankText text={item.q} />}
+          {orderQuestion ? (
+            <>
+              <p className="mt-3 text-sm font-bold leading-relaxed text-ink/60" data-grammar-instruction>
+                {item.q.match(/[^。]+。?/g).map((sentence) => <span key={sentence} className="block">{sentence}</span>)}
+              </p>
+              <h2
+                className="mt-2 rounded-xl bg-brand-50 px-3 py-2.5 font-display text-[17px] font-extrabold leading-relaxed text-ink"
+                data-grammar-question-body
+                data-grammar-target-meaning
+                data-grammar-meaning-required="true"
+              >
+                {item.sentence.ja}
+              </h2>
+            </>
+          ) : isGrammarExamLayout(item) ? <GrammarExamQuestion item={item} className="mt-3" /> : (
+            <h2 className="mt-3 font-display text-xl font-extrabold leading-relaxed text-ink" data-grammar-question-body>
+              <BlankText text={item.q} />
             </h2>
           )}
-          {needsMeaningCue && (
+          {needsMeaningCue && !orderQuestion && (
             <div
-              className="mt-3 rounded-xl bg-brand-50 px-3 py-2.5 text-left"
+              className="mt-3 rounded-xl bg-brand-50 px-3 py-2.5"
               data-grammar-target-meaning
               data-grammar-meaning-required="true"
             >
@@ -308,15 +323,15 @@ export function GrammarQuizScreen() {
               </p>
             </div>
           )}
-          <p className="mt-3 text-sm font-extrabold text-ink/55">
-            {item.prompt ?? (orderQuestion
-              ? '単語を押して、英文の先頭から組み立てよう'
-              : questionType === 'usage'
+          {!orderQuestion && (
+            <p className="mt-3 text-sm font-extrabold text-ink/55" data-grammar-instruction>
+              {item.prompt ?? (questionType === 'usage'
                 ? '意味と語の組み合わせの両方に合うのは？'
                 : needsMeaningCue
                   ? '英文と意味の両方に合うのは？'
                   : '空所に入る正しい形は？')}
-          </p>
+            </p>
+          )}
           <ExamReference name={GRAMMAR_EXAM_REFERENCES[item.examRef]} />
         </div>
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditedAt": "2026-12-30T16:39:05.382Z",
+  "auditedAt": "2027-01-01T10:17:41.564Z",
   "recordedBy": "npm run audit:all-content",
   "result": "pass",
   "failureCount": 0,
@@ -136,7 +136,7 @@
     }
   },
   "auditImplementation": {
-    "sha256": "70b91926894417b14080d08c7925f4a3cd1f53b5a1fb3b3eb102f29e93899c79",
+    "sha256": "f5dbb8938e21b69df84f3985c01d233d975411c4b0a9d0b196b8e3766db4ad46",
     "files": [
       "package.json",
       "docs/learner-facing-quality-contract.md",
@@ -384,6 +384,7 @@
       "tests/grammar-exam-questions.test.mjs",
       "tests/grammar-exam-screen.test.mjs",
       "tests/grammar-explanation-completeness.test.mjs",
+      "tests/grammar-question-text-balance.test.mjs",
       "tests/grammar-quiz-translations.test.mjs",
       "tests/grammar-reference-translations.test.mjs",
       "tests/grammar-reference.test.mjs",

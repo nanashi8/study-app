@@ -79,7 +79,7 @@ export const isGrammarExamLayout = (item) => Boolean(SHOWN[item?.questionType])
 
 export function GrammarExamQuestion({ item, className }) {
   return (
-    <h2 className={cx('text-english space-y-1.5 text-left font-display text-xl font-extrabold leading-relaxed text-ink', className)} data-grammar-exam-question={item.questionType}>
+    <h2 className={cx('text-english space-y-1.5 text-left font-display text-xl font-extrabold leading-relaxed text-ink', className)} data-grammar-question-body data-grammar-exam-question={item.questionType}>
       {SHOWN[item.questionType](item)}
     </h2>
   )

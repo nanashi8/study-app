@@ -1,0 +1,37 @@
+{
+  "id": "2027-01-01-diagnostic-text-balance",
+  "title": "実力診断の問題の文字の大きさの釣り合いを直す",
+  "asked": [
+    "次の意味になるように、空いた所に入る単語を正しい順に並べなさい。使わない語が1つあります。\n実力診断テストの文字のバランスがおかしくない？"
+  ],
+  "sessions": [
+    "caadf140-fb61-4183-9c5e-6f5a5aa5139a"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "balance-all-types",
+      "text": "指示文が問題の中身（英文・並び替えの和文）より小さく、英文は形がちがっても同じ大きさ、問題の中身は全部左寄せ。並び替えは、単語のカードが最初の画面に見え始める（いちばん長い問題では1段目の途中まで。残りはスクロール）",
+      "population": "文法の実力診断に出る問題の形の全部（選択・書き換え・対話・並び替え・語法・語形・誤り・同じ用法・共通語の9種類）。各形でいちばん長い問題と、利用者が挙げた「使わない語」のある並び替えを375pxで開く",
+      "check": "node --test tests/grammar-question-text-balance.test.mjs",
+      "status": "done",
+      "progress": "9種類中9種類（＋使わない語のある並び替え）を各形でいちばん長い問題で測った。英文は全部21px、並び替えの和文17px、指示15px、全部左寄せ。"
+    },
+    {
+      "id": "other-diagnostics",
+      "text": "ほかの実力診断の解く画面も、指示や見出しが問題の中身より大きくなっていない",
+      "population": "文法以外の実力診断の解く画面2種類（社会・理科、英語の学習診断）",
+      "check": "node --test tests/grammar-question-text-balance.test.mjs",
+      "status": "done",
+      "progress": "2種類中2種類。社会・理科は診断の1問目、学習診断は28問全部を測り、問題より大きい指示・見出しはなかった（変更なし）。"
+    },
+    {
+      "id": "publish",
+      "text": "全教材監査を通して main に push し、公開の処理を確かめる",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "waiting",
+      "waitingFor": "全教材監査と公開の処理（scripts/ship-from-clone.sh を裏で実行中）"
+    }
+  ]
+}

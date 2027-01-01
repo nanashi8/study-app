@@ -470,6 +470,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-27（diagnostic-round-advice）：実力診断の区切りの終わりに、弱点・あやふやの単元と次に確かめる単元の見出し2つを足した：+ 2。
   // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +15（requests/2026-12-16-pronunciation-guide-prototype.json）。
   assert.equal(result.learnerJapaneseEntries, 15 + 19650 + 3 + 3 - 2 + 2 + 4 + 25 + 1 + 15 + 1 + 1 + 4 + 2 + 9 - 1 + 28 + 22 + 8 + 23 + 2 - 15 + 3 - 16 + 9 + 5 + 3 - 2 + 2 + 75 + 84 + 1 + 2
+    // 2027-01-01、並び替えの問題で、指示文と重なる「単語を押して、英文の先頭から組み立てよう」を消して -1（requests/2027-01-01-diagnostic-text-balance.json）。
+    - 1
     // 2026-12-25、和英辞書の画面・ホーム・メニューの文言で +34（requests/2026-12-25-waei-dictionary.json）。
     + 34
     // 2026-12-18、②語句の段の道具「下線を消す」で 1、LayeredReadingText.jsx の消す処理の if の区切りでコードの断片が1つ多く分かれて 1、
@@ -674,7 +676,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-25、まちがえた語が戻る基本の語の台帳（src/data/base-words.js）と、答え合わせの欄の文言で +3（requests/2026-12-25-base-word-for-every-word.json）。
   // 2026-12-27（diagnostic-round-advice）：実力診断の区切りの終わりに、弱点・あやふやの単元と次に確かめる単元の見出し2つを足した：+ 2。
   // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +12（requests/2026-12-16-pronunciation-guide-prototype.json）。
-  assert.equal(result.learnerUniqueJapaneseEntries, 12 + 14479 + 3 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1 + 2
+  // 2027-01-01、並び替えの問題で、指示文と重なる「単語を押して、英文の先頭から組み立てよう」を消して -1（requests/2027-01-01-diagnostic-text-balance.json）。
+  assert.equal(result.learnerUniqueJapaneseEntries, -1 + 12 + 14479 + 3 + 1 + 2 + 3 + 2 + 7 - 1 + 12 + 21 + 13 + 23 + 2 - 3 + 2 - 8 + 2 + 6 + 5 - 2 + 2 + 54 + 69 + 1 + 2
     // 2026-12-25、上の文言のうち重複しないもので +23（requests/2026-12-25-waei-dictionary.json）。
     + 23
     // 2026-12-18、「下線を消す」とコードの断片の分かれで 2 増えた（requests/2026-12-18-reading-gloss-clear.json）。
@@ -1130,7 +1133,8 @@ test('学習者向け日本語は画面・部品・自動生成文を全件監�
   // 2026-12-28、単語カードの「発音のしくみ」の欄（src/components/PronunciationGuide.jsx）と39語の台帳（src/data/pronunciation-guides.js）で +98（requests/2026-12-16-pronunciation-guide-prototype.json）。
   // 2026-12-28、英和辞書の抜けの i〜z で +7,075（requests/2026-12-18-dictionary-basic-word-gaps.json）。
   // 2026-12-29、和英辞書の「複数の」に multiple と more than one を足した見出し・意味・使い分けで +3（requests/2026-12-29-waei-fukusuu-multiple.json）。
-  assert.equal(result.sourceJapaneseEntries, 3 + 98 + 7075 + 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
+  // 2027-01-01、並び替えの問題で、指示文と重なる「単語を押して、英文の先頭から組み立てよう」を消して -1（requests/2027-01-01-diagnostic-text-balance.json）。
+  assert.equal(result.sourceJapaneseEntries, -1 + 3 + 98 + 7075 + 15 - 36 + 39 + 17 - 1 - 1 + 810 + 233 + 2574 + 6 + 2 + 5 + 6 - 2 + 9923 + 449562 + 386 + 3 + 1448 + 845 + 585 - 375 - 113 - 259 - 236 - 432 + 12 + 4965 - 14 + 2 + 1 - 1 + 2120 + 8 + 776 + 3 + 652 + 28 + 2 + 1 - 11 + 10 + 4 + 3 + 20 - 1 + 2
     // 2026-12-25、和英辞書の見出しと読みの台帳（src/data/waei-heads.js・waei-readings.js）、使い分けの台帳（waei-choice-notes.js）と画面の文言で +41879（requests/2026-12-25-waei-dictionary.json）。
     + 41879
     // 2026-12-26、数学の入試演習に、実際の入試をもとにした206問（問題文・解き方・計算の経過のタイルの説明）を足して +5418（requests/2026-12-25-math-exam-expand.json）。
