@@ -26,6 +26,7 @@ export const KEEP_DIRS = {
   'docs/audits/example-sense-review/': '例文の意味の見直しの決めた中身の元（example-sense-apply.mjs に渡す）',
   'docs/audits/phrase-links-review/': '熟語・構文のつながりの見直しの記録（phrase-links-review-apply.mjs に渡す）',
   'scripts/git-hooks/': 'git のフック。.claude/settings.json の env で core.hooksPath にフォルダごと渡す',
+  'ios/': 'iPhone アプリの Xcode プロジェクト。Xcode がフォルダごと読む（docs/ios/README.md）',
   '.claude/skills/': 'プロジェクトのスキル。Claude Code がフォルダごと読む（スキルの見直しは .claude/skills/review-skills）',
 }
 
@@ -103,7 +104,8 @@ const IMPORT_PATTERN = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import
 /** ① 入口から import をたどって届くコードのファイル。 */
 function reachableCode(files, texts) {
   const set = new Set(files)
-  const roots = files.filter((file) => file === 'src/main.jsx' || file === 'index.html' || file === 'vite.config.js'
+  // src/iosFonts.css は、iPhone アプリのビルドのときだけ vite.config.js が index.html に差し込む。
+  const roots = files.filter((file) => file === 'src/main.jsx' || file === 'src/iosFonts.css' || file === 'index.html' || file === 'vite.config.js'
     || (/^(tests|scripts)\//.test(file) && /\.m?js$/.test(file)))
   const seen = new Set(roots)
   const queue = [...roots]

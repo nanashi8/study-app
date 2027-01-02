@@ -76,6 +76,11 @@ npm run import f.csv  # CSVから単語を一括取り込み → src/data/words-
 
 > `vite.config.js` の `base: './'` により、リポジトリ名に関係なくそのまま動きます（設定変更不要）。
 
+## iPhone アプリ
+
+同じ画面・教材を包んだ iPhone アプリを、Mac の Xcode で作れます（`npm run ios:build` → `npm run ios:open`）。
+手順は [docs/ios/README.md](docs/ios/README.md)、App Store に入れる中身は [docs/ios/app-store.md](docs/ios/app-store.md) です。
+
 ## 単語データの増やし方
 
 単語データは **1種類のコンパクト形式に統一**されています（[`src/data/words.js`](src/data/words.js)〜`words18.js`）。

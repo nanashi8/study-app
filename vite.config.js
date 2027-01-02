@@ -47,11 +47,30 @@ function appVersion() {
   }
 }
 
+// iPhone アプリ用のビルド（npm run ios:build。docs/ios/README.md）だけの変更：
+//  ・Google Fonts の読み込みを、アプリに入れた書体（src/iosFonts.css）へ差し替える（通信なしで動かし、外へつながない）
+const GOOGLE_FONTS = /\s*<link(?=[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com)[^>]*>/g
+function iosApp(ios) {
+  // iPhone アプリ用のビルドかの印（src/lib/iosApp.js）。Web 版では false を渡し、iPhone 用の枝を消す。
+  const config = () => ({ define: { __IOS_APP__: JSON.stringify(ios) } })
+  if (!ios) return { name: 'ios-app', config }
+  return {
+    name: 'ios-app',
+    config,
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html, { filename }) => (filename.endsWith('index.html')
+        ? html.replace(GOOGLE_FONTS, '').replace('</head>', '  <link rel="stylesheet" href="/src/iosFonts.css" />\n  </head>')
+        : html),
+    },
+  }
+}
+
 // base: './' keeps asset URLs relative so the build works under any
 // GitHub Pages path (https://<user>.github.io/<repo>/) without extra config.
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, mode }) => ({
   base: './',
-  plugins: [react(), tailwindcss(), verticalUtilities(), ocrModels(), appVersion()],
+  plugins: [react(), tailwindcss(), verticalUtilities(), iosApp(mode === 'ios'), ocrModels(), appVersion()],
   // 開発サーバーでは 'dev'（確かめない）。
   define: { __APP_VERSION__: JSON.stringify(command === 'build' ? APP_VERSION : 'dev') },
   resolve: {
@@ -62,6 +81,7 @@ export default defineConfig(({ command }) => ({
   // 読み取りの別スレッド（src/lib/ocrWorker.js）は ONNX Runtime を塊に分けて読むので ES モジュールにする。
   worker: { format: 'es' },
   build: {
+    outDir: mode === 'ios' ? 'dist-ios' : 'dist',
     rolldownOptions: {
       // ocr.html は写真の読み取り専用のページ（アプリ本体を読み込まない。src/lib/ocrPageBridge.js）。
       input: { main: 'index.html', ocr: 'ocr.html' },

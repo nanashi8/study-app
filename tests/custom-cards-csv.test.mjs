@@ -254,7 +254,7 @@ test('足す・書き換える：ID の同じカードを書き換え（暗記�
 test('ファイルの画面：CSV で書き出す・見本を保存・CSV やテキストのファイルを読み込む・表を貼り付けて読み込む', () => {
   const screen = read('../src/screens/CustomWords.jsx')
   assert.match(screen, /data-custom-cards-csv-export/)
-  assert.match(screen, /saveFile\(customCardsCsvText\(library\), customCardsCsvFileName\(\), 'text\/csv;charset=utf-8'\)/)
+  assert.match(screen, /saveFile\(customCardsCsvText\(library\), customCardsCsvFileName\(\), 'text\/csv;charset=utf-8', \(\) => setFileNotice\(.*\), saveFailed\)/)
   assert.match(screen, /data-custom-cards-csv-sample/)
   assert.match(screen, /accept="\.csv,\.tsv,\.txt,text\/csv,text\/tab-separated-values,text\/plain"/)
   assert.match(screen, /const decoded = decodeTableFile\(await file\.arrayBuffer\(\)\)\n    readTable\(decoded\.text, file\.name, decoded\.encoding\)/u)

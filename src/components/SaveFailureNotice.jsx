@@ -1,11 +1,16 @@
 import { useSyncExternalStore } from 'react'
 import { getSaveStatus, subscribeSaveStatus } from '../lib/appStorage.js'
+import { IS_IOS_APP } from '../lib/iosApp.js'
+
+const CANNOT_SAVE = IS_IOS_APP
+  ? 'この端末に保存できません。アプリを閉じて、もう一度開いてください。'
+  : 'このブラウザでは端末に保存できません。プライベートブラウズでないか確かめてください。'
 
 // 失敗の型ごとの続け方（lib/appStorage.js の saveFailureReason）。
 export const SAVE_FAILURE_DETAILS = Object.freeze({
   quota: '端末の空き容量が足りません。空きを増やすと、次に答えたときに保存します。',
-  unavailable: 'このブラウザでは端末に保存できません。プライベートブラウズでないか確かめてください。',
-  open: 'このブラウザでは端末に保存できません。プライベートブラウズでないか確かめてください。',
+  unavailable: CANNOT_SAVE,
+  open: CANNOT_SAVE,
   write: '次に答えたときに、もう一度保存します。',
 })
 

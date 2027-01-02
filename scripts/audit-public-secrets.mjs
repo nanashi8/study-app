@@ -20,6 +20,7 @@ const SKIP_DIRS = new Set([
   '.vite',
   'coverage',
   'dist',
+  'dist-ios',
   'dist-ssr',
   'node_modules',
   'playwright-report',
@@ -120,7 +121,9 @@ const ALLOWED_EMAIL_DOMAINS = new Set([
 // 単語表のパッケージの Copyright と、部品 idb の LICENSE（2026-12-26、公開版に入る部品の権利表示をそろえた。
 // requests/2026-12-26-copyright-and-exam-credit.json）にあるアドレスだけを許す。
 const NOTICE_LICENSE_FILES = ['wordlist-english/Copyright', 'idb/LICENSE']
-const THIRD_PARTY_NOTICE_FILES = new Set(['public/third-party-notices.txt', 'dist/third-party-notices.txt'])
+// 公開するビルドの出力（Web 版と iPhone アプリ）。
+const PUBLIC_BUILD_PATH = /^dist(?:-ios)?\//
+const THIRD_PARTY_NOTICE_FILES = new Set(['public/third-party-notices.txt', 'dist/third-party-notices.txt', 'dist-ios/third-party-notices.txt'])
 let thirdPartyNoticeEmails = null
 function isThirdPartyNoticeEmail(address) {
   if (!thirdPartyNoticeEmails) {
@@ -162,7 +165,7 @@ function isAllowedMatch(ruleId, filePath, match) {
   // `password: "パスワード"` or dependency parser labels. Current source is
   // already checked for broad literal assignments; compiled output retains the
   // high-confidence provider/key/URL rules without this noisy heuristic.
-  if (ruleId === 'literal-credential' && normalized.startsWith('dist/')) {
+  if (ruleId === 'literal-credential' && PUBLIC_BUILD_PATH.test(normalized)) {
     return true
   }
 
@@ -181,7 +184,7 @@ function isAllowedMatch(ruleId, filePath, match) {
   if (
     (ruleId === 'google-api-key' || ruleId === 'literal-credential')
     && value === EXPECTED_FIREBASE_WEB_API_KEY
-    && (normalized === 'src/lib/firebaseConfig.js' || normalized.startsWith('dist/'))
+    && (normalized === 'src/lib/firebaseConfig.js' || PUBLIC_BUILD_PATH.test(normalized))
   ) {
     return true
   }
@@ -552,7 +555,7 @@ function main(argv = process.argv.slice(2)) {
     }
     process.exitCode = printResult(
       `directory(${directoryName})`,
-      scanDirectory(directory, { publicBuild: directoryName === 'dist' }),
+      scanDirectory(directory, { publicBuild: ['dist', 'dist-ios'].includes(directoryName) }),
     ) ? 1 : 0
     return
   }

@@ -1,0 +1,6 @@
+/* iPhone アプリだけの書体。Web 版は Google Fonts から読む（index.html）が、アプリでは通信なしでも同じ見た目になるよう中に入れる。
+   vite.config.js が `vite build --mode ios` のときだけ、index.html の Google Fonts の行をこのファイルへ差し替える。 */
+@import "@fontsource/m-plus-rounded-1c/400.css";
+@import "@fontsource/m-plus-rounded-1c/500.css";
+@import "@fontsource/m-plus-rounded-1c/700.css";
+@import "@fontsource/m-plus-rounded-1c/800.css";

@@ -11,6 +11,7 @@ const LINE = '='.repeat(78)
 const MARK = `\n${LINE}\n5. Software libraries included in this app\n`
 
 export const BUNDLED_PACKAGES = ['react', 'react-dom', 'scheduler', 'zustand', 'katex', 'compromise', 'efrt', 'grad-school', 'suffix-thumb', 'lz-string', 'qrcode.react', 'idb', 'tailwindcss']
+export const IOS_PACKAGES = ['@capacitor/core', '@capacitor/ios', '@capacitor/filesystem', '@capacitor/share']
 // Apache-2.0 の部品。全文は 2 番（PaddleOCR）に載せてある。
 export const APACHE_PACKAGES = [['firebase', 'Copyright Google LLC'], ['jsqr', 'Copyright the jsQR authors (https://github.com/cozmo/jsQR)']]
 
@@ -19,7 +20,7 @@ export function licenseText(name) {
   const dir = new URL(`node_modules/${name}/`, ROOT)
   const file = existsSync(dir) && readdirSync(dir).find((entry) => /^licen[sc]e/iu.test(entry))
   if (!file) throw new Error(`${name}: ライセンスの文がない`)
-  return readFileSync(new URL(file, dir), 'utf8').replace(/\r\n/gu, '\n').trim()
+  return readFileSync(new URL(file, dir), 'utf8').replace(/\r\n/gu, '\n').replace(/[ \t]+$/gmu, '').trim()
 }
 
 const MICROSOFT_MIT = `MIT License
@@ -32,9 +33,13 @@ export function libraryNotices() {
   const parts = [`${MARK}${LINE}\n`]
   for (const name of BUNDLED_PACKAGES) parts.push(`--- ${name} (${packageJson(name).license}) ---\n\n${licenseText(name)}\n`)
   parts.push(`--- onnxruntime-web (MIT) ---\n\n${MICROSOFT_MIT}\n`)
+  // iPhone アプリ（docs/ios/README.md）だけに入る部品。ion-ios-filesystem は Xcode が取り込むので node_modules にない（MIT、Copyright (c) 2025 Ionic）。
+  for (const name of IOS_PACKAGES) parts.push(`--- ${name} (MIT, iPhone app only) ---\n\n${licenseText(name)}\n`)
+  parts.push(`--- ion-ios-filesystem (MIT, iPhone app only) ---\n\nMIT License\n\nCopyright (c) 2025 Ionic\n\n${licenseText('react').slice(licenseText('react').indexOf('Permission is hereby granted'))}\n`)
   for (const [name, copyright] of APACHE_PACKAGES) parts.push(`--- ${name} (Apache-2.0) ---\n\n${copyright}\nLicensed under the Apache License, Version 2.0. The full text of the License is\nin section 2 of this file.\n`)
   parts.push(`${LINE}\n6. Fonts\n${LINE}\n`)
   parts.push(`--- Source Serif 4 (SIL Open Font License 1.1) ---\n\n${licenseText('@fontsource-variable/source-serif-4')}\n`)
+  parts.push(`--- M PLUS Rounded 1c (SIL Open Font License 1.1, iPhone app only) ---\n\n${licenseText('@fontsource/m-plus-rounded-1c')}\n`)
   parts.push('--- KaTeX fonts ---\n\nThe KaTeX fonts are distributed with KaTeX under the MIT License shown in\nsection 5.\n')
   parts.push(`${LINE}\n7. CMU Pronouncing Dictionary\n   Used to make the phonetic symbols of the English words.\n${LINE}\n`)
   parts.push(`${readFileSync(new URL('scripts/data/cmudict-license.txt', ROOT), 'utf8').trim()}\n`)

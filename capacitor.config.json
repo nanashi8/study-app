@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.nanashi8.studyapp",
+  "appName": "スタディアプリ",
+  "webDir": "dist-ios",
+  "backgroundColor": "#eef2ff",
+  "ios": {
+    "contentInset": "never"
+  }
+}

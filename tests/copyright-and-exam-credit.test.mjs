@@ -8,7 +8,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { PROFILES } from '../scripts/content-profiles.mjs'
 import { buildExamReferences, shortExamName } from '../scripts/exam-references.mjs'
-import { APACHE_PACKAGES, BUNDLED_PACKAGES, licenseText, noticesFile } from '../scripts/third-party-notices.mjs'
+import { APACHE_PACKAGES, BUNDLED_PACKAGES, IOS_PACKAGES, licenseText, noticesFile } from '../scripts/third-party-notices.mjs'
 import { expandReferenceIds, expandReferenceRanges } from '../src/lib/examReferences.js'
 import { SUBJECT_REFERENCE_RANGES } from '../src/data/exam-references/subjects.js'
 import { MATH_REFERENCE_RANGES } from '../src/data/exam-references/math.js'
@@ -52,7 +52,7 @@ test('公開版に入る部品・字体・発音データの権利表示が全�
   const notices = read('public/third-party-notices.txt')
   assert.equal(notices, noticesFile(notices), '部品のライセンスの文と合わない（node scripts/third-party-notices.mjs --write）')
   for (const name of BUNDLED_PACKAGES) assert.ok(notices.includes(licenseText(name)), name)
-  const covered = new Set([...BUNDLED_PACKAGES, ...APACHE_PACKAGES.map(([name]) => name), 'onnxruntime-web', '@fontsource-variable/source-serif-4', 'wordlist-english'])
+  const covered = new Set([...BUNDLED_PACKAGES, ...APACHE_PACKAGES.map(([name]) => name), ...IOS_PACKAGES, '@fontsource/m-plus-rounded-1c', 'onnxruntime-web', '@fontsource-variable/source-serif-4', 'wordlist-english'])
   const missing = Object.keys(JSON.parse(read('package.json')).dependencies).filter((name) => !covered.has(name))
   assert.deepEqual(missing, [], '権利表示のない部品')
   assert.match(notices, /Carnegie Mellon University/u)

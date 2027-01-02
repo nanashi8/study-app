@@ -46,6 +46,9 @@
     "postbuild": "npm run audit:dist",
     "generate:battle-motion": "node scripts/generate-battle-motion.mjs",
     "preview": "vite preview",
+    "ios:build": "vite build --mode ios && node scripts/audit-public-secrets.mjs --directory dist-ios && cap sync ios",
+    "ios:open": "cap open ios",
+    "ios:check-release": "node scripts/ios/check-release.mjs",
     "vocab": "node scripts/vocab-report.mjs",
     "etymology": "node scripts/etymology-report.mjs && npm run audit:etymology-quality",
     "map": "node scripts/vocab-map.mjs",
@@ -59,7 +62,11 @@
     "audit:meaning-speech-kana": "node scripts/checks/meaning-speech-kana.mjs"
   },
   "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
     "@fontsource-variable/source-serif-4": "5.3.0",
+    "@fontsource/m-plus-rounded-1c": "^6.0.1",
     "compromise": "^14.18.0",
     "firebase": "^12.14.0",
     "jsqr": "^1.4.0",
@@ -73,6 +80,8 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
     "@tailwindcss/vite": "^4.3.0",
     "@vitejs/plugin-react": "^6.0.2",
     "cmu-pronouncing-dictionary": "^3.0.0",

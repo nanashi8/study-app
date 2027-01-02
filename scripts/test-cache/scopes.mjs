@@ -12,6 +12,7 @@ const TOOLS = ['scripts', 'tests', '.claude', 'CLAUDE.md', 'README.md', 'package
 export const TEST_SCOPES = Object.freeze({
   'tests/vocab-ocr-build.test.mjs': BUILD,
   'tests/resume-after-update-browser.test.mjs': BUILD,
+  'tests/ios-app-build.test.mjs': BUILD,
   'tests/audit-speed.test.mjs': TOOLS,
   'tests/audit-hang-guard.test.mjs': TOOLS,
   'tests/test-lock-queue.test.mjs': TOOLS,

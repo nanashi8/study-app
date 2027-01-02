@@ -2,6 +2,7 @@
 // 長いコードを写したり貼ったりしなくてよいように、記録は1つのファイルとして持ち運ぶ。
 // ファイルの中身は進捗コード（EQ1-…）なので、以前に保存したファイルもそのまま開ける。
 import { createAppStorage } from './appStorage.js'
+import { IS_IOS_APP, shareTextFile } from './iosApp.js'
 
 // 最後にファイルへ保存した時刻。端末ごとのことなので、学習の記録（ストアの persist・進捗コード・同期）には載せない。
 export const LAST_SAVED_NAME = 'eigo-quest-record-file-saved'
@@ -48,6 +49,7 @@ export function downloadProgressFile(code, env = globalThis, date = new Date()) 
  * 本人が閉じたとき（AbortError）は 'cancelled' を返し、かわりのダウンロードを始めない。
  */
 export async function saveProgressFile(code, env = globalThis, date = new Date()) {
+  if (IS_IOS_APP) return shareTextFile(`${code}\n`, progressFileName(date))
   try {
     if (canShareProgressFile(env)) {
       await env.navigator.share({ files: [makeFile(code, date)] })

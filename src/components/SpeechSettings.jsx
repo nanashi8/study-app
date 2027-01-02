@@ -72,6 +72,7 @@ import {
   dailyGoalUnit,
 } from '../lib/appMenu.js'
 import { resetProgressEverywhere } from '../lib/cloudSync.js'
+import { IS_IOS_APP, PUBLIC_APP_URL } from '../lib/iosApp.js'
 import {
   ALL_PROGRESS_RESET_GROUP_IDS,
   PROGRESS_RESET_GROUPS,
@@ -1012,6 +1013,13 @@ export function AppMenuPanel({
             />
           </section>
         ))}
+        {/* App Store の決まりで、プライバシーポリシーをアプリの中からも開けるようにする。押すと Safari で開く。 */}
+        {IS_IOS_APP && (
+          <p className="flex justify-center gap-6 pb-2 text-xs font-extrabold text-brand-700" data-ios-app-links>
+            <a className="py-3" href={`${PUBLIC_APP_URL}privacy.html`} target="_blank" rel="noreferrer">プライバシーポリシー</a>
+            <a className="py-3" href={`${PUBLIC_APP_URL}support.html`} target="_blank" rel="noreferrer">サポート</a>
+          </p>
+        )}
       </nav>
     </section>
   )

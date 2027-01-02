@@ -62,6 +62,7 @@ import {
   parseCustomCardsTable,
 } from '../lib/customCardsCsv.js'
 import { LoadMoreButton } from '../components/LoadMoreButton.jsx'
+import { IS_IOS_APP, shareTextFile } from '../lib/iosApp.js'
 
 // 自作カード（これまでの自作単語を広げたもの）。テンプレートを選んでカードを登録し、
 // 分類（既存の教科、または自分で作ったカテゴリー）ごとに暗記・テストする。
@@ -658,8 +659,12 @@ function readShownCount(value) {
 
 // ── ファイルで編集する（CSV：Excel・テキストエディタ）・まるごと保存する（JSON） ─────────────
 
-// 端末へファイルを保存する（ダウンロード先のフォルダ）。
-function saveFile(text, name, type) {
+// 端末へファイルを保存する（ダウンロード先のフォルダ。iPhone アプリでは共有画面）。保存できたら onSaved を呼ぶ。
+function saveFile(text, name, type, onSaved, onFailed) {
+  if (IS_IOS_APP) {
+    shareTextFile(text, name).then((outcome) => outcome === 'shared' && onSaved(), onFailed)
+    return
+  }
   const blob = new Blob([text], { type })
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
@@ -667,6 +672,7 @@ function saveFile(text, name, type) {
   anchor.download = name
   anchor.click()
   URL.revokeObjectURL(url)
+  onSaved()
 }
 
 // 表（CSV）の列の書き方。読み込む前に確かめられるよう、ファイルの画面に並べる。
@@ -697,6 +703,7 @@ function FileView({ subject }) {
   const jsonInput = useRef(null)
   const counts = customLibraryCounts(library)
   const hasCards = Boolean(counts.words || counts.cards)
+  const saveFailed = () => setFileNotice('保存できませんでした。もう一度押してください。')
 
   const readTable = (text, name, encoding = 'utf-8') => {
     const parsed = parseCustomCardsTable(text, { categories: library.categories, subject, encoding, library })
@@ -763,8 +770,7 @@ function FileView({ subject }) {
               full
               size="sm"
               onClick={() => {
-                saveFile(customCardsCsvText(library), customCardsCsvFileName(), 'text/csv;charset=utf-8')
-                setFileNotice(`英単語のカード${counts.words}語・カード${counts.cards}枚をCSVで書き出しました。`)
+                saveFile(customCardsCsvText(library), customCardsCsvFileName(), 'text/csv;charset=utf-8', () => setFileNotice(`英単語のカード${counts.words}語・カード${counts.cards}枚をCSVで書き出しました。`), saveFailed)
               }}
               disabled={!hasCards}
               data-custom-cards-csv-export
@@ -776,8 +782,7 @@ function FileView({ subject }) {
               size="sm"
               variant="secondary"
               onClick={() => {
-                saveFile(customCardsCsvSample(), customCardsCsvFileName(Date.now(), true), 'text/csv;charset=utf-8')
-                setFileNotice('見本のCSVを保存しました。見本の行を書き換えて読み込むと、カードになります。')
+                saveFile(customCardsCsvSample(), customCardsCsvFileName(Date.now(), true), 'text/csv;charset=utf-8', () => setFileNotice('見本のCSVを保存しました。見本の行を書き換えて読み込むと、カードになります。'), saveFailed)
               }}
               data-custom-cards-csv-sample
             >
@@ -844,8 +849,7 @@ function FileView({ subject }) {
               size="sm"
               variant="secondary"
               onClick={() => {
-                saveFile(customLibraryFileText(library), customLibraryFileName(), 'application/json')
-                setFileNotice(`英単語のカード${counts.words}語・カード${counts.cards}枚・カテゴリー${counts.categories}個を書き出しました。`)
+                saveFile(customLibraryFileText(library), customLibraryFileName(), 'application/json', () => setFileNotice(`英単語のカード${counts.words}語・カード${counts.cards}枚・カテゴリー${counts.categories}個を書き出しました。`), saveFailed)
               }}
               disabled={!counts.words && !counts.cards && !counts.categories}
             >

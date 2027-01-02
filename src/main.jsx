@@ -12,6 +12,7 @@ import { startUpdateWatch } from './lib/appUpdate.js'
 import { loadDeferredData } from './lib/deferredData.js'
 import { warmCatalog } from './lib/catalogWarmup.js'
 import { keepRecordsOnDevice } from './lib/progressFile.js'
+import { IS_IOS_APP } from './lib/iosApp.js'
 import { useStore } from './store/useStore.js'
 
 // 上下のふち（時刻表示・ホームバー）に隠れないよう、実測して余白を合わせる。
@@ -30,9 +31,9 @@ try {
 }
 
 // 新しい版が公開されていないかを自分から確かめ、入口・各アプリのホームにいるときに読み込み直す
-// （ほかの教科を開かなくても最新の状態になる。lib/appUpdate.js）。
+// （ほかの教科を開かなくても最新の状態になる。lib/appUpdate.js）。iPhone アプリの更新は App Store が行うので、見張らない。
 try {
-  startUpdateWatch({ store: useStore })
+  if (!IS_IOS_APP) startUpdateWatch({ store: useStore })
 } catch {
   // 見張りを始められない端末（sessionStorage が使えないなど）でも、学習はそのまま続ける。
 }
@@ -65,6 +66,8 @@ try {
 } catch (error) {
   console.error('アプリを起動できませんでした', error)
   if (!isChunkLoadError(error) || !reloadFresh()) {
-    root.textContent = 'アプリを起動できませんでした。ページを再読み込みしてください。'
+    root.textContent = IS_IOS_APP
+      ? 'アプリを起動できませんでした。アプリを閉じて、もう一度開いてください。'
+      : 'アプリを起動できませんでした。ページを再読み込みしてください。'
   }
 }

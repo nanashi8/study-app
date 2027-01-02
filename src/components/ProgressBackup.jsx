@@ -11,6 +11,7 @@ import {
   rememberSavedAt,
   saveProgressFile,
 } from '../lib/progressFile.js'
+import { IS_IOS_APP, shareableAppUrl } from '../lib/iosApp.js'
 import { Button } from './ui.jsx'
 import { Check, Download } from './Icons.jsx'
 
@@ -19,7 +20,7 @@ export const PROGRESS_QR_MAX = 2800
 
 function ProgressQr({ progressState }) {
   const shareUrl = useMemo(
-    () => `${location.origin}${location.pathname}#code=${encodeProgress(progressState)}`,
+    () => `${shareableAppUrl()}#code=${encodeProgress(progressState)}`,
     [progressState],
   )
   if (shareUrl.length > PROGRESS_QR_MAX) {
@@ -48,7 +49,7 @@ export function ProgressBackupPanel({
 }) {
   const storedProgress = useStore(useShallow(selectProgressState))
   const full = progressState ?? storedProgress
-  const [canShare] = useState(() => canShareProgressFile())
+  const [canShare] = useState(() => !IS_IOS_APP && canShareProgressFile())
   const [result, setResult] = useState('')
   const [savedAt, setSavedAt] = useState(null)
   const [qrOpen, setQrOpen] = useState(false)

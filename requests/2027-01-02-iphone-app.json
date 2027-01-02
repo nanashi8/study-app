@@ -1,0 +1,79 @@
+{
+  "id": "2027-01-02-iphone-app",
+  "title": "iPhone アプリ（App Store で公開する版）への移植",
+  "asked": [
+    "iPhoneアプリへの移植版を作成しなさい。不明点は私に確認しなさい。",
+    "（確認への答え 2027-01-02）作り方：今のアプリを枠に入れる（おすすめ）／配り方：App Storeで公開／ビルドと署名：自分のMacのXcode／アプリ名：スタディアプリのまま",
+    "（確認への答え 2027-01-02）サポートページの問い合わせ先：あとで決める／push 先：作業用ブランチだけ"
+  ],
+  "sessions": [
+    "a429daef-1022-536c-9fc7-4f87631d4cd1"
+  ],
+  "status": "open",
+  "criteria": [
+    {
+      "id": "all-content-in-app",
+      "text": "iPhone 版のビルドに、Web 版の全画面・全教材・全画像・写真の読み取りのモデルが入り、通信なしで動く（外から読み込むものがない）",
+      "population": "Web 版のビルドが出す全ファイルと、App.jsx の全画面",
+      "check": "node --test tests/ios-app-build.test.mjs",
+      "status": "done",
+      "progress": "Web 版の1,224ファイル中1,224ファイルが iPhone 版に入り（書体などを足して計1,710）、外への通信0件で起動・記録の保存・自作カードの書き出し・写真の読み取りが動いた（Chromium で確認。iPhone の実機は mac-build）。"
+    },
+    {
+      "id": "browser-only-parts",
+      "text": "ブラウザ前提で、iPhone アプリの中では動かない・意味が変わる部分を、全部 iPhone 用に差し替える（ファイルの保存・共有、QR の URL、版の見張り、ログインの部品、書体の読み込み、カメラ、外へのリンク、文言）",
+      "population": "src/ で location・navigator・download・外部 URL・serviceWorker・window.open を使う全箇所",
+      "check": "node --test tests/ios-app.test.mjs",
+      "status": "done",
+      "progress": "ブラウザの機能・住所・外部とのつながりを使う全ファイルの扱いを表に決めた。差し替えは BROWSER_PARTS の swapped、残りは理由つきでそのまま。"
+    },
+    {
+      "id": "web-unchanged",
+      "text": "Web 版の動きを変えない（iPhone 用の部品と書体が Web 版のビルドに入らない）",
+      "population": "Web 版のビルドが出す全ファイル",
+      "check": "node --test tests/ios-app-build.test.mjs",
+      "status": "done",
+      "progress": "Web 版の全 js・css・html に iPhone 用の部品・書体が入っていない。"
+    },
+    {
+      "id": "xcode-project",
+      "text": "App Store に出せる設定の Xcode プロジェクトがある（名前・アイコン・起動画面・カメラの説明・プライバシーの申告・暗号の申告・iPhone 専用・消音スイッチが入っていても読み上げが鳴る設定）",
+      "population": "App Store への提出に要る設定の全部",
+      "check": "node --test tests/ios-app.test.mjs",
+      "status": "done",
+      "progress": "名前・アイコン・起動画面・カメラの説明・プライバシー・暗号・iPhone 専用・音の設定をテストで確かめた。Xcode でのビルドは mac-build。"
+    },
+    {
+      "id": "store-materials",
+      "text": "Mac でのビルドから提出までの手順書、提出用の説明文・申告の答え・撮るスクリーンショットの一覧、プライバシーポリシーとサポートのページの下書きがある（スクリーンショットそのものは、絵文字や時刻表示が実物と同じになるよう Xcode のシミュレーターで撮るので、ここでは作らない）",
+      "population": "App Store Connect の必須の項目",
+      "check": "node --test tests/ios-app.test.mjs",
+      "status": "done",
+      "progress": "App Store Connect の必須の項目の文案・申告と、2ページの下書きを作った。"
+    },
+    {
+      "id": "release-decisions",
+      "text": "提出に要る、人が決めることを決める（サポートの問い合わせ先・ポリシーとサポートのページの公開）",
+      "population": "scripts/ios/check-release.mjs が見る2つ",
+      "check": "npm run ios:check-release",
+      "status": "needs-user",
+      "question": "サポートのページに載せる問い合わせ先を、GitHub の Issues（おすすめ）・公開してよいメールアドレスのどちらにしますか？ この変更を main に入れて、2ページを公開してよいですか？"
+    },
+    {
+      "id": "mac-build",
+      "text": "Mac の Xcode でビルドが通り、docs/ios/README.md の「実機で確かめること」を iPhone で確かめる。提出用のスクリーンショットをシミュレーターで撮る",
+      "population": "手順書の確認の全9項目と、docs/ios/app-store.md のスクリーンショットの一覧の全部",
+      "check": "npm run ios:build && xcodebuild -project ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' build",
+      "status": "needs-user",
+      "question": "Mac に Xcode 本体が入っていません（コマンドラインの道具だけ。空きは約13GB）。空きを増やして App Store から Xcode を入れてもらえますか？"
+    },
+    {
+      "id": "publish",
+      "text": "全教材監査を通して push する（このセッションの push 先は作業用ブランチ claude/zealous-knuth-a38sk5 に限られている）",
+      "population": "この依頼の全変更",
+      "check": "node --test tests/content-audit-ledger.test.mjs",
+      "status": "paused",
+      "handover": "済み：check:content・iPhone 版のビルドと監査・監査台帳は通った。全テスト579ファイルのうち574ファイルが通り、変更は作業用ブランチ claude/zealous-knuth-a38sk5 に置いた（main には入れていない）。残り：5ファイルが落ちるので全教材監査は緑になっていない。history-authors は作業用ブランチがあることで落ちる。junior-social-science-figure-enrich・junior-social-science-figures・junior-social-science-review・subject-figure-clarity は、変更前のコミット 5886783 でも同じく落ちる（phy-09・phy-16・phy-18 の図）。次：この4つの原因を調べて直し、利用者が main に入れてよいと言ったら、全教材監査を通して main に push する。"
+    }
+  ]
+}
